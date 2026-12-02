@@ -4,7 +4,7 @@
   "description": "Copia compacta SQL de bancos_resultados: solo familia CMF R1; no es un archivo de descarga.",
   "purpose": "SQL-only; no forma parte del catálogo de descargas",
   "source_manifest": "outputs/bancos/resultados_r1/manifest.json",
-  "source_updated_at": "2026-10-31",
+  "source_updated_at": "2026-12-02",
   "source_files": [
     {
       "path": "outputs/bancos/resultados_r1/2022-01/lineas.parquet",
@@ -290,12 +290,17 @@
       "path": "outputs/bancos/resultados_r1/2026-09/lineas.parquet",
       "records": 22122,
       "sha256": "7ade077c216ae22f21113dd329509d48a9c436ccc91565d84bbbb120a32a1983"
+    },
+    {
+      "path": "outputs/bancos/resultados_r1/2026-10/lineas.parquet",
+      "records": 23351,
+      "sha256": "36a9eb04abc32ced029247b4e8234c7e5a9ed48a4284623341c6d8fef40a42c9"
     }
   ],
   "file": "outputs/sql_query/bancos_resultados.parquet",
-  "records": 1262183,
-  "bytes": 8297206,
-  "sha256": "da32cb8d003317c1ac52df9f1e55c0bac7f7edc329aa5f0841a3f3c432a5fef2",
+  "records": 1285534,
+  "bytes": 8448223,
+  "sha256": "142b05a153598cfc666d31bcf1743d1d2cf3f893827d5304225a7d0843aebd96",
   "schema": [
     {
       "name": "periodo",

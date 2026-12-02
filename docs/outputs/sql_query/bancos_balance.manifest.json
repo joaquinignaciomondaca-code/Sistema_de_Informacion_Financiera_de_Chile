@@ -4,7 +4,7 @@
   "description": "Copia compacta SQL de bancos_balance: solo familias CMF B1 y B2; no es un archivo de descarga.",
   "purpose": "SQL-only; no forma parte del catálogo de descargas",
   "source_manifest": "outputs/bancos/balance_b1_b2/manifest.json",
-  "source_updated_at": "2026-10-31",
+  "source_updated_at": "2026-12-02",
   "source_files": [
     {
       "path": "outputs/bancos/balance_b1_b2/2022-01/lineas.parquet",
@@ -290,12 +290,17 @@
       "path": "outputs/bancos/balance_b1_b2/2026-09/lineas.parquet",
       "records": 12906,
       "sha256": "1ea067f70fc21f53aab3c8892880b639fbbad62253327c7ed6c848aaf5b8536e"
+    },
+    {
+      "path": "outputs/bancos/balance_b1_b2/2026-10/lineas.parquet",
+      "records": 13623,
+      "sha256": "c57d1085bc8fd294ff91241e89aef31f8add6f1eaa93703304131e6e12e1f2c3"
     }
   ],
   "file": "outputs/sql_query/bancos_balance.parquet",
-  "records": 735837,
-  "bytes": 7098347,
-  "sha256": "ae57c4063e42e03502f8e6caa7e13f2bd81e4c5cd31706293d9a5487b81fd400",
+  "records": 749460,
+  "bytes": 7229390,
+  "sha256": "2f1263c9509ec507888f0453a6395ab8e7efde8c8391a43b457cdb0badda172f",
   "schema": [
     {
       "name": "periodo",

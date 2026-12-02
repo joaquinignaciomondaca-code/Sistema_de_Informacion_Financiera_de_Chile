@@ -6,7 +6,7 @@
     "B1",
     "B2"
   ],
-  "updated_at": "2026-10-31",
+  "updated_at": "2026-12-02",
   "periods": [
     {
       "period": "2022-01",
@@ -406,6 +406,13 @@
       "records": 12906,
       "bytes": 130704,
       "sha256": "1ea067f70fc21f53aab3c8892880b639fbbad62253327c7ed6c848aaf5b8536e"
+    },
+    {
+      "period": "2026-10",
+      "file": "outputs/bancos/balance_b1_b2/2026-10/lineas.parquet",
+      "records": 13623,
+      "bytes": 132583,
+      "sha256": "c57d1085bc8fd294ff91241e89aef31f8add6f1eaa93703304131e6e12e1f2c3"
     }
   ],
   "files": [
@@ -465,8 +472,9 @@
     "outputs/bancos/balance_b1_b2/2026-06/lineas.parquet",
     "outputs/bancos/balance_b1_b2/2026-07/lineas.parquet",
     "outputs/bancos/balance_b1_b2/2026-08/lineas.parquet",
-    "outputs/bancos/balance_b1_b2/2026-09/lineas.parquet"
+    "outputs/bancos/balance_b1_b2/2026-09/lineas.parquet",
+    "outputs/bancos/balance_b1_b2/2026-10/lineas.parquet"
   ],
-  "total_records": 735837,
-  "total_bytes": 7184814
+  "total_records": 749460,
+  "total_bytes": 7317397
 }

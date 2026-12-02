@@ -5,7 +5,7 @@
   "familias_archivo_fuente": [
     "R1"
   ],
-  "updated_at": "2026-10-31",
+  "updated_at": "2026-12-02",
   "periods": [
     {
       "period": "2022-01",
@@ -405,6 +405,13 @@
       "records": 22122,
       "bytes": 150491,
       "sha256": "7ade077c216ae22f21113dd329509d48a9c436ccc91565d84bbbb120a32a1983"
+    },
+    {
+      "period": "2026-10",
+      "file": "outputs/bancos/resultados_r1/2026-10/lineas.parquet",
+      "records": 23351,
+      "bytes": 152558,
+      "sha256": "36a9eb04abc32ced029247b4e8234c7e5a9ed48a4284623341c6d8fef40a42c9"
     }
   ],
   "files": [
@@ -464,8 +471,9 @@
     "outputs/bancos/resultados_r1/2026-06/lineas.parquet",
     "outputs/bancos/resultados_r1/2026-07/lineas.parquet",
     "outputs/bancos/resultados_r1/2026-08/lineas.parquet",
-    "outputs/bancos/resultados_r1/2026-09/lineas.parquet"
+    "outputs/bancos/resultados_r1/2026-09/lineas.parquet",
+    "outputs/bancos/resultados_r1/2026-10/lineas.parquet"
   ],
-  "total_records": 1262183,
-  "total_bytes": 8383679
+  "total_records": 1285534,
+  "total_bytes": 8536237
 }
