@@ -869,7 +869,7 @@
       "avisos": []
     },
     "2026-06": {
-      "cerrado": false,
+      "cerrado": true,
       "sociedades": 33,
       "por_tipo": {
         "corredor de bolsa": 24,
@@ -884,8 +884,8 @@
       "corredores_fuera_de_lista": [],
       "avisos": [],
       "sha256_origen": {
-        "corredor de bolsa": "b49e3c8584a81965af7910139b2227a45645cd6704858584c385cb060b1227ce",
-        "agente de valores": "da2d400ce36bbf1eb59c70cbe15d0d5fba05accece89409848d1b966595ae324"
+        "corredor de bolsa": "a5995b1b7823c7e4acf6aa4e51a63b5c0d04e82f8508a7f84d2e2a4dc674f08f",
+        "agente de valores": "23f91541aace0d32cc1e669fb12e47c53265329370c29cb3ab970dfcbf64728f"
       }
     },
     "2026-09": {
@@ -904,11 +904,11 @@
       "corredores_fuera_de_lista": [],
       "avisos": [],
       "sha256_origen": {
-        "corredor de bolsa": "09d0ec2317d668409ba5e3605a5881cb2881d3d2480194ef2b0c6c109e9872f7",
-        "agente de valores": "1e53d9269a646dbc4aa782f6a467e1a51cc09e0c504d1c676e992fc2c0668626"
+        "corredor de bolsa": "c9b071add2a3c7c4f8dffda7bb744347ede62c3ffbdcd819e94fce41397364c8",
+        "agente de valores": "65ae95b18b7ff1949b8e9001064411425bad6d921b31c2627a02bb5617c7cce6"
       }
     }
   },
   "desde": "2010-12",
-  "updated_at": "2026-11-10T06:44:20+00:00"
+  "updated_at": "2026-12-02T11:59:54+00:00"
 }
