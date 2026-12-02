@@ -3,8 +3,8 @@
  "id": "curva-de-bonos-en-pesos-promedio-mensual-ultimos-5c9393",
  "titulo": "Curva de bonos en pesos: promedio mensual, últimos 24 meses",
  "origen": "explorador",
- "data_release": "2026-11-30.14043def55d7",
- "generado": "2026-12-01",
+ "data_release": "2026-12-02.1d1a01a5a8df",
+ "generado": "2026-12-02",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -155,9 +155,9 @@
   ],
   [
    "2026-11",
-   5.099,
-   5.645,
-   6.016
+   5.101,
+   5.643,
+   6.017
   ]
  ],
  "sql": "SELECT periodo, round(avg(rendimiento_bono_pesos_2_anos_pct), 3) AS bono_2_anos_pct, round(avg(rendimiento_bono_pesos_5_anos_pct), 3) AS bono_5_anos_pct, round(avg(rendimiento_bono_pesos_10_anos_pct), 3) AS bono_10_anos_pct FROM macro_curva_bonos_pesos GROUP BY periodo ORDER BY periodo DESC LIMIT 24;",

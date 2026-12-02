@@ -3,8 +3,8 @@
  "id": "oro-y-plata-ultimos-30-dias-7e379f",
  "titulo": "Oro y plata: últimos 30 días",
  "origen": "explorador",
- "data_release": "2026-11-30.14043def55d7",
- "generado": "2026-12-01",
+ "data_release": "2026-12-02.1d1a01a5a8df",
+ "generado": "2026-12-02",
  "max_filas": 500,
  "columnas": [
   "fecha",
@@ -15,18 +15,6 @@
  "filas": 30,
  "truncado": false,
  "datos": [
-  [
-   "2026-10-20",
-   4142.1517,
-   57.2042,
-   72.41
-  ],
-  [
-   "2026-10-21",
-   4122.9267,
-   57.8723,
-   71.24
-  ],
   [
    "2026-10-22",
    4133.88,
@@ -194,6 +182,18 @@
    3637.5733,
    43.4789,
    83.66
+  ],
+  [
+   "2026-12-01",
+   3636.0617,
+   43.1701,
+   84.23
+  ],
+  [
+   "2026-12-02",
+   3604.025,
+   43.1505,
+   83.52
   ]
  ],
  "sql": "SELECT fecha, oro_usd_por_onza_troy, plata_usd_por_onza_troy, round(oro_usd_por_onza_troy / plata_usd_por_onza_troy, 2) AS relacion_oro_plata FROM macro_metales_preciosos ORDER BY fecha DESC LIMIT 30;",

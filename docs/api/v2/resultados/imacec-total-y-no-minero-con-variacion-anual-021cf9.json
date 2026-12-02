@@ -3,8 +3,8 @@
  "id": "imacec-total-y-no-minero-con-variacion-anual-021cf9",
  "titulo": "Imacec total y no minero con variación anual",
  "origen": "explorador",
- "data_release": "2026-11-30.14043def55d7",
- "generado": "2026-12-01",
+ "data_release": "2026-12-02.1d1a01a5a8df",
+ "generado": "2026-12-02",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -16,13 +16,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2024-10",
-   113.36873265565,
-   3.14,
-   114.81457271338,
-   99.350772401483
-  ],
   [
    "2024-11",
    118.09108542916,
@@ -183,6 +176,13 @@
    -0.3,
    115.279728298461,
    77.2835776475079
+  ],
+  [
+   "2026-10",
+   113.390372461205,
+   -1.81,
+   116.918598871903,
+   88.4234296950944
   ]
  ],
  "sql": "SELECT periodo, imacec_empalmado_indice, round((imacec_empalmado_indice / lag(imacec_empalmado_indice, 12) OVER (ORDER BY periodo) - 1) * 100, 2) AS imacec_var_anual_pct, imacec_no_minero_indice, imacec_minero_indice FROM macro_imacec ORDER BY periodo DESC LIMIT 24;",

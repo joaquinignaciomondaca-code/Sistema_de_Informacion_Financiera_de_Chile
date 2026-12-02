@@ -3,8 +3,8 @@
  "id": "uf-y-utm-vigentes-ultimo-valor-de-cada-mes-249a2e",
  "titulo": "UF y UTM vigentes: último valor de cada mes",
  "origen": "explorador",
- "data_release": "2026-11-30.14043def55d7",
- "generado": "2026-12-01",
+ "data_release": "2026-12-02.1d1a01a5a8df",
+ "generado": "2026-12-02",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -14,11 +14,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2024-12",
-   38416.69,
-   67294.0
-  ],
   [
    "2025-01",
    38384.41,
@@ -133,6 +128,11 @@
    "2026-11",
    41439.89,
    72440.0
+  ],
+  [
+   "2026-12",
+   41453.67,
+   72802.0
   ]
  ],
  "sql": "SELECT u.periodo, arg_max(u.uf_valor_clp, u.fecha) AS uf_cierre_clp, max(t.utm_valor_clp) AS utm_valor_clp FROM macro_uf u LEFT JOIN macro_utm t USING (periodo) GROUP BY u.periodo ORDER BY u.periodo DESC LIMIT 24;",
