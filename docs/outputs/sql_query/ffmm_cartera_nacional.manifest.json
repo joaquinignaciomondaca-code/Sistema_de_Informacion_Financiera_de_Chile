@@ -4,7 +4,7 @@
   "description": "Copia compacta SQL de la cartera nacional de fondos mutuos; no es un archivo de descarga.",
   "purpose": "SQL-only; no forma parte del catálogo de descargas",
   "source_manifest": "outputs/ffmm/cartera_nacional/manifest.json",
-  "source_updated_at": "2026-10-13T20:05:47+00:00",
+  "source_updated_at": "2026-12-08T03:24:58+00:00",
   "source_files": [
     {
       "path": "outputs/ffmm/cartera_nacional/2022-01.parquet",
@@ -290,12 +290,17 @@
       "path": "outputs/ffmm/cartera_nacional/2026-09.parquet",
       "records": 29366,
       "sha256": "d276bba48c567fb52e89ce84a611e962a5a8c10c2de91bae711054110bbc4583"
+    },
+    {
+      "path": "outputs/ffmm/cartera_nacional/2026-10.parquet",
+      "records": 29215,
+      "sha256": "bbed2ba5bf3150cc391822b71d08d6e9cda41c5af013ac3e3e070cf0f5f1ba3c"
     }
   ],
   "file": "outputs/sql_query/ffmm_cartera_nacional.parquet",
-  "records": 1590196,
-  "bytes": 25964137,
-  "sha256": "0d151f62276b5fe2046086f30471db60361e3e10ec165e4b10cfb041abbf3601",
+  "records": 1619411,
+  "bytes": 26427011,
+  "sha256": "ac3ce10c621b21c85e14d2e980c5387617d0129b76d13378eac4e0593a558255",
   "schema": [
     {
       "name": "periodo",
