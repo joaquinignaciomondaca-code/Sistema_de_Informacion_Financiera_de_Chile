@@ -3,8 +3,8 @@
  "id": "cobertura-de-resultados-por-periodo-c6e2de",
  "titulo": "Cobertura de resultados por periodo",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -12,7 +12,7 @@
   "filas",
   "instituciones"
  ],
- "filas": 57,
+ "filas": 58,
  "truncado": false,
  "datos": [
   [
@@ -356,6 +356,12 @@
    "MR1",
    22122,
    18
+  ],
+  [
+   "2026-10",
+   "MR1",
+   23351,
+   19
   ]
  ],
  "sql": "SELECT periodo, modelo_cmf, count(*) AS filas, count(DISTINCT codigo_institucion) AS instituciones FROM bancos_resultados GROUP BY periodo, modelo_cmf ORDER BY periodo DESC;",

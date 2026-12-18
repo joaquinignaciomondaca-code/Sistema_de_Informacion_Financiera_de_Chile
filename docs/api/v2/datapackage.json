@@ -1,5 +1,5 @@
 {
- "created": "2026-12-02T00:00:00",
+ "created": "2026-12-18T00:00:00",
  "description": "Datos financieros chilenos normalizados a Parquet desde fuentes públicas (CMF y Banco Central de Chile, entre otras), con esquema verificado y claves comprobadas sobre todas las filas publicadas.",
  "homepage": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile",
  "licenses": [
@@ -805,10 +805,10 @@
    "title": "agf.resultados"
   },
   {
-   "bytes": 7184814,
+   "bytes": 7317397,
    "description": "Conserva los campos monetarios originales y agrega `importe_clp`, el importe en pesos con el que se suma y se lee cada línea. Sólo filas de los archivos B1 (consolidado) y B2 (individual); excluye R1 (estado de resultados).",
    "format": "parquet",
-   "hash": "fc23ce273248a977a70716eb46daac0dce91fade0057b763956e81dc1854a449",
+   "hash": "66b91470e833b4e87cf9f211fd7c1b9d2f02d6e0109b8fffd3574f33c8fc7a77",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -874,7 +874,8 @@
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-06/lineas.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-07/lineas.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-08/lineas.parquet",
-    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-09/lineas.parquet"
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-09/lineas.parquet",
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-10/lineas.parquet"
    ],
    "profile": "tabular-data-resource",
    "schema": {
@@ -974,11 +975,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "declarada",
-    "corte": "2022-01 a 2026-09",
+    "corte": "2022-01 a 2026-10",
     "deriva_de": "bancos_cmf_lineas",
     "estado": "derivado",
     "extracted_at": "2026-10-01",
-    "filas": 735837,
+    "filas": 749460,
     "filtro": "familia_archivo_fuente IN ('B1', 'B2')",
     "licencia_estado": "verificada",
     "manifest_id": "bancos_cmf_lineas",
@@ -1326,12 +1327,18 @@
       "filas": 12906,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-09/lineas.parquet",
       "sha256": "1ea067f70fc21f53aab3c8892880b639fbbad62253327c7ed6c848aaf5b8536e"
+     },
+     {
+      "bytes": 132583,
+      "filas": 13623,
+      "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/2026-10/lineas.parquet",
+      "sha256": "c57d1085bc8fd294ff91241e89aef31f8add6f1eaa93703304131e6e12e1f2c3"
      }
     ],
     "puente": "origen_compartido",
     "sector": "bancos",
     "sql_view": "bancos_balance",
-    "ultima_actualizacion": "2026-10-31",
+    "ultima_actualizacion": "2026-12-02",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -1456,10 +1463,10 @@
    "title": "bancos.lista_instituciones"
   },
   {
-   "bytes": 8383679,
+   "bytes": 8536237,
    "description": "Conserva los campos monetarios originales y agrega `importe_clp`, el importe en pesos con el que se suma y se lee cada línea. Sólo filas del archivo R1 (estado de resultados); excluye B1 y B2.",
    "format": "parquet",
-   "hash": "2155a160d46d9248441ebda40020ce4f7f18f80b514cf9157ec2ae035c8dcb99",
+   "hash": "afe958a6770cdcb79f50bf7c44b7e98a21a98c3b22e97d8a3a92065912ea5fc8",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -1525,7 +1532,8 @@
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-06/lineas.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-07/lineas.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-08/lineas.parquet",
-    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-09/lineas.parquet"
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-09/lineas.parquet",
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-10/lineas.parquet"
    ],
    "profile": "tabular-data-resource",
    "schema": {
@@ -1625,11 +1633,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "declarada",
-    "corte": "2022-01 a 2026-09",
+    "corte": "2022-01 a 2026-10",
     "deriva_de": "bancos_cmf_lineas",
     "estado": "derivado",
     "extracted_at": "2026-10-01",
-    "filas": 1262183,
+    "filas": 1285534,
     "filtro": "familia_archivo_fuente = 'R1'",
     "licencia_estado": "verificada",
     "manifest_id": "bancos_cmf_lineas",
@@ -1977,12 +1985,18 @@
       "filas": 22122,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-09/lineas.parquet",
       "sha256": "7ade077c216ae22f21113dd329509d48a9c436ccc91565d84bbbb120a32a1983"
+     },
+     {
+      "bytes": 152558,
+      "filas": 23351,
+      "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-10/lineas.parquet",
+      "sha256": "36a9eb04abc32ced029247b4e8234c7e5a9ed48a4284623341c6d8fef40a42c9"
      }
     ],
     "puente": "origen_compartido",
     "sector": "bancos",
     "sql_view": "bancos_resultados",
-    "ultima_actualizacion": "2026-10-31",
+    "ultima_actualizacion": "2026-12-02",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -3140,7 +3154,7 @@
     "puente": "directo",
     "sector": "corredoras_bolsa",
     "sql_view": "corredoras_bolsa_balance",
-    "ultima_actualizacion": "2026-11-10",
+    "ultima_actualizacion": "2026-12-02",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -3636,7 +3650,7 @@
     "puente": "directo",
     "sector": "corredoras_bolsa",
     "sql_view": "corredoras_bolsa_resultados",
-    "ultima_actualizacion": "2026-11-10",
+    "ultima_actualizacion": "2026-12-02",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -3651,10 +3665,10 @@
    "title": "corredoras.resultados"
   },
   {
-   "bytes": 537163,
-   "description": "30,075 filas de cuentas ESF; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
+   "bytes": 548097,
+   "description": "30,718 filas de cuentas ESF; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
    "format": "parquet",
-   "hash": "39bacf82e031ff145554cf2d863b4653f395dea1b93e7d3a07c16880afe13f0b",
+   "hash": "f99d69c3b078f54042cd9308b0ceb136b834abdaa4d5225a00c2fe12ca2dfe08",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -3801,7 +3815,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 30075,
+    "filas": 30718,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "factoring_leasing_balance_serie_ifrs_cmf",
@@ -3809,16 +3823,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 537163,
-      "filas": 30075,
+      "bytes": 548097,
+      "filas": 30718,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
-      "sha256": "ba2296dcd4ba40c9e424bfc889f3b275f01103ddcb94b7417e49cf675bc20368"
+      "sha256": "883d92a43bc40b46cd2903f527c10cfd7a62f4198ade12414f2a548d24586be1"
      }
     ],
     "puente": "alias",
     "sector": "factoring_leasing",
     "sql_view": "factoring_leasing_balance",
-    "ultima_actualizacion": "2026-10-31",
+    "ultima_actualizacion": "2026-12-04",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -4055,10 +4069,10 @@
    "title": "factoring_leasing.lista_entidades"
   },
   {
-   "bytes": 330523,
-   "description": "22,389 filas de cuentas ER; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
+   "bytes": 337931,
+   "description": "22,908 filas de cuentas ER; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
    "format": "parquet",
-   "hash": "7cf7366dd226ba3fef51475b5894641504cae28d80be554fd0538ec3727e72de",
+   "hash": "d919f3d4fa3042e8865bd05bcb02879d4fca1b461016e4d5081c79a1984b6a2e",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4208,7 +4222,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 22389,
+    "filas": 22908,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "factoring_leasing_resultados_serie_ifrs_cmf",
@@ -4216,16 +4230,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 330523,
-      "filas": 22389,
+      "bytes": 337931,
+      "filas": 22908,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.parquet",
-      "sha256": "f0f0e7b138dba2b5714bf201449a5e721d5f883b969a136fa86bb8b46cbd224e"
+      "sha256": "2551aa6853fbb7dd4cc887ea17e4c3079ddf9fe59a5133576e026a9c30176086"
      }
     ],
     "puente": "alias",
     "sector": "factoring_leasing",
     "sql_view": "factoring_leasing_resultados",
-    "ultima_actualizacion": "2026-10-31",
+    "ultima_actualizacion": "2026-12-04",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -4521,10 +4535,10 @@
    "title": "ffmm.balance"
   },
   {
-   "bytes": 25649282,
+   "bytes": 25691526,
    "description": "Inversiones de cada fondo en instrumentos de emisores extranjeros al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "dbd32c3ff74c2d94dd3118cca5eedc95b590c5df7220ab9fc50e53c5d4d7fe65",
+   "hash": "2dbfbe548bfca7891f5d0e2fb20d6d22d037ebe909d8b14d0e6dec315de6b190",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4723,11 +4737,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2001-01 a 2026-09",
+    "corte": "2001-01 a 2026-10",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-13",
-    "filas": 1461253,
+    "extracted_at": null,
+    "filas": 1463678,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_cartera_extranjera",
@@ -4885,17 +4899,17 @@
       "sha256": "81b45ae3ec7f7493aacc049b789c6e82f51ee0d741d677c5679a2c25878eae55"
      },
      {
-      "bytes": 533820,
-      "filas": 25346,
+      "bytes": 576064,
+      "filas": 27771,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_extranjera/2026.parquet",
-      "sha256": "ca698e2d9add08e92c2bedd1d6e8fb26a7f7bd3b9d1aa0c45ae0f96fd8033a0e"
+      "sha256": "ec5c44578d6543dfe5bcdde4a2957214443f78de464c1480e6eab76b5c48dc2d"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_cartera_extranjera",
-    "ultima_actualizacion": "2026-10-13",
+    "ultima_actualizacion": "2026-12-08",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -4910,10 +4924,10 @@
    "title": "ffmm.cartera_extranjera"
   },
   {
-   "bytes": 26094085,
+   "bytes": 26539123,
    "description": "Inversiones de cada fondo en instrumentos de emisores nacionales, instrumento por instrumento, al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "1b2d563659ce801a74c84582edbd6ac47692e9e9edb7375c4d4f023b70bda9b0",
+   "hash": "eb4c9da615d2e5900f59f9bf3c5d98092e654f4a29f605298eee17735a542e1e",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4979,7 +4993,8 @@
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-06.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-07.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-08.parquet",
-    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-09.parquet"
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-09.parquet",
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-10.parquet"
    ],
    "profile": "tabular-data-resource",
    "schema": {
@@ -5143,11 +5158,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2022-01 a 2026-09",
+    "corte": "2022-01 a 2026-10",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-13",
-    "filas": 1590196,
+    "extracted_at": null,
+    "filas": 1619411,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_cartera_nacional",
@@ -5495,13 +5510,19 @@
       "filas": 29366,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-09.parquet",
       "sha256": "d276bba48c567fb52e89ce84a611e962a5a8c10c2de91bae711054110bbc4583"
+     },
+     {
+      "bytes": 445038,
+      "filas": 29215,
+      "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/cartera_nacional/2026-10.parquet",
+      "sha256": "bbed2ba5bf3150cc391822b71d08d6e9cda41c5af013ac3e3e070cf0f5f1ba3c"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_cartera_nacional",
-    "ultima_actualizacion": "2026-10-13",
+    "ultima_actualizacion": "2026-12-08",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -5516,10 +5537,10 @@
    "title": "ffmm.cartera_nacional"
   },
   {
-   "bytes": 3649115,
+   "bytes": 3666215,
    "description": "Contratos de futuro y forward vigentes de cada fondo al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "29ab9e63fab6eb582503cac3d844ca50843c7f3fc0cbf4fe44983485cbd98a8c",
+   "hash": "e1564208ef6528e7ca2b6c3034da9239f9f46ec393585dc559c48e0dc4b3916c",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -5652,11 +5673,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2001-01 a 2026-09",
+    "corte": "2001-01 a 2026-10",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-13",
-    "filas": 282045,
+    "extracted_at": null,
+    "filas": 283592,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_futuros",
@@ -5814,17 +5835,17 @@
       "sha256": "0b8aafe58058937150fa80e5a406179aabce71e7a6d6e2dd0974480515fb3c96"
      },
      {
-      "bytes": 201795,
-      "filas": 16160,
+      "bytes": 218895,
+      "filas": 17707,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/futuros_forwards/2026.parquet",
-      "sha256": "a8c9d1334e3733e13c7775c63440f0bfc9ea27cd0b1edf28afe1d42c9e9ae682"
+      "sha256": "66f988101c194b87bc0a64f4da7a94185cff8465b9d91ea1d80f8a56c2ea2e94"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_futuros",
-    "ultima_actualizacion": "2026-10-13",
+    "ultima_actualizacion": "2026-12-08",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -5839,10 +5860,10 @@
    "title": "ffmm.futuros_forwards"
   },
   {
-   "bytes": 23962,
+   "bytes": 23954,
    "description": "Fondos mutuos que reportan cartera a la CMF: RUN, nombre vigente, primer y último mes informado y si reportó el último mes publicado (un fondo nuevo aparece aquí el mes en que informa por primera vez).",
    "format": "parquet",
-   "hash": "b2b5c3e225a371e529d0a2edf01cf8fec4bdc6c6944859040fa70469f83eb2d4",
+   "hash": "872e7c49afc730e981372f001bcf43181ac6be3215976d163e481815349baff2",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -5907,11 +5928,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "declarada",
-    "corte": "2001-01 a 2026-09",
+    "corte": "2001-01 a 2026-10",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-13",
-    "filas": 1334,
+    "extracted_at": null,
+    "filas": 1336,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_maestro",
@@ -5919,16 +5940,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 23962,
-      "filas": 1334,
+      "bytes": 23954,
+      "filas": 1336,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/maestro_fondos_mutuos.parquet",
-      "sha256": "27d0d2d2af1104a7847e315af4fbe8e9855103c589a7bcde6e1485b10bdd4202"
+      "sha256": "07c877fdc30e4a2fee2db7fd4f200a3f8cbd77ba8f8bdadde73257d6fa043b09"
      }
     ],
     "puente": "alias",
     "sector": "ffmm",
     "sql_view": "ffmm_lista_entidades",
-    "ultima_actualizacion": "2026-10-13",
+    "ultima_actualizacion": "2026-12-08",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -5943,10 +5964,10 @@
    "title": "ffmm.lista_entidades"
   },
   {
-   "bytes": 535816,
+   "bytes": 536093,
    "description": "Contratos de opciones vigentes de cada fondo al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "dfaf5fa13b7f5a6a77b1553390ad49e4b5072266817eea967091550855ebbba4",
+   "hash": "135325e1bd5c78e6182e5519ea5fbb14f9593ef196c5f80e4364be56ff8df1ec",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -6109,11 +6130,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2001-01 a 2026-09",
+    "corte": "2001-01 a 2026-10",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-13",
-    "filas": 5365,
+    "extracted_at": null,
+    "filas": 5372,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_opciones",
@@ -6271,17 +6292,17 @@
       "sha256": "f8217fbc3c89a6f28e2f8288fff0b1a300820202f6acfc7dd664d01cd6367af5"
      },
      {
-      "bytes": 15460,
-      "filas": 69,
+      "bytes": 15737,
+      "filas": 76,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/ffmm/opciones/2026.parquet",
-      "sha256": "77195602de8da41deb2fb7ae9491e59f032db1d6a547118e5e49107ecb6ed919"
+      "sha256": "c026043512ce348786de39aa333beeeb64a7c71888e9da0fd42f4d2d40e269a6"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_opciones",
-    "ultima_actualizacion": "2026-10-13",
+    "ultima_actualizacion": "2026-12-08",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -7019,10 +7040,10 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2020-03 a 2026-06",
+    "corte": "2020-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
+    "extracted_at": null,
     "filas": 0,
     "filtro": null,
     "licencia_estado": "verificada",
@@ -7041,7 +7062,7 @@
     "sector": "fi",
     "sin_clave": "sin_datos",
     "sql_view": "fi_bienes_raices",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -7056,10 +7077,10 @@
    "title": "fi.bienes_raices"
   },
   {
-   "bytes": 2425644,
+   "bytes": 2483760,
    "description": "Inversiones en instrumentos de emisores extranjeros al cierre de cada trimestre.",
    "format": "parquet",
-   "hash": "2ae923f31537b24e8ddcab7ebc79fd0b98a181cda3d432021eff0f2bddc4cbf7",
+   "hash": "ac212a3def643573e381193640a75bad1280982190c327be2fae7c63e3154230",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -7233,11 +7254,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2020-03 a 2026-06",
+    "corte": "2020-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
-    "filas": 76849,
+    "extracted_at": null,
+    "filas": 79000,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_cartera_extranjera",
@@ -7281,17 +7302,17 @@
       "sha256": "25294427a489e66fda4c983449134d836c7b57d7f54c7dcb8d8c37705f89e379"
      },
      {
-      "bytes": 171369,
-      "filas": 3907,
+      "bytes": 229485,
+      "filas": 6058,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_extranjera/2026.parquet",
-      "sha256": "b61c988ca232e261024ccd0f3f4a7e6729e028712b417d5d0dd30be2a9f6a344"
+      "sha256": "8399afa2e7e04370de4be0d4f154f9bd4a1fc904f6bb1e362d9643ee109d14a6"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sin_clave": "sin_clave",
     "sql_view": "fi_cartera_extranjera",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -7306,10 +7327,10 @@
    "title": "fi.cartera_extranjera"
   },
   {
-   "bytes": 21485858,
+   "bytes": 22427104,
    "description": "Inversiones en instrumentos de emisores nacionales, instrumento por instrumento, al cierre de cada trimestre. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "b4257680afd2059d784ce991a2c61451636b5917f7fd85d42ad9b3ddebe6ca23",
+   "hash": "938618b8c943e78d0c6f1693254af904007cf234771e8616939e96b245beeac4",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -7344,7 +7365,8 @@
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2025-09.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2025-12.parquet",
     "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2026-03.parquet",
-    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2026-06.parquet"
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2026-06.parquet",
+    "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2026-09.parquet"
    ],
    "profile": "tabular-data-resource",
    "schema": {
@@ -7508,11 +7530,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2020-03 a 2026-06",
+    "corte": "2020-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
-    "filas": 933532,
+    "extracted_at": null,
+    "filas": 978995,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_cartera_nacional",
@@ -7674,13 +7696,19 @@
       "filas": 44618,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2026-06.parquet",
       "sha256": "ea031e674adeb05dcd50615728ad55c86ef6026c7888f2a0ce18589008f5df6e"
+     },
+     {
+      "bytes": 941246,
+      "filas": 45463,
+      "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/cartera_nacional/2026-09.parquet",
+      "sha256": "75e6c19ac6007df95d24c2cd367f85e695233c8391000424c393034daa8dd6a0"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sin_clave": "sin_clave",
     "sql_view": "fi_cartera_nacional",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -7695,10 +7723,10 @@
    "title": "fi.cartera_nacional"
   },
   {
-   "bytes": 356558,
+   "bytes": 368302,
    "description": "Contratos de futuro, forward y swap vigentes al cierre de cada trimestre.",
    "format": "parquet",
-   "hash": "9ee89b917a00513cca9e9d92c371d6b38927018d109a8f39022f39b0f7fc8336",
+   "hash": "8969308ee4e8bd5ce3db3bb52bad821c9768987210fc406cfe2f958e75822f5a",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -7824,11 +7852,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2020-03 a 2026-06",
+    "corte": "2020-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
-    "filas": 13463,
+    "extracted_at": null,
+    "filas": 14044,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_futuros",
@@ -7872,17 +7900,17 @@
       "sha256": "013be544da81af595f68de38162860779a7363607b69a60db23bd84ee2f49355"
      },
      {
-      "bytes": 33495,
-      "filas": 1088,
+      "bytes": 45239,
+      "filas": 1669,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/futuros_forwards/2026.parquet",
-      "sha256": "2d28d41ef4616c81bf9adc124ce891d85875153951aae25e4fdc14dd7f48d4c9"
+      "sha256": "babf23881ab77ebadbbe3d18b57561571f3abc5ce5772cf049dd15ba1aab7582"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sin_clave": "sin_clave",
     "sql_view": "fi_futuros",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -7897,10 +7925,10 @@
    "title": "fi.futuros_forwards"
   },
   {
-   "bytes": 44790,
+   "bytes": 45495,
    "description": "Registro CMF de fondos de inversión (rescatables y no rescatables, vigentes y no vigentes) con administradora, moneda funcional y primer y último trimestre con cartera publicada.",
    "format": "parquet",
-   "hash": "136531c282a0d494316ddf0d9ac32954ee8007b2fc138410e36c2ce43da76de2",
+   "hash": "48edcf7866998b3ee4a06d73146c1fac87cdc332ee7534286a5e77a6d90ad0b8",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -7995,11 +8023,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "declarada",
-    "corte": "2020-03 a 2026-06",
+    "corte": "2020-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
-    "filas": 1679,
+    "extracted_at": null,
+    "filas": 1709,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_maestro",
@@ -8007,16 +8035,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 44790,
-      "filas": 1679,
+      "bytes": 45495,
+      "filas": 1709,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/maestro_fondos_inversion.parquet",
-      "sha256": "c2ba7dc258da24aff4277627953809ebfdf7a4b096c5cb9180d74ef909b8c751"
+      "sha256": "90aee52ac2040be1cea4436de6e9729663fdd238b067b5d99e303f0196fd5ce6"
      }
     ],
     "puente": "alias",
     "sector": "fi",
     "sql_view": "fi_lista_entidades",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -8031,10 +8059,10 @@
    "title": "fi.lista_entidades"
   },
   {
-   "bytes": 325115,
+   "bytes": 338263,
    "description": "Inversiones valorizadas por el método de la participación (sociedades filiales y coligadas).",
    "format": "parquet",
-   "hash": "3370aac87a207d331e6afb1f0c71241008558e7ac393d0c9665335aa62de271a",
+   "hash": "5bb53625fde4beea29b05d5253fcd9db56e233493c448c463ccc3bd9ae8acb9e",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -8180,11 +8208,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2020-03 a 2026-06",
+    "corte": "2020-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
-    "filas": 10038,
+    "extracted_at": null,
+    "filas": 10496,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_metodo_participacion",
@@ -8228,16 +8256,16 @@
       "sha256": "c853c2e7d1ac00b0ac5de12baf8850abfb0f0a7c530d110b13229d8a0af4f0f2"
      },
      {
-      "bytes": 35700,
-      "filas": 921,
+      "bytes": 48848,
+      "filas": 1379,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/metodo_participacion/2026.parquet",
-      "sha256": "1240d797346fd30f6e13d66b374891fbb23fa638bd68c752200121fba3db9523"
+      "sha256": "999c2b41afeb534b2ed41f14553e7aab849858abc3892ff687ce97228a3141cc"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sql_view": "fi_metodo_participacion",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -8252,10 +8280,10 @@
    "title": "fi.metodo_participacion"
   },
   {
-   "bytes": 115649,
+   "bytes": 116012,
    "description": "Contratos de opciones vigentes al cierre de cada trimestre.",
    "format": "parquet",
-   "hash": "44b2d81e33138f7857c607e694ba6227b4ad729efe49f088aaa3f4d810483289",
+   "hash": "d3b4c9d04e22acd2f8bea9e0690d03ec6bd18d391ebf676d7f0fb091c41c20f3",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -8417,11 +8445,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2020-03 a 2026-06",
+    "corte": "2020-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
-    "filas": 307,
+    "extracted_at": null,
+    "filas": 312,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_opciones",
@@ -8465,16 +8493,16 @@
       "sha256": "8ba3230ea21a80b0b9038bca60b96b671d139740aabf1fb252b79865ed614d6f"
      },
      {
-      "bytes": 14366,
-      "filas": 6,
+      "bytes": 14729,
+      "filas": 11,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/opciones/2026.parquet",
-      "sha256": "813f5b9ac73407e025d9d0cd7848ad36a88b0b03da3f21a7e6efe7fc40d9ace8"
+      "sha256": "8ac4b13131656dcbf6d0bfc3206944c2f01273b6217b0391529bf12c520bffdd"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sql_view": "fi_opciones",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -8489,10 +8517,10 @@
    "title": "fi.opciones"
   },
   {
-   "bytes": 204649,
+   "bytes": 206492,
    "description": "Operaciones de venta con compromiso de retrocompra (VRC) y de compra con compromiso de retroventa (CRV) vigentes al cierre de cada trimestre.",
    "format": "parquet",
-   "hash": "2566f953e20d6c2937f1d93a7d65e763934536e6c3a2e1fdb36a891beef13b96",
+   "hash": "46afcff584c3e7966e146d7b8f37a89d59541ac71e6772254d53752dff9bc185",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -8632,11 +8660,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2012-03 a 2026-06",
+    "corte": "2012-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
-    "extracted_at": "2026-10-07",
-    "filas": 1698,
+    "extracted_at": null,
+    "filas": 1757,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_pactos",
@@ -8728,17 +8756,17 @@
       "sha256": "7ca3e729963a9b7c4ada8367fd1437d05db6d90dc1f3399539c736e9b2da0286"
      },
      {
-      "bytes": 14131,
-      "filas": 83,
+      "bytes": 15974,
+      "filas": 142,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/pactos/2026.parquet",
-      "sha256": "6bd60de5c80825d06974a99a5621d3dabe94194df9416992df78b33307c227c4"
+      "sha256": "4c770f5dae4eb704194b7ce7cfb9323f7ce9d7fab599470783bf5cbc92a63166"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sin_clave": "sin_clave",
     "sql_view": "fi_pactos",
-    "ultima_actualizacion": "2026-10-07",
+    "ultima_actualizacion": "2026-12-14",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -9246,10 +9274,10 @@
    "title": "fintech.rpsf_maestro"
   },
   {
-   "bytes": 33459,
+   "bytes": 33553,
    "description": "Precio del cobre refinado en dólares por libra: cotización diaria de la Bolsa de Metales de Londres (BML) y valor referencial mensual publicado por el BCCh (la referencia mensual aparece en la fila del primer día de su mes).",
    "format": "parquet",
-   "hash": "277844da4e623af3774c200a4a4170f0bed55ce7489e632b569e94c940ccdcfc",
+   "hash": "80d37a0a8fcbf88cde91a30c305530f7879d6adfd20a01897d63b90bc668aa09",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9300,11 +9328,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-02",
+    "corte": "2014-01-01 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3290,
+    "filas": 3302,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_cobre",
@@ -9312,16 +9340,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 33459,
-      "filas": 3290,
+      "bytes": 33553,
+      "filas": 3302,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_cobre.parquet",
-      "sha256": "4ebbcaa9d3c171218e58af6b64b1f6e6a6c6b6b41664bbd3331a59f1b87afb1b"
+      "sha256": "2fabb7fc55f88c422a7154c307fd0f0fdf30e3b793ab03e6af0c0a12bb4fc2e5"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_cobre",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9336,10 +9364,10 @@
    "title": "macro.cobre"
   },
   {
-   "bytes": 61555,
+   "bytes": 61624,
    "description": "Curva de rendimiento de los bonos soberanos en pesos licitados por el BCCh (Bono Corto Plazo, BCP): tasa de interés de mercado secundario a 2, 5 y 10 años.",
    "format": "parquet",
-   "hash": "8997780df159ca016941352c7674db98a74c59deed00c25d88307867eaaf5920",
+   "hash": "614a6254c1ec5423d1cf029ed474a23c4b528c25af610d8dae1126bcab1bb256",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9396,11 +9424,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-11-30",
+    "corte": "2014-01-02 a 2026-12-16",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3200,
+    "filas": 3211,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_curva_bonos_pesos",
@@ -9408,16 +9436,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 61555,
-      "filas": 3200,
+      "bytes": 61624,
+      "filas": 3211,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_curva_bonos_pesos.parquet",
-      "sha256": "921c53f9547a574f212ec6860d6381b0799dc8af4c46f4e3f4e640f01ae06a77"
+      "sha256": "a44dd6de299191de8c3d97fe6baa0847ad68337684673bcd3c39706b4947cfea"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_curva_bonos_pesos",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9432,10 +9460,10 @@
    "title": "macro.curva_bonos_pesos"
   },
   {
-   "bytes": 94407,
+   "bytes": 94475,
    "description": "Curva de rendimiento de los bonos soberanos en UF (BCU/BTU): tasa de interés de mercado secundario a 1, 2, 5, 10, 20 y 30 años.",
    "format": "parquet",
-   "hash": "a731d3b92a47402db572169b8f8088d8d8518af91ac01e431bc8af046d481b80",
+   "hash": "9b3a3960dfc7ccbda264fc7db9b20ad9b8f288a87fb972e84b6358209b699149",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9510,11 +9538,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-11-30",
+    "corte": "2014-01-02 a 2026-12-16",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3203,
+    "filas": 3214,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_curva_bonos_uf",
@@ -9522,16 +9550,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 94407,
-      "filas": 3203,
+      "bytes": 94475,
+      "filas": 3214,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_curva_bonos_uf.parquet",
-      "sha256": "5eaa9fcbc8bed320472e2a86131ce86c57a50a8e1da4b20ed21b1a1caefa4b19"
+      "sha256": "a9e50c935d6bf74d1de65e21ae3db7a9da703dce8c71ec964c8278578cf26c3b"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_curva_bonos_uf",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9546,10 +9574,10 @@
    "title": "macro.curva_bonos_uf"
   },
   {
-   "bytes": 3180,
+   "bytes": 3193,
    "description": "Deuda bruta del Gobierno Central como porcentaje del Producto Interno Bruto (PIB), según el Banco Central.",
    "format": "parquet",
-   "hash": "bf9d924837054acadb30e334d65f4b717aabdc330e3566f3f51b7752ed25620f",
+   "hash": "1787f4066d44541cdadb14bd90b5067185ef08668e92d1f9b760eeb5c2e879ea",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9594,11 +9622,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-04-01",
+    "corte": "2014-01-01 a 2026-07-01",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 50,
+    "filas": 51,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_deuda_publica_pct_pib",
@@ -9606,16 +9634,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 3180,
-      "filas": 50,
+      "bytes": 3193,
+      "filas": 51,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_deuda_publica_pct_pib.parquet",
-      "sha256": "8d8e4fb003369b4518009b14797cf811587f2ec2b587fe481e8f737bbd194778"
+      "sha256": "01ab27abe64f6da06b9bf4495a37e45ebd8f994643205afc948b60d07fc1fb67"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_deuda_publica_pct_pib",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9630,10 +9658,10 @@
    "title": "macro.deuda_publica_pct_pib"
   },
   {
-   "bytes": 24892,
+   "bytes": 24976,
    "description": "Dólar observado: tipo de cambio nominal del dólar de los Estados Unidos en pesos chilenos (CLP por USD), según el Banco Central.",
    "format": "parquet",
-   "hash": "eefaa75d6d15af88a0303c3aaa0367e7e132ba8d987ef5ffb315653a8efaced5",
+   "hash": "e314a97275ba7243bb46d6ff0a4ac3c330fc08db44bb4810b63bb480ee0a1f59",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9678,11 +9706,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-02",
+    "corte": "2014-01-02 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3218,
+    "filas": 3229,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_dolar_observado",
@@ -9690,16 +9718,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 24892,
-      "filas": 3218,
+      "bytes": 24976,
+      "filas": 3229,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_dolar_observado.parquet",
-      "sha256": "7f579ffebf7c8f81a5f730edc89c6dc27b5dc9896204eb07f801f68aab432260"
+      "sha256": "b6e4fdb55cc8ad9c913431a5b1328f61733e726f6d1222cdfc1a8ffe6eeeccd5"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_dolar_observado",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9714,10 +9742,10 @@
    "title": "macro.dolar_observado"
   },
   {
-   "bytes": 24695,
+   "bytes": 24759,
    "description": "Euro observado: tipo de cambio nominal del euro en pesos chilenos (CLP por EUR), según el Banco Central.",
    "format": "parquet",
-   "hash": "f48c23d2f65860f0b85435bfd1355c4083233170743f7d4324ed6b82b2d8216e",
+   "hash": "e09fdb6dd7e72f9191bc59df36849604a8ab21c0b0e6ccaf6d2da2abd206ba39",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9762,11 +9790,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-02",
+    "corte": "2014-01-02 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3218,
+    "filas": 3229,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_euro_observado",
@@ -9774,16 +9802,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 24695,
-      "filas": 3218,
+      "bytes": 24759,
+      "filas": 3229,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_euro_observado.parquet",
-      "sha256": "9755bf712d0cb5cfbd5bd066d47342912a6dd0b7a277f4a6a53cac85dd1105ee"
+      "sha256": "f649518a2a4649e7481031f72eb79e31145c99f8bd6cefce0b0c1445b35cbf7c"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_euro_observado",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9801,7 +9829,7 @@
    "bytes": 4157,
    "description": "Expectativas de inflación de la Encuesta de Expectativas Económicas (EEE) del Banco Central: variación del IPC en 12 meses vista, con horizonte de 11 y 23 meses, mediana en porcentaje.",
    "format": "parquet",
-   "hash": "98472aaf49cb028b7f96ddb3e816efbdc261b606553569c0b75e81069047da63",
+   "hash": "62d803bf533510b7dbc2a7d57c07c80e8a689b652182eadcf5085265832c6df9",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9852,11 +9880,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-11-01",
+    "corte": "2014-01-01 a 2026-12-01",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 155,
+    "filas": 156,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_expectativas_inflacion",
@@ -9865,15 +9893,15 @@
     "particiones": [
      {
       "bytes": 4157,
-      "filas": 155,
+      "filas": 156,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_expectativas_inflacion.parquet",
-      "sha256": "62c41e829b95a4b4fe549bdc8cd2decc7631c46a5262dfe938994cccf13b974b"
+      "sha256": "f0394f81888665db2c5b81140e4e20e66e7697d897381022342aead46466ebc9"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_expectativas_inflacion",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9888,10 +9916,10 @@
    "title": "macro.expectativas_inflacion"
   },
   {
-   "bytes": 5255,
+   "bytes": 5259,
    "description": "Evolución diaria de la Encuesta de Operadores Financieros (EOF) del Banco Central: expectativa de inflación (variación del IPC) y de TPM para los 12 meses siguientes, en porcentaje.",
    "format": "parquet",
-   "hash": "a1e62c5a537d36ec06099d5326b0c7f91501467d160271b4e7a12f378215764a",
+   "hash": "21ce2044a8bcd5cdcfec70f94456611737bd6d5e20b858c17247da9754e2a812",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9942,11 +9970,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-07 a 2026-11-11",
+    "corte": "2014-01-07 a 2026-12-10",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 239,
+    "filas": 240,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_expectativas_operadores",
@@ -9954,16 +9982,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 5255,
-      "filas": 239,
+      "bytes": 5259,
+      "filas": 240,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_expectativas_operadores.parquet",
-      "sha256": "25cf9645dbba21727aace9e2edb277ed3fa7126b4801f6a3d15d262356280598"
+      "sha256": "8076719bcb4e227a5800ba38907cb7f8fadbec8549bf06e4625a7d943c096ba7"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_expectativas_operadores",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9978,10 +10006,10 @@
    "title": "macro.expectativas_operadores"
   },
   {
-   "bytes": 4080,
+   "bytes": 4085,
    "description": "Expectativas de la Tasa de Política Monetaria (TPM) de la Encuesta de Expectativas Económicas (EEE) del Banco Central, con horizonte de 11 y 23 meses, mediana en porcentaje.",
    "format": "parquet",
-   "hash": "9cc7494104b8bc2978ef702359b02f27f2ec4257cf869de798661597dcc20405",
+   "hash": "865f857790fbad187f6905961cdb27f4150c2ffe04632a10cd9509b250aab115",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10032,11 +10060,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-11-01",
+    "corte": "2014-01-01 a 2026-12-01",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 155,
+    "filas": 156,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_expectativas_tpm",
@@ -10044,16 +10072,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 4080,
-      "filas": 155,
+      "bytes": 4085,
+      "filas": 156,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_expectativas_tpm.parquet",
-      "sha256": "35786c77c1aefafe42eb0a5db9859cace7789aaf861c1bf1f6fc48eb43ec5911"
+      "sha256": "52c468da291d8ee66a1c782f5c8b640b051725c90210b83fe431bbf30576c218"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_expectativas_tpm",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10161,7 +10189,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_imacec",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10176,10 +10204,10 @@
    "title": "macro.imacec"
   },
   {
-   "bytes": 36982,
+   "bytes": 37038,
    "description": "Inflación implícita de las curvas soberanas (breakeven): diferencia entre el rendimiento del bono en pesos y el del bono en UF del mismo plazo. Calculada por SIF a partir de las curvas publicadas por el BCCh.",
    "format": "parquet",
-   "hash": "c77f8f39147dd6ac83f9f5a6ff1c395d0b1bfe572c7986e5bdbbff09474503cb",
+   "hash": "fc6811526dd03d8a3830201bb45c3adf2a8cb0813fd22718309cf6798635d955",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10230,11 +10258,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-11-30",
+    "corte": "2014-01-02 a 2026-12-16",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3106,
+    "filas": 3115,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_inflacion_implicita",
@@ -10242,16 +10270,16 @@
     "nota_adaptacion": "Adaptación de elaboración propia sobre series del Banco Central de Chile; la adaptación es propiedad y responsabilidad exclusiva de este proyecto. El cálculo consiste en diferencia propia entre el rendimiento del bono en pesos y el del bono en UF del mismo plazo, calculada sobre las curvas que publica el Banco Central.",
     "particiones": [
      {
-      "bytes": 36982,
-      "filas": 3106,
+      "bytes": 37038,
+      "filas": 3115,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_inflacion_implicita.parquet",
-      "sha256": "4f537d25d02ee5b67699ccc636c8859cd0a8eff55d95dddd8c874ea847373edf"
+      "sha256": "a65bb4e65f47d86fd06c2ed2e4dfaf7a06d7fd48236c93202210976d3e7997a1"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_inflacion_implicita",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10266,10 +10294,10 @@
    "title": "macro.inflacion_implicita"
   },
   {
-   "bytes": 8243,
+   "bytes": 8269,
    "description": "Índice de Precios al Consumidor (IPC), serie empalmada del BCCh base 2023=100: índice y variaciones mensual y anual en porcentaje (fuente INE).",
    "format": "parquet",
-   "hash": "3f26d7815bdf304514ca2526f018f8eb0f9bc18da8cd81d88a7568f7cba8d827",
+   "hash": "3ca69284aeccdf1b968a2a8b79161307cbdf70ec37d45388a758e61cf00243e7",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10326,11 +10354,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-10-01",
+    "corte": "2014-01-01 a 2026-11-01",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 154,
+    "filas": 155,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_inflacion_ipc",
@@ -10338,16 +10366,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 8243,
-      "filas": 154,
+      "bytes": 8269,
+      "filas": 155,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_inflacion_ipc.parquet",
-      "sha256": "1c5bf7d3e3abd25b14edf2bfcc7ed19170619339851b2729a512992560d64ed1"
+      "sha256": "f7f99c703f9b30e046db127786d7d08afe004a33eec7bf209175f78d5299e299"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_inflacion_ipc",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10449,7 +10477,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_mercado_laboral",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10464,10 +10492,10 @@
    "title": "macro.mercado_laboral"
   },
   {
-   "bytes": 47312,
+   "bytes": 47488,
    "description": "Precios de los metales preciosos en dólares por onza troy: oro y plata, según el Banco Central.",
    "format": "parquet",
-   "hash": "7b61e6ac8f68da6af262093438ec9a306fda17bec521d5fe49803c6a2e99ebab",
+   "hash": "79ba695a29da86c786761ef2e63e68e039111cc92a789e6241721c0a175366f9",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10518,11 +10546,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-02",
+    "corte": "2014-01-02 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3218,
+    "filas": 3229,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_metales_preciosos",
@@ -10530,16 +10558,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 47312,
-      "filas": 3218,
+      "bytes": 47488,
+      "filas": 3229,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_metales_preciosos.parquet",
-      "sha256": "33ed421302ae1883eeb225203d7fd107f3e08a113dbdbbf9cf1fe5ea59acf52f"
+      "sha256": "6a0f2cb83d03e93e57cd4f86014d0327b53dcae7ae15d7942337cda0988b18ef"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_metales_preciosos",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10623,7 +10651,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_pib_trimestral",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10638,10 +10666,10 @@
    "title": "macro.pib_trimestral"
   },
   {
-   "bytes": 4387,
+   "bytes": 4395,
    "description": "Activos de reserva internacional del Banco Central de Chile, en millones de dólares de los Estados Unidos.",
    "format": "parquet",
-   "hash": "ca5a40a430fe34262e4705eaec4c6494acb5d8a297026cd23ec07fb897c3f122",
+   "hash": "8c6ec501671b1622188b8545c8ce65a0fd56917ef57ea37db8774ebadd3ea018",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10686,11 +10714,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-10-01",
+    "corte": "2014-01-01 a 2026-11-01",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 154,
+    "filas": 155,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_reservas_internacionales",
@@ -10698,16 +10726,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 4387,
-      "filas": 154,
+      "bytes": 4395,
+      "filas": 155,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_reservas_internacionales.parquet",
-      "sha256": "93925ce62cb4ad334ea168a953bed49d4b804f11efa957fd4abf2dc495f8f83e"
+      "sha256": "a7ea85f155d99f7699cfaf3f0bb53757df6012c22dc69d562466554ccb8ece36"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_reservas_internacionales",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10722,10 +10750,10 @@
    "title": "macro.reservas_internacionales"
   },
   {
-   "bytes": 10891,
+   "bytes": 10969,
    "description": "Catálogo de las series del Banco Central que alimentan las tablas macro: código SIETE, nombre, grupo, frecuencia, unidad, título oficial, cobertura y estado.",
    "format": "parquet",
-   "hash": "01df55b1a0dc6bb4023ae893da758955dd643096de75b1bb5b3c9081956ed390",
+   "hash": "326413fef8dfc199d1f5e3a8af1b487b89ed57627aca0ecfb630b67a94b9ffa2",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10824,7 +10852,7 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-02",
+    "corte": "2014-01-01 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": "2026-10-21",
@@ -10836,16 +10864,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 10891,
+      "bytes": 10969,
       "filas": 51,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_series_catalogo.parquet",
-      "sha256": "a3711592b6917df7cc1ef5073ecb8d4b7a38cdc7716fe4cb68f0c615825c70af"
+      "sha256": "19a7fe1a0dd726385192da84302fed91c29ac024fa1ad2767af9015d25f78856"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_series_catalogo",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10860,10 +10888,10 @@
    "title": "macro.series_catalogo"
   },
   {
-   "bytes": 79612,
+   "bytes": 79781,
    "description": "Tasa de swap promedio de cámara (SPC) del Banco Central: contratos en pesos a 90, 180 y 360 días y a 2 años, y contrato en UF a 1 año, en porcentaje.",
    "format": "parquet",
-   "hash": "01c032856280516a3122884c55359666a8dc3f988ad5a6e9128138dd5dd77dda",
+   "hash": "85bba87d6b9011de8870bdb236c09b0676f8545cb342313db408075e21983440",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10932,11 +10960,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-01",
+    "corte": "2014-01-02 a 2026-12-17",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3232,
+    "filas": 3243,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_swaps_camara",
@@ -10944,16 +10972,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 79612,
-      "filas": 3232,
+      "bytes": 79781,
+      "filas": 3243,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_swaps_camara.parquet",
-      "sha256": "fc1a61355d3275112bbebf1a30cdb1103ad4887da8ddf9b82dd7fd9caa9b0efe"
+      "sha256": "a9a5d966f44b725adbfb029ad24dabf0b844c515043d3f459ff3129a2853926b"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_swaps_camara",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10968,10 +10996,10 @@
    "title": "macro.swaps_camara"
   },
   {
-   "bytes": 12321,
+   "bytes": 12354,
    "description": "Tasa de interés de política monetaria de la Reserva Federal de los Estados Unidos (fed funds), en porcentaje.",
    "format": "parquet",
-   "hash": "29bf6685e029384794545bad9fe6885955a0601e91583e0e5697f5b7e9c71582",
+   "hash": "da6c2540aaeb42fad973f74e8a8d589a3291f7e86d8782a0beecb73ebcb4ebad",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11016,11 +11044,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-01",
+    "corte": "2014-01-01 a 2026-12-15",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3358,
+    "filas": 3368,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_tasa_referencia_fed",
@@ -11028,16 +11056,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 12321,
-      "filas": 3358,
+      "bytes": 12354,
+      "filas": 3368,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_tasa_referencia_fed.parquet",
-      "sha256": "b1154e786d10bece30967d3794721c3ced8e39ee550a47f54733f76110ad6d27"
+      "sha256": "66f2f6fce0e2e672daba2a0aed68b7ffd02782efa2f876e5baa5783df04681b2"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tasa_referencia_fed",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11052,10 +11080,10 @@
    "title": "macro.tasa_referencia_fed"
   },
   {
-   "bytes": 13743,
+   "bytes": 13778,
    "description": "Tasas de referencia de corto plazo de Chile: Tasa de Política Monetaria (TPM) del Banco Central y tasa promedio transada en el mercado interbancario (TIB), en porcentaje.",
    "format": "parquet",
-   "hash": "4b9024ad2a45646cef62b22b05b050db7019c04b3be273f6b9f2b890b60d611f",
+   "hash": "743419b75dca57c213fad8908cf374b6a723c2adbd0bfbba7008898ee33cabef",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11106,11 +11134,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-02",
+    "corte": "2014-01-02 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3219,
+    "filas": 3230,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_tasas_corto_plazo",
@@ -11118,16 +11146,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 13743,
-      "filas": 3219,
+      "bytes": 13778,
+      "filas": 3230,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_tasas_corto_plazo.parquet",
-      "sha256": "f9279baa0268dd6db1418a67ff099a120f5ff7135a0c61d66fea42a390ea2ab2"
+      "sha256": "aaf74db135ed788d1b891c3543be2df5085dfd81c941560ca62c62c6a0eb07a9"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tasas_corto_plazo",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11142,10 +11170,10 @@
    "title": "macro.tasas_corto_plazo"
   },
   {
-   "bytes": 42815,
+   "bytes": 42964,
    "description": "Índices de tipo de cambio nominal multilateral del Banco Central: TCM, TCM-5 (monedas de Estados Unidos, Japón, Reino Unido, Canadá y Zona Euro) y TCM-X.",
    "format": "parquet",
-   "hash": "5ffc4b73c6b764f773a5088996f1743856de830b0372243311bed44e067a92f0",
+   "hash": "389452d727d526ca0a8b646cceb09db4468c260639c4a8a7d80cca7f682be6a6",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11202,11 +11230,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-02",
+    "corte": "2014-01-02 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3218,
+    "filas": 3229,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_tipo_cambio_multilateral",
@@ -11214,16 +11242,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 42815,
-      "filas": 3218,
+      "bytes": 42964,
+      "filas": 3229,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_tipo_cambio_multilateral.parquet",
-      "sha256": "32b9fe9b3e9fbd621b25f077a3c8f3eac86865a36c148b2b94f4fc57b75abc5a"
+      "sha256": "258d99474b94f41534c3285c179ab5a8777759e2d0d200b30bdbe8dfab2718b6"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tipo_cambio_multilateral",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11313,7 +11341,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tipo_cambio_real",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11328,10 +11356,10 @@
    "title": "macro.tipo_cambio_real"
   },
   {
-   "bytes": 35700,
+   "bytes": 35826,
    "description": "Valor diario de la Unidad de Fomento (UF) en pesos chilenos, según el Banco Central.",
    "format": "parquet",
-   "hash": "18041bfbff58f62c3be7cf0c08ddc245d30bf18f38e58c13b68c2cfeccf8233e",
+   "hash": "2a20931ff59f9e9111079eae27b8dd9619f9645aa711ae92c918451c98005b2b",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11376,11 +11404,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-02",
+    "corte": "2014-01-01 a 2026-12-18",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 4719,
+    "filas": 4735,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_uf",
@@ -11388,16 +11416,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 35700,
-      "filas": 4719,
+      "bytes": 35826,
+      "filas": 4735,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/macro/macro_uf.parquet",
-      "sha256": "01e3735243e2102564a691867d611e26d30a2bf01eccc5bb1e58f60ec91ad214"
+      "sha256": "49bfc8f312545640e9d40125cdd153ad0e5f392575d157f4e6eefe84d808db43"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_uf",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11481,7 +11509,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_utm",
-    "ultima_actualizacion": "2026-12-02",
+    "ultima_actualizacion": "2026-12-18",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -19233,9 +19261,9 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-02.1d1a01a5a8df",
+  "data_release": "2026-12-18.4a0b955838b2",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
-  "filas_unicas": 20179858,
+  "filas_unicas": 20300078,
   "identificador": {
    "aliases": "los nombres heredados se publican por recurso en sif.aliases y no son identificadores",
    "regla": "el name del recurso es el nombre del objeto del contrato y el de su vista SQL (D2)",

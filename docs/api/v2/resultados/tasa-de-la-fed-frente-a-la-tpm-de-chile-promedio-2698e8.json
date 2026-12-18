@@ -3,8 +3,8 @@
  "id": "tasa-de-la-fed-frente-a-la-tpm-de-chile-promedio-2698e8",
  "titulo": "Tasa de la Fed frente a la TPM de Chile: promedio mensual",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -131,8 +131,8 @@
   ],
   [
    "2026-12",
-   4.0,
-   4.5
+   4.09,
+   4.56
   ]
  ],
  "sql": "SELECT f.periodo, round(avg(f.tasa_fed_funds_pct), 2) AS fed_funds_pct, round(avg(t.tpm_pct), 2) AS tpm_chile_pct FROM macro_tasa_referencia_fed f JOIN macro_tasas_corto_plazo t USING (periodo) GROUP BY f.periodo ORDER BY f.periodo DESC LIMIT 24;",

@@ -1654,30 +1654,30 @@
    "archivos": [
     {
      "ruta": "outputs/fi/maestro_fondos_inversion.parquet",
-     "bytes": 44790
+     "bytes": 45495
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/fi/maestro_fondos_inversion.completo.csv",
-    "bytes": 254527,
-    "filas": 1679
+    "bytes": 259322,
+    "filas": 1709
    },
    "json": {
     "ruta": "outputs/fi/maestro_fondos_inversion.completo.json",
-    "bytes": 644271
+    "bytes": 656008
    },
    "nota": null,
-   "filas": 1679,
+   "filas": 1709,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/fi/maestro_fondos_inversion.parquet",
-      "bytes": 44790
+      "bytes": 45495
      }
     ],
     "where": "",
-    "filas": 1679
+    "filas": 1709
    }
   },
   "fi_cartera_nacional": {
@@ -1785,13 +1785,17 @@
     {
      "ruta": "outputs/fi/cartera_nacional/2026-06.parquet",
      "bytes": 1020180
+    },
+    {
+     "ruta": "outputs/fi/cartera_nacional/2026-09.parquet",
+     "bytes": 941246
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 933532,
+   "filas": 978995,
    "firma": {
     "archivos": [
      {
@@ -1897,10 +1901,14 @@
      {
       "ruta": "outputs/fi/cartera_nacional/2026-06.parquet",
       "bytes": 1020180
+     },
+     {
+      "ruta": "outputs/fi/cartera_nacional/2026-09.parquet",
+      "bytes": 941246
      }
     ],
     "where": "",
-    "filas": 933532
+    "filas": 978995
    }
   },
   "fi_cartera_extranjera": {
@@ -1931,14 +1939,14 @@
     },
     {
      "ruta": "outputs/fi/cartera_extranjera/2026.parquet",
-     "bytes": 171369
+     "bytes": 229485
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 76849,
+   "filas": 79000,
    "firma": {
     "archivos": [
      {
@@ -1967,11 +1975,11 @@
      },
      {
       "ruta": "outputs/fi/cartera_extranjera/2026.parquet",
-      "bytes": 171369
+      "bytes": 229485
      }
     ],
     "where": "",
-    "filas": 76849
+    "filas": 79000
    }
   },
   "fi_metodo_participacion": {
@@ -2002,21 +2010,21 @@
     },
     {
      "ruta": "outputs/fi/metodo_participacion/2026.parquet",
-     "bytes": 35700
+     "bytes": 48848
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/fi/metodo_participacion/metodo_participacion.completo.csv",
-    "bytes": 1149944,
-    "filas": 10038
+    "bytes": 1201762,
+    "filas": 10496
    },
    "json": {
     "ruta": "outputs/fi/metodo_participacion/metodo_participacion.completo.json",
-    "bytes": 4589790
+    "bytes": 4798926
    },
    "nota": null,
-   "filas": 10038,
+   "filas": 10496,
    "firma": {
     "archivos": [
      {
@@ -2045,11 +2053,11 @@
      },
      {
       "ruta": "outputs/fi/metodo_participacion/2026.parquet",
-      "bytes": 35700
+      "bytes": 48848
      }
     ],
     "where": "",
-    "filas": 10038
+    "filas": 10496
    }
   },
   "fi_bienes_raices": {
@@ -2093,18 +2101,18 @@
     },
     {
      "ruta": "outputs/fi/futuros_forwards/2026.parquet",
-     "bytes": 33495
+     "bytes": 45239
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/fi/futuros_forwards/futuros_forwards.completo.csv",
-    "bytes": 1491511,
-    "filas": 13463
+    "bytes": 1555817,
+    "filas": 14044
    },
    "json": null,
    "nota": null,
-   "filas": 13463,
+   "filas": 14044,
    "firma": {
     "archivos": [
      {
@@ -2133,11 +2141,11 @@
      },
      {
       "ruta": "outputs/fi/futuros_forwards/2026.parquet",
-      "bytes": 33495
+      "bytes": 45239
      }
     ],
     "where": "",
-    "filas": 13463
+    "filas": 14044
    }
   },
   "fi_opciones": {
@@ -2168,21 +2176,21 @@
     },
     {
      "ruta": "outputs/fi/opciones/2026.parquet",
-     "bytes": 14366
+     "bytes": 14729
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/fi/opciones/opciones.completo.csv",
-    "bytes": 55888,
-    "filas": 307
+    "bytes": 56774,
+    "filas": 312
    },
    "json": {
     "ruta": "outputs/fi/opciones/opciones.completo.json",
-    "bytes": 196104
+    "bytes": 199280
    },
    "nota": null,
-   "filas": 307,
+   "filas": 312,
    "firma": {
     "archivos": [
      {
@@ -2211,11 +2219,11 @@
      },
      {
       "ruta": "outputs/fi/opciones/2026.parquet",
-      "bytes": 14366
+      "bytes": 14729
      }
     ],
     "where": "",
-    "filas": 307
+    "filas": 312
    }
   },
   "fi_pactos": {
@@ -2278,21 +2286,21 @@
     },
     {
      "ruta": "outputs/fi/pactos/2026.parquet",
-     "bytes": 14131
+     "bytes": 15974
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/fi/pactos/pactos.completo.csv",
-    "bytes": 264478,
-    "filas": 1698
+    "bytes": 273698,
+    "filas": 1757
    },
    "json": {
     "ruta": "outputs/fi/pactos/pactos.completo.json",
-    "bytes": 818789
+    "bytes": 847262
    },
    "nota": null,
-   "filas": 1698,
+   "filas": 1757,
    "firma": {
     "archivos": [
      {
@@ -2353,11 +2361,11 @@
      },
      {
       "ruta": "outputs/fi/pactos/2026.parquet",
-      "bytes": 14131
+      "bytes": 15974
      }
     ],
     "where": "",
-    "filas": 1698
+    "filas": 1757
    }
   },
   "fi_balance": {
@@ -2666,30 +2674,30 @@
    "archivos": [
     {
      "ruta": "outputs/ffmm/maestro_fondos_mutuos.parquet",
-     "bytes": 23962
+     "bytes": 23954
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/ffmm/maestro_fondos_mutuos.completo.csv",
-    "bytes": 61891,
-    "filas": 1334
+    "bytes": 61964,
+    "filas": 1336
    },
    "json": {
     "ruta": "outputs/ffmm/maestro_fondos_mutuos.completo.json",
-    "bytes": 209876
+    "bytes": 210171
    },
    "nota": null,
-   "filas": 1334,
+   "filas": 1336,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/ffmm/maestro_fondos_mutuos.parquet",
-      "bytes": 23962
+      "bytes": 23954
      }
     ],
     "where": "",
-    "filas": 1334
+    "filas": 1336
    }
   },
   "ffmm_cartera_nacional": {
@@ -2921,13 +2929,17 @@
     {
      "ruta": "outputs/ffmm/cartera_nacional/2026-09.parquet",
      "bytes": 445799
+    },
+    {
+     "ruta": "outputs/ffmm/cartera_nacional/2026-10.parquet",
+     "bytes": 445038
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 1590196,
+   "filas": 1619411,
    "firma": {
     "archivos": [
      {
@@ -3157,10 +3169,14 @@
      {
       "ruta": "outputs/ffmm/cartera_nacional/2026-09.parquet",
       "bytes": 445799
+     },
+     {
+      "ruta": "outputs/ffmm/cartera_nacional/2026-10.parquet",
+      "bytes": 445038
      }
     ],
     "where": "",
-    "filas": 1590196
+    "filas": 1619411
    }
   },
   "ffmm_cartera_extranjera": {
@@ -3267,14 +3283,14 @@
     },
     {
      "ruta": "outputs/ffmm/cartera_extranjera/2026.parquet",
-     "bytes": 533820
+     "bytes": 576064
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 1461253,
+   "filas": 1463678,
    "firma": {
     "archivos": [
      {
@@ -3379,11 +3395,11 @@
      },
      {
       "ruta": "outputs/ffmm/cartera_extranjera/2026.parquet",
-      "bytes": 533820
+      "bytes": 576064
      }
     ],
     "where": "",
-    "filas": 1461253
+    "filas": 1463678
    }
   },
   "ffmm_futuros": {
@@ -3490,14 +3506,14 @@
     },
     {
      "ruta": "outputs/ffmm/futuros_forwards/2026.parquet",
-     "bytes": 201795
+     "bytes": 218895
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 282045,
+   "filas": 283592,
    "firma": {
     "archivos": [
      {
@@ -3602,11 +3618,11 @@
      },
      {
       "ruta": "outputs/ffmm/futuros_forwards/2026.parquet",
-      "bytes": 201795
+      "bytes": 218895
      }
     ],
     "where": "",
-    "filas": 282045
+    "filas": 283592
    }
   },
   "ffmm_opciones": {
@@ -3713,21 +3729,21 @@
     },
     {
      "ruta": "outputs/ffmm/opciones/2026.parquet",
-     "bytes": 15460
+     "bytes": 15737
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/ffmm/opciones/opciones.completo.csv",
-    "bytes": 765460,
-    "filas": 5365
+    "bytes": 766513,
+    "filas": 5372
    },
    "json": {
     "ruta": "outputs/ffmm/opciones/opciones.completo.json",
-    "bytes": 3013038
+    "bytes": 3017024
    },
    "nota": null,
-   "filas": 5365,
+   "filas": 5372,
    "firma": {
     "archivos": [
      {
@@ -3832,11 +3848,11 @@
      },
      {
       "ruta": "outputs/ffmm/opciones/2026.parquet",
-      "bytes": 15460
+      "bytes": 15737
      }
     ],
     "where": "",
-    "filas": 5365
+    "filas": 5372
    }
   },
   "ffmm_balance": {
@@ -4414,13 +4430,17 @@
     {
      "ruta": "outputs/bancos/balance_b1_b2/2026-09/lineas.parquet",
      "bytes": 130704
+    },
+    {
+     "ruta": "outputs/bancos/balance_b1_b2/2026-10/lineas.parquet",
+     "bytes": 132583
     }
    ],
    "where": "familia_archivo_fuente IN ('B1', 'B2')",
    "csv": null,
    "json": null,
    "nota": "vista con filtro SQL: el CSV supera el tope; se exporta en el navegador con el filtro",
-   "filas": 735837
+   "filas": 749460
   },
   "bancos_resultados": {
    "archivos": [
@@ -4651,252 +4671,256 @@
     {
      "ruta": "outputs/bancos/resultados_r1/2026-09/lineas.parquet",
      "bytes": 150491
+    },
+    {
+     "ruta": "outputs/bancos/resultados_r1/2026-10/lineas.parquet",
+     "bytes": 152558
     }
    ],
    "where": "familia_archivo_fuente = 'R1'",
    "csv": null,
    "json": null,
    "nota": "vista con filtro SQL: el CSV supera el tope; se exporta en el navegador con el filtro",
-   "filas": 1262183
+   "filas": 1285534
   },
   "macro_tasas_corto_plazo": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_tasas_corto_plazo.parquet",
-     "bytes": 13743
+     "bytes": 13778
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_tasas_corto_plazo.completo.csv",
-    "bytes": 87791,
-    "filas": 3219
+    "bytes": 88093,
+    "filas": 3230
    },
    "json": {
     "ruta": "outputs/macro/macro_tasas_corto_plazo.completo.json",
-    "bytes": 260271
+    "bytes": 261156
    },
    "nota": null,
-   "filas": 3219,
+   "filas": 3230,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_tasas_corto_plazo.parquet",
-      "bytes": 13743
+      "bytes": 13778
      }
     ],
     "where": "",
-    "filas": 3219
+    "filas": 3230
    }
   },
   "macro_swaps_camara": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_swaps_camara.parquet",
-     "bytes": 79612
+     "bytes": 79781
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_swaps_camara.completo.csv",
-    "bytes": 300450,
-    "filas": 3232
+    "bytes": 301457,
+    "filas": 3243
    },
    "json": {
     "ruta": "outputs/macro/macro_swaps_camara.completo.json",
-    "bytes": 882286
+    "bytes": 885273
    },
    "nota": null,
-   "filas": 3232,
+   "filas": 3243,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_swaps_camara.parquet",
-      "bytes": 79612
+      "bytes": 79781
      }
     ],
     "where": "",
-    "filas": 3232
+    "filas": 3243
    }
   },
   "macro_curva_bonos_pesos": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_curva_bonos_pesos.parquet",
-     "bytes": 61555
+     "bytes": 61624
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_curva_bonos_pesos.completo.csv",
-    "bytes": 151775,
-    "filas": 3200
+    "bytes": 152102,
+    "filas": 3211
    },
    "json": {
     "ruta": "outputs/macro/macro_curva_bonos_pesos.completo.json",
-    "bytes": 583958
+    "bytes": 585792
    },
    "nota": null,
-   "filas": 3200,
+   "filas": 3211,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_curva_bonos_pesos.parquet",
-      "bytes": 61555
+      "bytes": 61624
      }
     ],
     "where": "",
-    "filas": 3200
+    "filas": 3211
    }
   },
   "macro_curva_bonos_uf": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_curva_bonos_uf.parquet",
-     "bytes": 94407
+     "bytes": 94475
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_curva_bonos_uf.completo.csv",
-    "bytes": 215664,
-    "filas": 3203
+    "bytes": 216071,
+    "filas": 3214
    },
    "json": {
     "ruta": "outputs/macro/macro_curva_bonos_uf.completo.json",
-    "bytes": 956486
+    "bytes": 959485
    },
    "nota": null,
-   "filas": 3203,
+   "filas": 3214,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_curva_bonos_uf.parquet",
-      "bytes": 94407
+      "bytes": 94475
      }
     ],
     "where": "",
-    "filas": 3203
+    "filas": 3214
    }
   },
   "macro_inflacion_implicita": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_inflacion_implicita.parquet",
-     "bytes": 36982
+     "bytes": 37038
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_inflacion_implicita.completo.csv",
-    "bytes": 93885,
-    "filas": 3106
+    "bytes": 94128,
+    "filas": 3115
    },
    "json": {
     "ruta": "outputs/macro/macro_inflacion_implicita.completo.json",
-    "bytes": 379906
+    "bytes": 380984
    },
    "nota": null,
-   "filas": 3106,
+   "filas": 3115,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_inflacion_implicita.parquet",
-      "bytes": 36982
+      "bytes": 37038
      }
     ],
     "where": "",
-    "filas": 3106
+    "filas": 3115
    }
   },
   "macro_dolar_observado": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_dolar_observado.parquet",
-     "bytes": 24892
+     "bytes": 24976
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_dolar_observado.completo.csv",
-    "bytes": 83466,
-    "filas": 3218
+    "bytes": 83758,
+    "filas": 3229
    },
    "json": {
     "ruta": "outputs/macro/macro_dolar_observado.completo.json",
-    "bytes": 257196
+    "bytes": 258082
    },
    "nota": null,
-   "filas": 3218,
+   "filas": 3229,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_dolar_observado.parquet",
-      "bytes": 24892
+      "bytes": 24976
      }
     ],
     "where": "",
-    "filas": 3218
+    "filas": 3229
    }
   },
   "macro_euro_observado": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_euro_observado.parquet",
-     "bytes": 24695
+     "bytes": 24759
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_euro_observado.completo.csv",
-    "bytes": 84048,
-    "filas": 3218
+    "bytes": 84344,
+    "filas": 3229
    },
    "json": {
     "ruta": "outputs/macro/macro_euro_observado.completo.json",
-    "bytes": 254561
+    "bytes": 255440
    },
    "nota": null,
-   "filas": 3218,
+   "filas": 3229,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_euro_observado.parquet",
-      "bytes": 24695
+      "bytes": 24759
      }
     ],
     "where": "",
-    "filas": 3218
+    "filas": 3229
    }
   },
   "macro_tipo_cambio_multilateral": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_tipo_cambio_multilateral.parquet",
-     "bytes": 42815
+     "bytes": 42964
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_tipo_cambio_multilateral.completo.csv",
-    "bytes": 125908,
-    "filas": 3218
+    "bytes": 126345,
+    "filas": 3229
    },
    "json": {
     "ruta": "outputs/macro/macro_tipo_cambio_multilateral.completo.json",
-    "bytes": 647078
+    "bytes": 649297
    },
    "nota": null,
-   "filas": 3218,
+   "filas": 3229,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_tipo_cambio_multilateral.parquet",
-      "bytes": 42815
+      "bytes": 42964
      }
     ],
     "where": "",
-    "filas": 3218
+    "filas": 3229
    }
   },
   "macro_tipo_cambio_real": {
@@ -4933,30 +4957,30 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_uf.parquet",
-     "bytes": 35700
+     "bytes": 35826
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_uf.completo.csv",
-    "bytes": 131683,
-    "filas": 4719
+    "bytes": 132130,
+    "filas": 4735
    },
    "json": {
     "ruta": "outputs/macro/macro_uf.completo.json",
-    "bytes": 315697
+    "bytes": 316768
    },
    "nota": null,
-   "filas": 4719,
+   "filas": 4735,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_uf.parquet",
-      "bytes": 35700
+      "bytes": 35826
      }
     ],
     "where": "",
-    "filas": 4719
+    "filas": 4735
    }
   },
   "macro_utm": {
@@ -4993,30 +5017,30 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_inflacion_ipc.parquet",
-     "bytes": 8243
+     "bytes": 8269
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_inflacion_ipc.completo.csv",
-    "bytes": 8813,
-    "filas": 154
+    "bytes": 8878,
+    "filas": 155
    },
    "json": {
     "ruta": "outputs/macro/macro_inflacion_ipc.completo.json",
-    "bytes": 20916
+    "bytes": 21060
    },
    "nota": null,
-   "filas": 154,
+   "filas": 155,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_inflacion_ipc.parquet",
-      "bytes": 8243
+      "bytes": 8269
      }
     ],
     "where": "",
-    "filas": 154
+    "filas": 155
    }
   },
   "macro_imacec": {
@@ -5113,150 +5137,150 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_cobre.parquet",
-     "bytes": 33459
+     "bytes": 33553
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_cobre.completo.csv",
-    "bytes": 90609,
-    "filas": 3290
+    "bytes": 90939,
+    "filas": 3302
    },
    "json": {
     "ruta": "outputs/macro/macro_cobre.completo.json",
-    "bytes": 422488
+    "bytes": 424030
    },
    "nota": null,
-   "filas": 3290,
+   "filas": 3302,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_cobre.parquet",
-      "bytes": 33459
+      "bytes": 33553
      }
     ],
     "where": "",
-    "filas": 3290
+    "filas": 3302
    }
   },
   "macro_metales_preciosos": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_metales_preciosos.parquet",
-     "bytes": 47312
+     "bytes": 47488
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_metales_preciosos.completo.csv",
-    "bytes": 111545,
-    "filas": 3218
+    "bytes": 111946,
+    "filas": 3229
    },
    "json": {
     "ruta": "outputs/macro/macro_metales_preciosos.completo.json",
-    "bytes": 349617
+    "bytes": 350832
    },
    "nota": null,
-   "filas": 3218,
+   "filas": 3229,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_metales_preciosos.parquet",
-      "bytes": 47312
+      "bytes": 47488
      }
     ],
     "where": "",
-    "filas": 3218
+    "filas": 3229
    }
   },
   "macro_reservas_internacionales": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_reservas_internacionales.parquet",
-     "bytes": 4387
+     "bytes": 4395
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_reservas_internacionales.completo.csv",
-    "bytes": 5203,
-    "filas": 154
+    "bytes": 5235,
+    "filas": 155
    },
    "json": {
     "ruta": "outputs/macro/macro_reservas_internacionales.completo.json",
-    "bytes": 15007
+    "bytes": 15103
    },
    "nota": null,
-   "filas": 154,
+   "filas": 155,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_reservas_internacionales.parquet",
-      "bytes": 4387
+      "bytes": 4395
      }
     ],
     "where": "",
-    "filas": 154
+    "filas": 155
    }
   },
   "macro_tasa_referencia_fed": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_tasa_referencia_fed.parquet",
-     "bytes": 12321
+     "bytes": 12354
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_tasa_referencia_fed.completo.csv",
-    "bytes": 79161,
-    "filas": 3358
+    "bytes": 79395,
+    "filas": 3368
    },
    "json": {
     "ruta": "outputs/macro/macro_tasa_referencia_fed.completo.json",
-    "bytes": 230238
+    "bytes": 230922
    },
    "nota": null,
-   "filas": 3358,
+   "filas": 3368,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_tasa_referencia_fed.parquet",
-      "bytes": 12321
+      "bytes": 12354
      }
     ],
     "where": "",
-    "filas": 3358
+    "filas": 3368
    }
   },
   "macro_deuda_publica_pct_pib": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_deuda_publica_pct_pib.parquet",
-     "bytes": 3180
+     "bytes": 3193
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_deuda_publica_pct_pib.completo.csv",
-    "bytes": 1802,
-    "filas": 50
+    "bytes": 1826,
+    "filas": 51
    },
    "json": {
     "ruta": "outputs/macro/macro_deuda_publica_pct_pib.completo.json",
-    "bytes": 4901
+    "bytes": 4988
    },
    "nota": null,
-   "filas": 50,
+   "filas": 51,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_deuda_publica_pct_pib.parquet",
-      "bytes": 3180
+      "bytes": 3193
      }
     ],
     "where": "",
-    "filas": 50
+    "filas": 51
    }
   },
   "macro_expectativas_inflacion": {
@@ -5269,15 +5293,15 @@
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_expectativas_inflacion.completo.csv",
-    "bytes": 4278,
-    "filas": 155
+    "bytes": 4305,
+    "filas": 156
    },
    "json": {
     "ruta": "outputs/macro/macro_expectativas_inflacion.completo.json",
-    "bytes": 20616
+    "bytes": 20749
    },
    "nota": null,
-   "filas": 155,
+   "filas": 156,
    "firma": {
     "archivos": [
      {
@@ -5286,85 +5310,85 @@
      }
     ],
     "where": "",
-    "filas": 155
+    "filas": 156
    }
   },
   "macro_expectativas_tpm": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_expectativas_tpm.parquet",
-     "bytes": 4080
+     "bytes": 4085
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_expectativas_tpm.completo.csv",
-    "bytes": 4383,
-    "filas": 155
+    "bytes": 4410,
+    "filas": 156
    },
    "json": {
     "ruta": "outputs/macro/macro_expectativas_tpm.completo.json",
-    "bytes": 17641
+    "bytes": 17754
    },
    "nota": null,
-   "filas": 155,
+   "filas": 156,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_expectativas_tpm.parquet",
-      "bytes": 4080
+      "bytes": 4085
      }
     ],
     "where": "",
-    "filas": 155
+    "filas": 156
    }
   },
   "macro_expectativas_operadores": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_expectativas_operadores.parquet",
-     "bytes": 5255
+     "bytes": 5259
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_expectativas_operadores.completo.csv",
-    "bytes": 6659,
-    "filas": 239
+    "bytes": 6687,
+    "filas": 240
    },
    "json": {
     "ruta": "outputs/macro/macro_expectativas_operadores.completo.json",
-    "bytes": 28569
+    "bytes": 28689
    },
    "nota": null,
-   "filas": 239,
+   "filas": 240,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_expectativas_operadores.parquet",
-      "bytes": 5255
+      "bytes": 5259
      }
     ],
     "where": "",
-    "filas": 239
+    "filas": 240
    }
   },
   "macro_series_catalogo": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_series_catalogo.parquet",
-     "bytes": 10891
+     "bytes": 10969
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_series_catalogo.completo.csv",
-    "bytes": 11079,
+    "bytes": 11250,
     "filas": 51
    },
    "json": {
     "ruta": "outputs/macro/macro_series_catalogo.completo.json",
-    "bytes": 19761
+    "bytes": 19928
    },
    "nota": null,
    "filas": 51,
@@ -5372,7 +5396,7 @@
     "archivos": [
      {
       "ruta": "outputs/macro/macro_series_catalogo.parquet",
-      "bytes": 10891
+      "bytes": 10969
      }
     ],
     "where": "",
@@ -5383,54 +5407,54 @@
    "archivos": [
     {
      "ruta": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
-     "bytes": 537163
+     "bytes": 548097
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.completo.csv",
-    "bytes": 8790874,
-    "filas": 30075
+    "bytes": 8982960,
+    "filas": 30718
    },
    "json": null,
    "nota": null,
-   "filas": 30075,
+   "filas": 30718,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
-      "bytes": 537163
+      "bytes": 548097
      }
     ],
     "where": "",
-    "filas": 30075
+    "filas": 30718
    }
   },
   "factoring_leasing_resultados": {
    "archivos": [
     {
      "ruta": "outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.parquet",
-     "bytes": 330523
+     "bytes": 337931
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.completo.csv",
-    "bytes": 6365826,
-    "filas": 22389
+    "bytes": 6516908,
+    "filas": 22908
    },
    "json": null,
    "nota": null,
-   "filas": 22389,
+   "filas": 22908,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.parquet",
-      "bytes": 330523
+      "bytes": 337931
      }
     ],
     "where": "",
-    "filas": 22389
+    "filas": 22908
    }
   },
   "factoring_leasing_lista_entidades": {
@@ -7020,7 +7044,7 @@
    }
   }
  },
- "generado": "2026-12-02T07:52:09+00:00",
+ "generado": "2026-12-18T20:37:15+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,

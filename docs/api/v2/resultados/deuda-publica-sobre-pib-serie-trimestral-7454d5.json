@@ -3,8 +3,8 @@
  "id": "deuda-publica-sobre-pib-serie-trimestral-7454d5",
  "titulo": "Deuda pública sobre PIB: serie trimestral",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -13,10 +13,6 @@
  "filas": 20,
  "truncado": false,
  "datos": [
-  [
-   "2021-07",
-   36.083763305854
-  ],
   [
    "2021-10",
    36.425970419793
@@ -92,6 +88,10 @@
   [
    "2026-04",
    43.0189404159746
+  ],
+  [
+   "2026-07",
+   44.7
   ]
  ],
  "sql": "SELECT periodo, deuda_bruta_gobierno_central_pct_pib FROM macro_deuda_publica_pct_pib ORDER BY periodo DESC LIMIT 20;",

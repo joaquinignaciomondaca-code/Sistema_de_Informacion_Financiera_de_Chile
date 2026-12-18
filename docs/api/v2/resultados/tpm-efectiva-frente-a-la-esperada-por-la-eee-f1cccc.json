@@ -3,8 +3,8 @@
  "id": "tpm-efectiva-frente-a-la-esperada-por-la-eee-f1cccc",
  "titulo": "TPM efectiva frente a la esperada por la EEE",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -15,12 +15,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2024-12",
-   5.15,
-   4.5,
-   4.0
-  ],
   [
    "2025-01",
    5.0,
@@ -158,6 +152,12 @@
    4.5,
    4.5,
    4.25
+  ],
+  [
+   "2026-12",
+   4.56,
+   4.5,
+   4.5
   ]
  ],
  "sql": "SELECT e.periodo, round(avg(t.tpm_pct), 2) AS tpm_pct, max(e.expectativa_tpm_11_meses_pct) AS expectativa_tpm_11_meses_pct, max(e.expectativa_tpm_23_meses_pct) AS expectativa_tpm_23_meses_pct FROM macro_expectativas_tpm e JOIN macro_tasas_corto_plazo t USING (periodo) GROUP BY e.periodo ORDER BY e.periodo DESC LIMIT 24;",

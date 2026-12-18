@@ -3,8 +3,8 @@
  "id": "reservas-internacionales-ultimos-24-meses-d34a70",
  "titulo": "Reservas internacionales: últimos 24 meses",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -13,10 +13,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2024-11",
-   44914.77016343
-  ],
   [
    "2024-12",
    44421.0832609
@@ -108,6 +104,10 @@
   [
    "2026-10",
    53669.079386
+  ],
+  [
+   "2026-11",
+   53811.147128
   ]
  ],
  "sql": "SELECT periodo, reservas_internacionales_millones_usd FROM macro_reservas_internacionales ORDER BY periodo DESC LIMIT 24;",

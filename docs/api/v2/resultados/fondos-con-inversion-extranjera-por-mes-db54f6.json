@@ -3,8 +3,8 @@
  "id": "fondos-con-inversion-extranjera-por-mes-db54f6",
  "titulo": "Fondos con inversión extranjera por mes",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -14,11 +14,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2024-10",
-   223,
-   3584
-  ],
   [
    "2024-11",
    223,
@@ -133,6 +128,11 @@
    "2026-09",
    204,
    2514
+  ],
+  [
+   "2026-10",
+   201,
+   2425
   ]
  ],
  "sql": "SELECT periodo, count(DISTINCT run_fondo) AS fondos, count(*) AS posiciones FROM ffmm_cartera_extranjera GROUP BY periodo ORDER BY periodo DESC LIMIT 24;",

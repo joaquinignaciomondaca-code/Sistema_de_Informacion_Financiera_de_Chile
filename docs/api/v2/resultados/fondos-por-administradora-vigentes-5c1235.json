@@ -3,8 +3,8 @@
  "id": "fondos-por-administradora-vigentes-5c1235",
  "titulo": "Fondos por administradora (vigentes)",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "administradora",
@@ -15,7 +15,7 @@
  "datos": [
   [
    "AMERIS CAPITAL ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   51
+   53
   ],
   [
    "BANCHILE ADMINISTRADORA GENERAL DE FONDOS S.A.",
@@ -27,15 +27,15 @@
   ],
   [
    "BICE INVERSIONES ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   68
+   72
   ],
   [
    "BTG PACTUAL CHILE S.A. ADMINISTRADORA GENERAL DE FONDOS",
-   58
+   60
   ],
   [
    "CREDICORP CAPITAL ASSET MANAGEMENT S.A. ADMINISTRADORA GENERAL DE FONDOS",
-   40
+   43
   ],
   [
    "FALCOM ADMINISTRADORA GENERAL DE FONDOS S.A.",
@@ -43,7 +43,7 @@
   ],
   [
    "FRONTAL TRUST ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   19
+   20
   ],
   [
    "FYNSA ADMINISTRADORA GENERAL DE FONDOS S.A.",
@@ -51,11 +51,11 @@
   ],
   [
    "HMC S.A. ADMINISTRADORA GENERAL DE FONDOS",
-   35
+   36
   ],
   [
    "LARRAIN VIAL ACTIVOS S.A. ADMINISTRADORA GENERAL DE FONDOS",
-   73
+   75
   ],
   [
    "LARRAINVIAL ASSET MANAGEMENT ADMINISTRADORA GENERAL DE FONDOS S.A.",
@@ -63,23 +63,23 @@
   ],
   [
    "LINK CAPITAL PARTNERS ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   21
+   23
   ],
   [
    "MBI ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   27
+   30
   ],
   [
    "MONEDA PATRIA S.A. ADMINISTRADORA GENERAL DE FONDOS",
-   53
+   55
   ],
   [
    "PICTON ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   54
+   55
   ],
   [
    "SINGULAR ASSET MANAGEMENT ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   34
+   33
   ],
   [
    "TOESCA S.A. ADMINISTRADORA GENERAL DE FONDOS",
@@ -87,11 +87,11 @@
   ],
   [
    "VINCI COMPASS S.A. ADMINISTRADORA GENERAL DE FONDOS",
-   78
+   79
   ],
   [
    "VOLCOMCAPITAL ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   56
+   57
   ]
  ],
  "sql": "SELECT administradora, count(*) AS fondos FROM fi_lista_entidades WHERE estado_vigencia = 'Vigente' GROUP BY administradora ORDER BY fondos DESC LIMIT 20;",

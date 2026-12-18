@@ -8,7 +8,7 @@
     "particiones_rutas_y_conteos_iguales_por_objeto": true
   },
   "contrato": "sif/metricas-publicadas",
-  "data_release": "2026-12-02.1d1a01a5a8df",
+  "data_release": "2026-12-18.4a0b955838b2",
   "definiciones": {
     "alcance_principal": "Elementos en niveles visibles (núcleo, instituciones y contexto), según el alcance editorial de docs/vocabulario.json.",
     "auxiliares_sql": "Parquet compactos que DuckDB usa para algunas consultas; son copias de lectura, no objetos adicionales ni filas únicas de cobertura.",
@@ -27,17 +27,17 @@
   },
   "fuentes": {
     "api_v2": {
-      "archivos_unicos": 734,
+      "archivos_unicos": 738,
       "artefacto": "api/v2/catalog.json",
-      "bytes": 500230368,
+      "bytes": 502066924,
       "con_archivo": 86,
       "con_archivo_sin_filas": 1,
       "con_filas": 85,
       "consultas": 159,
-      "data_release": "2026-12-02.1d1a01a5a8df",
-      "filas": 20179858,
+      "data_release": "2026-12-18.4a0b955838b2",
+      "filas": 20300078,
       "objetos": 90,
-      "particiones": 734,
+      "particiones": 738,
       "por_estado": {
         "derivado": 7,
         "publicado": 79,
@@ -48,20 +48,20 @@
     "auxiliares_sql": {
       "archivos": 4,
       "artefactos": "outputs/sql_query/*.manifest.json",
-      "bytes": 44206680,
+      "bytes": 44951614,
       "excluidos_de_totales_api_y_descargas": true,
-      "filas_materializadas": 3698022
+      "filas_materializadas": 3764211
     },
     "descargas": {
-      "archivos_unicos": 734,
+      "archivos_unicos": 738,
       "artefacto": "js/download_catalog.js",
-      "bytes_total": 500230368,
+      "bytes_total": 502066924,
       "elementos": 90,
-      "filas_total": 20179858,
+      "filas_total": 20300078,
       "fuera_de_foco": {
-        "bytes": 1897062,
+        "bytes": 1915404,
         "elementos": 15,
-        "filas": 100321
+        "filas": 101483
       },
       "ocultos": {
         "bytes": 2589,
@@ -87,17 +87,17 @@
           }
         },
         "bancos": {
-          "bytes": 15574994,
+          "bytes": 15860135,
           "elementos": 3,
           "etiqueta": "Banca",
-          "filas": 1998061,
+          "filas": 2035035,
           "fuentes": [
             "CMF"
           ],
           "nivel": "secundario",
           "periodo": {
             "desde": "2022-01",
-            "hasta": "2026-09"
+            "hasta": "2026-10"
           }
         },
         "cajas_compensacion": {
@@ -140,10 +140,10 @@
           }
         },
         "factoring_leasing": {
-          "bytes": 881675,
+          "bytes": 900017,
           "elementos": 3,
           "etiqueta": "Factoring y Leasing",
-          "filas": 52496,
+          "filas": 53658,
           "fuentes": [
             "CMF"
           ],
@@ -154,31 +154,31 @@
           }
         },
         "ffmm": {
-          "bytes": 58261089,
+          "bytes": 58765740,
           "elementos": 7,
           "etiqueta": "Fondos Mutuos",
-          "filas": 3616378,
+          "filas": 3649574,
           "fuentes": [
             "CMF"
           ],
           "nivel": "nucleo",
           "periodo": {
             "desde": "2001-01",
-            "hasta": "2026-09"
+            "hasta": "2026-10"
           }
         },
         "fi": {
-          "bytes": 30140548,
+          "bytes": 31167713,
           "elementos": 9,
           "etiqueta": "Fondos de Inversión",
-          "filas": 3300526,
+          "filas": 3349273,
           "fuentes": [
             "CMF"
           ],
           "nivel": "nucleo",
           "periodo": {
             "desde": "2012-03",
-            "hasta": "2026-06"
+            "hasta": "2026-09"
           }
         },
         "fintech": {
@@ -193,10 +193,10 @@
           "periodo": null
         },
         "macro": {
-          "bytes": 583370,
+          "bytes": 584627,
           "elementos": 24,
           "etiqueta": "Macroeconomía y Tasas",
-          "filas": 41826,
+          "filas": 41967,
           "fuentes": [
             "BCCh"
           ],
@@ -272,22 +272,22 @@
         }
       },
       "principal": {
-        "bytes": 498330717,
+        "bytes": 500148931,
         "elementos": 74,
-        "filas": 20079537
+        "filas": 20198595
       },
       "variantes": 1
     },
     "inventario_etl": {
       "artefacto": "data_manifest.json",
-      "filas": 20179858,
+      "filas": 20300078,
       "tablas": 89
     }
   },
   "lecturas_duckdb": {
-    "archivos_unicos": 738,
-    "bytes": 544437048,
-    "filas_almacenadas": 23877880,
+    "archivos_unicos": 742,
+    "bytes": 547018538,
+    "filas_almacenadas": 24064289,
     "nota": "Suma archivos del contrato y copias compactas de consulta; contiene filas repetidas entre recursos y no representa cobertura única."
   },
   "puentes_reconciliacion": {

@@ -1,9 +1,9 @@
 // GENERADO por scripts/build_estado_claves.py — no editar a mano.
 // Fuente: docs/api/claves.csv, medido sobre todas las filas publicadas.
-// data_release: 2026-12-02.1d1a01a5a8df
+// data_release: 2026-12-18.4a0b955838b2
 window.ESTADO_CLAVES = {
- "generado": "2026-12-02",
- "data_release": "2026-12-02.1d1a01a5a8df",
+ "generado": "2026-12-18",
+ "data_release": "2026-12-18.4a0b955838b2",
  "como_se_genera": "python3 scripts/build_estado_claves.py",
  "resumen": {
   "objetos": 90,
@@ -13,7 +13,7 @@ window.ESTADO_CLAVES = {
   "sin_datos": 5,
   "sin_verificar": 0,
   "con_repetidas": 22,
-  "filas_repetidas": 230434
+  "filas_repetidas": 234085
  },
  "objetos": {
   "afp_lista_entidades": {
@@ -82,8 +82,8 @@ window.ESTADO_CLAVES = {
   },
   "bancos_balance": {
    "estado": "ok",
-   "filas": 735837,
-   "distintas": 735837,
+   "filas": 749460,
+   "distintas": 749460,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -94,7 +94,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: periodo + codigo_institucion + codigo_cuenta + modelo_cmf — única sobre 735.837 filas."
+   "texto": "Clave verificada: periodo + codigo_institucion + codigo_cuenta + modelo_cmf — única sobre 749.460 filas."
   },
   "bancos_lista_entidades": {
    "estado": "ok",
@@ -111,8 +111,8 @@ window.ESTADO_CLAVES = {
   },
   "bancos_resultados": {
    "estado": "ok",
-   "filas": 1262183,
-   "distintas": 1262183,
+   "filas": 1285534,
+   "distintas": 1285534,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -123,7 +123,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: periodo + codigo_institucion + codigo_cuenta + modelo_cmf — única sobre 1.262.183 filas."
+   "texto": "Clave verificada: periodo + codigo_institucion + codigo_cuenta + modelo_cmf — única sobre 1.285.534 filas."
   },
   "ccaf_balance": {
    "estado": "propuesta",
@@ -243,8 +243,8 @@ window.ESTADO_CLAVES = {
   },
   "factoring_leasing_balance": {
    "estado": "propuesta",
-   "filas": 30075,
-   "distintas": 30075,
+   "filas": 30718,
+   "distintas": 30718,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -258,7 +258,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 7 columnas, única sobre 30.075 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 7 columnas, única sobre 30.718 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "factoring_leasing_lista_entidades": {
    "estado": "ok",
@@ -275,8 +275,8 @@ window.ESTADO_CLAVES = {
   },
   "factoring_leasing_resultados": {
    "estado": "propuesta",
-   "filas": 22389,
-   "distintas": 22389,
+   "filas": 22908,
+   "distintas": 22908,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -293,7 +293,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 10 columnas, única sobre 22.389 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 10 columnas, única sobre 22.908 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "ffmm_balance": {
    "estado": "ok",
@@ -312,59 +312,59 @@ window.ESTADO_CLAVES = {
   },
   "ffmm_cartera_extranjera": {
    "estado": "sin_clave",
-   "filas": 1461253,
-   "distintas": 1445843,
-   "sobrantes": 15410,
-   "pct_repetidas": 1.0546,
+   "filas": 1463678,
+   "distintas": 1448226,
+   "sobrantes": 15452,
+   "pct_repetidas": 1.0557,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 15.410 filas idénticas (1,1 % de 1.461.253). No sumes sin agrupar. En 2026, sumar `base_tasa_dias` sin agrupar sobreestima 15,2 %.",
+   "texto": "Sin clave: publica 15.452 filas idénticas (1,1 % de 1.463.678). No sumes sin agrupar. En 2026, sumar `base_tasa_dias` sin agrupar sobreestima 14,9 %.",
    "ejemplo": {
     "columna": "base_tasa_dias",
-    "con_repetidas": 1143485,
-    "sin_repetidas": 992645,
-    "pct": 15.2,
+    "con_repetidas": 1268435,
+    "sin_repetidas": 1104275,
+    "pct": 14.87,
     "periodo": "2026"
    }
   },
   "ffmm_cartera_nacional": {
    "estado": "sin_clave",
-   "filas": 1590196,
-   "distintas": 1429632,
-   "sobrantes": 160564,
-   "pct_repetidas": 10.0971,
+   "filas": 1619411,
+   "distintas": 1455870,
+   "sobrantes": 163541,
+   "pct_repetidas": 10.0988,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 160.564 filas idénticas (10,1 % de 1.590.196). No sumes sin agrupar. En 2026-09, sumar `valorizacion_miles_mf` sin agrupar sobreestima 9,7 %.",
+   "texto": "Sin clave: publica 163.541 filas idénticas (10,1 % de 1.619.411). No sumes sin agrupar. En 2026-10, sumar `valorizacion_miles_mf` sin agrupar sobreestima 9,7 %.",
    "ejemplo": {
     "columna": "valorizacion_miles_mf",
-    "con_repetidas": 82192969139,
-    "sin_repetidas": 74916218817,
-    "pct": 9.71,
-    "periodo": "2026-09"
+    "con_repetidas": 82836083940,
+    "sin_repetidas": 75532123060,
+    "pct": 9.67,
+    "periodo": "2026-10"
    }
   },
   "ffmm_futuros": {
    "estado": "sin_clave",
-   "filas": 282045,
-   "distintas": 268107,
-   "sobrantes": 13938,
-   "pct_repetidas": 4.9418,
+   "filas": 283592,
+   "distintas": 269595,
+   "sobrantes": 13997,
+   "pct_repetidas": 4.9356,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 13.938 filas idénticas (4,9 % de 282.045). No sumes sin agrupar. En 2026, sumar `monto_comprometido_miles_mf` sin agrupar sobreestima 4,2 %.",
+   "texto": "Sin clave: publica 13.997 filas idénticas (4,9 % de 283.592). No sumes sin agrupar. En 2026, sumar `monto_comprometido_miles_mf` sin agrupar sobreestima 4,2 %.",
    "ejemplo": {
     "columna": "monto_comprometido_miles_mf",
-    "con_repetidas": 78223338636,
-    "sin_repetidas": 75104264119,
-    "pct": 4.15,
+    "con_repetidas": 86283745780,
+    "sin_repetidas": 82807131263,
+    "pct": 4.2,
     "periodo": "2026"
    }
   },
   "ffmm_lista_entidades": {
    "estado": "ok",
-   "filas": 1334,
-   "distintas": 1334,
+   "filas": 1336,
+   "distintas": 1336,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -372,17 +372,17 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: run_fondo — única sobre 1.334 filas."
+   "texto": "Clave verificada: run_fondo — única sobre 1.336 filas."
   },
   "ffmm_opciones": {
    "estado": "sin_clave",
-   "filas": 5365,
-   "distintas": 5291,
+   "filas": 5372,
+   "distintas": 5298,
    "sobrantes": 74,
-   "pct_repetidas": 1.3793,
+   "pct_repetidas": 1.3775,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 74 filas idénticas (1,4 % de 5.365). No sumes sin agrupar."
+   "texto": "Sin clave: publica 74 filas idénticas (1,4 % de 5.372). No sumes sin agrupar."
   },
   "ffmm_resultados": {
    "estado": "ok",
@@ -427,45 +427,52 @@ window.ESTADO_CLAVES = {
   },
   "fi_cartera_extranjera": {
    "estado": "sin_clave",
-   "filas": 76849,
-   "distintas": 76043,
-   "sobrantes": 806,
-   "pct_repetidas": 1.0488,
+   "filas": 79000,
+   "distintas": 78147,
+   "sobrantes": 853,
+   "pct_repetidas": 1.0797,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 806 filas idénticas (1,0 % de 76.849). No sumes sin agrupar."
+   "texto": "Sin clave: publica 853 filas idénticas (1,1 % de 79.000). No sumes sin agrupar. En 2026, sumar `base_tasa_dias` sin agrupar sobreestima 2,3 %.",
+   "ejemplo": {
+    "columna": "base_tasa_dias",
+    "con_repetidas": 746293,
+    "sin_repetidas": 729373,
+    "pct": 2.32,
+    "periodo": "2026"
+   }
   },
   "fi_cartera_nacional": {
    "estado": "sin_clave",
-   "filas": 933532,
-   "distintas": 922499,
-   "sobrantes": 11033,
-   "pct_repetidas": 1.1819,
+   "filas": 978995,
+   "distintas": 967436,
+   "sobrantes": 11559,
+   "pct_repetidas": 1.1807,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 11.033 filas idénticas (1,2 % de 933.532). No sumes sin agrupar. En 2026-06, sumar `valorizacion_miles_mf` sin agrupar sobreestima 1,1 %.",
+   "texto": "Sin clave: publica 11.559 filas idénticas (1,2 % de 978.995). No sumes sin agrupar. En 2026-09, sumar `valorizacion_miles_mf` sin agrupar sobreestima 1,1 %.",
    "ejemplo": {
     "columna": "valorizacion_miles_mf",
-    "con_repetidas": 17387259281,
-    "sin_repetidas": 17203962041,
-    "pct": 1.07,
-    "periodo": "2026-06"
+    "con_repetidas": 18565242167,
+    "sin_repetidas": 18354910919,
+    "pct": 1.15,
+    "periodo": "2026-09"
    }
   },
   "fi_futuros": {
    "estado": "sin_clave",
-   "filas": 13463,
-   "distintas": 13454,
+   "filas": 14044,
+   "distintas": 14035,
    "sobrantes": 9,
-   "pct_repetidas": 0.0668,
+   "pct_repetidas": 0.0641,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 9 filas idénticas (0,067 % de 13.463). No sumes sin agrupar."
+   "texto": "Sin clave: publica 9 filas idénticas (0,064 % de 14.044). No sumes sin agrupar."
   },
   "fi_lista_entidades": {
    "estado": "ok",
-   "filas": 1679,
-   "distintas": 1679,
+   "filas": 1709,
+   "distintas": 1709,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -473,12 +480,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: run_fondo — única sobre 1.679 filas."
+   "texto": "Clave verificada: run_fondo — única sobre 1.709 filas."
   },
   "fi_metodo_participacion": {
    "estado": "propuesta",
-   "filas": 10038,
-   "distintas": 10038,
+   "filas": 10496,
+   "distintas": 10496,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -497,12 +504,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 12 columnas, única sobre 10.038 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 12 columnas, única sobre 10.496 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "fi_opciones": {
    "estado": "propuesta",
-   "filas": 307,
-   "distintas": 307,
+   "filas": 312,
+   "distintas": 312,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -513,17 +520,17 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "medidas",
-   "texto": "Clave propuesta: 4 columnas, única sobre 307 filas. No estaba declarada: se midió sobre los datos publicados. Compuesta sobre todo por importes: sirve para deduplicar, no identifica una posición."
+   "texto": "Clave propuesta: 4 columnas, única sobre 312 filas. No estaba declarada: se midió sobre los datos publicados. Compuesta sobre todo por importes: sirve para deduplicar, no identifica una posición."
   },
   "fi_pactos": {
    "estado": "sin_clave",
-   "filas": 1698,
-   "distintas": 1686,
+   "filas": 1757,
+   "distintas": 1745,
    "sobrantes": 12,
-   "pct_repetidas": 0.7067,
+   "pct_repetidas": 0.683,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 12 filas idénticas (0,7 % de 1.698). No sumes sin agrupar."
+   "texto": "Sin clave: publica 12 filas idénticas (0,7 % de 1.757). No sumes sin agrupar."
   },
   "fi_resultados": {
    "estado": "ok",
@@ -556,8 +563,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_cobre": {
    "estado": "ok",
-   "filas": 3290,
-   "distintas": 3290,
+   "filas": 3302,
+   "distintas": 3302,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -565,12 +572,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.290 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.302 filas."
   },
   "macro_curva_bonos_pesos": {
    "estado": "ok",
-   "filas": 3200,
-   "distintas": 3200,
+   "filas": 3211,
+   "distintas": 3211,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -578,12 +585,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.200 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.211 filas."
   },
   "macro_curva_bonos_uf": {
    "estado": "ok",
-   "filas": 3203,
-   "distintas": 3203,
+   "filas": 3214,
+   "distintas": 3214,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -591,12 +598,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.203 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.214 filas."
   },
   "macro_deuda_publica_pct_pib": {
    "estado": "ok",
-   "filas": 50,
-   "distintas": 50,
+   "filas": 51,
+   "distintas": 51,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -604,12 +611,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 50 filas."
+   "texto": "Clave verificada: fecha — única sobre 51 filas."
   },
   "macro_dolar_observado": {
    "estado": "ok",
-   "filas": 3218,
-   "distintas": 3218,
+   "filas": 3229,
+   "distintas": 3229,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -617,12 +624,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.218 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.229 filas."
   },
   "macro_euro_observado": {
    "estado": "ok",
-   "filas": 3218,
-   "distintas": 3218,
+   "filas": 3229,
+   "distintas": 3229,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -630,12 +637,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.218 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.229 filas."
   },
   "macro_expectativas_inflacion": {
    "estado": "ok",
-   "filas": 155,
-   "distintas": 155,
+   "filas": 156,
+   "distintas": 156,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -643,12 +650,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 155 filas."
+   "texto": "Clave verificada: fecha — única sobre 156 filas."
   },
   "macro_expectativas_operadores": {
    "estado": "ok",
-   "filas": 239,
-   "distintas": 239,
+   "filas": 240,
+   "distintas": 240,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -656,12 +663,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 239 filas."
+   "texto": "Clave verificada: fecha — única sobre 240 filas."
   },
   "macro_expectativas_tpm": {
    "estado": "ok",
-   "filas": 155,
-   "distintas": 155,
+   "filas": 156,
+   "distintas": 156,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -669,7 +676,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 155 filas."
+   "texto": "Clave verificada: fecha — única sobre 156 filas."
   },
   "macro_imacec": {
    "estado": "ok",
@@ -686,8 +693,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_inflacion_implicita": {
    "estado": "ok",
-   "filas": 3106,
-   "distintas": 3106,
+   "filas": 3115,
+   "distintas": 3115,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -695,12 +702,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.106 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.115 filas."
   },
   "macro_inflacion_ipc": {
    "estado": "ok",
-   "filas": 154,
-   "distintas": 154,
+   "filas": 155,
+   "distintas": 155,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -708,7 +715,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 154 filas."
+   "texto": "Clave verificada: fecha — única sobre 155 filas."
   },
   "macro_mercado_laboral": {
    "estado": "ok",
@@ -725,8 +732,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_metales_preciosos": {
    "estado": "ok",
-   "filas": 3218,
-   "distintas": 3218,
+   "filas": 3229,
+   "distintas": 3229,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -734,7 +741,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.218 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.229 filas."
   },
   "macro_pib_trimestral": {
    "estado": "ok",
@@ -751,8 +758,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_reservas_internacionales": {
    "estado": "ok",
-   "filas": 154,
-   "distintas": 154,
+   "filas": 155,
+   "distintas": 155,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -760,7 +767,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 154 filas."
+   "texto": "Clave verificada: fecha — única sobre 155 filas."
   },
   "macro_series_catalogo": {
    "estado": "ok",
@@ -777,8 +784,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_swaps_camara": {
    "estado": "ok",
-   "filas": 3232,
-   "distintas": 3232,
+   "filas": 3243,
+   "distintas": 3243,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -786,12 +793,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.232 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.243 filas."
   },
   "macro_tasa_referencia_fed": {
    "estado": "ok",
-   "filas": 3358,
-   "distintas": 3358,
+   "filas": 3368,
+   "distintas": 3368,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -799,12 +806,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.358 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.368 filas."
   },
   "macro_tasas_corto_plazo": {
    "estado": "ok",
-   "filas": 3219,
-   "distintas": 3219,
+   "filas": 3230,
+   "distintas": 3230,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -812,12 +819,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.219 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.230 filas."
   },
   "macro_tipo_cambio_multilateral": {
    "estado": "ok",
-   "filas": 3218,
-   "distintas": 3218,
+   "filas": 3229,
+   "distintas": 3229,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -825,7 +832,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.218 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.229 filas."
   },
   "macro_tipo_cambio_real": {
    "estado": "ok",
@@ -842,8 +849,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_uf": {
    "estado": "ok",
-   "filas": 4719,
-   "distintas": 4719,
+   "filas": 4735,
+   "distintas": 4735,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -851,7 +858,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 4.719 filas."
+   "texto": "Clave verificada: fecha — única sobre 4.735 filas."
   },
   "macro_utm": {
    "estado": "ok",

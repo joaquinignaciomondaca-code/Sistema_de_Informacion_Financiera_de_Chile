@@ -3,8 +3,8 @@
  "id": "fondos-nuevos-primer-reporte-mas-reciente-402efd",
  "titulo": "Fondos nuevos (primer reporte más reciente)",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "run_fondo",
@@ -14,16 +14,6 @@
  "filas": 20,
  "truncado": false,
  "datos": [
-  [
-   "10764",
-   "FFMM PRU CONSERVADOR",
-   "2025-06"
-  ],
-  [
-   "10772",
-   "CHILE SOSTENIBLE",
-   "2025-08"
-  ],
   [
    "10782",
    "REND CONSERVADOR",
@@ -113,6 +103,16 @@
    "10917",
    "RENTA UF III",
    "2026-08"
+  ],
+  [
+   "10938",
+   "RENTA UF IV",
+   "2026-10"
+  ],
+  [
+   "10940",
+   "DEUDA LP PESOS",
+   "2026-10"
   ]
  ],
  "sql": "SELECT run_fondo, nombre_fondo, primer_periodo FROM ffmm_lista_entidades ORDER BY primer_periodo DESC, nombre_fondo LIMIT 20;",

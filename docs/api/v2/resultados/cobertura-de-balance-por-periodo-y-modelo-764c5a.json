@@ -3,8 +3,8 @@
  "id": "cobertura-de-balance-por-periodo-y-modelo-764c5a",
  "titulo": "Cobertura de balance por periodo y modelo",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -13,7 +13,7 @@
   "filas",
   "instituciones"
  ],
- "filas": 114,
+ "filas": 116,
  "truncado": false,
  "datos": [
   [
@@ -813,6 +813,20 @@
    "MB2",
    144,
    18
+  ],
+  [
+   "2026-10",
+   "B1",
+   "MB1",
+   13471,
+   19
+  ],
+  [
+   "2026-10",
+   "B2",
+   "MB2",
+   152,
+   19
   ]
  ],
  "sql": "SELECT periodo, familia_archivo_fuente, modelo_cmf, count(*) AS filas, count(DISTINCT codigo_institucion) AS instituciones FROM bancos_balance GROUP BY periodo, familia_archivo_fuente, modelo_cmf ORDER BY periodo DESC, familia_archivo_fuente;",

@@ -5,11 +5,11 @@ agf_balance,fk,rut,agf_lista_entidades,71423,,0,1.0000,si,invariante,ok,"tipos d
 agf_lista_entidades,pk,rut,,72,72,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 agf_resultados,pk,valor + valor_no_numerico + cuenta + razon_social + rut + rut_dv + periodo + orden,,58216,58216,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
 agf_resultados,fk,rut,agf_lista_entidades,58216,,0,1.0000,si,invariante,ok,"tipos distintos en la columna (VARCHAR aquí, BIGINT en el destino): el join exige cast"
-bancos_balance,pk,periodo + codigo_institucion + codigo_cuenta + modelo_cmf,,735837,735837,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-bancos_balance,fk,codigo_institucion,bancos_lista_entidades,735837,,0,1.0000,si,invariante,ok,
+bancos_balance,pk,periodo + codigo_institucion + codigo_cuenta + modelo_cmf,,749460,749460,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+bancos_balance,fk,codigo_institucion,bancos_lista_entidades,749460,,717,0.9990,si,invariante,ok,
 bancos_lista_entidades,pk,codigo_institucion,,41,41,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-bancos_resultados,pk,periodo + codigo_institucion + codigo_cuenta + modelo_cmf,,1262183,1262183,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-bancos_resultados,fk,codigo_institucion,bancos_lista_entidades,1262183,,0,1.0000,si,invariante,ok,
+bancos_resultados,pk,periodo + codigo_institucion + codigo_cuenta + modelo_cmf,,1285534,1285534,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+bancos_resultados,fk,codigo_institucion,bancos_lista_entidades,1285534,,1229,0.9990,si,invariante,ok,
 ccaf_balance,pk,valor + cuenta + periodo + orden + rut,,8043,8043,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
 ccaf_balance,fk,rut,,8043,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
 ccaf_lista_entidades,pk,rut,,6,6,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
@@ -20,20 +20,20 @@ corredoras_bolsa_balance,pk,periodo + rut + codigo_fecu,,109305,109305,0,,si,inv
 corredoras_bolsa_lista_entidades,pk,rut,,120,120,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 corredoras_bolsa_lista_entidades_registro,pk,rut,,120,120,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 corredoras_bolsa_resultados,pk,periodo + rut + codigo_fecu,,78683,78683,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-factoring_leasing_balance,pk,valor_archivo + valor_texto_original + cuenta + periodo + fuente_archivo + orden + nombre_reportado,,30075,30075,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+factoring_leasing_balance,pk,valor_archivo + valor_texto_original + cuenta + periodo + fuente_archivo + orden + nombre_reportado,,30718,30718,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
 factoring_leasing_lista_entidades,pk,rut,,32,32,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-factoring_leasing_resultados,pk,valor_texto_original + valor_archivo + cuenta + periodo + fuente_archivo + nombre_reportado + rut + nombre_catalogo + rut_dv + orden,,22389,22389,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+factoring_leasing_resultados,pk,valor_texto_original + valor_archivo + cuenta + periodo + fuente_archivo + nombre_reportado + rut + nombre_catalogo + rut_dv + orden,,22908,22908,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
 ffmm_balance,pk,periodo + run_fondo + codigo_cuenta,,126256,126256,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 ffmm_balance,fk,rut_agf,,126256,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
-ffmm_cartera_extranjera,pk,,,1461253,1445843,15410,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-ffmm_cartera_extranjera,fk,run_fondo,ffmm_lista_entidades,1461253,,0,1.0000,si,invariante,ok,
-ffmm_cartera_nacional,pk,,,1590196,1429632,160564,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-ffmm_cartera_nacional,fk,run_fondo,ffmm_lista_entidades,1590196,,0,1.0000,si,invariante,ok,
-ffmm_futuros,pk,,,282045,268107,13938,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-ffmm_futuros,fk,run_fondo,ffmm_lista_entidades,282045,,0,1.0000,si,invariante,ok,
-ffmm_lista_entidades,pk,run_fondo,,1334,1334,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-ffmm_opciones,pk,,,5365,5291,74,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-ffmm_opciones,fk,run_fondo,ffmm_lista_entidades,5365,,0,1.0000,si,invariante,ok,
+ffmm_cartera_extranjera,pk,,,1463678,1448226,15452,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+ffmm_cartera_extranjera,fk,run_fondo,ffmm_lista_entidades,1463678,,0,1.0000,si,invariante,ok,
+ffmm_cartera_nacional,pk,,,1619411,1455870,163541,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+ffmm_cartera_nacional,fk,run_fondo,ffmm_lista_entidades,1619411,,0,1.0000,si,invariante,ok,
+ffmm_futuros,pk,,,283592,269595,13997,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+ffmm_futuros,fk,run_fondo,ffmm_lista_entidades,283592,,0,1.0000,si,invariante,ok,
+ffmm_lista_entidades,pk,run_fondo,,1336,1336,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+ffmm_opciones,pk,,,5372,5298,74,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+ffmm_opciones,fk,run_fondo,ffmm_lista_entidades,5372,,0,1.0000,si,invariante,ok,
 ffmm_resultados,pk,periodo + run_fondo + codigo_cuenta,,149929,149929,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 ffmm_resultados,fk,rut_agf,,149929,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
 fi_balance,pk,periodo + run_fondo + contexto + codigo_cuenta,,1032990,1032990,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
@@ -41,46 +41,46 @@ fi_balance,fk,run_fondo,fi_lista_entidades,1032990,,0,1.0000,si,invariante,ok,
 fi_balance,fk,rut_agf,,1032990,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
 fi_bienes_raices,pk,,,0,0,0,,no,informativo,sin_datos,el objeto no publica filas: no hay clave que se pueda verificar
 fi_bienes_raices,fk,run_fondo,fi_lista_entidades,0,,,,si,informativo,sin_datos,el objeto no publica filas: la relación no se puede medir
-fi_cartera_extranjera,pk,,,76849,76043,806,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-fi_cartera_extranjera,fk,run_fondo,fi_lista_entidades,76849,,0,1.0000,si,invariante,ok,
-fi_cartera_nacional,pk,,,933532,922499,11033,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-fi_cartera_nacional,fk,run_fondo,fi_lista_entidades,933532,,0,1.0000,si,invariante,ok,
-fi_futuros,pk,,,13463,13454,9,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-fi_futuros,fk,run_fondo,fi_lista_entidades,13463,,0,1.0000,si,invariante,ok,
-fi_lista_entidades,pk,run_fondo,,1679,1679,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-fi_metodo_participacion,pk,pct_activo_fondo + valor_cierre_miles_mf + patrimonio_emisor_miles_mf + cantidad_unidades + nombre_emisor + rut_emisor + pct_capital_emisor + run_fondo + provision_deterioro_miles_mf + plusvalia_miles_mf + isin + periodo,,10038,10038,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-fi_metodo_participacion,fk,run_fondo,fi_lista_entidades,10038,,0,1.0000,si,invariante,ok,
-fi_opciones,pk,valor_mercado_unitario_prima + inversion_primas_miles_mf + valorizacion_precio_ejercicio_miles_mf + precio_ejercicio,,307,307,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-fi_opciones,fk,run_fondo,fi_lista_entidades,307,,0,1.0000,si,invariante,ok,
-fi_pactos,pk,,,1698,1686,12,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-fi_pactos,fk,run_fondo,fi_lista_entidades,1698,,0,1.0000,si,invariante,ok,
+fi_cartera_extranjera,pk,,,79000,78147,853,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+fi_cartera_extranjera,fk,run_fondo,fi_lista_entidades,79000,,0,1.0000,si,invariante,ok,
+fi_cartera_nacional,pk,,,978995,967436,11559,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+fi_cartera_nacional,fk,run_fondo,fi_lista_entidades,978995,,0,1.0000,si,invariante,ok,
+fi_futuros,pk,,,14044,14035,9,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+fi_futuros,fk,run_fondo,fi_lista_entidades,14044,,0,1.0000,si,invariante,ok,
+fi_lista_entidades,pk,run_fondo,,1709,1709,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+fi_metodo_participacion,pk,pct_activo_fondo + valor_cierre_miles_mf + patrimonio_emisor_miles_mf + cantidad_unidades + nombre_emisor + rut_emisor + pct_capital_emisor + run_fondo + provision_deterioro_miles_mf + plusvalia_miles_mf + isin + periodo,,10496,10496,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+fi_metodo_participacion,fk,run_fondo,fi_lista_entidades,10496,,0,1.0000,si,invariante,ok,
+fi_opciones,pk,valor_mercado_unitario_prima + inversion_primas_miles_mf + valorizacion_precio_ejercicio_miles_mf + precio_ejercicio,,312,312,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+fi_opciones,fk,run_fondo,fi_lista_entidades,312,,0,1.0000,si,invariante,ok,
+fi_pactos,pk,,,1757,1745,12,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+fi_pactos,fk,run_fondo,fi_lista_entidades,1757,,0,1.0000,si,invariante,ok,
 fi_resultados,pk,periodo + run_fondo + contexto + codigo_cuenta,,1229970,1229970,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 fi_resultados,fk,run_fondo,fi_lista_entidades,1229970,,0,1.0000,si,invariante,ok,
 fi_resultados,fk,rut_agf,,1229970,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
 fintech_rpsf_lista_entidades,pk,rut,,271,271,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_cobre,pk,fecha,,3290,3290,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_curva_bonos_pesos,pk,fecha,,3200,3200,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_curva_bonos_uf,pk,fecha,,3203,3203,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_deuda_publica_pct_pib,pk,fecha,,50,50,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_dolar_observado,pk,fecha,,3218,3218,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_euro_observado,pk,fecha,,3218,3218,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_expectativas_inflacion,pk,fecha,,155,155,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_expectativas_operadores,pk,fecha,,239,239,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_expectativas_tpm,pk,fecha,,155,155,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_cobre,pk,fecha,,3302,3302,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_curva_bonos_pesos,pk,fecha,,3211,3211,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_curva_bonos_uf,pk,fecha,,3214,3214,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_deuda_publica_pct_pib,pk,fecha,,51,51,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_dolar_observado,pk,fecha,,3229,3229,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_euro_observado,pk,fecha,,3229,3229,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_expectativas_inflacion,pk,fecha,,156,156,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_expectativas_operadores,pk,fecha,,240,240,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_expectativas_tpm,pk,fecha,,156,156,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_imacec,pk,fecha,,154,154,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_inflacion_implicita,pk,fecha,,3106,3106,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_inflacion_ipc,pk,fecha,,154,154,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_inflacion_implicita,pk,fecha,,3115,3115,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_inflacion_ipc,pk,fecha,,155,155,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_mercado_laboral,pk,fecha,,154,154,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_metales_preciosos,pk,fecha,,3218,3218,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_metales_preciosos,pk,fecha,,3229,3229,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_pib_trimestral,pk,fecha,,51,51,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_reservas_internacionales,pk,fecha,,154,154,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_reservas_internacionales,pk,fecha,,155,155,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_series_catalogo,pk,clave,,51,51,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_swaps_camara,pk,fecha,,3232,3232,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_tasa_referencia_fed,pk,fecha,,3358,3358,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_tasas_corto_plazo,pk,fecha,,3219,3219,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_tipo_cambio_multilateral,pk,fecha,,3218,3218,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_swaps_camara,pk,fecha,,3243,3243,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_tasa_referencia_fed,pk,fecha,,3368,3368,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_tasas_corto_plazo,pk,fecha,,3230,3230,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_tipo_cambio_multilateral,pk,fecha,,3229,3229,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_tipo_cambio_real,pk,fecha,,154,154,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_uf,pk,fecha,,4719,4719,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_uf,pk,fecha,,4735,4735,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_utm,pk,fecha,,156,156,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 patrimonios_separados_balance,pk,archivo + codigo_patrimonio + periodo + orden_en_balance + cuenta,,7962,7962,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 patrimonios_separados_balance,fk,rut_administradora,patrimonios_separados_lista_entidades,7962,,3604,0.5473,si,expectativa,huerfanas,3604 valores sin pareja en el destino

@@ -3,8 +3,8 @@
  "id": "filiales-y-coligadas-metodo-de-la-participacion-24e071",
  "titulo": "Filiales y coligadas (método de la participación)",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -14,11 +14,6 @@
  "filas": 12,
  "truncado": false,
  "datos": [
-  [
-   "2023-09",
-   180,
-   398
-  ],
   [
    "2023-12",
    187,
@@ -73,6 +68,11 @@
    "2026-06",
    214,
    460
+  ],
+  [
+   "2026-09",
+   216,
+   458
   ]
  ],
  "sql": "SELECT periodo, count(DISTINCT run_fondo) AS fondos, count(*) AS inversiones FROM fi_metodo_participacion GROUP BY periodo ORDER BY periodo DESC LIMIT 12;",

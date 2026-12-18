@@ -3,8 +3,8 @@
  "id": "fondos-por-moneda-funcional-0e965e",
  "titulo": "Fondos por moneda funcional",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "moneda_funcional",
@@ -15,7 +15,7 @@
  "datos": [
   [
    "$$",
-   390
+   404
   ],
   [
    "COP",
@@ -23,11 +23,11 @@
   ],
   [
    "EUR",
-   49
+   48
   ],
   [
    "PROM",
-   464
+   468
   ]
  ],
  "sql": "SELECT moneda_funcional, count(*) AS fondos FROM fi_lista_entidades WHERE reporta_ultimo_periodo GROUP BY moneda_funcional ORDER BY fondos DESC;",

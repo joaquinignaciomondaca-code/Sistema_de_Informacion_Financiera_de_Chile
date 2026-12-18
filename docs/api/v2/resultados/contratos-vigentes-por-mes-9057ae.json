@@ -3,8 +3,8 @@
  "id": "contratos-vigentes-por-mes-9057ae",
  "titulo": "Contratos vigentes por mes",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -14,11 +14,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2024-10",
-   2085,
-   140
-  ],
   [
    "2024-11",
    2190,
@@ -133,6 +128,11 @@
    "2026-09",
    1551,
    120
+  ],
+  [
+   "2026-10",
+   1547,
+   125
   ]
  ],
  "sql": "SELECT periodo, count(*) AS contratos, count(DISTINCT run_fondo) AS fondos FROM ffmm_futuros GROUP BY periodo ORDER BY periodo DESC LIMIT 24;",

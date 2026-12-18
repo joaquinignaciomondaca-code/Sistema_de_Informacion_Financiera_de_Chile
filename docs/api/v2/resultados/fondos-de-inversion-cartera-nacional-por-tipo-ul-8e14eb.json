@@ -3,8 +3,8 @@
  "id": "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb",
  "titulo": "Fondos de inversión: cartera nacional por tipo (último período)",
  "origen": "terminal",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "tipo_instrumento",
@@ -17,93 +17,93 @@
  "datos": [
   [
    "ACC",
-   722,
+   854,
    38,
-   2672222198.0
+   2939903939.0
   ],
   [
    "BB",
-   1911,
-   32,
-   1764953617.0
+   1820,
+   37,
+   1982745301.0
   ],
   [
    "BE",
-   1954,
-   39,
-   2161541745.0
+   2082,
+   42,
+   2374265874.0
   ],
   [
    "BPF",
-   2316,
+   878,
    2,
-   9973321.0
+   5683534.0
   ],
   [
    "BS",
-   165,
-   30,
-   279458824.0
+   172,
+   29,
+   279157847.0
   ],
   [
    "BTP",
-   164,
-   21,
-   255810423.0
+   165,
+   24,
+   283502492.0
   ],
   [
    "BTU",
-   198,
-   23,
-   257603325.0
+   178,
+   24,
+   198038742.0
   ],
   [
    "CFI",
-   331,
-   73,
-   632248858.0
+   375,
+   74,
+   736826655.0
   ],
   [
    "CFM",
-   194,
-   158,
-   551882724.0
+   205,
+   160,
+   595685358.0
   ],
   [
    "DPC",
-   129,
-   29,
-   80904725.0
+   123,
+   26,
+   61147999.0
   ],
   [
    "MH",
-   3625,
-   32,
-   1385239103.0
+   3853,
+   33,
+   1457199705.0
   ],
   [
    "OIIF",
-   385,
-   16,
-   220926314.0
+   410,
+   17,
+   237937015.0
   ],
   [
    "OTDN",
-   24461,
-   138,
-   4050559204.0
+   26169,
+   145,
+   4159369434.0
   ],
   [
    "OTROD",
-   6449,
-   23,
-   432242743.0
+   6498,
+   27,
+   512904502.0
   ],
   [
    "PE",
-   1019,
-   51,
-   655727785.0
+   1021,
+   53,
+   728675478.0
   ]
  ],
  "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY tipo_instrumento ORDER BY posiciones DESC LIMIT 15;",

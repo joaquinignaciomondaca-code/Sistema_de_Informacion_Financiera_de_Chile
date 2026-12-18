@@ -402,12 +402,19 @@
    "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-09/lineas.parquet",
    "periodo": "2026-09",
    "sha256": "7ade077c216ae22f21113dd329509d48a9c436ccc91565d84bbbb120a32a1983"
+  },
+  {
+   "archivo": "outputs/bancos/resultados_r1/2026-10/lineas.parquet",
+   "bytes": 152558,
+   "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/resultados_r1/2026-10/lineas.parquet",
+   "periodo": "2026-10",
+   "sha256": "36a9eb04abc32ced029247b4e8234c7e5a9ed48a4284623341c6d8fef40a42c9"
   }
  ],
  "total": {
-  "archivos": 57,
-  "bytes": 8383679,
-  "filas": 1262183
+  "archivos": 58,
+  "bytes": 8536237,
+  "filas": 1285534
  },
  "version": "2.3.0"
 }

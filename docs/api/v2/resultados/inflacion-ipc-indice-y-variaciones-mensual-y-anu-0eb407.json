@@ -3,8 +3,8 @@
  "id": "inflacion-ipc-indice-y-variaciones-mensual-y-anu-0eb407",
  "titulo": "Inflación IPC: índice y variaciones mensual y anual",
  "origen": "explorador",
- "data_release": "2026-12-02.1d1a01a5a8df",
- "generado": "2026-12-02",
+ "data_release": "2026-12-18.4a0b955838b2",
+ "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
   "periodo",
@@ -15,12 +15,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2024-11",
-   105.8264849,
-   0.250370805122,
-   4.1841311531558
-  ],
   [
    "2024-12",
    105.6167138,
@@ -158,6 +152,12 @@
    114.1275768,
    0.477584598371621,
    4.52297514281983
+  ],
+  [
+   "2026-11",
+   114.766366,
+   0.559715029365293,
+   4.83486006326395
   ]
  ],
  "sql": "SELECT periodo, ipc_indice, ipc_var_mensual_pct, ipc_var_anual_pct FROM macro_inflacion_ipc ORDER BY periodo DESC LIMIT 24;",
