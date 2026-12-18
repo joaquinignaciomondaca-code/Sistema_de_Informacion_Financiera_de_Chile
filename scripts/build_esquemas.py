@@ -216,7 +216,9 @@ def construir() -> dict:
         entrada["filas"] = filas_vista
         if filas_vista != filas:
             entrada["filas_dataset"] = filas
-        entrada["archivo"] = str(ficheros[0].relative_to(DOCS))
+        # La ruta forma parte del JSON publicado: debe ser estable entre
+        # Windows y Linux, donde se valida el artefacto en CI.
+        entrada["archivo"] = ficheros[0].relative_to(DOCS).as_posix()
         entrada["columnas"] = publicadas
         objetos[nombre] = entrada
 
