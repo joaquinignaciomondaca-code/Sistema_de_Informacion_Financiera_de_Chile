@@ -267,7 +267,7 @@ def main() -> int:
     for objeto in sorted(p.stem for p in (DOCS / "api" / "v2" / "schema").glob("*.json")):
         columnas_rut = [c["nombre"] for c in json.loads(
             (DOCS / "api" / "v2" / "schema" / f"{objeto}.json").read_text(encoding="utf-8"))["columnas"]
-            if "rut" in c["nombre"].lower()]
+            if re.search(r"(?:^|_)rut(?:_|$)", c["nombre"].lower())]
         if not columnas_rut or not _particiones(con, objeto):
             continue
         for columna in columnas_rut:

@@ -119,6 +119,9 @@ RUT_ENTIDADES_FUERA_DEL_PADRON = {
 # origen, no RUT de personas: se documentan para que la compuerta no las
 # confunda con una fuga. Revisadas el 2026-10-22 contra la columna de nombre.
 COLUMNAS_CON_VALORES_ATIPICOS = {
+    ("fi_metodo_participacion", "rut_emisor"): (
+        "el valor '0' es el marcador de RUT ausente para emisores que sí tienen nombre"
+    ),
     ("seguros_extranjeros", "rut_administradora"): (
         "valores de relleno del origen (12345612, 37373737, 888886) y códigos que no "
         "son RUT; el valor 85874 corresponde a ALPINVEST PARTNERS INC"
