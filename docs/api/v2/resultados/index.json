@@ -6,7 +6,7 @@
  "generado": "2026-12-18",
  "total": 159,
  "filas": 6265,
- "bytes": 826181,
+ "bytes": 826200,
  "truncadas": 2,
  "max_filas": 500,
  "nota": "Resultados calculados en el build sobre el mismo Parquet que publica el sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una con su SQL a la vista para poder reproducirla o discutirla.",
@@ -1200,8 +1200,8 @@
     "bono_10_anos_pct"
    ],
    "truncado": false,
-   "bytes": 2043,
-   "sha256": "b03c864ee6264160e909e70e86bd0f3880741bdddab74f648343a79495382547",
+   "bytes": 2044,
+   "sha256": "114abe0097ef423d22cc26b3030856be4b40e5510121136e1dae2bafce6d1bc3",
    "url": "/api/v2/resultados/curva-de-bonos-en-pesos-promedio-mensual-ultimos-5c9393.json"
   },
   {
@@ -1234,8 +1234,8 @@
     "implicita_10_anos_pct"
    ],
    "truncado": false,
-   "bytes": 1732,
-   "sha256": "df743bc84beebf8c70fd8f3b3a5f33286b165baa88e9d6ec55b9f143aabff51d",
+   "bytes": 1733,
+   "sha256": "7562c9335feb418949e6017e16e0c1e8aba0ac5b50a66357040a15f66e480536",
    "url": "/api/v2/resultados/inflacion-implicita-a-5-y-10-anos-promedio-mensu-f209af.json"
   },
   {
@@ -2347,7 +2347,7 @@
    ],
    "truncado": false,
    "bytes": 3430,
-   "sha256": "2212f63449e645e79bde6e36e720f70622cfeb38e148a793d8604fb4932975c2",
+   "sha256": "4a4e4287b5125566278ec9303f442115e2cde4984a09c2d88883bebab6b59f91",
    "url": "/api/v2/resultados/evolucion-del-sector-activos-totales-por-trimest-6b53fd.json"
   },
   {
@@ -2558,7 +2558,7 @@
    "url": "/api/v2/resultados/derivados-de-seguros-por-tipo-ultimo-periodo-d13424.json"
   },
   {
-   "id": "cartera-extranjera-ffmm-por-pais-ultimo-periodo-59d7b8",
+   "id": "cartera-extranjera-ffmm-por-pais-ultimo-periodo-038f43",
    "titulo": "Cartera extranjera FFMM por país (último período)",
    "origen": "terminal",
    "filas": 15,
@@ -2568,9 +2568,9 @@
     "fondos"
    ],
    "truncado": false,
-   "bytes": 1185,
-   "sha256": "5d324d5fb709fa5b245af36d06d714a8c63f9fae57551266981729716ddfa42b",
-   "url": "/api/v2/resultados/cartera-extranjera-ffmm-por-pais-ultimo-periodo-59d7b8.json"
+   "bytes": 1202,
+   "sha256": "27ed2fc50bd4aeb5a6ffbad0e6762adfbf94a1681964bb11c04bda97366ffb76",
+   "url": "/api/v2/resultados/cartera-extranjera-ffmm-por-pais-ultimo-periodo-038f43.json"
   },
   {
    "id": "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb",
