@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/assets/og_sif_1200x630.png">
   <meta name="twitter:image:alt" content="SIF — Sistema de Información Financiera de Chile">
 
-  <meta name="sif:data-release" content="2026-12-18.4a0b955838b2">
+  <meta name="sif:data-release" content="2026-12-18.9012cafee425">
 
   <script type="application/ld+json">
 {
@@ -43,7 +43,7 @@
   "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-18",
-  "version": "2026-12-18.4a0b955838b2",
+  "version": "2026-12-18.9012cafee425",
   "creator": {
     "@type": "Person",
     "name": "Joaquín Mondaca",
@@ -420,7 +420,7 @@
               </div>
               <div class="info-strip info-strip-premium">
                 <button type="button" class="info-strip-item" data-portada="explorar" data-sector="bancos">
-                  <span class="info-strip-name">Bancos <span aria-hidden="true">↗</span></span><span class="info-strip-text">Balances B1/B2 y resultados R1 de la CMF.</span><span class="info-strip-meta" data-alcance="sector.bancos.resumen">3 elementos · más de 1,9 M filas · 2022–2026</span>
+                  <span class="info-strip-name">Bancos <span aria-hidden="true">↗</span></span><span class="info-strip-text">Balances B1/B2 y resultados R1 de la CMF.</span><span class="info-strip-meta" data-alcance="sector.bancos.resumen">3 elementos · más de 2 M filas · 2022–2026</span>
                 </button>
                 <button type="button" class="info-strip-item" data-portada="explorar" data-sector="agf">
                   <span class="info-strip-name">Administradoras de fondos <span aria-hidden="true">↗</span></span><span class="info-strip-text">Balances y resultados IFRS de las AGF.</span><span class="info-strip-meta" data-alcance="sector.agf.resumen">3 elementos · más de 129 mil filas · 2010–2026</span>
@@ -570,7 +570,7 @@
             <div class="chip" data-query="SELECT sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados_ultima_particion WHERE periodo = (SELECT max(periodo) FROM seguros_derivados_ultima_particion) GROUP BY sector, tipo_registro ORDER BY sector, contratos DESC;">
               Derivados de seguros por tipo (último período)
             </div>
-            <div class="chip" data-query="SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY pais_emisor ORDER BY posiciones DESC LIMIT 15;">
+            <div class="chip" data-query="SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY pais_emisor ORDER BY posiciones DESC, pais_emisor ASC LIMIT 15;">
               Cartera extranjera FFMM por país (último período)
             </div>
             <div class="chip" data-query="SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY tipo_instrumento ORDER BY posiciones DESC LIMIT 15;">
@@ -804,11 +804,11 @@ sif-mcp                       # stdio
               <div class="uso-cols">
                 <div class="uso-card uso-card-wide">
                   <h3>Cómo sumar sin sobreestimar</h3>
-                  <p>Algunas tablas publican la misma fila más de una vez. Sumar una columna sin agrupar cuenta esas filas dos veces y sobreestima el total. El sitio mide la repetición objeto por objeto: <b data-calidad="repetidas">230.434</b> filas repetidas de <b data-alcance="visible.filas">más de 20 millones</b> (más de <b data-calidad="pct-repetidas">1,1 %</b>), en <b data-calidad="objetos">22 de 90</b> objetos; el caso más grave es <b data-calidad="peor-objeto">ffmm_cartera_nacional</b> con <b data-calidad="peor">160.564</b> (<b data-calidad="peor-pct">10,1 %</b>). En <span data-calidad="ejemplo-periodo">2026-09</span>, sumar sin agrupar sobreestima <b data-calidad="sobreestima">9,7 %</b>.</p>
+                  <p>Algunas tablas publican la misma fila más de una vez. Sumar una columna sin agrupar cuenta esas filas dos veces y sobreestima el total. El sitio mide la repetición objeto por objeto: <b data-calidad="repetidas">234.085</b> filas repetidas de <b data-alcance="visible.filas">más de 20 millones</b> (más de <b data-calidad="pct-repetidas">1,1 %</b>), en <b data-calidad="objetos">22 de 90</b> objetos; el caso más grave es <b data-calidad="peor-objeto">ffmm_cartera_nacional</b> con <b data-calidad="peor">163.541</b> (<b data-calidad="peor-pct">10,1 %</b>). En <span data-calidad="ejemplo-periodo">2026-10</span>, sumar sin agrupar sobreestima <b data-calidad="sobreestima">9,7 %</b>.</p>
                   <p>El criterio y las decisiones de publicación están en <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/archive/notas/claves_duplicados_2026-10-23.md" rel="noopener">la nota de claves duplicadas</a>.</p>
                   <p>La medición es reproducible: esta consulta se ejecuta sobre los datos publicados, sin ningún cálculo previo de la página.</p>
-                  <pre class="uso-code"><code data-calidad-sql>-- ffmm_cartera_nacional, 2026-09: filas publicadas frente a filas distintas
-WITH crudo AS (SELECT * FROM ffmm_cartera_nacional WHERE periodo = '2026-09'),
+                  <pre class="uso-code"><code data-calidad-sql>-- ffmm_cartera_nacional, 2026-10: filas publicadas frente a filas distintas
+WITH crudo AS (SELECT * FROM ffmm_cartera_nacional WHERE periodo = '2026-10'),
      mes   AS (SELECT DISTINCT * FROM crudo)
 SELECT (SELECT count(*) FROM crudo) AS filas,
        (SELECT count(*) FROM mes)   AS distintas;</code></pre>

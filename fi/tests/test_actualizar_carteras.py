@@ -71,6 +71,19 @@ class TextoCmfTest(unittest.TestCase):
         self.assertEqual(ac.cuerpo_contraparte("80537001"), "80537001")
         self.assertIsNone(ac.cuerpo_contraparte(None))
 
+    def test_parser_publica_el_cuerpo_sin_dv_en_rut_de_contraparte(self):
+        operacion = [
+            "CRV", "31/12/2024", "01/01/2025", "Larrain Vial S.A.", "805370009", "1.000",
+            "$$", "0,1200", "1.001", "1.000", "CL0000000001", "BCHIUO0911",
+            "Banco de Chile", "BTP", "900",
+        ]
+        pagina = _tabla_pactos("202412", "CRV", operacion, {5: "1.000", 8: "1.001", 9: "1.000", 14: "900"})
+
+        filas, malas, _, _, _ = leer_pactos_detallado(pagina.encode())
+
+        self.assertEqual(malas, [])
+        self.assertEqual(filas[0]["rut_contraparte"], "80537000")
+
     def test_contraparte_vacia_o_danada_se_completa_con_el_padron(self):
         self.assertEqual(ac.normalizar_contraparte("96921130", None), "MBI CORREDORES DE BOLSA S.A.")
         self.assertEqual(ac.normalizar_contraparte("76081215", "Larra\ufffdVial Activos S.A Adm. Gral. De Fondos"),

@@ -8517,10 +8517,10 @@
    "title": "fi.opciones"
   },
   {
-   "bytes": 206492,
+   "bytes": 206527,
    "description": "Operaciones de venta con compromiso de retrocompra (VRC) y de compra con compromiso de retroventa (CRV) vigentes al cierre de cada trimestre.",
    "format": "parquet",
-   "hash": "46afcff584c3e7966e146d7b8f37a89d59541ac71e6772254d53752dff9bc185",
+   "hash": "7ea6dbc524dd18c807dae7a889c24c8ee136a4ce18892a459d2ca0b7b3194b8e",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -8756,10 +8756,10 @@
       "sha256": "7ca3e729963a9b7c4ada8367fd1437d05db6d90dc1f3399539c736e9b2da0286"
      },
      {
-      "bytes": 15974,
+      "bytes": 16009,
       "filas": 142,
       "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/fi/pactos/2026.parquet",
-      "sha256": "4c770f5dae4eb704194b7ce7cfb9323f7ce9d7fab599470783bf5cbc92a63166"
+      "sha256": "803c10b1dfdf53e63236349759358ceab4c60c8d45932e51222f7f42e208c771"
      }
     ],
     "puente": "directo",
@@ -19261,7 +19261,7 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-18.4a0b955838b2",
+  "data_release": "2026-12-18.9012cafee425",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
   "filas_unicas": 20300078,
   "identificador": {

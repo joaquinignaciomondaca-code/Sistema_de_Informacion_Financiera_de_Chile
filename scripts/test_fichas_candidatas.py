@@ -145,7 +145,12 @@ def verificar_campos_ficha(id_api: str, documento: str, objeto: dict, tablas: di
     qa = str(metadatos.get("estado_qa") or "")
     if qa and ("Observación QA declarada" not in documento or escape(qa) not in documento):
         raise SystemExit(f"La ficha {id_api} debe mostrar su observación QA declarada")
-    if not qa and "Observación QA declarada" in documento:
+    qa_claves = "" if qa else ficha_renderer._observacion_clave(id_api)
+    if qa_claves and (
+        "Observación del análisis de claves" not in documento or escape(qa_claves) not in documento
+    ):
+        raise SystemExit(f"La ficha {id_api} debe mostrar la observación real del análisis de claves")
+    if not qa and not qa_claves and ("Observación QA" in documento or "Observación del análisis de claves" in documento):
         raise SystemExit(f"La ficha {id_api} no debe inventar una observación QA")
 
 
@@ -253,7 +258,8 @@ def main() -> int:
             # 2026-10 (23 particiones en vez de 22) y la compuerta de diseño se puso roja
             # sin que hubiera ningún defecto en la ficha. El caso `bancos_balance` ya lo
             # hacía así; el resto de las fichas se alinean con ese criterio.
-            if (parser.descargas != cantidad_particiones or "2.960 filas exactamente duplicadas" not in documento
+            qa_claves = ficha_renderer._observacion_clave(id_api)
+            if (parser.descargas != cantidad_particiones or "filas idénticas publicadas" not in qa_claves
                     or "No declarada" not in documento):
                 raise SystemExit(f"La ficha FFMM debe listar sus {cantidad_particiones} archivos, la observación QA y no inventar una clave primaria")
         elif id_api == "seguros_renta_fija" and parser.descargas != cantidad_particiones:

@@ -369,6 +369,13 @@ class CoberturaTest(unittest.TestCase):
 class GuardasDeCompletitudTest(unittest.TestCase):
     """Un trimestre abierto a medio cargar se reintenta; no se publica ni se da por cerrado."""
 
+    def setUp(self):
+        # Estas pruebas describen un trimestre que seguía abierto el 2026-10-15.
+        # Anclar el reloj evita que el caso cambie de significado al pasar 150 días.
+        hoy_original = actualizar._hoy
+        actualizar._hoy = lambda: HOY_FIJO
+        self.addCleanup(setattr, actualizar, "_hoy", hoy_original)
+
     def test_un_trimestre_a_medio_cargar_no_pinta_la_corrida_de_rojo(self):
         """La CMF sirvió 14 de ~370 sociedades en 202609: se avisa, no se falla.
 

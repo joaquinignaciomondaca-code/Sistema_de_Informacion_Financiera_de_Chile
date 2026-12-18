@@ -665,11 +665,11 @@ setTimeout(async () => {
   const A = window.SIFAlcance;
   check("el catálogo trae el alcance editorial", Boolean(alcance && A && A.disponible()));
   const cifra = (ruta) => (document.querySelector(`[data-alcance="${ruta}"]`) || {}).textContent;
-  const nucleo = alcance.niveles.find((n) => n.id === "nucleo");
-  check("la portada muestra sólo los conteos esenciales del núcleo desde el catálogo",
-    cifra("nucleo.sectores") === "3" && cifra("nucleo.conjuntos") === String(nucleo.conjuntos)
+  const metricasCore = document.querySelectorAll(".info-core-card .info-core-meta[data-alcance^='sector.']");
+  check("la portada muestra métricas por sector en sus tres tarjetas esenciales",
+    metricasCore.length === 3
     && !document.querySelector(".info-nucleo-cifras [data-alcance='nucleo.filas']"),
-    [cifra("nucleo.sectores"), cifra("nucleo.conjuntos")].join(" · "));
+    `${metricasCore.length} tarjetas con métricas sectoriales`);
   check("la portada no promete una cobertura global (cada tabla tiene su periodo)",
     !/cobertura máxima/.test(document.getElementById("info-container").textContent)
     && !/data-alcance="nucleo\.periodo"/.test(document.getElementById("info-container").innerHTML));

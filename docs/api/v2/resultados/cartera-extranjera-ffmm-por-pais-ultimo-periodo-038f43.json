@@ -1,9 +1,9 @@
 {
  "contrato": "sif-api/resultado",
- "id": "cartera-extranjera-ffmm-por-pais-ultimo-periodo-59d7b8",
+ "id": "cartera-extranjera-ffmm-por-pais-ultimo-periodo-038f43",
  "titulo": "Cartera extranjera FFMM por país (último período)",
  "origen": "terminal",
- "data_release": "2026-12-18.4a0b955838b2",
+ "data_release": "2026-12-18.9012cafee425",
  "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
@@ -14,6 +14,11 @@
  "filas": 15,
  "truncado": false,
  "datos": [
+  [
+   "AT",
+   2,
+   1
+  ],
   [
    "AU",
    8,
@@ -60,11 +65,6 @@
    13
   ],
   [
-   "JP",
-   2,
-   1
-  ],
-  [
    "LU",
    514,
    138
@@ -90,6 +90,6 @@
    142
   ]
  ],
- "sql": "SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY pais_emisor ORDER BY posiciones DESC LIMIT 15;",
+ "sql": "SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY pais_emisor ORDER BY posiciones DESC, pais_emisor ASC LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }
