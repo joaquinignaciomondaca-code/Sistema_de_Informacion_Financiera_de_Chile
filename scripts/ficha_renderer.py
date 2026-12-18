@@ -6,6 +6,7 @@ constructor aprobado de `ccaf_lista_entidades` escribe una ruta bajo docs/.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import html
 import json
@@ -42,6 +43,20 @@ def _sha256(path: Path) -> str:
         for bloque in iter(lambda: f.read(1024 * 1024), b""):
             h.update(bloque)
     return h.hexdigest()
+
+
+def _observacion_clave(id_api: str) -> str:
+    """Devuelve la advertencia vigente cuando el catálogo no puede declarar una clave."""
+    ruta = DOCS / "api" / "claves.csv"
+    with ruta.open(encoding="utf-8", newline="") as archivo:
+        for fila in csv.DictReader(archivo):
+            if (
+                fila.get("objeto") == id_api
+                and fila.get("tipo") == "pk"
+                and fila.get("estado") == "sin_clave"
+            ):
+                return str(fila.get("detalle") or "")
+    return ""
 
 
 def _enlace(ruta_doc: str, ruta_ficha: Path) -> str:
@@ -165,7 +180,9 @@ def construir_ficha(id_api: str, verificar_hash: bool = True) -> str:
     extraction = str(meta.get("fecha_extraccion") or ((recurso or {}).get("sif") or {}).get("extracted_at") or "")
     freshness = str(objeto.get("frescura") or "")
     unit = str(meta.get("unidad") or "")
-    qa = str(meta.get("estado_qa") or "")
+    qa_manifest = str(meta.get("estado_qa") or "")
+    qa_catalogo = "" if qa_manifest else _observacion_clave(id_api)
+    qa = qa_manifest or qa_catalogo
 
     stats = [
         ("Registros", _numero(rows)),
@@ -244,7 +261,8 @@ def construir_ficha(id_api: str, verificar_hash: bool = True) -> str:
             + (f'<p>{_esc(atribucion)}</p>' if atribucion else "")
             + state_html
         )
-    qa_html = f'<aside class="nota"><strong>Observación QA declarada en el manifest:</strong> {_esc(qa)}</aside>' if qa else ""
+    etiqueta_qa = "Observación QA declarada en el manifest" if qa_manifest else "Observación del análisis de claves"
+    qa_html = f'<aside class="nota"><strong>{etiqueta_qa}:</strong> {_esc(qa)}</aside>' if qa else ""
     zero_note = ""
     if rows == 0:
         if parts:

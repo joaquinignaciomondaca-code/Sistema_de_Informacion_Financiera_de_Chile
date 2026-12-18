@@ -597,6 +597,7 @@ def leer_pactos_detallado(raw: bytes) -> tuple[list[dict], list[str], list[str],
                 except ValueError as e:
                     fila[col], malo = None, malo or f"{col} ({e})"
             if not malo:
+                fila["rut_contraparte"] = cuerpo_contraparte(fila["rut_contraparte"])
                 fila["contraparte"] = normalizar_contraparte(
                     fila["rut_contraparte"], fila["contraparte"]
                 )

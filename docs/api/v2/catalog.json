@@ -3,7 +3,7 @@
  "base": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile",
  "como_se_genera": "python3 scripts/build_contrato.py",
  "contrato": "sif-api/catalogo",
- "data_release": "2026-12-18.4a0b955838b2",
+ "data_release": "2026-12-18.9012cafee425",
  "generado": "2026-12-18",
  "objetos": [
   {
@@ -1046,7 +1046,7 @@
    "adaptacion": false,
    "aliases": [],
    "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
-   "bytes": 206492,
+   "bytes": 206527,
    "corte": "2012-03 a 2026-09",
    "deriva_de": null,
    "descripcion": "Operaciones de venta con compromiso de retrocompra (VRC) y de compra con compromiso de retroventa (CRV) vigentes al cierre de cada trimestre.",
@@ -2692,7 +2692,7 @@
  },
  "totales": {
   "alias": 19,
-  "bytes": 502066924,
+  "bytes": 502066959,
   "con_datos": 86,
   "con_filas": 85,
   "consultas": 159,

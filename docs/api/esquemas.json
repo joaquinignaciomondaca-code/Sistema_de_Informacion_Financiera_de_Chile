@@ -9,7 +9,7 @@
  "generado": "2026-12-18",
  "objetos": {
   "afp_lista_entidades": {
-   "archivo": "outputs/pensiones/afp_maestro_administradoras.parquet",
+   "archivo": "outputs\\pensiones\\afp_maestro_administradoras.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -44,7 +44,7 @@
    "sector": "pensiones"
   },
   "agf_balance": {
-   "archivo": "outputs/agf/agf_balance/2010.parquet",
+   "archivo": "outputs\\agf\\agf_balance\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -156,7 +156,7 @@
    "sector": "agf"
   },
   "agf_lista_entidades": {
-   "archivo": "outputs/agf/agf_maestro.parquet",
+   "archivo": "outputs\\agf\\agf_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -291,7 +291,7 @@
    "sector": "agf"
   },
   "agf_resultados": {
-   "archivo": "outputs/agf/agf_resultados/2010.parquet",
+   "archivo": "outputs\\agf\\agf_resultados\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -403,7 +403,7 @@
    "sector": "agf"
   },
   "bancos_balance": {
-   "archivo": "outputs/bancos/balance_b1_b2/2022-01/lineas.parquet",
+   "archivo": "outputs\\bancos\\balance_b1_b2\\2022-01\\lineas.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -509,7 +509,7 @@
    "sector": "bancos"
   },
   "bancos_lista_entidades": {
-   "archivo": "outputs/bancos/bancos_maestro.parquet",
+   "archivo": "outputs\\bancos\\bancos_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -572,7 +572,7 @@
    "sector": "bancos"
   },
   "bancos_resultados": {
-   "archivo": "outputs/bancos/resultados_r1/2022-01/lineas.parquet",
+   "archivo": "outputs\\bancos\\resultados_r1\\2022-01\\lineas.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -678,7 +678,7 @@
    "sector": "bancos"
   },
   "ccaf_balance": {
-   "archivo": "outputs/cajas_compensacion/ccaf_balance/2010.parquet",
+   "archivo": "outputs\\cajas_compensacion\\ccaf_balance\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -790,7 +790,7 @@
    "sector": "cajas_compensacion"
   },
   "ccaf_lista_entidades": {
-   "archivo": "outputs/cajas_compensacion/ccaf_maestro.parquet",
+   "archivo": "outputs\\cajas_compensacion\\ccaf_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -958,7 +958,7 @@
    "sector": "cajas_compensacion"
   },
   "ccaf_resultados": {
-   "archivo": "outputs/cajas_compensacion/ccaf_resultados/2010.parquet",
+   "archivo": "outputs\\cajas_compensacion\\ccaf_resultados\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1070,7 +1070,7 @@
    "sector": "cajas_compensacion"
   },
   "cooperativas_lista_entidades": {
-   "archivo": "outputs/cooperativas/cooperativas_maestro.parquet",
+   "archivo": "outputs\\cooperativas\\cooperativas_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1168,7 +1168,7 @@
    "sector": "cooperativas"
   },
   "corredoras_bolsa_balance": {
-   "archivo": "outputs/corredoras_bolsa/corredoras_bolsa_balance/2010.parquet",
+   "archivo": "outputs\\corredoras_bolsa\\corredoras_bolsa_balance\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1266,7 +1266,7 @@
    "sector": "corredoras_bolsa"
   },
   "corredoras_bolsa_lista_entidades": {
-   "archivo": "outputs/corredoras_bolsa/corredoras_bolsa_maestro.parquet",
+   "archivo": "outputs\\corredoras_bolsa\\corredoras_bolsa_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1329,7 +1329,7 @@
    "sector": "corredoras_bolsa"
   },
   "corredoras_bolsa_lista_entidades_registro": {
-   "archivo": "outputs/corredoras_bolsa/corredoras_bolsa_registro_universo.parquet",
+   "archivo": "outputs\\corredoras_bolsa\\corredoras_bolsa_registro_universo.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1420,7 +1420,7 @@
    "sector": "corredoras_bolsa"
   },
   "corredoras_bolsa_resultados": {
-   "archivo": "outputs/corredoras_bolsa/corredoras_bolsa_resultados/2010.parquet",
+   "archivo": "outputs\\corredoras_bolsa\\corredoras_bolsa_resultados\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1518,7 +1518,7 @@
    "sector": "corredoras_bolsa"
   },
   "factoring_leasing_balance": {
-   "archivo": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
+   "archivo": "outputs\\factoring_leasing\\factoring_leasing_balance_serie_ifrs_cmf.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1658,7 +1658,7 @@
    "sector": "factoring_leasing"
   },
   "factoring_leasing_lista_entidades": {
-   "archivo": "outputs/factoring_leasing/factoring_leasing_maestro.parquet",
+   "archivo": "outputs\\factoring_leasing\\factoring_leasing_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1852,7 +1852,7 @@
    "sector": "factoring_leasing"
   },
   "factoring_leasing_resultados": {
-   "archivo": "outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.parquet",
+   "archivo": "outputs\\factoring_leasing\\factoring_leasing_resultados_serie_ifrs_cmf.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -1992,7 +1992,7 @@
    "sector": "factoring_leasing"
   },
   "ffmm_balance": {
-   "archivo": "outputs/ffmm/ffmm_balance/2010.parquet",
+   "archivo": "outputs\\ffmm\\ffmm_balance\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -2132,7 +2132,7 @@
    "sector": "ffmm"
   },
   "ffmm_cartera_extranjera": {
-   "archivo": "outputs/ffmm/cartera_extranjera/2001.parquet",
+   "archivo": "outputs\\ffmm\\cartera_extranjera\\2001.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -2321,7 +2321,7 @@
    "sector": "ffmm"
   },
   "ffmm_cartera_nacional": {
-   "archivo": "outputs/ffmm/cartera_nacional/2022-01.parquet",
+   "archivo": "outputs\\ffmm\\cartera_nacional\\2022-01.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -2510,7 +2510,7 @@
    "sector": "ffmm"
   },
   "ffmm_futuros": {
-   "archivo": "outputs/ffmm/futuros_forwards/2001.parquet",
+   "archivo": "outputs\\ffmm\\futuros_forwards\\2001.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -2622,7 +2622,7 @@
    "sector": "ffmm"
   },
   "ffmm_lista_entidades": {
-   "archivo": "outputs/ffmm/maestro_fondos_mutuos.parquet",
+   "archivo": "outputs\\ffmm\\maestro_fondos_mutuos.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -2678,7 +2678,7 @@
    "sector": "ffmm"
   },
   "ffmm_opciones": {
-   "archivo": "outputs/ffmm/opciones/2001.parquet",
+   "archivo": "outputs\\ffmm\\opciones\\2001.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -2825,7 +2825,7 @@
    "sector": "ffmm"
   },
   "ffmm_resultados": {
-   "archivo": "outputs/ffmm/ffmm_resultados/2010.parquet",
+   "archivo": "outputs\\ffmm\\ffmm_resultados\\2010.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -2965,7 +2965,7 @@
    "sector": "ffmm"
   },
   "fi_balance": {
-   "archivo": "outputs/fi/fi_balance/2022-03.parquet",
+   "archivo": "outputs\\fi\\fi_balance\\2022-03.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -3147,7 +3147,7 @@
    "sector": "fi"
   },
   "fi_bienes_raices": {
-   "archivo": "outputs/fi/bienes_raices/vacio.parquet",
+   "archivo": "outputs\\fi\\bienes_raices\\vacio.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -3266,7 +3266,7 @@
    "sector": "fi"
   },
   "fi_cartera_extranjera": {
-   "archivo": "outputs/fi/cartera_extranjera/2020.parquet",
+   "archivo": "outputs\\fi\\cartera_extranjera\\2020.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -3448,7 +3448,7 @@
    "sector": "fi"
   },
   "fi_cartera_nacional": {
-   "archivo": "outputs/fi/cartera_nacional/2020-03.parquet",
+   "archivo": "outputs\\fi\\cartera_nacional\\2020-03.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -3637,7 +3637,7 @@
    "sector": "fi"
   },
   "fi_futuros": {
-   "archivo": "outputs/fi/futuros_forwards/2020.parquet",
+   "archivo": "outputs\\fi\\futuros_forwards\\2020.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -3763,7 +3763,7 @@
    "sector": "fi"
   },
   "fi_lista_entidades": {
-   "archivo": "outputs/fi/maestro_fondos_inversion.parquet",
+   "archivo": "outputs\\fi\\maestro_fondos_inversion.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -3854,7 +3854,7 @@
    "sector": "fi"
   },
   "fi_metodo_participacion": {
-   "archivo": "outputs/fi/metodo_participacion/2020.parquet",
+   "archivo": "outputs\\fi\\metodo_participacion\\2020.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -3987,7 +3987,7 @@
    "sector": "fi"
   },
   "fi_opciones": {
-   "archivo": "outputs/fi/opciones/2020.parquet",
+   "archivo": "outputs\\fi\\opciones\\2020.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4148,7 +4148,7 @@
    "sector": "fi"
   },
   "fi_pactos": {
-   "archivo": "outputs/fi/pactos/2012.parquet",
+   "archivo": "outputs\\fi\\pactos\\2012.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4281,7 +4281,7 @@
    "sector": "fi"
   },
   "fi_resultados": {
-   "archivo": "outputs/fi/fi_resultados/2022-03.parquet",
+   "archivo": "outputs\\fi\\fi_resultados\\2022-03.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4463,7 +4463,7 @@
    "sector": "fi"
   },
   "fintech_rpsf_lista_entidades": {
-   "archivo": "outputs/fintech/fintech_rpsf_maestro.parquet",
+   "archivo": "outputs\\fintech\\fintech_rpsf_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4594,7 +4594,7 @@
    "sector": "fintech"
   },
   "macro_cobre": {
-   "archivo": "outputs/macro/macro_cobre.parquet",
+   "archivo": "outputs\\macro\\macro_cobre.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4636,7 +4636,7 @@
    "sector": "macro"
   },
   "macro_curva_bonos_pesos": {
-   "archivo": "outputs/macro/macro_curva_bonos_pesos.parquet",
+   "archivo": "outputs\\macro\\macro_curva_bonos_pesos.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4685,7 +4685,7 @@
    "sector": "macro"
   },
   "macro_curva_bonos_uf": {
-   "archivo": "outputs/macro/macro_curva_bonos_uf.parquet",
+   "archivo": "outputs\\macro\\macro_curva_bonos_uf.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4755,7 +4755,7 @@
    "sector": "macro"
   },
   "macro_deuda_publica_pct_pib": {
-   "archivo": "outputs/macro/macro_deuda_publica_pct_pib.parquet",
+   "archivo": "outputs\\macro\\macro_deuda_publica_pct_pib.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4790,7 +4790,7 @@
    "sector": "macro"
   },
   "macro_dolar_observado": {
-   "archivo": "outputs/macro/macro_dolar_observado.parquet",
+   "archivo": "outputs\\macro\\macro_dolar_observado.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4825,7 +4825,7 @@
    "sector": "macro"
   },
   "macro_euro_observado": {
-   "archivo": "outputs/macro/macro_euro_observado.parquet",
+   "archivo": "outputs\\macro\\macro_euro_observado.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4860,7 +4860,7 @@
    "sector": "macro"
   },
   "macro_expectativas_inflacion": {
-   "archivo": "outputs/macro/macro_expectativas_inflacion.parquet",
+   "archivo": "outputs\\macro\\macro_expectativas_inflacion.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4902,7 +4902,7 @@
    "sector": "macro"
   },
   "macro_expectativas_operadores": {
-   "archivo": "outputs/macro/macro_expectativas_operadores.parquet",
+   "archivo": "outputs\\macro\\macro_expectativas_operadores.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4944,7 +4944,7 @@
    "sector": "macro"
   },
   "macro_expectativas_tpm": {
-   "archivo": "outputs/macro/macro_expectativas_tpm.parquet",
+   "archivo": "outputs\\macro\\macro_expectativas_tpm.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -4986,7 +4986,7 @@
    "sector": "macro"
   },
   "macro_imacec": {
-   "archivo": "outputs/macro/macro_imacec.parquet",
+   "archivo": "outputs\\macro\\macro_imacec.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5049,7 +5049,7 @@
    "sector": "macro"
   },
   "macro_inflacion_implicita": {
-   "archivo": "outputs/macro/macro_inflacion_implicita.parquet",
+   "archivo": "outputs\\macro\\macro_inflacion_implicita.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5091,7 +5091,7 @@
    "sector": "macro"
   },
   "macro_inflacion_ipc": {
-   "archivo": "outputs/macro/macro_inflacion_ipc.parquet",
+   "archivo": "outputs\\macro\\macro_inflacion_ipc.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5140,7 +5140,7 @@
    "sector": "macro"
   },
   "macro_mercado_laboral": {
-   "archivo": "outputs/macro/macro_mercado_laboral.parquet",
+   "archivo": "outputs\\macro\\macro_mercado_laboral.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5196,7 +5196,7 @@
    "sector": "macro"
   },
   "macro_metales_preciosos": {
-   "archivo": "outputs/macro/macro_metales_preciosos.parquet",
+   "archivo": "outputs\\macro\\macro_metales_preciosos.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5238,7 +5238,7 @@
    "sector": "macro"
   },
   "macro_pib_trimestral": {
-   "archivo": "outputs/macro/macro_pib_trimestral.parquet",
+   "archivo": "outputs\\macro\\macro_pib_trimestral.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5273,7 +5273,7 @@
    "sector": "macro"
   },
   "macro_reservas_internacionales": {
-   "archivo": "outputs/macro/macro_reservas_internacionales.parquet",
+   "archivo": "outputs\\macro\\macro_reservas_internacionales.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5308,7 +5308,7 @@
    "sector": "macro"
   },
   "macro_series_catalogo": {
-   "archivo": "outputs/macro/macro_series_catalogo.parquet",
+   "archivo": "outputs\\macro\\macro_series_catalogo.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5406,7 +5406,7 @@
    "sector": "macro"
   },
   "macro_swaps_camara": {
-   "archivo": "outputs/macro/macro_swaps_camara.parquet",
+   "archivo": "outputs\\macro\\macro_swaps_camara.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5469,7 +5469,7 @@
    "sector": "macro"
   },
   "macro_tasa_referencia_fed": {
-   "archivo": "outputs/macro/macro_tasa_referencia_fed.parquet",
+   "archivo": "outputs\\macro\\macro_tasa_referencia_fed.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5504,7 +5504,7 @@
    "sector": "macro"
   },
   "macro_tasas_corto_plazo": {
-   "archivo": "outputs/macro/macro_tasas_corto_plazo.parquet",
+   "archivo": "outputs\\macro\\macro_tasas_corto_plazo.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5546,7 +5546,7 @@
    "sector": "macro"
   },
   "macro_tipo_cambio_multilateral": {
-   "archivo": "outputs/macro/macro_tipo_cambio_multilateral.parquet",
+   "archivo": "outputs\\macro\\macro_tipo_cambio_multilateral.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5595,7 +5595,7 @@
    "sector": "macro"
   },
   "macro_tipo_cambio_real": {
-   "archivo": "outputs/macro/macro_tipo_cambio_real.parquet",
+   "archivo": "outputs\\macro\\macro_tipo_cambio_real.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5637,7 +5637,7 @@
    "sector": "macro"
   },
   "macro_uf": {
-   "archivo": "outputs/macro/macro_uf.parquet",
+   "archivo": "outputs\\macro\\macro_uf.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5672,7 +5672,7 @@
    "sector": "macro"
   },
   "macro_utm": {
-   "archivo": "outputs/macro/macro_utm.parquet",
+   "archivo": "outputs\\macro\\macro_utm.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5707,7 +5707,7 @@
    "sector": "macro"
   },
   "patrimonios_separados_balance": {
-   "archivo": "outputs/securitizadoras/patrimonios_separados_balance.parquet",
+   "archivo": "outputs\\securitizadoras\\patrimonios_separados_balance.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5798,7 +5798,7 @@
    "sector": "patrimonios_separados"
   },
   "patrimonios_separados_lista_entidades": {
-   "archivo": "outputs/securitizadoras/patrimonios_separados_maestro.parquet",
+   "archivo": "outputs\\securitizadoras\\patrimonios_separados_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5882,7 +5882,7 @@
    "sector": "patrimonios_separados"
   },
   "securitizadoras_balance": {
-   "archivo": "outputs/securitizadoras/securitizadoras_balance/2009.parquet",
+   "archivo": "outputs\\securitizadoras\\securitizadoras_balance\\2009.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -5994,7 +5994,7 @@
    "sector": "securitizadoras"
   },
   "securitizadoras_lista_entidades": {
-   "archivo": "outputs/securitizadoras/securitizadoras_maestro.parquet",
+   "archivo": "outputs\\securitizadoras\\securitizadoras_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -6064,7 +6064,7 @@
    "sector": "securitizadoras"
   },
   "securitizadoras_resultados": {
-   "archivo": "outputs/securitizadoras/securitizadoras_resultados/2009.parquet",
+   "archivo": "outputs\\securitizadoras\\securitizadoras_resultados\\2009.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -6176,7 +6176,7 @@
    "sector": "securitizadoras"
   },
   "seguros_acciones": {
-   "archivo": "outputs/seguros/acciones/2016.parquet",
+   "archivo": "outputs\\seguros\\acciones\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -6582,7 +6582,7 @@
    "sector": "seguros"
   },
   "seguros_acciones_relevantes": {
-   "archivo": "outputs/seguros/acciones_relevantes/2016.parquet",
+   "archivo": "outputs\\seguros\\acciones_relevantes\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -6715,7 +6715,7 @@
    "sector": "seguros"
   },
   "seguros_bienes_raices": {
-   "archivo": "outputs/seguros/bienes_raices/2024-12.parquet",
+   "archivo": "outputs\\seguros\\bienes_raices\\2024-12.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -7128,7 +7128,7 @@
    "sector": "seguros"
   },
   "seguros_bienes_raices_arriendo_morosidad": {
-   "archivo": "outputs/seguros/bienes_raices_arriendo_morosidad/_vacio.parquet",
+   "archivo": "outputs\\seguros\\bienes_raices_arriendo_morosidad\\_vacio.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -7434,7 +7434,7 @@
    "sector": "seguros"
   },
   "seguros_bienes_raices_arriendo_morosidad_relevantes": {
-   "archivo": "outputs/seguros/bienes_raices_arriendo_morosidad_relevantes/_vacio.parquet",
+   "archivo": "outputs\\seguros\\bienes_raices_arriendo_morosidad_relevantes\\_vacio.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -7608,7 +7608,7 @@
    "sector": "seguros"
   },
   "seguros_bienes_raices_relevantes": {
-   "archivo": "outputs/seguros/bienes_raices_relevantes/2024.parquet",
+   "archivo": "outputs\\seguros\\bienes_raices_relevantes\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -7769,7 +7769,7 @@
    "sector": "seguros"
   },
   "seguros_control_inversiones": {
-   "archivo": "outputs/seguros/control_inversiones/2016.parquet",
+   "archivo": "outputs\\seguros\\control_inversiones\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -7888,7 +7888,7 @@
    "sector": "seguros"
   },
   "seguros_derivados": {
-   "archivo": "outputs/seguros/derivados/2016.parquet",
+   "archivo": "outputs\\seguros\\derivados\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -8412,7 +8412,7 @@
    "sector": "seguros"
   },
   "seguros_derivados_relevantes": {
-   "archivo": "outputs/seguros/derivados_relevantes/2016.parquet",
+   "archivo": "outputs\\seguros\\derivados_relevantes\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -8586,7 +8586,7 @@
    "sector": "seguros"
   },
   "seguros_extranjeros": {
-   "archivo": "outputs/seguros/extranjeros/2016.parquet",
+   "archivo": "outputs\\seguros\\extranjeros\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -9384,7 +9384,7 @@
    "sector": "seguros"
   },
   "seguros_extranjeros_relevantes": {
-   "archivo": "outputs/seguros/extranjeros_relevantes/2016.parquet",
+   "archivo": "outputs\\seguros\\extranjeros_relevantes\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -9538,7 +9538,7 @@
    "sector": "seguros"
   },
   "seguros_flujos_activos_elegibles": {
-   "archivo": "outputs/seguros/flujos_activos_elegibles/2024.parquet",
+   "archivo": "outputs\\seguros\\flujos_activos_elegibles\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -9671,7 +9671,7 @@
    "sector": "seguros"
   },
   "seguros_fondos_mutuos": {
-   "archivo": "outputs/seguros/fondos_mutuos/2016.parquet",
+   "archivo": "outputs\\seguros\\fondos_mutuos\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -9930,7 +9930,7 @@
    "sector": "seguros"
   },
   "seguros_garantias_derivados": {
-   "archivo": "outputs/seguros/garantias_derivados/2024.parquet",
+   "archivo": "outputs\\seguros\\garantias_derivados\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -10118,7 +10118,7 @@
    "sector": "seguros"
   },
   "seguros_lista_entidades": {
-   "archivo": "outputs/seguros/aseguradoras.parquet",
+   "archivo": "outputs\\seguros\\aseguradoras.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -10181,7 +10181,7 @@
    "sector": "seguros"
   },
   "seguros_otras_inversiones": {
-   "archivo": "outputs/seguros/otras_inversiones/2024.parquet",
+   "archivo": "outputs\\seguros\\otras_inversiones\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -10433,7 +10433,7 @@
    "sector": "seguros"
   },
   "seguros_pactos": {
-   "archivo": "outputs/seguros/pactos/2016.parquet",
+   "archivo": "outputs\\seguros\\pactos\\2016.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -10657,7 +10657,7 @@
    "sector": "seguros"
   },
   "seguros_prestamos": {
-   "archivo": "outputs/seguros/prestamos/_vacio.parquet",
+   "archivo": "outputs\\seguros\\prestamos\\_vacio.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -11196,7 +11196,7 @@
    "sector": "seguros"
   },
   "seguros_prestamos_relevantes": {
-   "archivo": "outputs/seguros/prestamos_relevantes/_vacio.parquet",
+   "archivo": "outputs\\seguros\\prestamos_relevantes\\_vacio.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -11413,7 +11413,7 @@
    "sector": "seguros"
   },
   "seguros_registros_tipo6": {
-   "archivo": "outputs/seguros/registros_tipo6/2024.parquet",
+   "archivo": "outputs\\seguros\\registros_tipo6\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -11490,7 +11490,7 @@
    "sector": "seguros"
   },
   "seguros_renta_fija": {
-   "archivo": "outputs/seguros/renta_fija/2024-12.parquet",
+   "archivo": "outputs\\seguros\\renta_fija\\2024-12.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -12244,7 +12244,7 @@
    "sector": "seguros"
   },
   "seguros_renta_fija_relevante": {
-   "archivo": "outputs/seguros/renta_fija_relevante/2024.parquet",
+   "archivo": "outputs\\seguros\\renta_fija_relevante\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -12405,7 +12405,7 @@
    "sector": "seguros"
   },
   "seguros_tablas_desarrollo": {
-   "archivo": "outputs/seguros/tablas_desarrollo/2024.parquet",
+   "archivo": "outputs\\seguros\\tablas_desarrollo\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -12496,7 +12496,7 @@
    "sector": "seguros"
   },
   "seguros_tablas_descriptores": {
-   "archivo": "outputs/seguros/tablas_descriptores/2024.parquet",
+   "archivo": "outputs\\seguros\\tablas_descriptores\\2024.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",
@@ -12650,7 +12650,7 @@
    "sector": "seguros"
   },
   "sistemas_pago_lista_entidades": {
-   "archivo": "outputs/sistemas_pago/sistemas_pago_maestro.parquet",
+   "archivo": "outputs\\sistemas_pago\\sistemas_pago_maestro.parquet",
    "columnas": [
     {
      "criterio_contable": "No aplica",

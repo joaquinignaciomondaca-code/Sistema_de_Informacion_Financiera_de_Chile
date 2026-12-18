@@ -2286,18 +2286,18 @@
     },
     {
      "ruta": "outputs/fi/pactos/2026.parquet",
-     "bytes": 15974
+     "bytes": 16009
     }
    ],
    "where": "",
    "csv": {
-    "ruta": "outputs/fi/pactos/pactos.completo.csv",
-    "bytes": 273698,
+    "ruta": "outputs\\fi\\pactos\\pactos.completo.csv",
+    "bytes": 273683,
     "filas": 1757
    },
    "json": {
-    "ruta": "outputs/fi/pactos/pactos.completo.json",
-    "bytes": 847262
+    "ruta": "outputs\\fi\\pactos\\pactos.completo.json",
+    "bytes": 847247
    },
    "nota": null,
    "filas": 1757,
@@ -2361,7 +2361,7 @@
      },
      {
       "ruta": "outputs/fi/pactos/2026.parquet",
-      "bytes": 15974
+      "bytes": 16009
      }
     ],
     "where": "",
@@ -7044,7 +7044,7 @@
    }
   }
  },
- "generado": "2026-12-18T20:43:43+00:00",
+ "generado": "2026-12-18T21:08:48+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,
