@@ -4,7 +4,7 @@
   "description": "Copia compacta SQL de acciones de aseguradoras; no es un archivo de descarga.",
   "purpose": "SQL-only; no forma parte del catálogo de descargas",
   "source_manifest": "outputs/seguros/acciones/manifest.json",
-  "source_updated_at": "2026-11-17T04:25:10+00:00",
+  "source_updated_at": "2026-12-18T23:25:49+00:00",
   "source_files": [
     {
       "path": "outputs/seguros/acciones/2016.parquet",
@@ -58,14 +58,14 @@
     },
     {
       "path": "outputs/seguros/acciones/2026.parquet",
-      "records": 9095,
-      "sha256": "7af21953809b6259e2c88b791b379ae5a46b6cf60f8fb46067eeef99717a28c1"
+      "records": 10051,
+      "sha256": "7fba49aadacf53b83b920a25c43dea66c8676c7b29d70ac09624626c4088b93e"
     }
   ],
   "file": "outputs/sql_query/seguros_acciones.parquet",
-  "records": 109806,
-  "bytes": 2846990,
-  "sha256": "85b959700f09f796ec781cb7f38de919016ed1bdd28d0f90cd7a87793fef78db",
+  "records": 110762,
+  "bytes": 2868732,
+  "sha256": "42b6df17eecbae278f224cc35796660de681bc225d34ecbbfae93e6490f567ce",
   "schema": [
     {
       "name": "periodo",
