@@ -167,13 +167,16 @@ def auditar_tabla_readme(
         # `contrato_publicado` fallaba en bucle: el 2026-11-17 la cartera de seguros
         # publicó 2026-10 y el README seguía diciendo 2026-09, con lo que la cadena no
         # publicaba y `main` acumulaba 93 desalineaciones sin que nadie tocara el código.
-        # Ahora la celda se sincroniza igual que las cifras y esta compuerta solo
-        # confirma que lo escrito es lo que ya se publicó.
+        # El corte sólo se valida automáticamente cuando el README resume el sector
+        # con un único rango. En celdas que mezclan varias series, el máximo agregado
+        # del catálogo puede pertenecer a otra serie y no describe ese intervalo.
         periodo = esperado.get("periodo")
-        # La celda puede declarar varias series («Carteras … → …; EEFF … → …»). En ese
-        # caso basta con que el corte publicado aparezca en alguna: exigir una única
-        # fecha obligaría a borrar los matices del README para contentar a la compuerta.
-        if clave != "macro" and periodo:
+        rangos_serie = re.findall(
+            r"((?:19|20)\d{2}-(?:0[1-9]|1[0-2]))\s*→\s*"
+            r"((?:19|20)\d{2}-(?:0[1-9]|1[0-2]))",
+            serie,
+        )
+        if clave != "macro" and periodo and len(rangos_serie) == 1:
             for extremo in ("desde", "hasta"):
                 fecha = periodo.get(extremo)
                 if fecha and fecha not in serie:
@@ -884,7 +887,7 @@ def sincronizar_readme(reporte: dict[str, Any]) -> list[str]:
         alias = [a for a, oficial in ALIAS_ETIQUETAS.items() if oficial == etiqueta]
         for nombre in [etiqueta, *alias]:
             cambiar(
-                rf"(\|\s*{re.escape(nombre)}\s*\|\s*)[\d.]+(\s*\|\s*)[\d.]+",
+                rf"(\|\s*{re.escape(nombre)}\s*\|\s*)[\d.]+(?:\s*†)?(\s*\|\s*)[\d.]+",
                 rf"\g<1>{info['elementos']}\g<2>{fmt(info['filas'])}",
                 f"tabla sectorial · {nombre}",
             )
@@ -897,7 +900,7 @@ def sincronizar_readme(reporte: dict[str, Any]) -> list[str]:
             if periodo and periodo.get("desde") and periodo.get("hasta"):
                 desde, hasta = periodo["desde"], periodo["hasta"]
                 cambiar(
-                    rf"(\|\s*{re.escape(nombre)}\s*\|\s*[\d.]+\s*\|\s*[\d.]+\s*\|\s*)"
+                    rf"(\|\s*{re.escape(nombre)}\s*\|\s*[\d.]+\s*\|\s*[\d.]+(?:\s*†)?\s*\|\s*)"
                     rf"(?:19|20)\d{{2}}-(?:0[1-9]|1[0-2])(\s*→\s*)"
                     rf"(?:19|20)\d{{2}}-(?:0[1-9]|1[0-2])(\s*\|)",
                     rf"\g<1>{desde}\g<2>{hasta}\g<3>",

@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -68,22 +67,10 @@ def datos() -> dict:
 
 def descripcion(d: dict) -> str:
     """La frase que se lee en un resultado de búsqueda (≤ 160 caracteres)."""
-    # Sin contar conjuntos a propósito: la portada publica «74 conjuntos
-    # visibles» y el contrato 86 con datos, y las dos cifras son ciertas pero
-    # juntas se leen como una contradicción en un resultado de búsqueda.
-    # La cifra se trunca hacia abajo y se declara aproximada: «19,8 millones»
-    # prometía 19.800.000 filas cuando hay 19.777.517. Misma regla que
-    # docs/js/alcance.js (dos cifras significativas, nunca al alza).
-    millones = d["filas"] / 1_000_000
-    cifra = math.floor(millones) if millones >= 10 else math.floor(millones * 10) / 10
-    if millones >= 10:
-        legible = f"{cifra}"
-    else:
-        legible = f"{cifra:.1f}".replace(".", ",")
-    aproximada = "más de " if d["filas"] > cifra * 1_000_000 else ""
-    texto = ("Datos financieros públicos de Chile —bancos, seguros, fondos, "
-             f"cooperativas, fintech y macro—: {aproximada}{legible} millones de filas en "
-             "Parquet y SQL.")
+    # Los totales agregados cambian con cada publicación y mezclan unidades
+    # distintas. La descripción SEO prioriza el contenido y las formas de uso.
+    texto = ("Datos financieros públicos de Chile sobre bancos, seguros, fondos, "
+             "cooperativas, fintech y macroeconomía. Explora, consulta en SQL y descarga en Parquet.")
     if len(texto) > 160:
         raise SystemExit(f"la meta description tiene {len(texto)} caracteres; el tope es 160")
     return texto
@@ -140,11 +127,8 @@ def json_ld_dataset(cat: dict, d: dict) -> str:
         "includes": [
             {
                 "@type": "Dataset",
-                "name": f"{len(objetos)} objetos de datos financieros públicos de Chile",
-                "description": (
-                    f"{miles(d['filas'])} filas, {d['objetos']} objetos, "
-                    f"{d['consultas']} consultas SQL precálculadas"
-                ),
+                "name": "Datos financieros públicos de Chile",
+                "description": "Conjuntos de datos oficiales para explorar, consultar y descargar.",
                 "creator": CREATOR,
             }
         ],
@@ -181,7 +165,7 @@ def bloque(d: dict, imagen_sha: str, json_ld: str) -> str:
         '  <meta property="og:image:width" content="1200">',
         '  <meta property="og:image:height" content="630">',
         '  <meta property="og:image:alt" content="SIF — Sistema de Información Financiera de Chile: '
-        f'{d["objetos"]} objetos con datos financieros públicos de Chile.">',
+        'datos financieros públicos para explorar y analizar.">',
         f'  <meta property="og:image:secure_url" content="{img}">',
         # Huella del archivo: si la imagen cambia y no se regenera esto, --check lo dice.
         f'  <meta name="sif:og-image-sha256" content="{imagen_sha}">',
