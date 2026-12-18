@@ -164,12 +164,19 @@
    "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/seguros/renta_fija/2026-10.parquet",
    "periodo": "2026-10",
    "sha256": "6bd6c1cdba2f84524a463ab11cae8ecf5f97712e1496aafdb6d31a79b798d654"
+  },
+  {
+   "archivo": "outputs/seguros/renta_fija/2026-11.parquet",
+   "bytes": 10904346,
+   "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/seguros/renta_fija/2026-11.parquet",
+   "periodo": "2026-11",
+   "sha256": "880d7689db988cf8d2aa3993314cf6f5ea832ef8d7c42cffc2dd2bf0b93f95fa"
   }
  ],
  "total": {
-  "archivos": 23,
-  "bytes": 241278377,
-  "filas": 2411077
+  "archivos": 24,
+  "bytes": 252182723,
+  "filas": 2517407
  },
  "version": "2.3.0"
 }

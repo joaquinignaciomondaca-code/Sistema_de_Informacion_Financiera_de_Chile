@@ -3,7 +3,7 @@
  "id": "acciones-en-seguros-4057a4",
  "titulo": "Acciones en seguros",
  "origen": "terminal",
- "data_release": "2026-12-18.9012cafee425",
+ "data_release": "2026-12-18.005f349d43d6",
  "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
@@ -16,53 +16,53 @@
  "datos": [
   [
    "CFIAINFA-E",
-   2,
-   54650400
+   3,
+   85157331
   ],
   [
-   "CFIAMRCP-E",
-   3,
-   54833030
+   "CFIAMRCI-E",
+   5,
+   74876499
   ],
   [
    "CFIARR",
-   12,
-   183081479
+   14,
+   237278783
   ],
   [
    "CFICLI3A-E",
-   3,
-   61613781
+   4,
+   73203686
   ],
   [
    "CFIFTIAA-E",
-   3,
-   51214113
+   5,
+   128702343
   ],
   [
-   "CFILCPII-E",
-   4,
-   51208447
+   "CFIGRC4I-E",
+   3,
+   70289770
   ],
   [
-   "CFINCIMENT",
+   "CFINFGLB-E",
    3,
-   55603734
+   80028088
   ],
   [
    "CFINRENTAS",
    8,
-   74249875
+   73593018
   ],
   [
    "CFIPIONERO",
-   4,
-   109503708
+   5,
+   117991140
   ],
   [
    "QUINENCO",
-   5,
-   141054985
+   6,
+   132611080
   ]
  ],
  "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",

@@ -3,7 +3,7 @@
  "id": "evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e",
  "titulo": "Evolución de la inversión en acciones por sector (M$)",
  "origen": "explorador",
- "data_release": "2026-12-18.9012cafee425",
+ "data_release": "2026-12-18.005f349d43d6",
  "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
@@ -14,16 +14,6 @@
  "filas": 24,
  "truncado": false,
  "datos": [
-  [
-   "2025-11",
-   "generales",
-   136524027
-  ],
-  [
-   "2025-11",
-   "vida",
-   3590846084
-  ],
   [
    "2025-12",
    "generales",
@@ -133,6 +123,16 @@
    "2026-10",
    "vida",
    2700006906
+  ],
+  [
+   "2026-11",
+   "generales",
+   159333488
+  ],
+  [
+   "2026-11",
+   "vida",
+   4210839171
   ]
  ],
  "sql": "SELECT periodo, sector, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones GROUP BY periodo, sector ORDER BY periodo DESC, sector LIMIT 24;",

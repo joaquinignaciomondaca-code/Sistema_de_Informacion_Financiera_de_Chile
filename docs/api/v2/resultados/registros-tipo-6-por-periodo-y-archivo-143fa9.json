@@ -3,7 +3,7 @@
  "id": "registros-tipo-6-por-periodo-y-archivo-143fa9",
  "titulo": "Registros tipo 6 por periodo y archivo",
  "origen": "explorador",
- "data_release": "2026-12-18.9012cafee425",
+ "data_release": "2026-12-18.005f349d43d6",
  "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
@@ -14,7 +14,7 @@
   "largo_minimo",
   "largo_maximo"
  ],
- "filas": 45,
+ "filas": 47,
  "truncado": false,
  "datos": [
   [
@@ -374,6 +374,22 @@
    "B.14",
    "generales",
    1,
+   300,
+   300
+  ],
+  [
+   "2026-11",
+   "B.11",
+   "generales",
+   1,
+   178,
+   178
+  ],
+  [
+   "2026-11",
+   "B.14",
+   "generales",
+   2,
    300,
    300
   ]

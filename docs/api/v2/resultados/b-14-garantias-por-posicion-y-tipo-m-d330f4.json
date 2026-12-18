@@ -3,7 +3,7 @@
  "id": "b-14-garantias-por-posicion-y-tipo-m-d330f4",
  "titulo": "B.14 Garantías por posición y tipo (M$)",
  "origen": "explorador",
- "data_release": "2026-12-18.9012cafee425",
+ "data_release": "2026-12-18.005f349d43d6",
  "generado": "2026-12-18",
  "max_filas": 500,
  "columnas": [
@@ -17,39 +17,11 @@
  "truncado": false,
  "datos": [
   [
-   "2025-09",
-   "vida",
-   "CG",
-   "MI",
-   28931523
-  ],
-  [
-   "2025-09",
-   "vida",
-   "CG",
-   "MV",
-   207032549
-  ],
-  [
    "2025-10",
    "vida",
    "CG",
    "MI",
    27649217
-  ],
-  [
-   "2025-10",
-   "vida",
-   "CG",
-   "MV",
-   174061059
-  ],
-  [
-   "2025-10",
-   "vida",
-   "RG",
-   "MV",
-   423081744
   ],
   [
    "2025-11",
@@ -365,6 +337,34 @@
    "RG",
    "MV",
    392008063
+  ],
+  [
+   "2026-11",
+   "generales",
+   "CG",
+   "MV",
+   3022112
+  ],
+  [
+   "2026-11",
+   "vida",
+   "CG",
+   "MI",
+   28028119
+  ],
+  [
+   "2026-11",
+   "vida",
+   "CG",
+   "MV",
+   396175092
+  ],
+  [
+   "2026-11",
+   "vida",
+   "RG",
+   "MV",
+   184260958
   ]
  ],
  "sql": "SELECT periodo, sector, posicion_compania, tipo_garantia, SUM(valor_razonable_activo_en_garantia_m_clp) AS valor_m_clp FROM seguros_garantias_derivados GROUP BY periodo, sector, posicion_compania, tipo_garantia ORDER BY periodo DESC, sector, posicion_compania, tipo_garantia LIMIT 50;",

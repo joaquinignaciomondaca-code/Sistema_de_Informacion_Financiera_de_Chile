@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/seguros/aseguradoras.parquet",
-   "bytes": 6774,
+   "bytes": 6786,
    "path": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/seguros/aseguradoras.parquet",
    "periodo": "aseguradoras",
-   "sha256": "f1ff670ebe3341db702a8bd757f167bf6de99ed35e54af98fd79241fd6ac0227"
+   "sha256": "54ff80c0c3816450b58aa188b0478576dadbd12a6d162fd008430e090e318b95"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 6774,
-  "filas": 85
+  "bytes": 6786,
+  "filas": 86
  },
  "version": "2.3.0"
 }

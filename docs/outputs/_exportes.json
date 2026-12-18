@@ -4,30 +4,30 @@
    "archivos": [
     {
      "ruta": "outputs/seguros/aseguradoras.parquet",
-     "bytes": 6774
+     "bytes": 6786
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/seguros/aseguradoras.completo.csv",
-    "bytes": 6595,
-    "filas": 85
+    "bytes": 6661,
+    "filas": 86
    },
    "json": {
     "ruta": "outputs/seguros/aseguradoras.completo.json",
-    "bytes": 17869
+    "bytes": 18069
    },
    "nota": null,
-   "filas": 85,
+   "filas": 86,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/seguros/aseguradoras.parquet",
-      "bytes": 6774
+      "bytes": 6786
      }
     ],
     "where": "",
-    "filas": 85
+    "filas": 86
    }
   },
   "seguros_renta_fija": {
@@ -123,13 +123,17 @@
     {
      "ruta": "outputs/seguros/renta_fija/2026-10.parquet",
      "bytes": 9314495
+    },
+    {
+     "ruta": "outputs/seguros/renta_fija/2026-11.parquet",
+     "bytes": 10904346
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": "Parquet por encima del tope de generación",
-   "filas": 2411077
+   "filas": 2517407
   },
   "seguros_acciones": {
    "archivos": [
@@ -175,14 +179,14 @@
     },
     {
      "ruta": "outputs/seguros/acciones/2026.parquet",
-     "bytes": 250342
+     "bytes": 270753
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 109806,
+   "filas": 110762,
    "firma": {
     "archivos": [
      {
@@ -227,11 +231,11 @@
      },
      {
       "ruta": "outputs/seguros/acciones/2026.parquet",
-      "bytes": 250342
+      "bytes": 270753
      }
     ],
     "where": "",
-    "filas": 109806
+    "filas": 110762
    }
   },
   "seguros_fondos_mutuos": {
@@ -278,14 +282,14 @@
     },
     {
      "ruta": "outputs/seguros/fondos_mutuos/2026.parquet",
-     "bytes": 195381
+     "bytes": 210779
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 101084,
+   "filas": 101715,
    "firma": {
     "archivos": [
      {
@@ -330,11 +334,11 @@
      },
      {
       "ruta": "outputs/seguros/fondos_mutuos/2026.parquet",
-      "bytes": 195381
+      "bytes": 210779
      }
     ],
     "where": "",
-    "filas": 101084
+    "filas": 101715
    }
   },
   "seguros_bienes_raices": {
@@ -430,13 +434,17 @@
     {
      "ruta": "outputs/seguros/bienes_raices/2026-10.parquet",
      "bytes": 1098186
+    },
+    {
+     "ruta": "outputs/seguros/bienes_raices/2026-11.parquet",
+     "bytes": 1596879
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 786342,
+   "filas": 822193,
    "firma": {
     "archivos": [
      {
@@ -530,10 +538,14 @@
      {
       "ruta": "outputs/seguros/bienes_raices/2026-10.parquet",
       "bytes": 1098186
+     },
+     {
+      "ruta": "outputs/seguros/bienes_raices/2026-11.parquet",
+      "bytes": 1596879
      }
     ],
     "where": "",
-    "filas": 786342
+    "filas": 822193
    }
   },
   "seguros_extranjeros": {
@@ -580,14 +592,14 @@
     },
     {
      "ruta": "outputs/seguros/extranjeros/2026.parquet",
-     "bytes": 1608934
+     "bytes": 1771753
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 475353,
+   "filas": 481487,
    "firma": {
     "archivos": [
      {
@@ -632,11 +644,11 @@
      },
      {
       "ruta": "outputs/seguros/extranjeros/2026.parquet",
-      "bytes": 1608934
+      "bytes": 1771753
      }
     ],
     "where": "",
-    "filas": 475353
+    "filas": 481487
    }
   },
   "seguros_derivados": {
@@ -683,14 +695,14 @@
     },
     {
      "ruta": "outputs/seguros/derivados/2026.parquet",
-     "bytes": 2184949
+     "bytes": 2453184
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 376201,
+   "filas": 382502,
    "firma": {
     "archivos": [
      {
@@ -735,11 +747,11 @@
      },
      {
       "ruta": "outputs/seguros/derivados/2026.parquet",
-      "bytes": 2184949
+      "bytes": 2453184
      }
     ],
     "where": "",
-    "filas": 376201
+    "filas": 382502
    }
   },
   "seguros_pactos": {
@@ -786,18 +798,18 @@
     },
     {
      "ruta": "outputs/seguros/pactos/2026.parquet",
-     "bytes": 86254
+     "bytes": 96574
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/seguros/pactos/pactos.completo.csv",
-    "bytes": 2749389,
-    "filas": 11556
+    "bytes": 2808615,
+    "filas": 11795
    },
    "json": null,
    "nota": null,
-   "filas": 11556,
+   "filas": 11795,
    "firma": {
     "archivos": [
      {
@@ -842,11 +854,11 @@
      },
      {
       "ruta": "outputs/seguros/pactos/2026.parquet",
-      "bytes": 86254
+      "bytes": 96574
      }
     ],
     "where": "",
-    "filas": 11556
+    "filas": 11795
    }
   },
   "seguros_control_inversiones": {
@@ -893,14 +905,14 @@
     },
     {
      "ruta": "outputs/seguros/control_inversiones/2026.parquet",
-     "bytes": 154419
+     "bytes": 168269
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 112233,
+   "filas": 113132,
    "firma": {
     "archivos": [
      {
@@ -945,11 +957,11 @@
      },
      {
       "ruta": "outputs/seguros/control_inversiones/2026.parquet",
-      "bytes": 154419
+      "bytes": 168269
      }
     ],
     "where": "",
-    "filas": 112233
+    "filas": 113132
    }
   },
   "seguros_otras_inversiones": {
@@ -964,14 +976,14 @@
     },
     {
      "ruta": "outputs/seguros/otras_inversiones/2026.parquet",
-     "bytes": 306029
+     "bytes": 332872
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 44296,
+   "filas": 46223,
    "firma": {
     "archivos": [
      {
@@ -984,11 +996,11 @@
      },
      {
       "ruta": "outputs/seguros/otras_inversiones/2026.parquet",
-      "bytes": 306029
+      "bytes": 332872
      }
     ],
     "where": "",
-    "filas": 44296
+    "filas": 46223
    }
   },
   "seguros_tablas_descriptores": {
@@ -1003,21 +1015,18 @@
     },
     {
      "ruta": "outputs/seguros/tablas_descriptores/2026.parquet",
-     "bytes": 59305
+     "bytes": 71278
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/seguros/tablas_descriptores/tablas_descriptores.completo.csv",
-    "bytes": 1296233,
-    "filas": 9832
+    "bytes": 1418599,
+    "filas": 10694
    },
-   "json": {
-    "ruta": "outputs/seguros/tablas_descriptores/tablas_descriptores.completo.json",
-    "bytes": 4880095
-   },
+   "json": null,
    "nota": null,
-   "filas": 9832,
+   "filas": 10694,
    "firma": {
     "archivos": [
      {
@@ -1030,11 +1039,11 @@
      },
      {
       "ruta": "outputs/seguros/tablas_descriptores/2026.parquet",
-      "bytes": 59305
+      "bytes": 71278
      }
     ],
     "where": "",
-    "filas": 9832
+    "filas": 10694
    }
   },
   "seguros_tablas_desarrollo": {
@@ -1049,14 +1058,14 @@
     },
     {
      "ruta": "outputs/seguros/tablas_desarrollo/2026.parquet",
-     "bytes": 2208556
+     "bytes": 6200777
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 2197117,
+   "filas": 2438111,
    "firma": {
     "archivos": [
      {
@@ -1069,11 +1078,11 @@
      },
      {
       "ruta": "outputs/seguros/tablas_desarrollo/2026.parquet",
-      "bytes": 2208556
+      "bytes": 6200777
      }
     ],
     "where": "",
-    "filas": 2197117
+    "filas": 2438111
    }
   },
   "seguros_flujos_activos_elegibles": {
@@ -1088,21 +1097,21 @@
     },
     {
      "ruta": "outputs/seguros/flujos_activos_elegibles/2026.parquet",
-     "bytes": 68146
+     "bytes": 73448
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/seguros/flujos_activos_elegibles/flujos_activos_elegibles.completo.csv",
-    "bytes": 659223,
-    "filas": 4518
+    "bytes": 684119,
+    "filas": 4691
    },
    "json": {
     "ruta": "outputs/seguros/flujos_activos_elegibles/flujos_activos_elegibles.completo.json",
-    "bytes": 1851759
+    "bytes": 1922327
    },
    "nota": null,
-   "filas": 4518,
+   "filas": 4691,
    "firma": {
     "archivos": [
      {
@@ -1115,11 +1124,11 @@
      },
      {
       "ruta": "outputs/seguros/flujos_activos_elegibles/2026.parquet",
-      "bytes": 68146
+      "bytes": 73448
      }
     ],
     "where": "",
-    "filas": 4518
+    "filas": 4691
    }
   },
   "seguros_prestamos": {
@@ -1160,18 +1169,18 @@
     },
     {
      "ruta": "outputs/seguros/garantias_derivados/2026.parquet",
-     "bytes": 70002
+     "bytes": 76223
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/seguros/garantias_derivados/garantias_derivados.completo.csv",
-    "bytes": 1478864,
-    "filas": 6733
+    "bytes": 1544187,
+    "filas": 7032
    },
    "json": null,
    "nota": null,
-   "filas": 6733,
+   "filas": 7032,
    "firma": {
     "archivos": [
      {
@@ -1184,11 +1193,11 @@
      },
      {
       "ruta": "outputs/seguros/garantias_derivados/2026.parquet",
-      "bytes": 70002
+      "bytes": 76223
      }
     ],
     "where": "",
-    "filas": 6733
+    "filas": 7032
    }
   },
   "seguros_registros_tipo6": {
@@ -1203,21 +1212,21 @@
     },
     {
      "ruta": "outputs/seguros/registros_tipo6/2026.parquet",
-     "bytes": 7180
+     "bytes": 7187
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/seguros/registros_tipo6/registros_tipo6.completo.csv",
-    "bytes": 23739,
-    "filas": 67
+    "bytes": 24794,
+    "filas": 70
    },
    "json": {
     "ruta": "outputs/seguros/registros_tipo6/registros_tipo6.completo.json",
-    "bytes": 34401
+    "bytes": 35939
    },
    "nota": null,
-   "filas": 67,
+   "filas": 70,
    "firma": {
     "archivos": [
      {
@@ -1230,11 +1239,11 @@
      },
      {
       "ruta": "outputs/seguros/registros_tipo6/2026.parquet",
-      "bytes": 7180
+      "bytes": 7187
      }
     ],
     "where": "",
-    "filas": 67
+    "filas": 70
    }
   },
   "seguros_renta_fija_relevante": {
@@ -1249,14 +1258,14 @@
     },
     {
      "ruta": "outputs/seguros/renta_fija_relevante/2026.parquet",
-     "bytes": 18391159
+     "bytes": 20970080
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 2411077,
+   "filas": 2517407,
    "firma": {
     "archivos": [
      {
@@ -1269,11 +1278,11 @@
      },
      {
       "ruta": "outputs/seguros/renta_fija_relevante/2026.parquet",
-      "bytes": 18391159
+      "bytes": 20970080
      }
     ],
     "where": "",
-    "filas": 2411077
+    "filas": 2517407
    }
   },
   "seguros_acciones_relevantes": {
@@ -1320,14 +1329,14 @@
     },
     {
      "ruta": "outputs/seguros/acciones_relevantes/2026.parquet",
-     "bytes": 190020
+     "bytes": 207935
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 109806,
+   "filas": 110762,
    "firma": {
     "archivos": [
      {
@@ -1372,11 +1381,11 @@
      },
      {
       "ruta": "outputs/seguros/acciones_relevantes/2026.parquet",
-      "bytes": 190020
+      "bytes": 207935
      }
     ],
     "where": "",
-    "filas": 109806
+    "filas": 110762
    }
   },
   "seguros_bienes_raices_relevantes": {
@@ -1391,14 +1400,14 @@
     },
     {
      "ruta": "outputs/seguros/bienes_raices_relevantes/2026.parquet",
-     "bytes": 4375507
+     "bytes": 4787874
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 786342,
+   "filas": 822193,
    "firma": {
     "archivos": [
      {
@@ -1411,11 +1420,11 @@
      },
      {
       "ruta": "outputs/seguros/bienes_raices_relevantes/2026.parquet",
-      "bytes": 4375507
+      "bytes": 4787874
      }
     ],
     "where": "",
-    "filas": 786342
+    "filas": 822193
    }
   },
   "seguros_extranjeros_relevantes": {
@@ -1462,14 +1471,14 @@
     },
     {
      "ruta": "outputs/seguros/extranjeros_relevantes/2026.parquet",
-     "bytes": 789509
+     "bytes": 875003
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 475081,
+   "filas": 481215,
    "firma": {
     "archivos": [
      {
@@ -1514,11 +1523,11 @@
      },
      {
       "ruta": "outputs/seguros/extranjeros_relevantes/2026.parquet",
-      "bytes": 789509
+      "bytes": 875003
      }
     ],
     "where": "",
-    "filas": 475081
+    "filas": 481215
    }
   },
   "seguros_derivados_relevantes": {
@@ -1565,14 +1574,14 @@
     },
     {
      "ruta": "outputs/seguros/derivados_relevantes/2026.parquet",
-     "bytes": 776758
+     "bytes": 882199
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 376201,
+   "filas": 382502,
    "firma": {
     "archivos": [
      {
@@ -1617,11 +1626,11 @@
      },
      {
       "ruta": "outputs/seguros/derivados_relevantes/2026.parquet",
-      "bytes": 776758
+      "bytes": 882199
      }
     ],
     "where": "",
-    "filas": 376201
+    "filas": 382502
    }
   },
   "seguros_prestamos_relevantes": {
@@ -7044,7 +7053,7 @@
    }
   }
  },
- "generado": "2026-12-18T21:28:43+00:00",
+ "generado": "2026-12-18T23:32:42+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,

@@ -1,9 +1,9 @@
 // GENERADO por scripts/build_estado_claves.py — no editar a mano.
 // Fuente: docs/api/claves.csv, medido sobre todas las filas publicadas.
-// data_release: 2026-12-18.9012cafee425
+// data_release: 2026-12-18.005f349d43d6
 window.ESTADO_CLAVES = {
  "generado": "2026-12-18",
- "data_release": "2026-12-18.9012cafee425",
+ "data_release": "2026-12-18.005f349d43d6",
  "como_se_genera": "python3 scripts/build_estado_claves.py",
  "resumen": {
   "objetos": 90,
@@ -13,7 +13,7 @@ window.ESTADO_CLAVES = {
   "sin_datos": 5,
   "sin_verificar": 0,
   "con_repetidas": 22,
-  "filas_repetidas": 234085
+  "filas_repetidas": 234239
  },
  "objetos": {
   "afp_lista_entidades": {
@@ -961,33 +961,33 @@ window.ESTADO_CLAVES = {
   },
   "seguros_acciones": {
    "estado": "sin_clave",
-   "filas": 109806,
-   "distintas": 109802,
+   "filas": 110762,
+   "distintas": 110758,
    "sobrantes": 4,
    "pct_repetidas": 0.0036,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 4 filas idénticas (0,004 % de 109.806). No sumes sin agrupar."
+   "texto": "Sin clave: publica 4 filas idénticas (0,004 % de 110.762). No sumes sin agrupar."
   },
   "seguros_acciones_relevantes": {
    "estado": "sin_clave",
-   "filas": 109806,
-   "distintas": 109802,
+   "filas": 110762,
+   "distintas": 110758,
    "sobrantes": 4,
    "pct_repetidas": 0.0036,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 4 filas idénticas (0,004 % de 109.806). No sumes sin agrupar."
+   "texto": "Sin clave: publica 4 filas idénticas (0,004 % de 110.762). No sumes sin agrupar."
   },
   "seguros_bienes_raices": {
    "estado": "sin_clave",
-   "filas": 786342,
-   "distintas": 786192,
-   "sobrantes": 150,
-   "pct_repetidas": 0.0191,
+   "filas": 822193,
+   "distintas": 822028,
+   "sobrantes": 165,
+   "pct_repetidas": 0.0201,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 150 filas idénticas (0,019 % de 786.342). No sumes sin agrupar."
+   "texto": "Sin clave: publica 165 filas idénticas (0,020 % de 822.193). No sumes sin agrupar."
   },
   "seguros_bienes_raices_arriendo_morosidad": {
    "estado": "sin_datos",
@@ -1011,75 +1011,75 @@ window.ESTADO_CLAVES = {
   },
   "seguros_bienes_raices_relevantes": {
    "estado": "sin_clave",
-   "filas": 786342,
-   "distintas": 786190,
-   "sobrantes": 152,
-   "pct_repetidas": 0.0193,
+   "filas": 822193,
+   "distintas": 822026,
+   "sobrantes": 167,
+   "pct_repetidas": 0.0203,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 152 filas idénticas (0,019 % de 786.342). No sumes sin agrupar."
+   "texto": "Sin clave: publica 167 filas idénticas (0,020 % de 822.193). No sumes sin agrupar."
   },
   "seguros_control_inversiones": {
    "estado": "sin_clave",
-   "filas": 112233,
-   "distintas": 112209,
+   "filas": 113132,
+   "distintas": 113108,
    "sobrantes": 24,
-   "pct_repetidas": 0.0214,
+   "pct_repetidas": 0.0212,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 24 filas idénticas (0,021 % de 112.233). No sumes sin agrupar."
+   "texto": "Sin clave: publica 24 filas idénticas (0,021 % de 113.132). No sumes sin agrupar."
   },
   "seguros_derivados": {
    "estado": "sin_clave",
-   "filas": 376201,
-   "distintas": 375430,
+   "filas": 382502,
+   "distintas": 381731,
    "sobrantes": 771,
-   "pct_repetidas": 0.2049,
+   "pct_repetidas": 0.2016,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 771 filas idénticas (0,2 % de 376.201). No sumes sin agrupar."
+   "texto": "Sin clave: publica 771 filas idénticas (0,2 % de 382.502). No sumes sin agrupar."
   },
   "seguros_derivados_relevantes": {
    "estado": "sin_clave",
-   "filas": 376201,
-   "distintas": 364272,
+   "filas": 382502,
+   "distintas": 370573,
    "sobrantes": 11929,
-   "pct_repetidas": 3.1709,
+   "pct_repetidas": 3.1187,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 11.929 filas idénticas (3,2 % de 376.201). No sumes sin agrupar."
+   "texto": "Sin clave: publica 11.929 filas idénticas (3,1 % de 382.502). No sumes sin agrupar."
   },
   "seguros_extranjeros": {
    "estado": "sin_clave",
-   "filas": 475353,
-   "distintas": 474739,
-   "sobrantes": 614,
-   "pct_repetidas": 0.1292,
+   "filas": 481487,
+   "distintas": 480872,
+   "sobrantes": 615,
+   "pct_repetidas": 0.1277,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 614 filas idénticas (0,1 % de 475.353). No sumes sin agrupar."
+   "texto": "Sin clave: publica 615 filas idénticas (0,1 % de 481.487). No sumes sin agrupar."
   },
   "seguros_extranjeros_relevantes": {
    "estado": "sin_clave",
-   "filas": 475081,
-   "distintas": 467562,
-   "sobrantes": 7519,
-   "pct_repetidas": 1.5827,
+   "filas": 481215,
+   "distintas": 473573,
+   "sobrantes": 7642,
+   "pct_repetidas": 1.5881,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 7.519 filas idénticas (1,6 % de 475.081). No sumes sin agrupar. En 2026, sumar `deterioro_m_clp` sin agrupar sobreestima 9,9 %.",
+   "texto": "Sin clave: publica 7.642 filas idénticas (1,6 % de 481.215). No sumes sin agrupar. En 2026, sumar `deterioro_m_clp` sin agrupar sobreestima 10,0 %.",
    "ejemplo": {
     "columna": "deterioro_m_clp",
-    "con_repetidas": 741580979,
-    "sin_repetidas": 674638622,
-    "pct": 9.92,
+    "con_repetidas": 824417000,
+    "sin_repetidas": 749668055,
+    "pct": 9.97,
     "periodo": "2026"
    }
   },
   "seguros_flujos_activos_elegibles": {
    "estado": "propuesta",
-   "filas": 4518,
-   "distintas": 4518,
+   "filas": 4691,
+   "distintas": 4691,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -1098,32 +1098,32 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "medidas",
-   "texto": "Clave propuesta: 12 columnas, única sobre 4.518 filas. No estaba declarada: se midió sobre los datos publicados. Compuesta sobre todo por importes: sirve para deduplicar, no identifica una posición."
+   "texto": "Clave propuesta: 12 columnas, única sobre 4.691 filas. No estaba declarada: se midió sobre los datos publicados. Compuesta sobre todo por importes: sirve para deduplicar, no identifica una posición."
   },
   "seguros_fondos_mutuos": {
    "estado": "sin_clave",
-   "filas": 101084,
-   "distintas": 101078,
+   "filas": 101715,
+   "distintas": 101709,
    "sobrantes": 6,
    "pct_repetidas": 0.0059,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 6 filas idénticas (0,006 % de 101.084). No sumes sin agrupar."
+   "texto": "Sin clave: publica 6 filas idénticas (0,006 % de 101.715). No sumes sin agrupar."
   },
   "seguros_garantias_derivados": {
    "estado": "sin_clave",
-   "filas": 6733,
-   "distintas": 6730,
+   "filas": 7032,
+   "distintas": 7029,
    "sobrantes": 3,
-   "pct_repetidas": 0.0446,
+   "pct_repetidas": 0.0427,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 3 filas idénticas (0,045 % de 6.733). No sumes sin agrupar."
+   "texto": "Sin clave: publica 3 filas idénticas (0,043 % de 7.032). No sumes sin agrupar."
   },
   "seguros_lista_entidades": {
    "estado": "ok",
-   "filas": 85,
-   "distintas": 85,
+   "filas": 86,
+   "distintas": 86,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -1132,27 +1132,27 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: sector + rut_aseguradora — única sobre 85 filas."
+   "texto": "Clave verificada: sector + rut_aseguradora — única sobre 86 filas."
   },
   "seguros_otras_inversiones": {
    "estado": "sin_clave",
-   "filas": 44296,
-   "distintas": 44020,
+   "filas": 46223,
+   "distintas": 45947,
    "sobrantes": 276,
-   "pct_repetidas": 0.6231,
+   "pct_repetidas": 0.5971,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 276 filas idénticas (0,6 % de 44.296). No sumes sin agrupar."
+   "texto": "Sin clave: publica 276 filas idénticas (0,6 % de 46.223). No sumes sin agrupar."
   },
   "seguros_pactos": {
    "estado": "sin_clave",
-   "filas": 11556,
-   "distintas": 11464,
+   "filas": 11795,
+   "distintas": 11703,
    "sobrantes": 92,
-   "pct_repetidas": 0.7961,
+   "pct_repetidas": 0.78,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 92 filas idénticas (0,8 % de 11.556). No sumes sin agrupar."
+   "texto": "Sin clave: publica 92 filas idénticas (0,8 % de 11.795). No sumes sin agrupar."
   },
   "seguros_prestamos": {
    "estado": "sin_datos",
@@ -1176,8 +1176,8 @@ window.ESTADO_CLAVES = {
   },
   "seguros_registros_tipo6": {
    "estado": "propuesta",
-   "filas": 67,
-   "distintas": 67,
+   "filas": 70,
+   "distintas": 70,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -1185,12 +1185,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 1 columnas, única sobre 67 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 1 columnas, única sobre 70 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "seguros_renta_fija": {
    "estado": "propuesta",
-   "filas": 2411077,
-   "distintas": 2411077,
+   "filas": 2517407,
+   "distintas": 2517407,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -1212,12 +1212,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "medidas",
-   "texto": "Clave propuesta: 15 columnas, única sobre 2.411.077 filas. No estaba declarada: se midió sobre los datos publicados. Compuesta sobre todo por importes: sirve para deduplicar, no identifica una posición."
+   "texto": "Clave propuesta: 15 columnas, única sobre 2.517.407 filas. No estaba declarada: se midió sobre los datos publicados. Compuesta sobre todo por importes: sirve para deduplicar, no identifica una posición."
   },
   "seguros_renta_fija_relevante": {
    "estado": "propuesta",
-   "filas": 2411077,
-   "distintas": 2411077,
+   "filas": 2517407,
+   "distintas": 2517407,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -1237,22 +1237,22 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 13 columnas, única sobre 2.411.077 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 13 columnas, única sobre 2.517.407 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "seguros_tablas_desarrollo": {
    "estado": "sin_clave",
-   "filas": 2197117,
-   "distintas": 2190073,
+   "filas": 2438111,
+   "distintas": 2431067,
    "sobrantes": 7044,
-   "pct_repetidas": 0.3206,
+   "pct_repetidas": 0.2889,
    "columnas": [],
    "declarada": false,
-   "texto": "Sin clave: publica 7.044 filas idénticas (0,3 % de 2.197.117). No sumes sin agrupar."
+   "texto": "Sin clave: publica 7.044 filas idénticas (0,3 % de 2.438.111). No sumes sin agrupar."
   },
   "seguros_tablas_descriptores": {
    "estado": "propuesta",
-   "filas": 9832,
-   "distintas": 9832,
+   "filas": 10694,
+   "distintas": 10694,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -1263,12 +1263,12 @@ window.ESTADO_CLAVES = {
     "fecha_opcion",
     "nro_flujos",
     "rut_del_emisor",
-    "nombre_aseguradora",
-    "periodo"
+    "periodo",
+    "nombre_aseguradora"
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 9 columnas, única sobre 9.832 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 9 columnas, única sobre 10.694 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "sistemas_pago_lista_entidades": {
    "estado": "ok",

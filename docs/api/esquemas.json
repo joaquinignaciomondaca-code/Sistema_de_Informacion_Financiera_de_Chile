@@ -6571,9 +6571,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "publicado",
-   "filas": 109806,
+   "filas": 110762,
    "manifest_id": "seguros_acciones",
    "nivel": "nucleo",
    "nombre_visible": "B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN",
@@ -6704,9 +6704,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "derivado",
-   "filas": 109806,
+   "filas": 110762,
    "manifest_id": "seguros_acciones_relevantes",
    "nivel": "nucleo",
    "nombre_visible": "B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN",
@@ -7117,13 +7117,13 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 786342,
+   "filas": 822193,
    "manifest_id": "seguros_bienes_raices",
    "nivel": "nucleo",
    "nombre_visible": "B.4 BIENES RAICES",
-   "particiones": 23,
+   "particiones": 24,
    "puente": "directo",
    "sector": "seguros"
   },
@@ -7423,7 +7423,7 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "vacio",
    "filas": 0,
    "manifest_id": "seguros_bienes_raices_arriendo_morosidad",
@@ -7597,7 +7597,7 @@
      "tipo": "BIGINT"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "vacio",
    "filas": 0,
    "manifest_id": "seguros_bienes_raices_arriendo_morosidad_relevantes",
@@ -7758,9 +7758,9 @@
      "tipo": "BIGINT"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "derivado",
-   "filas": 786342,
+   "filas": 822193,
    "manifest_id": "seguros_bienes_raices_relevantes",
    "nivel": "nucleo",
    "nombre_visible": "B.4 BIENES RAICES",
@@ -7877,9 +7877,9 @@
      "tipo": "BIGINT"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "publicado",
-   "filas": 112233,
+   "filas": 113132,
    "manifest_id": "seguros_control_inversiones",
    "nivel": "nucleo",
    "nombre_visible": "B.8 INFORMACION DE CONTROL",
@@ -8401,9 +8401,9 @@
      "tipo": "BIGINT"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "publicado",
-   "filas": 376201,
+   "filas": 382502,
    "manifest_id": "seguros_derivados",
    "nivel": "nucleo",
    "nombre_visible": "B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS",
@@ -8575,9 +8575,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "derivado",
-   "filas": 376201,
+   "filas": 382502,
    "manifest_id": "seguros_derivados_relevantes",
    "nivel": "nucleo",
    "nombre_visible": "B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS",
@@ -9373,9 +9373,9 @@
      "tipo": "DOUBLE"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "publicado",
-   "filas": 475353,
+   "filas": 481487,
    "manifest_id": "seguros_extranjeros",
    "nivel": "nucleo",
    "nombre_visible": "B.5 INVERSIONES EN EL EXTRANJERO",
@@ -9527,9 +9527,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "derivado",
-   "filas": 475081,
+   "filas": 481215,
    "manifest_id": "seguros_extranjeros_relevantes",
    "nivel": "nucleo",
    "nombre_visible": "B.5 INVERSIONES EN EL EXTRANJERO",
@@ -9660,9 +9660,9 @@
      "tipo": "DOUBLE"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 4518,
+   "filas": 4691,
    "manifest_id": "seguros_flujos_activos_elegibles",
    "nivel": "nucleo",
    "nombre_visible": "B.11 FLUJOS DE ACTIVOS ELEGIBLES",
@@ -9919,9 +9919,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "publicado",
-   "filas": 101084,
+   "filas": 101715,
    "manifest_id": "seguros_fondos_mutuos",
    "nivel": "nucleo",
    "nombre_visible": "B.3 CUOTAS DE FONDOS MUTUOS",
@@ -10107,9 +10107,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 6733,
+   "filas": 7032,
    "manifest_id": "seguros_garantias_derivados",
    "nivel": "nucleo",
    "nombre_visible": "B.14 GARANTÍAS EN INSTRUMENTOS DERIVADOS",
@@ -10170,9 +10170,9 @@
      "tipo": "BOOLEAN"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "publicado",
-   "filas": 85,
+   "filas": 86,
    "manifest_id": "seguros_maestro",
    "nivel": "nucleo",
    "nombre_visible": "seguros.lista_entidades",
@@ -10422,9 +10422,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 44296,
+   "filas": 46223,
    "manifest_id": "seguros_otras_inversiones",
    "nivel": "nucleo",
    "nombre_visible": "B.6 OTRAS INVERSIONES",
@@ -10646,9 +10646,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2016-11 a 2026-10",
+   "corte": "2016-11 a 2026-11",
    "estado": "publicado",
-   "filas": 11556,
+   "filas": 11795,
    "manifest_id": "seguros_pactos",
    "nivel": "nucleo",
    "nombre_visible": "B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS",
@@ -11185,7 +11185,7 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "vacio",
    "filas": 0,
    "manifest_id": "seguros_prestamos",
@@ -11402,7 +11402,7 @@
      "tipo": "BIGINT"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "vacio",
    "filas": 0,
    "manifest_id": "seguros_prestamos_relevantes",
@@ -11479,9 +11479,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 67,
+   "filas": 70,
    "manifest_id": "seguros_registros_tipo6",
    "nivel": "nucleo",
    "nombre_visible": "Registros tipo 6 de B.11 y B.14",
@@ -12233,13 +12233,13 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 2411077,
+   "filas": 2517407,
    "manifest_id": "seguros_renta_fija",
    "nivel": "nucleo",
    "nombre_visible": "B.1 INSTRUMENTOS DE RENTA FIJA",
-   "particiones": 23,
+   "particiones": 24,
    "puente": "directo",
    "sector": "seguros"
   },
@@ -12394,9 +12394,9 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "derivado",
-   "filas": 2411077,
+   "filas": 2517407,
    "manifest_id": "seguros_renta_fija_relevante",
    "nivel": "nucleo",
    "nombre_visible": "B.1 INSTRUMENTOS DE RENTA FIJA",
@@ -12485,9 +12485,9 @@
      "tipo": "DOUBLE"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 2197117,
+   "filas": 2438111,
    "manifest_id": "seguros_tablas_desarrollo",
    "nivel": "nucleo",
    "nombre_visible": "B.10 TABLAS DE DESARROLLO",
@@ -12639,9 +12639,9 @@
      "tipo": "BIGINT"
     }
    ],
-   "corte": "2024-12 a 2026-10",
+   "corte": "2024-12 a 2026-11",
    "estado": "publicado",
-   "filas": 9832,
+   "filas": 10694,
    "manifest_id": "seguros_tablas_descriptores",
    "nivel": "nucleo",
    "nombre_visible": "B.9 TABLAS DE DESCRIPTORES",
@@ -12767,8 +12767,8 @@
   "columnas_sin_documentar": 3,
   "columnas_sin_valores": 1,
   "con_esquema": 90,
-  "filas_por_objeto": 20300078,
-  "filas_unicas": 20300078,
+  "filas_por_objeto": 20857250,
+  "filas_unicas": 20857250,
   "objetos": 90,
   "sin_esquema": 0,
   "tablas_manifiesto": 89,
