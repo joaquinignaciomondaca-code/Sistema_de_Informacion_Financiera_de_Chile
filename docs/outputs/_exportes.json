@@ -2291,12 +2291,12 @@
    ],
    "where": "",
    "csv": {
-    "ruta": "outputs\\fi\\pactos\\pactos.completo.csv",
+    "ruta": "outputs/fi/pactos/pactos.completo.csv",
     "bytes": 273683,
     "filas": 1757
    },
    "json": {
-    "ruta": "outputs\\fi\\pactos\\pactos.completo.json",
+    "ruta": "outputs/fi/pactos/pactos.completo.json",
     "bytes": 847247
    },
    "nota": null,
@@ -7044,7 +7044,7 @@
    }
   }
  },
- "generado": "2026-12-18T21:08:48+00:00",
+ "generado": "2026-12-18T21:28:43+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,

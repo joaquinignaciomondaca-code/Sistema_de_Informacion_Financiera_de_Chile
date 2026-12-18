@@ -298,13 +298,13 @@ def generar_conjunto(vista: dict, indice: dict, forzado: bool, escribir: bool = 
                 pass
         entrada["firma"] = firma_actual
         return entrada
-    entrada["csv"] = {"ruta": str(csv_path.relative_to(DOCS)), "bytes": csv_bytes, "filas": filas}
+    entrada["csv"] = {"ruta": csv_path.relative_to(DOCS).as_posix(), "bytes": csv_bytes, "filas": filas}
 
     if csv_bytes <= JSON_MAX_MB * 1024 * 1024:
         generar_json(rutas, where, json_path)
         json_bytes = peso(json_path) if json_path.exists() else 0
         if 0 < json_bytes <= JSON_MAX_MB * 1024 * 1024:
-            entrada["json"] = {"ruta": str(json_path.relative_to(DOCS)), "bytes": json_bytes}
+            entrada["json"] = {"ruta": json_path.relative_to(DOCS).as_posix(), "bytes": json_bytes}
         else:
             # El JSON Lines repite las claves por fila: un CSV pequeño puede
             # tener un JSON sobre el tope. No se publica.
