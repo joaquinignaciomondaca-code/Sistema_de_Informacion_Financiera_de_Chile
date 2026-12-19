@@ -2,9 +2,9 @@
 """Guarda margen para los límites de tamaño de GitHub Pages y reporta el peso de datos.
 
 GitHub Pages admite sitios publicados de hasta 1 GiB. Este control falla antes,
-a 900 MiB, para dejar margen a despliegues y artefactos que el checkout local no
-incluya. También imprime el tamaño del conjunto Parquet publicado, útil para
-estimar transferencia; no presupone que una visita descargue todo ese conjunto.
+a 800 MiB: el repositorio documenta un timeout de despliegue con 867 MiB. También
+imprime el tamaño del conjunto Parquet publicado, útil para estimar transferencia;
+no presupone que una visita descargue todo ese conjunto.
 
 Uso: python scripts/audit_pages_capacity.py
 """
@@ -21,18 +21,19 @@ DOCS = ROOT / "docs"
 CATALOG = DOCS / "api" / "v2" / "catalog.json"
 MIB = 1024**2
 GIB = 1024**3
-LIMITE_GH_PAGES = 900 * MIB
+LIMITE_GH_PAGES = 800 * MIB
 # El AVISO se mueve con la nueva política de descargas: además del Parquet, el
 # sitio publica CSV y JSON ya generados (scripts/build_download_exports.py) para
 # que Power BI y Data Studio consuman series largas sin generar nada en el
 # navegador. Con el tope de CSV en 10 MB por conjunto el bloque de exportes pesa
-# ~57 MiB de los ~670 MiB del sitio, y el AVISO deja margen antes del límite
-# preventivo de 900 MiB.
+# ~57 MiB del sitio de referencia. El aviso a 700 MiB obliga a revisar el
+# crecimiento antes de acercarse al bloqueo de 800 MiB.
 #
 # El umbral no es sólo el límite de 1 GiB de Pages: cada despliegue sube `docs/`
 # completo y el publicador espera al servidor con un tope de 10 minutos. Con el
 # tope anterior de 35 MB el sitio llegó a 867 MiB y un despliegue de `main` se
-# cayó por timeout (2026-11-09, «Timeout reached, aborting!»).
+# cayó por timeout (2026-11-09, «Timeout reached, aborting!»). El bloqueo
+# queda 67 MiB por debajo de ese tamaño conocido como fallido.
 AVISO = 700 * MIB
 
 # Los cuatro Parquet sin contrato/manifest propio se conservan como muestras o
