@@ -93,7 +93,7 @@ jobs:
           echo "enabled=true" >> "$GITHUB_OUTPUT"
           echo "Sitio actual: $(python3 -c 'import json;print(json.load(open("/tmp/pages.json")).get("html_url","?"))')"
 
-      - name: Capacidad: bloquear despliegues antes del límite operativo
+      - name: 'Capacidad: bloquear despliegues antes del límite operativo'
         if: steps.destino.outputs.enabled == 'true'
         run: python3 scripts/audit_pages_capacity.py
 
