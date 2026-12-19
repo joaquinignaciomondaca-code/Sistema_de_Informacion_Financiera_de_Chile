@@ -41,6 +41,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse-${{ github.run_id }}
-          path: .lhci-reports/
+          path: lighthouse-reports/
           if-no-files-found: ignore
           retention-days: 14
