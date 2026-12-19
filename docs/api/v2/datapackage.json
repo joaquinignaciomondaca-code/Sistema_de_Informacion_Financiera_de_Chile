@@ -6601,10 +6601,10 @@
    "title": "ffmm.resultados"
   },
   {
-   "bytes": 2511893,
+   "bytes": 2668971,
    "description": "Estado de situación financiera de fondos de inversión FIRES/FINRE, cuenta por cuenta (42 líneas por contexto). TotalPasivo de la fuente incluye patrimonio: el pasivo exigible es TotalPasivoCorriente + TotalPasivoNoCorriente. Miles de la moneda de presentación, sin conversión. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.",
    "format": "parquet",
-   "hash": "d981874b5f75d434a2e3cd57cf3af0d3ba179372aa2cb651e6100b78937cf110",
+   "hash": "bda7222bf3f10ae2e70f73b4f925d27365225a36128f3e22e1f11ca05db05790",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -6630,7 +6630,8 @@
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2025-09.parquet",
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2025-12.parquet",
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2026-03.parquet",
-    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2026-06.parquet"
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2026-06.parquet",
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2026-09.parquet"
    ],
    "profile": "tabular-data-resource",
    "schema": {
@@ -6642,9 +6643,9 @@
       "type": "string"
      },
      {
-      "description": "RUN del fondo, sin DV; une directamente con fi.lista_entidades. Forma parte de la clave: cada cierre trae una fila por fondo y cuenta.",
+      "description": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
       "name": "run_fondo",
-      "sif_rol": "FK · PK parcial",
+      "sif_rol": "FK",
       "type": "string"
      },
      {
@@ -6794,11 +6795,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "declarada",
-    "corte": "2022-03 a 2026-06",
+    "corte": "2022-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 1032990,
+    "filas": 1101198,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_balance",
@@ -6906,12 +6907,18 @@
       "filas": 66864,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2026-06.parquet",
       "sha256": "3f1e1b1ff18d642c5c4f1682565113af0ce19ae0aeadb00a14eb1d3b26a0222b"
+     },
+     {
+      "bytes": 157078,
+      "filas": 68208,
+      "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_balance/2026-09.parquet",
+      "sha256": "09b7451676705c05e1a0d2e0fd70b87470aad96f09edf920b0f6803694a4f203"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sql_view": "fi_balance",
-    "ultima_actualizacion": "2026-11-04",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -8784,10 +8791,10 @@
    "title": "fi.pactos"
   },
   {
-   "bytes": 2670392,
+   "bytes": 2866732,
    "description": "Estado de resultados integrales de fondos de inversión FIRES/FINRE, cuenta por cuenta (30 líneas por contexto). Se separan acumulado del ejercicio, trimestre y sus comparativos; no se suman entre sí. Miles de la moneda de presentación, gastos con signo original. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.",
    "format": "parquet",
-   "hash": "a165539fe7ea655ac13463cb002e875de4b85da7c40d36e373fc941772b5a8e1",
+   "hash": "4c2983c54362786a797674cd8d7506fa3eadf839ebc775e446d46a4ac99a3d40",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -8813,7 +8820,8 @@
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2025-09.parquet",
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2025-12.parquet",
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-03.parquet",
-    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-06.parquet"
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-06.parquet",
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-09.parquet"
    ],
    "profile": "tabular-data-resource",
    "schema": {
@@ -8825,9 +8833,9 @@
       "type": "string"
      },
      {
-      "description": "RUN del fondo, sin DV; une directamente con fi.lista_entidades. Forma parte de la clave: cada cierre trae una fila por fondo y cuenta.",
+      "description": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
       "name": "run_fondo",
-      "sif_rol": "FK · PK parcial",
+      "sif_rol": "FK",
       "type": "string"
      },
      {
@@ -8977,11 +8985,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "declarada",
-    "corte": "2022-03 a 2026-06",
+    "corte": "2022-03 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 1229970,
+    "filas": 1329450,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fi_resultados",
@@ -9089,12 +9097,18 @@
       "filas": 97860,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-06.parquet",
       "sha256": "dc0e3c89e5c5c73de6d694c1f78af9bd008dd27bb4de8ee2e2e52bdde5f97867"
+     },
+     {
+      "bytes": 196340,
+      "filas": 99480,
+      "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-09.parquet",
+      "sha256": "a37ccc32f721585785bb303da7746fe3d3d20f1ad4e8026a9e895bf057b8f9b6"
      }
     ],
     "puente": "directo",
     "sector": "fi",
     "sql_view": "fi_resultados",
-    "ultima_actualizacion": "2026-11-04",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -19278,9 +19292,9 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-19.509b003b29aa",
+  "data_release": "2026-12-19.9dfc43d5711a",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
-  "filas_unicas": 20893714,
+  "filas_unicas": 21061402,
   "identificador": {
    "aliases": "los nombres heredados se publican por recurso en sif.aliases y no son identificadores",
    "regla": "el name del recurso es el nombre del objeto del contrato y el de su vista SQL (D2)",

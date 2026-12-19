@@ -180,8 +180,11 @@ def main() -> int:
     for viejo in SALIDA.glob("*.json"):
         viejo.unlink()
     for nombre, contenido in archivos.items():
-        (SALIDA / nombre).write_text(contenido, encoding="utf-8")
-    (SALIDA / "index.json").write_text(texto_indice, encoding="utf-8")
+        # El SHA-256 del índice se calcula sobre UTF-8 con LF. Path.write_text()
+        # traduce `\n` a CRLF en Windows y deja los hashes incorrectos aunque el
+        # JSON se lea igual; escribir los bytes conserva el contenido firmado.
+        (SALIDA / nombre).write_bytes(contenido.encode("utf-8"))
+    (SALIDA / "index.json").write_bytes(texto_indice.encode("utf-8"))
     print(f"Resultados: {resumen['total']} archivos · {resumen['filas']} filas · "
           f"{resumen['bytes'] / 1024:.0f} KB · {resumen['truncadas']} truncada(s)")
     print(f"Índice: {(SALIDA / 'index.json').relative_to(RAIZ)}")
