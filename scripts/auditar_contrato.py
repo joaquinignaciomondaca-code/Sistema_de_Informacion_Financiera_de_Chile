@@ -46,6 +46,7 @@ from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
 V2 = DOCS / "api" / API_VERSION
 
 BASE = "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile"
+DATA_BASE = "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs"
 
 
 def leer_json(ruta: Path) -> dict:
@@ -217,14 +218,14 @@ def main() -> int:
 
     # 5. Vistas -------------------------------------------------------------
     sql = (V2 / "views.sql").read_text(encoding="utf-8")
-    if f"'{BASE}'" not in sql:
-        problemas.append("views.sql no usa la URL canónica de la decisión D1")
+    if f"'{DATA_BASE}'" not in sql:
+        problemas.append("views.sql no usa la base GitHub Raw definida para los Parquet")
     vistas = 0
     auxiliares: set[str] = set()
     try:
         import duckdb
 
-        local = sql.replace(f"'{BASE}'", f"'{DOCS.resolve()}'")
+        local = sql.replace(f"'{DATA_BASE}'", f"'{DOCS.resolve()}'")
         con = duckdb.connect()
         con.execute(local)
         vistas = con.execute("SELECT count(*) FROM duckdb_views() WHERE NOT internal").fetchone()[0]
