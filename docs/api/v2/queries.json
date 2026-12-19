@@ -236,9 +236,9 @@
     ],
     "tipo": "no_vacia"
    },
-   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--baa247",
+   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342",
    "origen": "explorador",
-   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = '2026-09' GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
+   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
    "titulo": "Cartera nacional por tipo de instrumento, último mes"
   },
   {
@@ -1851,9 +1851,9 @@
     ],
     "tipo": "no_vacia"
    },
-   "id": "fondos-mutuos-cartera-nacional-por-tipo-baa247",
+   "id": "fondos-mutuos-cartera-nacional-por-tipo-2f4342",
    "origen": "terminal",
-   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = '2026-09' GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
+   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
    "titulo": "Fondos mutuos: cartera nacional por tipo"
   },
   {

@@ -6,7 +6,7 @@
  "generado": "2026-12-18",
  "total": 159,
  "filas": 6273,
- "bytes": 826855,
+ "bytes": 826929,
  "truncadas": 2,
  "max_filas": 500,
  "nota": "Resultados calculados en el build sobre el mismo Parquet que publica el sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una con su SQL a la vista para poder reproducirla o discutirla.",
@@ -314,7 +314,7 @@
    "url": "/api/v2/resultados/fondos-que-dejaron-de-reportar-289026.json"
   },
   {
-   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--baa247",
+   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342",
    "titulo": "Cartera nacional por tipo de instrumento, último mes",
    "origen": "explorador",
    "filas": 15,
@@ -325,9 +325,9 @@
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1516,
-   "sha256": "90993474f33c828d4370a676c06fd1eb014411d03941eff62e8dd3bbf68b8653",
-   "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--baa247.json"
+   "bytes": 1553,
+   "sha256": "cf92cd856cf11f237e094dac05190536d06ea3e8c8766f8771881b3fdff1dd43",
+   "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342.json"
   },
   {
    "id": "mayores-emisores-nacionales-ultimo-mes-4fa894",
@@ -2510,7 +2510,7 @@
    "url": "/api/v2/resultados/acciones-en-seguros-4057a4.json"
   },
   {
-   "id": "fondos-mutuos-cartera-nacional-por-tipo-baa247",
+   "id": "fondos-mutuos-cartera-nacional-por-tipo-2f4342",
    "titulo": "Fondos mutuos: cartera nacional por tipo",
    "origen": "terminal",
    "filas": 15,
@@ -2521,9 +2521,9 @@
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1492,
-   "sha256": "a552f993916efbb56b2e6d8d9e6f34f2cd8fcc302770db8ed36a34f0c9dd4183",
-   "url": "/api/v2/resultados/fondos-mutuos-cartera-nacional-por-tipo-baa247.json"
+   "bytes": 1529,
+   "sha256": "ba427d94920d73742e549d1c56aef0e45a3ee0828d59cadb2b5cc45c5e171d88",
+   "url": "/api/v2/resultados/fondos-mutuos-cartera-nacional-por-tipo-2f4342.json"
   },
   {
    "id": "renta-fija-de-seguros-ultimo-periodo-acf3bb",

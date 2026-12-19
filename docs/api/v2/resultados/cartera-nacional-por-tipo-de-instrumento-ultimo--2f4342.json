@@ -1,0 +1,111 @@
+{
+ "contrato": "sif-api/resultado",
+ "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342",
+ "titulo": "Cartera nacional por tipo de instrumento, último mes",
+ "origen": "explorador",
+ "data_release": "2026-12-18.005f349d43d6",
+ "generado": "2026-12-18",
+ "max_filas": 500,
+ "columnas": [
+  "tipo_instrumento",
+  "posiciones",
+  "fondos",
+  "valorizacion_miles_mf"
+ ],
+ "filas": 15,
+ "truncado": false,
+ "datos": [
+  [
+   "ACC",
+   1952,
+   48,
+   4427799921.0
+  ],
+  [
+   "BB",
+   9987,
+   136,
+   17834180899.0
+  ],
+  [
+   "BE",
+   5412,
+   122,
+   7322471211.0
+  ],
+  [
+   "BNEE",
+   118,
+   11,
+   31534401.0
+  ],
+  [
+   "BS",
+   91,
+   32,
+   69693900.0
+  ],
+  [
+   "BTP",
+   1524,
+   108,
+   1876512331.0
+  ],
+  [
+   "BTU",
+   1758,
+   110,
+   3289230548.0
+  ],
+  [
+   "BU",
+   462,
+   58,
+   684922113.0
+  ],
+  [
+   "CFI",
+   343,
+   80,
+   963378914.0
+  ],
+  [
+   "CFM",
+   742,
+   158,
+   13563342184.0
+  ],
+  [
+   "DPC",
+   4644,
+   126,
+   18126563333.0
+  ],
+  [
+   "DPL",
+   275,
+   39,
+   1804496788.0
+  ],
+  [
+   "OIIF",
+   6,
+   1,
+   40061584.0
+  ],
+  [
+   "PDBC",
+   998,
+   139,
+   11835698371.0
+  ],
+  [
+   "PE",
+   321,
+   54,
+   898151313.0
+  ]
+ ],
+ "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
+ "como_se_genera": "python3 scripts/build_resultados.py"
+}
