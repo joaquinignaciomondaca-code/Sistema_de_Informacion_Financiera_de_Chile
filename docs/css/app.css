@@ -7256,7 +7256,7 @@ body {
   align-items: center;
   padding: clamp(26px, 4vw, 48px);
   border: 1px solid var(--border-color);
-  border-top: 3px solid var(--accent-mint, #71c7a4);
+  border-top: 3px solid var(--accent-mint);
   background: var(--surface-primary, var(--bg-secondary));
 }
 .analisis-destacado-copy,
