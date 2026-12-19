@@ -18,6 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 RUTA = "/datos/ccaf_lista_entidades/"
 PREFIJO_PAGES = "/Sistema_de_Informacion_Financiera_de_Chile/"
+DESCARGA_RAW = (
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/"
+    "Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/"
+    "cajas_compensacion/ccaf_maestro.parquet"
+)
 
 
 class Recolector(HTMLParser):
@@ -174,12 +179,14 @@ def main() -> int:
                     respuesta.read()
                 internos.append(href)
 
-            if len(internos) != 6:
-                raise SystemExit(f"Se esperaban 6 acciones internas verificables; obtenidas {len(internos)} en {ruta}")
-            if len(externos) != 1 or "cmfchile.cl" not in externos[0]:
-                raise SystemExit("El enlace externo de condiciones CMF falta o es inesperado")
+            enlaces_raw = [url for url in externos if url == DESCARGA_RAW]
+            enlaces_cmf = [url for url in externos if "cmfchile.cl" in url]
+            if len(internos) != 5:
+                raise SystemExit(f"Se esperaban 5 acciones internas verificables; obtenidas {len(internos)} en {ruta}")
+            if len(enlaces_raw) != 1 or len(enlaces_cmf) != 1 or len(externos) != 2:
+                raise SystemExit("La ficha debe enlazar el Parquet en Raw y las condiciones de CMF")
             etiqueta = "prefijo Pages" if ruta.startswith(PREFIJO_PAGES) else "raíz Vercel asumida"
-            print(f"FICHA PILOTO HTTP OK ({etiqueta}): {ruta} 200 · {len(internos)} enlaces internos 200 · sin JavaScript · contraste mínimo {contraste_minimo:.2f}:1")
+            print(f"FICHA PILOTO HTTP OK ({etiqueta}): {ruta} 200 · {len(internos)} enlaces internos 200 · Raw comprobado · sin JavaScript · contraste mínimo {contraste_minimo:.2f}:1")
         return 0
     finally:
         servidor.shutdown()
