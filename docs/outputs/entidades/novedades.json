@@ -249,9 +249,29 @@
       "evento": "alta",
       "antes": null,
       "ahora": "Vigente"
+    },
+    {
+      "fecha": "2026-12-19",
+      "sector": "fintech",
+      "lista": "fintech/fintech_rpsf_maestro",
+      "rut": "78445098-8",
+      "razon_social": "ASESORÍAS E INVERSIONES VIENTO SUR SPA",
+      "evento": "alta",
+      "antes": null,
+      "ahora": "Vigente"
+    },
+    {
+      "fecha": "2026-12-19",
+      "sector": "patrimonios_separados",
+      "lista": "securitizadoras/patrimonios_separados_maestro",
+      "rut": "96847360",
+      "razon_social": "N° 1289 SECURITIZADORA SECURITY S.A.",
+      "evento": "alta",
+      "antes": null,
+      "ahora": "inscrita 2026-12-14"
     }
   ],
-  "ultima_revision_utc": "2026-11-20T20:39:06+00:00",
+  "ultima_revision_utc": "2026-12-19T20:11:20+00:00",
   "sectores_revisados": [
     "agf",
     "securitizadoras",
