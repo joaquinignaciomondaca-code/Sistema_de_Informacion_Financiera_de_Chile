@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "updated_at": "2026-12-19",
   "total_tables": 89,
-  "total_records": 20857255,
+  "total_records": 20860119,
   "classification": {
     "automatico": "Extracción, validación y publicación ejecutadas por código y workflows programados (APIs, scrapers y normalizadores)",
     "hibrido": "Extracción o curación inicial asistida desde fuentes no estructuradas, seguida de validación, normalización y publicación reproducibles mediante código; puede ejecutarse fuera de Actions",
@@ -36,22 +36,6 @@
       }
     },
     {
-      "id": "agf_balance",
-      "name": "agf.balance",
-      "view_name": "agf_balance",
-      "sector": "agf",
-      "sector_label": "Administradoras Generales de Fondos",
-      "norma": "IFRS · archivo TXT de estados financieros CMF",
-      "corte": "2010-06 a 2026-06",
-      "frescura": "Último trimestre publicado: 2026-06",
-      "modo": "Automático · 3 veces al mes, incremental",
-      "ultima_actualizacion": "2026-10-22",
-      "file_parquet": "outputs/agf/agf_balance/manifest.json",
-      "registros_reales": 71423,
-      "descripcion": "Estado de situación financiera (ESF) de cada administradora general de fondos, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
-      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
-    },
-    {
       "id": "agf_maestro",
       "name": "agf.maestro",
       "view_name": "agf_maestro",
@@ -76,22 +60,6 @@
         "fecha_extraccion": "2026-09-23",
         "estado_qa": "Conteo de filas igual al manifiesto (verificar_parquet_manifiesto.py, 2026-10-20). Sin verificación de contenido en esta auditoría."
       }
-    },
-    {
-      "id": "agf_resultados",
-      "name": "agf.resultados",
-      "view_name": "agf_resultados",
-      "sector": "agf",
-      "sector_label": "Administradoras Generales de Fondos",
-      "norma": "IFRS · archivo TXT de estados financieros CMF",
-      "corte": "2010-06 a 2026-06",
-      "frescura": "Último trimestre publicado: 2026-06",
-      "modo": "Automático · 3 veces al mes, incremental",
-      "ultima_actualizacion": "2026-10-22",
-      "file_parquet": "outputs/agf/agf_resultados/manifest.json",
-      "registros_reales": 58216,
-      "descripcion": "Estado de resultados (ER, por función o naturaleza e integral) de cada administradora general de fondos, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
-      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
     },
     {
       "id": "bancos_cmf_lineas",
@@ -145,22 +113,6 @@
         "fecha_extraccion": "2026-09-28",
         "estado_qa": "Conteo de filas igual al manifiesto (verificar_parquet_manifiesto.py, 2026-10-20). Según la descripción de la tabla, el RUT de los bancos activos fue cotejado con el registro CMF."
       }
-    },
-    {
-      "id": "ccaf_balance",
-      "name": "ccaf.balance",
-      "view_name": "ccaf_balance",
-      "sector": "cajas_compensacion",
-      "sector_label": "Cajas de Compensación",
-      "norma": "IFRS · archivo TXT de estados financieros CMF",
-      "corte": "2010-06 a 2026-06",
-      "frescura": "Último trimestre publicado: 2026-06",
-      "modo": "Automático · 3 veces al mes, incremental",
-      "ultima_actualizacion": "2026-10-22",
-      "file_parquet": "outputs/cajas_compensacion/ccaf_balance/manifest.json",
-      "registros_reales": 8043,
-      "descripcion": "Estado de situación financiera (ESF) de cada caja de compensación de asignación familiar, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
-      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
     },
     {
       "id": "ccaf_maestro",
@@ -221,22 +173,6 @@
           ]
         }
       }
-    },
-    {
-      "id": "ccaf_resultados",
-      "name": "ccaf.resultados",
-      "view_name": "ccaf_resultados",
-      "sector": "cajas_compensacion",
-      "sector_label": "Cajas de Compensación",
-      "norma": "IFRS · archivo TXT de estados financieros CMF",
-      "corte": "2010-06 a 2026-06",
-      "frescura": "Último trimestre publicado: 2026-06",
-      "modo": "Automático · 3 veces al mes, incremental",
-      "ultima_actualizacion": "2026-10-22",
-      "file_parquet": "outputs/cajas_compensacion/ccaf_resultados/manifest.json",
-      "registros_reales": 5506,
-      "descripcion": "Estado de resultados (ER, por función o naturaleza e integral) de cada caja de compensación de asignación familiar, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
-      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
     },
     {
       "id": "cooperativas_lista_entidades",
@@ -376,7 +312,7 @@
       "modo": "Automático",
       "ultima_actualizacion": "2026-09-28",
       "file_parquet": "outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-      "registros_reales": 32,
+      "registros_reales": 33,
       "descripcion": "Sociedades de factoring, leasing y financiamiento automotriz. Las sociedades nuevas se agregan cuando reportan estados financieros IFRS a la CMF con giro factoring o leasing; sus estados se publican desde entonces.",
       "origen": "Lista original (referencias CMF FASOC, LISOC y RVEMI) + altas automáticas desde el TXT IFRS de la CMF (pipelines/ifrs_sectores/actualizar.py).",
       "metadatos": {
@@ -1171,22 +1107,6 @@
       }
     },
     {
-      "id": "securitizadoras_balance",
-      "name": "securitizadoras.balance",
-      "view_name": "securitizadoras_balance",
-      "sector": "securitizadoras",
-      "sector_label": "Securitizadoras",
-      "norma": "IFRS · archivo TXT de estados financieros CMF",
-      "corte": "2009-12 a 2026-06",
-      "frescura": "Último trimestre publicado: 2026-06",
-      "modo": "Automático · 3 veces al mes, incremental",
-      "ultima_actualizacion": "2026-10-22",
-      "file_parquet": "outputs/securitizadoras/securitizadoras_balance/manifest.json",
-      "registros_reales": 13679,
-      "descripcion": "Estado de situación financiera (ESF) de cada sociedad securitizadora, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
-      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
-    },
-    {
       "id": "securitizadoras_maestro",
       "name": "securitizadoras.maestro",
       "view_name": "securitizadoras_maestro",
@@ -1211,22 +1131,6 @@
         "fecha_extraccion": "2026-09-23",
         "estado_qa": "Conteo de filas igual al manifiesto (verificar_parquet_manifiesto.py, 2026-10-20). Sin verificación de contenido en esta auditoría."
       }
-    },
-    {
-      "id": "securitizadoras_resultados",
-      "name": "securitizadoras.resultados",
-      "view_name": "securitizadoras_resultados",
-      "sector": "securitizadoras",
-      "sector_label": "Securitizadoras",
-      "norma": "IFRS · archivo TXT de estados financieros CMF",
-      "corte": "2009-12 a 2026-06",
-      "frescura": "Último trimestre publicado: 2026-06",
-      "modo": "Automático · 3 veces al mes, incremental",
-      "ultima_actualizacion": "2026-10-22",
-      "file_parquet": "outputs/securitizadoras/securitizadoras_resultados/manifest.json",
-      "registros_reales": 12290,
-      "descripcion": "Estado de resultados (ER, por función o naturaleza e integral) de cada sociedad securitizadora, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
-      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
     },
     {
       "id": "seguros_acciones",
@@ -1637,6 +1541,102 @@
         "fecha_extraccion": "2026-09-28",
         "estado_qa": "Conteo de filas igual al manifiesto (verificar_parquet_manifiesto.py, 2026-10-20). Sin verificación de contenido en esta auditoría."
       }
+    },
+    {
+      "id": "agf_balance",
+      "name": "agf.balance",
+      "view_name": "agf_balance",
+      "sector": "agf",
+      "sector_label": "Administradoras Generales de Fondos",
+      "norma": "IFRS · archivo TXT de estados financieros CMF",
+      "corte": "2010-06 a 2026-09",
+      "frescura": "Último trimestre publicado: 2026-09",
+      "modo": "Automático · 3 veces al mes, incremental",
+      "ultima_actualizacion": "2026-12-19",
+      "file_parquet": "outputs/agf/agf_balance/manifest.json",
+      "registros_reales": 72697,
+      "descripcion": "Estado de situación financiera (ESF) de cada administradora general de fondos, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
+      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
+    },
+    {
+      "id": "agf_resultados",
+      "name": "agf.resultados",
+      "view_name": "agf_resultados",
+      "sector": "agf",
+      "sector_label": "Administradoras Generales de Fondos",
+      "norma": "IFRS · archivo TXT de estados financieros CMF",
+      "corte": "2010-06 a 2026-09",
+      "frescura": "Último trimestre publicado: 2026-09",
+      "modo": "Automático · 3 veces al mes, incremental",
+      "ultima_actualizacion": "2026-12-19",
+      "file_parquet": "outputs/agf/agf_resultados/manifest.json",
+      "registros_reales": 59214,
+      "descripcion": "Estado de resultados (ER, por función o naturaleza e integral) de cada administradora general de fondos, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
+      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
+    },
+    {
+      "id": "securitizadoras_balance",
+      "name": "securitizadoras.balance",
+      "view_name": "securitizadoras_balance",
+      "sector": "securitizadoras",
+      "sector_label": "Securitizadoras",
+      "norma": "IFRS · archivo TXT de estados financieros CMF",
+      "corte": "2009-12 a 2026-09",
+      "frescura": "Último trimestre publicado: 2026-09",
+      "modo": "Automático · 3 veces al mes, incremental",
+      "ultima_actualizacion": "2026-12-19",
+      "file_parquet": "outputs/securitizadoras/securitizadoras_balance/manifest.json",
+      "registros_reales": 13873,
+      "descripcion": "Estado de situación financiera (ESF) de cada sociedad securitizadora, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
+      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
+    },
+    {
+      "id": "securitizadoras_resultados",
+      "name": "securitizadoras.resultados",
+      "view_name": "securitizadoras_resultados",
+      "sector": "securitizadoras",
+      "sector_label": "Securitizadoras",
+      "norma": "IFRS · archivo TXT de estados financieros CMF",
+      "corte": "2009-12 a 2026-09",
+      "frescura": "Último trimestre publicado: 2026-09",
+      "modo": "Automático · 3 veces al mes, incremental",
+      "ultima_actualizacion": "2026-12-19",
+      "file_parquet": "outputs/securitizadoras/securitizadoras_resultados/manifest.json",
+      "registros_reales": 12448,
+      "descripcion": "Estado de resultados (ER, por función o naturaleza e integral) de cada sociedad securitizadora, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
+      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
+    },
+    {
+      "id": "ccaf_balance",
+      "name": "ccaf.balance",
+      "view_name": "ccaf_balance",
+      "sector": "cajas_compensacion",
+      "sector_label": "Cajas de Compensación",
+      "norma": "IFRS · archivo TXT de estados financieros CMF",
+      "corte": "2010-06 a 2026-09",
+      "frescura": "Último trimestre publicado: 2026-09",
+      "modo": "Automático · 3 veces al mes, incremental",
+      "ultima_actualizacion": "2026-12-19",
+      "file_parquet": "outputs/cajas_compensacion/ccaf_balance/manifest.json",
+      "registros_reales": 8186,
+      "descripcion": "Estado de situación financiera (ESF) de cada caja de compensación de asignación familiar, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
+      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
+    },
+    {
+      "id": "ccaf_resultados",
+      "name": "ccaf.resultados",
+      "view_name": "ccaf_resultados",
+      "sector": "cajas_compensacion",
+      "sector_label": "Cajas de Compensación",
+      "norma": "IFRS · archivo TXT de estados financieros CMF",
+      "corte": "2010-06 a 2026-09",
+      "frescura": "Último trimestre publicado: 2026-09",
+      "modo": "Automático · 3 veces al mes, incremental",
+      "ultima_actualizacion": "2026-12-19",
+      "file_parquet": "outputs/cajas_compensacion/ccaf_resultados/manifest.json",
+      "registros_reales": 5602,
+      "descripcion": "Estado de resultados (ER, por función o naturaleza e integral) de cada caja de compensación de asignación familiar, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
+      "origen": "CMF — Estados financieros bajo estándar IFRS (TXT trimestral con todas las sociedades que envían estados financieros XBRL): https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php"
     }
   ]
 }
