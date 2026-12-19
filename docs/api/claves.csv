@@ -1,27 +1,27 @@
 objeto,tipo,columnas,destino,filas,distintas,sobrantes,tasa,declarada,nivel,estado,detalle
 afp_lista_entidades,pk,rut_administradora,,7,7,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-agf_balance,pk,valor + razon_social + cuenta + rut + rut_dv + periodo,,71423,71423,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-agf_balance,fk,rut,agf_lista_entidades,71423,,0,1.0000,si,invariante,ok,"tipos distintos en la columna (VARCHAR aquí, BIGINT en el destino): el join exige cast"
+agf_balance,pk,valor + razon_social + cuenta + rut + rut_dv + periodo,,72697,72697,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+agf_balance,fk,rut,agf_lista_entidades,72697,,0,1.0000,si,invariante,ok,"tipos distintos en la columna (VARCHAR aquí, BIGINT en el destino): el join exige cast"
 agf_lista_entidades,pk,rut,,72,72,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-agf_resultados,pk,valor + valor_no_numerico + cuenta + razon_social + rut + rut_dv + periodo + orden,,58216,58216,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-agf_resultados,fk,rut,agf_lista_entidades,58216,,0,1.0000,si,invariante,ok,"tipos distintos en la columna (VARCHAR aquí, BIGINT en el destino): el join exige cast"
+agf_resultados,pk,valor + valor_no_numerico + cuenta + razon_social + rut + rut_dv + periodo + orden,,59214,59214,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+agf_resultados,fk,rut,agf_lista_entidades,59214,,0,1.0000,si,invariante,ok,"tipos distintos en la columna (VARCHAR aquí, BIGINT en el destino): el join exige cast"
 bancos_balance,pk,periodo + codigo_institucion + codigo_cuenta + modelo_cmf,,749460,749460,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 bancos_balance,fk,codigo_institucion,bancos_lista_entidades,749460,,717,0.9990,si,invariante,ok,
 bancos_lista_entidades,pk,codigo_institucion,,41,41,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 bancos_resultados,pk,periodo + codigo_institucion + codigo_cuenta + modelo_cmf,,1285534,1285534,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 bancos_resultados,fk,codigo_institucion,bancos_lista_entidades,1285534,,1229,0.9990,si,invariante,ok,
-ccaf_balance,pk,valor + cuenta + periodo + orden + rut,,8043,8043,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-ccaf_balance,fk,rut,,8043,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
+ccaf_balance,pk,valor + cuenta + periodo + orden + rut,,8186,8186,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+ccaf_balance,fk,rut,,8186,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
 ccaf_lista_entidades,pk,rut,,6,6,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-ccaf_resultados,pk,valor + periodo + cuenta + orden + rut,,5506,5506,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-ccaf_resultados,fk,rut,,5506,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
+ccaf_resultados,pk,valor + periodo + cuenta + orden + rut,,5602,5602,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+ccaf_resultados,fk,rut,,5602,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
 cooperativas_lista_entidades,pk,rut,,7,7,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 corredoras_bolsa_balance,pk,periodo + rut + codigo_fecu,,109305,109305,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 corredoras_bolsa_lista_entidades,pk,rut,,120,120,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 corredoras_bolsa_lista_entidades_registro,pk,rut,,120,120,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 corredoras_bolsa_resultados,pk,periodo + rut + codigo_fecu,,78683,78683,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 factoring_leasing_balance,pk,valor_archivo + valor_texto_original + cuenta + periodo + fuente_archivo + orden + nombre_reportado,,30718,30718,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-factoring_leasing_lista_entidades,pk,rut,,32,32,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+factoring_leasing_lista_entidades,pk,rut,,33,33,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 factoring_leasing_resultados,pk,valor_texto_original + valor_archivo + cuenta + periodo + fuente_archivo + nombre_reportado + rut + nombre_catalogo + rut_dv + orden,,22908,22908,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
 ffmm_balance,pk,periodo + run_fondo + codigo_cuenta,,126256,126256,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 ffmm_balance,fk,rut_agf,,126256,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
@@ -86,11 +86,11 @@ patrimonios_separados_balance,pk,archivo + codigo_patrimonio + periodo + orden_e
 patrimonios_separados_balance,fk,rut_administradora,patrimonios_separados_lista_entidades,7962,,3604,0.5473,si,expectativa,huerfanas,3604 valores sin pareja en el destino
 patrimonios_separados_lista_entidades,pk,numero_inscripcion,,19,19,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 patrimonios_separados_lista_entidades,fk,rut_administradora,patrimonios_separados_lista_entidades,19,,0,1.0000,si,invariante,ok,
-securitizadoras_balance,pk,valor + cuenta + periodo + orden + razon_social + rut + rut_dv + tipo_balance,,13679,13679,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-securitizadoras_balance,fk,rut,securitizadoras_lista_entidades,13679,,0,1.0000,si,invariante,ok,
+securitizadoras_balance,pk,valor + cuenta + periodo + orden + razon_social + rut + rut_dv + tipo_balance,,13873,13873,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+securitizadoras_balance,fk,rut,securitizadoras_lista_entidades,13873,,0,1.0000,si,invariante,ok,
 securitizadoras_lista_entidades,pk,rut,,16,16,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-securitizadoras_resultados,pk,valor + valor_no_numerico + cuenta + periodo + orden + razon_social + rut + rut_dv + estado_financiero + repeticion + tipo_balance,,12290,12290,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-securitizadoras_resultados,fk,rut,securitizadoras_lista_entidades,12290,,0,1.0000,si,invariante,ok,
+securitizadoras_resultados,pk,valor + valor_no_numerico + cuenta + periodo + orden + razon_social + rut + rut_dv + estado_financiero + repeticion + tipo_balance,,12448,12448,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+securitizadoras_resultados,fk,rut,securitizadoras_lista_entidades,12448,,0,1.0000,si,invariante,ok,
 seguros_acciones,pk,,,110762,110758,4,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
 seguros_acciones,fk,rut_aseguradora,seguros_lista_entidades,110762,,0,1.0000,si,invariante,ok,
 seguros_acciones_relevantes,pk,,,110762,110758,4,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas

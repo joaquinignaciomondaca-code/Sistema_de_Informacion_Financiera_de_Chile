@@ -98,10 +98,10 @@
    "title": "afp.lista_administradoras"
   },
   {
-   "bytes": 563363,
+   "bytes": 570005,
    "description": "Estado de situación financiera (ESF) de cada administradora general de fondos, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
    "format": "parquet",
-   "hash": "dc6d0c2b55c01c99f15f3224887d6de372ad24d9b2e78e2c71cce3b4d7dbcfb5",
+   "hash": "e4f9f4f1a2845bbab8e3585e5ab1adf176c5f5cf8099f2dab40d454efaa7621f",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -233,11 +233,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2010-06 a 2026-06",
+    "corte": "2010-06 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 71423,
+    "filas": 72697,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "agf_balance",
@@ -341,16 +341,16 @@
       "sha256": "c24509f27ef47bb6162db5a3640f1cc4b8e6ddbc4b872cd22f6fdc6e6c97aaa5"
      },
      {
-      "bytes": 25807,
-      "filas": 2664,
+      "bytes": 32449,
+      "filas": 3938,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/agf/agf_balance/2026.parquet",
-      "sha256": "d79759e2a67081c7e5a94946a7ba78a963fcfd9d2b9db16d59c4ebb2ccb31baa"
+      "sha256": "64485d3dc5f867caee7542edc907ec277ca7095c23b4377c9383a859f82c6f63"
      }
     ],
     "puente": "directo",
     "sector": "agf",
     "sql_view": "agf_balance",
-    "ultima_actualizacion": "2026-10-22",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -536,10 +536,10 @@
    "title": "agf.maestro"
   },
   {
-   "bytes": 444264,
+   "bytes": 448624,
    "description": "Estado de resultados (ER, por función o naturaleza e integral) de cada administradora general de fondos, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
    "format": "parquet",
-   "hash": "8e2e1f6747d5542e1afa52ee890908d6c3c7dd9b9a4178c9cc198b6d661e8f82",
+   "hash": "9072aafd41e854c5558cc026c25541c11482258abadcb5932537da82aca05203",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -673,11 +673,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2010-06 a 2026-06",
+    "corte": "2010-06 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 58216,
+    "filas": 59214,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "agf_resultados",
@@ -781,16 +781,16 @@
       "sha256": "4a4c171a815ab13b35707697b30582a49d9e040ceb6b0860c4e6cd2619845230"
      },
      {
-      "bytes": 21244,
-      "filas": 2085,
+      "bytes": 25604,
+      "filas": 3083,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/agf/agf_resultados/2026.parquet",
-      "sha256": "f300ccff7f78fcc70e62cc3f038d60ad1fdbc4686f07cf2ab34a4e320ede26b4"
+      "sha256": "62613125d516cb165163d85831ff6bb16593a4b8ad21a7b11d1209fb016a1b8e"
      }
     ],
     "puente": "directo",
     "sector": "agf",
     "sql_view": "agf_resultados",
-    "ultima_actualizacion": "2026-10-22",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -2011,10 +2011,10 @@
    "title": "bancos.cmf_lineas_b1_b2_r1"
   },
   {
-   "bytes": 215099,
+   "bytes": 216082,
    "description": "Estado de situación financiera (ESF) de cada caja de compensación de asignación familiar, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
    "format": "parquet",
-   "hash": "c73f62bd80de90b3a560d5ce5f6586ee02e51150def805f142f47feb0ff5a727",
+   "hash": "93d34e5c3bb04b4e5f43eaeec8987464b6bd5cd480d9ffc017bec19475a9e49c",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -2145,11 +2145,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2010-06 a 2026-06",
+    "corte": "2010-06 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 8043,
+    "filas": 8186,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ccaf_balance",
@@ -2253,16 +2253,16 @@
       "sha256": "d668774b69b70fa69175f71db93ba0e6f299dd40e9d0dc3894dac816424fad5a"
      },
      {
-      "bytes": 11516,
-      "filas": 282,
+      "bytes": 12499,
+      "filas": 425,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/cajas_compensacion/ccaf_balance/2026.parquet",
-      "sha256": "a3a67016d543ef88f6afeac4b4d09aa1122327e25be8af8d66a63534fd34e441"
+      "sha256": "45cfa37a23ebd6867eadf959ba956efc9bf962c3df4cc86785c38781c0b19233"
      }
     ],
     "puente": "directo",
     "sector": "cajas_compensacion",
     "sql_view": "ccaf_balance",
-    "ultima_actualizacion": "2026-10-22",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -2511,10 +2511,10 @@
    "title": "ccaf.maestro"
   },
   {
-   "bytes": 192163,
+   "bytes": 192720,
    "description": "Estado de resultados (ER, por función o naturaleza e integral) de cada caja de compensación de asignación familiar, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
    "format": "parquet",
-   "hash": "81b244c41f81fbc078a2e0cff91098adf3ede7ee02bc8ba851c0394a10e937ef",
+   "hash": "8b2e13b3eb35d430339dfb037c387d2ddd32ae7aeb03d0b029b411137139fa19",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -2645,11 +2645,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2010-06 a 2026-06",
+    "corte": "2010-06 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 5506,
+    "filas": 5602,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ccaf_resultados",
@@ -2753,16 +2753,16 @@
       "sha256": "0dabd99c6b3987ec6ed9d75e851da1057527a82357eb21e8d4849e735a652d46"
      },
      {
-      "bytes": 10520,
-      "filas": 188,
+      "bytes": 11077,
+      "filas": 284,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/cajas_compensacion/ccaf_resultados/2026.parquet",
-      "sha256": "fec3f570170355ee633f05f6639347c7fcc5a3480c84c9d4433de312c8f12b10"
+      "sha256": "773fc19d46c6aae02ae244213df0aaf9bdace9263ccfcaf2a536bb60a4de1347"
      }
     ],
     "puente": "directo",
     "sector": "cajas_compensacion",
     "sql_view": "ccaf_resultados",
-    "ultima_actualizacion": "2026-10-22",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -3847,10 +3847,10 @@
    "title": "factoring_leasing.balance_serie_ifrs_cmf"
   },
   {
-   "bytes": 13989,
+   "bytes": 20938,
    "description": "Sociedades de factoring, leasing y financiamiento automotriz. Las sociedades nuevas se agregan cuando reportan estados financieros IFRS a la CMF con giro factoring o leasing; sus estados se publican desde entonces.",
    "format": "parquet",
-   "hash": "c4bea563b828f04cf0c7023f51eefadf3ac8542d3469d35dab6d178e0be26f5b",
+   "hash": "e36288a9f4db4a3e63c10fbff84bc4cc24c43c1a76b4e491436db2af6f0f12b4",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4037,7 +4037,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": "2026-09-28",
-    "filas": 32,
+    "filas": 33,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "factoring_leasing_maestro",
@@ -4045,10 +4045,10 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 13989,
-      "filas": 32,
+      "bytes": 20938,
+      "filas": 33,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-      "sha256": "d91c219c74b2bcd0d3de15cc1f3c9c1d685e8047c32448d70a48f4244b5215a8"
+      "sha256": "1039025a25aa249f05099dfde67215440d76dfd5fa86b02a387dc52ca44a4076"
      }
     ],
     "puente": "alias",
@@ -11788,10 +11788,10 @@
    "title": "patrimonios.emisiones_lineas"
   },
   {
-   "bytes": 240718,
+   "bytes": 241681,
    "description": "Estado de situación financiera (ESF) de cada sociedad securitizadora, cuenta por cuenta, tal como lo publica la CMF. Montos en unidades de la moneda informada (CLP o USD), sin conversión.",
    "format": "parquet",
-   "hash": "b4f513b7a0d21f1023363da09d1c7b835fabc5a466ba533be083d23e05e757ff",
+   "hash": "18557161f9ad9e3765fb893e3aa01dff98fc61c650e1379de8949e12ff428d69",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -11926,11 +11926,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2009-12 a 2026-06",
+    "corte": "2009-12 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 13679,
+    "filas": 13873,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "securitizadoras_balance",
@@ -12040,16 +12040,16 @@
       "sha256": "3de7fa7231d2b6a79a02794ea444124b72917b08b9df593b017a0033cd77bc60"
      },
      {
-      "bytes": 11514,
-      "filas": 386,
+      "bytes": 12477,
+      "filas": 580,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/securitizadoras/securitizadoras_balance/2026.parquet",
-      "sha256": "a402935e6fac204dd4905082f17b826d5e4d98b923bd856502b87c016c8c56e1"
+      "sha256": "2c839f3598b7127852cf86558a69e3ae646d49c2704de766f01334a94da8eb73"
      }
     ],
     "puente": "directo",
     "sector": "securitizadoras",
     "sql_view": "securitizadoras_balance",
-    "ultima_actualizacion": "2026-10-22",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -12180,10 +12180,10 @@
    "title": "securitizadoras.maestro"
   },
   {
-   "bytes": 225853,
+   "bytes": 226477,
    "description": "Estado de resultados (ER, por función o naturaleza e integral) de cada sociedad securitizadora, cuenta por cuenta. Montos acumulados del ejercicio a la fecha del trimestre, en unidades de la moneda informada.",
    "format": "parquet",
-   "hash": "5e7b3572f4e8095754dfb045c5ec1f9a50fe1d0944ba141eed600b2e61398468",
+   "hash": "8afcca427ba5ad81809eea81398870baf1b95d34a5ebc53cd46f1adbf4da13fd",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -12321,11 +12321,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "propuesta",
-    "corte": "2009-12 a 2026-06",
+    "corte": "2009-12 a 2026-09",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 12290,
+    "filas": 12448,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "securitizadoras_resultados",
@@ -12435,16 +12435,16 @@
       "sha256": "b3e012c89366a5a9ac37ad6fdd0d2bcdfe8be337e1d84057907607dd2938a528"
      },
      {
-      "bytes": 11174,
-      "filas": 310,
+      "bytes": 11798,
+      "filas": 468,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/securitizadoras/securitizadoras_resultados/2026.parquet",
-      "sha256": "fd8e1539c233ae706bb8c37d2a794952c8d2295f250c6d50b7c02a92506be179"
+      "sha256": "9a48db4186f3a1cffd50ff59c30bdfb34d4246668025b8b6a11461fd0d71e623"
      }
     ],
     "puente": "directo",
     "sector": "securitizadoras",
     "sql_view": "securitizadoras_resultados",
-    "ultima_actualizacion": "2026-10-22",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -19275,9 +19275,9 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-19.5c14cda675f0",
+  "data_release": "2026-12-19.82aeb7d621cb",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
-  "filas_unicas": 20857255,
+  "filas_unicas": 20860119,
   "identificador": {
    "aliases": "los nombres heredados se publican por recurso en sif.aliases y no son identificadores",
    "regla": "el name del recurso es el nombre del objeto del contrato y el de su vista SQL (D2)",

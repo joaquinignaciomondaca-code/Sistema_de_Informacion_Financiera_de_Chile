@@ -3,7 +3,7 @@
  "id": "tipos-de-licencia-consignados-939dc6",
  "titulo": "Tipos de licencia consignados",
  "origen": "explorador",
- "data_release": "2026-12-19.5c14cda675f0",
+ "data_release": "2026-12-19.82aeb7d621cb",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -41,8 +41,8 @@
   ],
   [
    null,
-   4,
-   "LEASING URBANO S.A., CASAPRONTA LEASING S.A., AUSTRAL LEASING HABITACIONAL S.A., VIVEPROPIO LEASING S.A."
+   5,
+   "LEASING URBANO S.A., CASAPRONTA LEASING S.A., AUSTRAL LEASING HABITACIONAL S.A., VIVEPROPIO LEASING S.A., REALIZA LEASING HABITACIONAL S.A."
   ]
  ],
  "sql": "SELECT tipo_licencia, count(*) as total, string_agg(nombre_fantasia, ', ') as instituciones FROM factoring_leasing_lista_entidades WHERE vigente = 1 GROUP BY tipo_licencia;",

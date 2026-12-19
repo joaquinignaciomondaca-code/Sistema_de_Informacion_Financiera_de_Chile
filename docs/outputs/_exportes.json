@@ -5470,30 +5470,30 @@
    "archivos": [
     {
      "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-     "bytes": 13989
+     "bytes": 20938
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.completo.csv",
-    "bytes": 11758,
-    "filas": 32
+    "bytes": 12062,
+    "filas": 33
    },
    "json": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.completo.json",
-    "bytes": 26025
+    "bytes": 26816
    },
    "nota": null,
-   "filas": 32,
+   "filas": 33,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-      "bytes": 13989
+      "bytes": 20938
      }
     ],
     "where": "",
-    "filas": 32
+    "filas": 33
    }
   },
   "corredoras_bolsa_lista_entidades_registro": {
@@ -5804,14 +5804,14 @@
     },
     {
      "ruta": "outputs/agf/agf_balance/2026.parquet",
-     "bytes": 25807
+     "bytes": 32449
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 71423,
+   "filas": 72697,
    "firma": {
     "archivos": [
      {
@@ -5880,11 +5880,11 @@
      },
      {
       "ruta": "outputs/agf/agf_balance/2026.parquet",
-      "bytes": 25807
+      "bytes": 32449
      }
     ],
     "where": "",
-    "filas": 71423
+    "filas": 72697
    }
   },
   "agf_resultados": {
@@ -5955,18 +5955,18 @@
     },
     {
      "ruta": "outputs/agf/agf_resultados/2026.parquet",
-     "bytes": 21244
+     "bytes": 25604
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/agf/agf_resultados/agf_resultados.completo.csv",
-    "bytes": 9641575,
-    "filas": 58216
+    "bytes": 9807451,
+    "filas": 59214
    },
    "json": null,
    "nota": null,
-   "filas": 58216,
+   "filas": 59214,
    "firma": {
     "archivos": [
      {
@@ -6035,11 +6035,11 @@
      },
      {
       "ruta": "outputs/agf/agf_resultados/2026.parquet",
-      "bytes": 21244
+      "bytes": 25604
      }
     ],
     "where": "",
-    "filas": 58216
+    "filas": 59214
    }
   },
   "securitizadoras_balance": {
@@ -6114,21 +6114,21 @@
     },
     {
      "ruta": "outputs/securitizadoras/securitizadoras_balance/2026.parquet",
-     "bytes": 11514
+     "bytes": 12477
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/securitizadoras/securitizadoras_balance/securitizadoras_balance.completo.csv",
-    "bytes": 2071656,
-    "filas": 13679
+    "bytes": 2101466,
+    "filas": 13873
    },
    "json": {
     "ruta": "outputs/securitizadoras/securitizadoras_balance/securitizadoras_balance.completo.json",
-    "bytes": 4790906
+    "bytes": 4859288
    },
    "nota": null,
-   "filas": 13679,
+   "filas": 13873,
    "firma": {
     "archivos": [
      {
@@ -6201,11 +6201,11 @@
      },
      {
       "ruta": "outputs/securitizadoras/securitizadoras_balance/2026.parquet",
-      "bytes": 11514
+      "bytes": 12477
      }
     ],
     "where": "",
-    "filas": 13679
+    "filas": 13873
    }
   },
   "securitizadoras_resultados": {
@@ -6280,21 +6280,21 @@
     },
     {
      "ruta": "outputs/securitizadoras/securitizadoras_resultados/2026.parquet",
-     "bytes": 11174
+     "bytes": 11798
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/securitizadoras/securitizadoras_resultados/securitizadoras_resultados.completo.csv",
-    "bytes": 1779049,
-    "filas": 12290
+    "bytes": 1802022,
+    "filas": 12448
    },
    "json": {
     "ruta": "outputs/securitizadoras/securitizadoras_resultados/securitizadoras_resultados.completo.json",
-    "bytes": 4222220
+    "bytes": 4276611
    },
    "nota": null,
-   "filas": 12290,
+   "filas": 12448,
    "firma": {
     "archivos": [
      {
@@ -6367,11 +6367,11 @@
      },
      {
       "ruta": "outputs/securitizadoras/securitizadoras_resultados/2026.parquet",
-      "bytes": 11174
+      "bytes": 11798
      }
     ],
     "where": "",
-    "filas": 12290
+    "filas": 12448
    }
   },
   "ccaf_balance": {
@@ -6442,21 +6442,21 @@
     },
     {
      "ruta": "outputs/cajas_compensacion/ccaf_balance/2026.parquet",
-     "bytes": 11516
+     "bytes": 12499
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/cajas_compensacion/ccaf_balance/ccaf_balance.completo.csv",
-    "bytes": 1495367,
-    "filas": 8043
+    "bytes": 1522005,
+    "filas": 8186
    },
    "json": {
     "ruta": "outputs/cajas_compensacion/ccaf_balance/ccaf_balance.completo.json",
-    "bytes": 3094265
+    "bytes": 3149336
    },
    "nota": null,
-   "filas": 8043,
+   "filas": 8186,
    "firma": {
     "archivos": [
      {
@@ -6525,11 +6525,11 @@
      },
      {
       "ruta": "outputs/cajas_compensacion/ccaf_balance/2026.parquet",
-      "bytes": 11516
+      "bytes": 12499
      }
     ],
     "where": "",
-    "filas": 8043
+    "filas": 8186
    }
   },
   "ccaf_resultados": {
@@ -6600,21 +6600,21 @@
     },
     {
      "ruta": "outputs/cajas_compensacion/ccaf_resultados/2026.parquet",
-     "bytes": 10520
+     "bytes": 11077
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/cajas_compensacion/ccaf_resultados/ccaf_resultados.completo.csv",
-    "bytes": 990667,
-    "filas": 5506
+    "bytes": 1008453,
+    "filas": 5602
    },
    "json": {
     "ruta": "outputs/cajas_compensacion/ccaf_resultados/ccaf_resultados.completo.json",
-    "bytes": 2083702
+    "bytes": 2120526
    },
    "nota": null,
-   "filas": 5506,
+   "filas": 5602,
    "firma": {
     "archivos": [
      {
@@ -6683,11 +6683,11 @@
      },
      {
       "ruta": "outputs/cajas_compensacion/ccaf_resultados/2026.parquet",
-      "bytes": 10520
+      "bytes": 11077
      }
     ],
     "where": "",
-    "filas": 5506
+    "filas": 5602
    }
   },
   "corredoras_bolsa_balance": {
@@ -7053,7 +7053,7 @@
    }
   }
  },
- "generado": "2026-12-19T15:31:08+00:00",
+ "generado": "2026-12-19T17:54:42+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,

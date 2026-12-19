@@ -8,7 +8,7 @@
     "particiones_rutas_y_conteos_iguales_por_objeto": true
   },
   "contrato": "sif/metricas-publicadas",
-  "data_release": "2026-12-19.5c14cda675f0",
+  "data_release": "2026-12-19.82aeb7d621cb",
   "definiciones": {
     "alcance_principal": "Elementos en niveles visibles (núcleo, instituciones y contexto), según el alcance editorial de docs/vocabulario.json.",
     "auxiliares_sql": "Parquet compactos que DuckDB usa para algunas consultas; son copias de lectura, no objetos adicionales ni filas únicas de cobertura.",
@@ -29,13 +29,13 @@
     "api_v2": {
       "archivos_unicos": 740,
       "artefacto": "api/v2/catalog.json",
-      "bytes": 522301925,
+      "bytes": 522323003,
       "con_archivo": 86,
       "con_archivo_sin_filas": 1,
       "con_filas": 85,
       "consultas": 159,
-      "data_release": "2026-12-19.5c14cda675f0",
-      "filas": 20857255,
+      "data_release": "2026-12-19.82aeb7d621cb",
+      "filas": 20860119,
       "objetos": 90,
       "particiones": 740,
       "por_estado": {
@@ -55,13 +55,13 @@
     "descargas": {
       "archivos_unicos": 740,
       "artefacto": "js/download_catalog.js",
-      "bytes_total": 522301925,
+      "bytes_total": 522323003,
       "elementos": 90,
-      "filas_total": 20857255,
+      "filas_total": 20860119,
       "fuera_de_foco": {
-        "bytes": 1915404,
+        "bytes": 1925480,
         "elementos": 15,
-        "filas": 101483
+        "filas": 102075
       },
       "ocultos": {
         "bytes": 2589,
@@ -73,17 +73,17 @@
       },
       "por_sector": {
         "agf": {
-          "bytes": 1022840,
+          "bytes": 1033842,
           "elementos": 3,
           "etiqueta": "Administradoras Generales de Fondos",
-          "filas": 129711,
+          "filas": 131983,
           "fuentes": [
             "CMF"
           ],
           "nivel": "secundario",
           "periodo": {
             "desde": "2010-06",
-            "hasta": "2026-06"
+            "hasta": "2026-09"
           }
         },
         "bancos": {
@@ -101,17 +101,17 @@
           }
         },
         "cajas_compensacion": {
-          "bytes": 424562,
+          "bytes": 426102,
           "elementos": 3,
           "etiqueta": "Cajas de Compensación",
-          "filas": 13555,
+          "filas": 13794,
           "fuentes": [
             "CMF"
           ],
           "nivel": "archivo",
           "periodo": {
             "desde": "2010-06",
-            "hasta": "2026-06"
+            "hasta": "2026-09"
           }
         },
         "cooperativas": {
@@ -140,10 +140,10 @@
           }
         },
         "factoring_leasing": {
-          "bytes": 900017,
+          "bytes": 906966,
           "elementos": 3,
           "etiqueta": "Factoring y Leasing",
-          "filas": 53658,
+          "filas": 53659,
           "fuentes": [
             "CMF"
           ],
@@ -232,17 +232,17 @@
           "periodo": null
         },
         "securitizadoras": {
-          "bytes": 470917,
+          "bytes": 472504,
           "elementos": 3,
           "etiqueta": "Sociedades Securitizadoras",
-          "filas": 25985,
+          "filas": 26337,
           "fuentes": [
             "CMF"
           ],
           "nivel": "archivo",
           "periodo": {
             "desde": "2009-12",
-            "hasta": "2026-06"
+            "hasta": "2026-09"
           }
         },
         "seguros": {
@@ -272,22 +272,22 @@
         }
       },
       "principal": {
-        "bytes": 520383932,
+        "bytes": 520394934,
         "elementos": 74,
-        "filas": 20755772
+        "filas": 20758044
       },
       "variantes": 1
     },
     "inventario_etl": {
       "artefacto": "data_manifest.json",
-      "filas": 20857255,
+      "filas": 20860119,
       "tablas": 89
     }
   },
   "lecturas_duckdb": {
     "archivos_unicos": 744,
-    "bytes": 567275281,
-    "filas_almacenadas": 24622422,
+    "bytes": 567296359,
+    "filas_almacenadas": 24625286,
     "nota": "Suma archivos del contrato y copias compactas de consulta; contiene filas repetidas entre recursos y no representa cobertura única."
   },
   "puentes_reconciliacion": {
