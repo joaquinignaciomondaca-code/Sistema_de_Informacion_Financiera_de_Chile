@@ -1062,7 +1062,7 @@ setTimeout(async () => {
   window.switchMainTab("info");
   document.querySelector('.info-core-card[data-sector="ffmm"] [data-portada="explorar"]')
     .dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
-  check("portada: Explorar abre catálogo del sector y conserva explorador",
+  check("portada: Ver conjuntos abre el catálogo del sector y conserva el explorador",
     document.querySelector('[data-node-id="sector_ffmm"]').classList.contains("open") &&
     document.getElementById("downloads-container").style.display === "flex" && window.DownloadsPanel.sector === "ffmm");
   const sectoresPortada = ["seguros", "ffmm", "fi", "bancos", "agf", "corredoras_bolsa", "macro"];
@@ -1078,7 +1078,7 @@ setTimeout(async () => {
       && document.getElementById("downloads-container").style.display === "flex"
       && window.DownloadsPanel.busqueda === "";
   }
-  check("portada: los siete enlaces sectoriales abren catálogo sin búsqueda residual",
+  check("portada: las siete acciones sectoriales abren catálogo sin búsqueda residual",
     todosLosSectoresAbren, sectoresPortada.join(", "));
   window.switchMainTab("info");
   document.querySelector('.info-hero-btn-secondary[data-portada="descargas"]')
