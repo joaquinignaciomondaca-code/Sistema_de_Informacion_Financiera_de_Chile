@@ -13,7 +13,7 @@
   {
    "criterio_contable": "No aplica",
    "nombre": "run_fondo",
-   "rol": "FK",
+   "rol": "PK parcial · FK",
    "significado": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
    "tipo": "VARCHAR",
    "tipo_ts": "string"

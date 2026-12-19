@@ -1401,7 +1401,7 @@ const DATA_DICTIONARY = [
     {
       name: "run_fondo",
       type: "VARCHAR",
-      role: "FK",
+      role: "PK parcial · FK",
       significado: "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
       contable: "No aplica"
     },
@@ -1588,7 +1588,7 @@ const DATA_DICTIONARY = [
     {
       name: "run_fondo",
       type: "VARCHAR",
-      role: "FK",
+      role: "PK parcial · FK",
       significado: "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
       contable: "No aplica"
     },

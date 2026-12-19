@@ -6645,7 +6645,7 @@
      {
       "description": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
       "name": "run_fondo",
-      "sif_rol": "FK",
+      "sif_rol": "PK parcial · FK",
       "type": "string"
      },
      {
@@ -8835,7 +8835,7 @@
      {
       "description": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
       "name": "run_fondo",
-      "sif_rol": "FK",
+      "sif_rol": "PK parcial · FK",
       "type": "string"
      },
      {
