@@ -1,13 +1,13 @@
 {
   "estado": "serie_completa_del_indice_no_cotejo_integral",
   "fuente_indice": "https://www.cmfchile.cl/institucional/estadisticas/estadisticas_ifrs.php",
-  "run_actions": "47424151278",
-  "fecha_actualizacion_utc": "2026-12-04T21:02:10.290682+00:00",
+  "run_actions": "50534096984",
+  "fecha_actualizacion_utc": "2026-12-19T20:12:58.663708+00:00",
   "publicado_en_docs": true,
   "primer_periodo": "200903",
   "ultimo_periodo": "202609",
   "periodos_indice": 71,
-  "rut_catalogo": 32,
+  "rut_catalogo": 33,
   "ruts_con_datos": [
     "76002293-4",
     "76120857-8",
@@ -22,6 +22,7 @@
     "77700553-7",
     "77765012-2",
     "78366474-7",
+    "78470304-5",
     "90146000-0",
     "94050000-1",
     "96626570-1",
@@ -44,10 +45,10 @@
     "96720830-2",
     "96805850-9"
   ],
-  "filas_balance": 30718,
-  "filas_resultados": 22908,
-  "filas_balance_total": 30718,
-  "filas_resultados_total": 22908,
+  "filas_balance": 30876,
+  "filas_resultados": 23024,
+  "filas_balance_total": 30876,
+  "filas_resultados_total": 23024,
   "ruts_con_datos_total": [
     "76002293-4",
     "76120857-8",
@@ -62,6 +63,7 @@
     "77700553-7",
     "77765012-2",
     "78366474-7",
+    "78470304-5",
     "90146000-0",
     "94050000-1",
     "96626570-1",
@@ -78,18 +80,18 @@
     "99569200-7",
     "99595990-9"
   ],
-  "importes_no_enteros": 2514,
-  "importes_no_enteros_total": 2514,
-  "cuentas_contexto_repetidas": 972,
-  "cuentas_contexto_repetidas_total": 972,
+  "importes_no_enteros": 2528,
+  "importes_no_enteros_total": 2528,
+  "cuentas_contexto_repetidas": 1052,
+  "cuentas_contexto_repetidas_total": 1052,
   "cuadratura": {
-    "balances_totales": 971,
-    "balances_verificados": 969,
+    "balances_totales": 976,
+    "balances_verificados": 974,
     "balances_descuadrados": 0,
-    "identidades_resultados": 1905,
+    "identidades_resultados": 1913,
     "identidades_divergentes": 0
   },
   "advertencia": "Extracción literal del TXT IFRS CMF. No es un cotejo integral de estados; no convertir monedas, sumar balances individual/consolidado, deduplicar etiquetas, ni interpretar valores no enteros como cero. Filas y faltantes según fuente disponible.",
-  "sha256_balance_parquet": "883d92a43bc40b46cd2903f527c10cfd7a62f4198ade12414f2a548d24586be1",
-  "sha256_resultados_parquet": "2551aa6853fbb7dd4cc887ea17e4c3079ddf9fe59a5133576e026a9c30176086"
+  "sha256_balance_parquet": "df5e678ec012ea421e3ad4cdb650bbb18e1ae58aa3b3a0e11508d184f1e5e4b7",
+  "sha256_resultados_parquet": "6b031c24951e8a8aedcab88097f235258ad22fe253258ccc3dfe7f0d73245a9e"
 }
