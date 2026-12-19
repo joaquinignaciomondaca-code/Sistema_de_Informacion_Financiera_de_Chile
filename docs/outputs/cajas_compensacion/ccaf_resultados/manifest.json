@@ -19,7 +19,7 @@
     "outputs/cajas_compensacion/ccaf_resultados/2025.parquet",
     "outputs/cajas_compensacion/ccaf_resultados/2026.parquet"
   ],
-  "total_records": 5506,
+  "total_records": 5602,
   "periodos": [
     "2010-06",
     "2010-09",
@@ -85,11 +85,12 @@
     "2025-09",
     "2025-12",
     "2026-03",
-    "2026-06"
+    "2026-06",
+    "2026-09"
   ],
-  "updated_at": "2026-10-01T02:49:01+00:00",
+  "updated_at": "2026-12-19T17:49:20+00:00",
   "cobertura": {
-    "ultimo_periodo": "2026-06",
+    "ultimo_periodo": "2026-09",
     "entidades": 4,
     "lista_total": 6,
     "sin_datos": [

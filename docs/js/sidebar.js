@@ -702,7 +702,7 @@ const EXPLORER_TREE = [
     type: "group",
     label: "FACTORING & LEASING (CMF / NBFI)",
     badges: [
-      { type: "entities", text: "32 entidades", title: "Lista de 32 entidades de factoring y leasing" },
+      { type: "entities", text: "32 entidades", title: "Lista de 33 entidades de factoring y leasing" },
       { type: "data", text: "Trimestral · 2009–2026", title: "Balance y resultados IFRS de la serie CMF: 70 cierres trimestrales, de 2009-03 a 2026-06" }
     ],
     status: "active",
@@ -717,7 +717,7 @@ const EXPLORER_TREE = [
             id: "cat_factoring_leasing_lista_entidades",
             type: "circular",
             label: "Lista de Entidades",
-            badge: "32 Entidades",
+            badge: "33 Entidades",
             badgeType: "entities",
             status: "active",
             sector: "factoring_leasing",

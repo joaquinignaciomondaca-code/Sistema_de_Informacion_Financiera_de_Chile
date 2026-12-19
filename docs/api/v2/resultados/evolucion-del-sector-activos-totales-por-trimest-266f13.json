@@ -3,7 +3,7 @@
  "id": "evolucion-del-sector-activos-totales-por-trimest-266f13",
  "titulo": "Evolución del sector: activos totales por trimestre (MM$, CLP)",
  "origen": "explorador",
- "data_release": "2026-12-19.5c14cda675f0",
+ "data_release": "2026-12-19.82aeb7d621cb",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -11,7 +11,7 @@
   "entidades",
   "activos_mm_clp"
  ],
- "filas": 65,
+ "filas": 66,
  "truncado": false,
  "datos": [
   [
@@ -338,6 +338,11 @@
    "2026-06",
    53,
    835258.8
+  ],
+  [
+   "2026-09",
+   51,
+   899188.8
   ]
  ],
  "sql": "SELECT periodo, count(DISTINCT rut) AS entidades, round(sum(valor) / 1e6, 1) AS activos_mm_clp FROM agf_balance WHERE cuenta = 'Total de activos' AND moneda = 'CLP' AND repeticion = 1 GROUP BY periodo ORDER BY periodo;",

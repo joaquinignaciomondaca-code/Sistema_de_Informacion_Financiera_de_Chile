@@ -1,9 +1,9 @@
 // GENERADO por scripts/build_estado_claves.py — no editar a mano.
 // Fuente: docs/api/claves.csv, medido sobre todas las filas publicadas.
-// data_release: 2026-12-19.5c14cda675f0
+// data_release: 2026-12-19.82aeb7d621cb
 window.ESTADO_CLAVES = {
  "generado": "2026-12-19",
- "data_release": "2026-12-19.5c14cda675f0",
+ "data_release": "2026-12-19.82aeb7d621cb",
  "como_se_genera": "python3 scripts/build_estado_claves.py",
  "resumen": {
   "objetos": 90,
@@ -31,8 +31,8 @@ window.ESTADO_CLAVES = {
   },
   "agf_balance": {
    "estado": "propuesta",
-   "filas": 71423,
-   "distintas": 71423,
+   "filas": 72697,
+   "distintas": 72697,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -45,7 +45,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 6 columnas, única sobre 71.423 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 6 columnas, única sobre 72.697 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "agf_lista_entidades": {
    "estado": "ok",
@@ -62,8 +62,8 @@ window.ESTADO_CLAVES = {
   },
   "agf_resultados": {
    "estado": "propuesta",
-   "filas": 58216,
-   "distintas": 58216,
+   "filas": 59214,
+   "distintas": 59214,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -78,7 +78,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 8 columnas, única sobre 58.216 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 8 columnas, única sobre 59.214 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "bancos_balance": {
    "estado": "ok",
@@ -127,8 +127,8 @@ window.ESTADO_CLAVES = {
   },
   "ccaf_balance": {
    "estado": "propuesta",
-   "filas": 8043,
-   "distintas": 8043,
+   "filas": 8186,
+   "distintas": 8186,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -140,7 +140,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 5 columnas, única sobre 8.043 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 5 columnas, única sobre 8.186 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "ccaf_lista_entidades": {
    "estado": "ok",
@@ -157,8 +157,8 @@ window.ESTADO_CLAVES = {
   },
   "ccaf_resultados": {
    "estado": "propuesta",
-   "filas": 5506,
-   "distintas": 5506,
+   "filas": 5602,
+   "distintas": 5602,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -170,7 +170,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 5 columnas, única sobre 5.506 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 5 columnas, única sobre 5.602 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "cooperativas_lista_entidades": {
    "estado": "ok",
@@ -262,8 +262,8 @@ window.ESTADO_CLAVES = {
   },
   "factoring_leasing_lista_entidades": {
    "estado": "ok",
-   "filas": 32,
-   "distintas": 32,
+   "filas": 33,
+   "distintas": 33,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -271,7 +271,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: rut — única sobre 32 filas."
+   "texto": "Clave verificada: rut — única sobre 33 filas."
   },
   "factoring_leasing_resultados": {
    "estado": "propuesta",
@@ -905,8 +905,8 @@ window.ESTADO_CLAVES = {
   },
   "securitizadoras_balance": {
    "estado": "propuesta",
-   "filas": 13679,
-   "distintas": 13679,
+   "filas": 13873,
+   "distintas": 13873,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -921,7 +921,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 8 columnas, única sobre 13.679 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 8 columnas, única sobre 13.873 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "securitizadoras_lista_entidades": {
    "estado": "ok",
@@ -938,8 +938,8 @@ window.ESTADO_CLAVES = {
   },
   "securitizadoras_resultados": {
    "estado": "propuesta",
-   "filas": 12290,
-   "distintas": 12290,
+   "filas": 12448,
+   "distintas": 12448,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -957,7 +957,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": false,
    "tipo_clave": "identifica",
-   "texto": "Clave propuesta: 11 columnas, única sobre 12.290 filas. No estaba declarada: se midió sobre los datos publicados."
+   "texto": "Clave propuesta: 11 columnas, única sobre 12.448 filas. No estaba declarada: se midió sobre los datos publicados."
   },
   "seguros_acciones": {
    "estado": "sin_clave",

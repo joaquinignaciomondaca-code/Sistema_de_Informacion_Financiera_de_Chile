@@ -20,7 +20,7 @@
     "outputs/securitizadoras/securitizadoras_resultados/2025.parquet",
     "outputs/securitizadoras/securitizadoras_resultados/2026.parquet"
   ],
-  "total_records": 12290,
+  "total_records": 12448,
   "periodos": [
     "2009-12",
     "2010-06",
@@ -87,11 +87,12 @@
     "2025-09",
     "2025-12",
     "2026-03",
-    "2026-06"
+    "2026-06",
+    "2026-09"
   ],
-  "updated_at": "2026-10-01T02:49:01+00:00",
+  "updated_at": "2026-12-19T17:49:20+00:00",
   "cobertura": {
-    "ultimo_periodo": "2026-06",
+    "ultimo_periodo": "2026-09",
     "entidades": 9,
     "lista_total": 16,
     "sin_datos": [

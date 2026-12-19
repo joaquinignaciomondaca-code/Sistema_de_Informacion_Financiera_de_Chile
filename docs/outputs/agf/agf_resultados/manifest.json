@@ -19,7 +19,7 @@
     "outputs/agf/agf_resultados/2025.parquet",
     "outputs/agf/agf_resultados/2026.parquet"
   ],
-  "total_records": 58216,
+  "total_records": 59214,
   "periodos": [
     "2010-06",
     "2010-09",
@@ -85,12 +85,13 @@
     "2025-09",
     "2025-12",
     "2026-03",
-    "2026-06"
+    "2026-06",
+    "2026-09"
   ],
-  "updated_at": "2026-10-01T02:49:01+00:00",
+  "updated_at": "2026-12-19T17:49:20+00:00",
   "cobertura": {
-    "ultimo_periodo": "2026-06",
-    "entidades": 53,
+    "ultimo_periodo": "2026-09",
+    "entidades": 51,
     "lista_total": 72,
     "sin_datos": [
       {
@@ -107,6 +108,11 @@
         "rut": "76481735",
         "razon_social": "AZIMUT INVESTMENTS S.A. ADMINISTRADORA GENERAL DE FONDOS",
         "ultimo_periodo": "2025-09"
+      },
+      {
+        "rut": "76507811",
+        "razon_social": "FALCOM ADMINISTRADORA GENERAL DE FONDOS S.A.",
+        "ultimo_periodo": "2026-06"
       },
       {
         "rut": "76576607",
@@ -144,18 +150,23 @@
         "ultimo_periodo": null
       },
       {
-        "rut": "96788500",
-        "razon_social": "BANDESARROLLO ADMINISTRADORA GENERAL DE FONDOS S.A.",
-        "ultimo_periodo": null
-      },
-      {
-        "rut": "96815680",
-        "razon_social": "SCOTIA AZUL ASSET MANAGEMENT ADMINISTRADORA GENERAL DE FONDOS S.A.",
-        "ultimo_periodo": "2019-12"
+        "rut": "96639280",
+        "razon_social": "ADMINISTRADORA GENERAL DE FONDOS  SECURITY S.A.",
+        "ultimo_periodo": "2026-06"
       }
     ],
-    "sin_datos_total": 19,
+    "sin_datos_total": 21,
     "dejaron_de_informar": [
+      {
+        "rut": "96639280",
+        "razon_social": "ADMINISTRADORA GENERAL DE FONDOS  SECURITY S.A.",
+        "ultimo_periodo": "2026-06"
+      },
+      {
+        "rut": "76507811",
+        "razon_social": "FALCOM ADMINISTRADORA GENERAL DE FONDOS S.A.",
+        "ultimo_periodo": "2026-06"
+      },
       {
         "rut": "76620928",
         "razon_social": "TAURUS ADMINISTRADORA GENERAL DE FONDOS S.A.",

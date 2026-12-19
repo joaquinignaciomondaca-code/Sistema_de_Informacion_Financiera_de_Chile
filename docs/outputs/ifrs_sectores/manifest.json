@@ -2419,7 +2419,7 @@
       "avisos": []
     },
     "202606": {
-      "cerrado": false,
+      "cerrado": true,
       "leido_utc": "2026-10-22T18:08:01+00:00",
       "fuente": "https://www.cmfchile.cl/institucional/estadisticas/ver_archivo.php?inicio=202606&termino=202606",
       "sha256": "31c9715aacaa22f99ef8a1bd5fb5b532acceee7acfa65eda9f4089b18448be7d",
@@ -2544,11 +2544,141 @@
           "82606800"
         ]
       }
+    },
+    "202609": {
+      "cerrado": false,
+      "leido_utc": "2026-12-19T17:49:19+00:00",
+      "fuente": "https://www.cmfchile.cl/institucional/estadisticas/ver_archivo.php?inicio=202609&termino=202609",
+      "sha256": "f508ddb4397909a998050070e5b3d8be3a8679eff50b57ed5eb8b6d555563fa3",
+      "lineas": 30231,
+      "sociedades": 364,
+      "solo_lista_fuera": {
+        "factoring_leasing": []
+      },
+      "balances_verificados": 64,
+      "balances_descuadrados": 0,
+      "balances_totales": 64,
+      "resultados_verificaciones": 90,
+      "resultados_divergencias": 0,
+      "cmf_actualizado_utc": "2026-12-19T16:59:00+00:00",
+      "sectores": {
+        "agf": {
+          "entidades": 51,
+          "filas": {
+            "balance": 1274,
+            "resultados": 998
+          },
+          "lista_sin_datos": 21,
+          "lista_total": 72,
+          "dejaron_de_informar": [
+            "76507811",
+            "96639280"
+          ],
+          "fuera_de_lista": []
+        },
+        "securitizadoras": {
+          "entidades": 9,
+          "filas": {
+            "balance": 194,
+            "resultados": 158
+          },
+          "lista_sin_datos": 7,
+          "lista_total": 16,
+          "dejaron_de_informar": [],
+          "fuera_de_lista": []
+        },
+        "cajas_compensacion": {
+          "entidades": 4,
+          "filas": {
+            "balance": 143,
+            "resultados": 96
+          },
+          "lista_sin_datos": 2,
+          "lista_total": 6,
+          "dejaron_de_informar": [],
+          "fuera_de_lista": []
+        }
+      },
+      "avisos": [
+        "agf: dejaron de informar 76507811, 96639280"
+      ],
+      "ruts": {
+        "agf": [
+          "76034728",
+          "76036521",
+          "76071197",
+          "76081215",
+          "76122579",
+          "76172904",
+          "76173632",
+          "76202136",
+          "76336511",
+          "76429904",
+          "76435792",
+          "76493189",
+          "76503272",
+          "76503273",
+          "76543031",
+          "76551925",
+          "76579033",
+          "76798260",
+          "76800115",
+          "76810627",
+          "76917333",
+          "76930595",
+          "76930984",
+          "76963034",
+          "77057272",
+          "77244875",
+          "77324967",
+          "77333224",
+          "77677124",
+          "77704838",
+          "77750920",
+          "91999000",
+          "96514410",
+          "96530900",
+          "96576660",
+          "96601710",
+          "96632170",
+          "96634320",
+          "96667040",
+          "96684990",
+          "96690790",
+          "96753330",
+          "96767630",
+          "96804330",
+          "96836390",
+          "96955500",
+          "96960970",
+          "96966250",
+          "96980650",
+          "99543100",
+          "99549940"
+        ],
+        "securitizadoras": [
+          "76965774",
+          "77677546",
+          "96765170",
+          "96785590",
+          "96819300",
+          "96847360",
+          "96948880",
+          "96971830",
+          "96972780"
+        ],
+        "cajas_compensacion": [
+          "70016160",
+          "70016330",
+          "81826800",
+          "82606800"
+        ]
+      }
     }
   },
-  "updated_at": "2026-10-22T18:08:01+00:00",
+  "updated_at": "2026-12-19T17:49:20+00:00",
   "entidades_fuera_de_lista_ultimo_trimestre": {
-    "periodo": "202606",
+    "periodo": "202609",
     "agf": [],
     "securitizadoras": [],
     "cajas_compensacion": []
