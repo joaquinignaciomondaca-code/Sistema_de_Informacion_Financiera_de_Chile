@@ -52,11 +52,11 @@
     },
     {
       "slug": "fondos-mutuos-datos-chile",
-      "nav_label": "Fondos mutuos",
-      "titulo": "Fondos mutuos en Chile: carteras CMF | SIF",
-      "descripcion": "Datos históricos de fondos mutuos en Chile: carteras nacionales y extranjeras, balances, resultados y fondos que reportan a la CMF.",
-      "h1": "Fondos mutuos en Chile: carteras y estados financieros",
-      "bajada": "Consulta datos publicados por la CMF sobre fondos mutuos: posiciones nacionales y extranjeras por mes, contratos vigentes y estados financieros anuales. Las consultas SQL se ejecutan en tu navegador.",
+      "nav_label": "Carteras de fondos mutuos",
+      "titulo": "Fondos mutuos CMF: carteras históricas en Parquet | SIF",
+      "descripcion": "Descarga carteras de fondos mutuos reportadas a la CMF: posiciones por fondo e instrumento, con datos mensuales, archivos Parquet y consultas SQL.",
+      "h1": "Carteras de fondos mutuos en Chile: posiciones por mes",
+      "bajada": "Explora carteras nacionales y extranjeras de fondos mutuos reportadas a la CMF, por fondo, instrumento y cierre mensual. Incluye contratos, balances y resultados anuales, con descargas Parquet y consultas SQL en el navegador.",
       "ids": [
         "ffmm_cartera_nacional",
         "ffmm_cartera_extranjera",

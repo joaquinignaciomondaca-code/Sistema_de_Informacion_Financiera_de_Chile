@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fondos mutuos en Chile: carteras CMF | SIF</title>
-  <meta name="description" content="Datos históricos de fondos mutuos en Chile: carteras nacionales y extranjeras, balances, resultados y fondos que reportan a la CMF.">
+  <title>Fondos mutuos CMF: carteras históricas en Parquet | SIF</title>
+  <meta name="description" content="Descarga carteras de fondos mutuos reportadas a la CMF: posiciones por fondo e instrumento, con datos mensuales, archivos Parquet y consultas SQL.">
   <link rel="canonical" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="es_CL">
   <meta property="og:site_name" content="Sistema de Información Financiera de Chile">
-  <meta property="og:title" content="Fondos mutuos en Chile: carteras CMF | SIF">
-  <meta property="og:description" content="Datos históricos de fondos mutuos en Chile: carteras nacionales y extranjeras, balances, resultados y fondos que reportan a la CMF.">
+  <meta property="og:title" content="Fondos mutuos CMF: carteras históricas en Parquet | SIF">
+  <meta property="og:description" content="Descarga carteras de fondos mutuos reportadas a la CMF: posiciones por fondo e instrumento, con datos mensuales, archivos Parquet y consultas SQL.">
   <meta property="og:url" content="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">
   <meta property="og:image" content="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/assets/og_sif_1200x630.png">
   <meta property="og:image:alt" content="SIF Chile: datos financieros públicos organizados por mercado">
@@ -22,12 +22,12 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/seo-content.css?v=20261110-paletas">
-  <script src="../../js/theme_switcher.js?v=fl-202609-30876-23024" defer></script>
+  <script src="../../js/theme_switcher.js?v=fi-eeff-5631b4b621eb" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Fondos mutuos en Chile: carteras CMF | SIF",
-  "description": "Datos históricos de fondos mutuos en Chile: carteras nacionales y extranjeras, balances, resultados y fondos que reportan a la CMF.",
+  "name": "Fondos mutuos CMF: carteras históricas en Parquet | SIF",
+  "description": "Descarga carteras de fondos mutuos reportadas a la CMF: posiciones por fondo e instrumento, con datos mensuales, archivos Parquet y consultas SQL.",
   "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/",
   "inLanguage": "es-CL",
   "dateModified": "2026-12-19",
@@ -180,8 +180,8 @@
     </div></div>
     <header class="seo-hero">
       <p class="seo-kicker">Datos públicos · Chile · CMF</p>
-      <h1>Fondos mutuos en Chile: carteras y estados financieros</h1>
-      <p class="seo-lead">Consulta datos publicados por la CMF sobre fondos mutuos: posiciones nacionales y extranjeras por mes, contratos vigentes y estados financieros anuales. Las consultas SQL se ejecutan en tu navegador.</p>
+      <h1>Carteras de fondos mutuos en Chile: posiciones por mes</h1>
+      <p class="seo-lead">Explora carteras nacionales y extranjeras de fondos mutuos reportadas a la CMF, por fondo, instrumento y cierre mensual. Incluye contratos, balances y resultados anuales, con descargas Parquet y consultas SQL en el navegador.</p>
       <p class="seo-meta">Coberturas declaradas: 2001-01 a 2026-11 · 2010-12 a 2025-12 · 2022-01 a 2026-11. Última actualización de estos conjuntos: 2026-12-19.</p>
       <div class="seo-actions">
         <a class="seo-button seo-button-primary" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/#sql=SELECT%20tipo_instrumento%2C%20count%28%2A%29%20AS%20posiciones%2C%20count%28DISTINCT%20run_fondo%29%20AS%20fondos%2C%20SUM%28valorizacion_miles_mf%29%20AS%20valorizacion_miles_mf%20FROM%20ffmm_cartera_nacional%20WHERE%20periodo%20%3D%20%28SELECT%20max%28periodo%29%20FROM%20ffmm_cartera_nacional%29%20GROUP%20BY%20tipo_instrumento%20ORDER%20BY%20valorizacion_miles_mf%20DESC%20LIMIT%2015%3B">Probar una consulta SQL</a>
