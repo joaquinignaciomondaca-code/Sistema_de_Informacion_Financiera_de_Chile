@@ -158,7 +158,7 @@ def normalizar_registro(reg: dict) -> tuple[dict, list[str]]:
     if "rut" in reg and reg["rut"] is not None:
         f = formato(reg["rut"])
         if f in ("A", "B"):
-            if "rut_dv" not in reg:
+            if reg.get("rut_dv") in (None, ""):
                 reg["rut_dv"] = con_dv(reg["rut"])
             reg["rut"] = cuerpo(reg["rut"])
             cambios.append("rut→C (+rut_dv)")
@@ -167,7 +167,7 @@ def normalizar_registro(reg: dict) -> tuple[dict, list[str]]:
     if "nro_rut" in reg and reg["nro_rut"] is not None:
         f = formato(reg["nro_rut"])
         if f in ("A", "B"):
-            if "nro_rut_dv" not in reg:
+            if reg.get("nro_rut_dv") in (None, ""):
                 reg["nro_rut_dv"] = con_dv(reg["nro_rut"])
             reg["nro_rut"] = cuerpo(reg["nro_rut"])
             cambios.append("nro_rut→C (+nro_rut_dv)")

@@ -3847,10 +3847,10 @@
    "title": "factoring_leasing.balance_serie_ifrs_cmf"
   },
   {
-   "bytes": 20938,
+   "bytes": 13204,
    "description": "Sociedades de factoring, leasing y financiamiento automotriz. Las sociedades nuevas se agregan cuando reportan estados financieros IFRS a la CMF con giro factoring o leasing; sus estados se publican desde entonces.",
    "format": "parquet",
-   "hash": "e36288a9f4db4a3e63c10fbff84bc4cc24c43c1a76b4e491436db2af6f0f12b4",
+   "hash": "a6a82a2e6ed7cd851a2a70c486a421819cb655c5c933473606aac25892591ff3",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4045,10 +4045,10 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 20938,
+      "bytes": 13204,
       "filas": 33,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-      "sha256": "1039025a25aa249f05099dfde67215440d76dfd5fa86b02a387dc52ca44a4076"
+      "sha256": "16e3ae787fd38df067c49865ba91e429d03f9c5f80def96443d3343779a505d6"
      }
     ],
     "puente": "alias",
@@ -19275,7 +19275,7 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-19.82aeb7d621cb",
+  "data_release": "2026-12-19.082ead630698",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
   "filas_unicas": 20860119,
   "identificador": {

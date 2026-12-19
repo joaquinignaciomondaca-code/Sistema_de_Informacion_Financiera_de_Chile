@@ -100,7 +100,8 @@ SOLO_LISTA = {
         "lista": "factoring_leasing/factoring_leasing_maestro.json", "clave_rut": "rut",
         "patron": re.compile(r"\bFACTORING\b|\bLEASING\b"), "excluir": re.compile(r"^BANCO\b|SEGUROS"),
         "alta": lambda c, d, nombre: {
-            "rut": f"{c}-{d}", "rut_formateado": f"{int(c):,}".replace(",", ".") + f"-{d}", "razon_social": nombre,
+            "rut": c, "rut_dv": f"{c}-{d}",
+            "rut_completo": f"{int(c):,}".replace(",", ".") + f"-{d}", "razon_social": nombre,
             "nombre_fantasia": nombre, "tipo_sociedad": "Factoring" if "FACTORING" in nombre.upper() else "Leasing",
             "segmento": "Factoring" if "FACTORING" in nombre.upper() else "Leasing",
             "registro_cmf": "Estados financieros IFRS (CMF)", "vigencia_cmf": "Vigente", "vigente": 1, "estado": "Activo",

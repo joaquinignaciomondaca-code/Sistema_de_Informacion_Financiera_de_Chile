@@ -76,6 +76,9 @@ def transformar_parquet(ruta: Path, apply: bool = False) -> tuple[bool, str]:
     for t in alineados:
         w.write_table(t)
     w.close()
+    # En Windows, ParquetFile conserva abierto el origen hasta liberarlo.
+    # Cerrar antes del reemplazo atómico evita PermissionError al sustituirlo.
+    del pf
     tmp.replace(ruta)
     return True, ", ".join(sorted(cambios))
 
@@ -90,8 +93,14 @@ def _alinear(t: "pa.Table", nombres: list[str], tipos: dict) -> "pa.Table":
 
 
 def _estilo_json(raw: str) -> tuple[int, tuple[str, str]]:
-    m = re.search(r'\n(\s+)"', raw)
-    indent = len(m.group(1)) if m else 2
+    # En una lista de objetos, el primer nombre de campo tiene dos niveles
+    # de sangría (lista + objeto). json.dumps recibe la diferencia entre ambos.
+    m = re.search(r'\n([ \t]*)\{\n([ \t]*)"', raw)
+    if m:
+        indent = len(m.group(2)) - len(m.group(1))
+    else:
+        m = re.search(r'\n([ \t]*)"', raw)
+        indent = len(m.group(1)) if m else 2
     sep = ": " if re.search(r": \"", raw) else ":"
     return indent, (",", sep)
 
