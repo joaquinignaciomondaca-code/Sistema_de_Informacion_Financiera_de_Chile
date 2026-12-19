@@ -295,8 +295,7 @@ def audit_ux_layer():
     source = read("docs/js/ux_shell.js")
     for needle, label in [
         ("window.MFCUI", "exposición de la API"),
-        ("initialTab", "pestaña inicial recordada"),
-        ("rememberTab", "memoria de pestaña"),
+        ("initialTab", "selección de pestaña inicial"),
         ("toast", "avisos breves"),
         ("Alt", "atajo de teclado"),
         ("duckdb-ready", "reacción al estado del motor"),
@@ -305,6 +304,10 @@ def audit_ux_layer():
             fail(f"ux_shell.js no contempla {label}")
         else:
             print(f"  [OK] {label}")
+    if 'return "info"' not in source or "rememberTab" in source:
+        fail("la URL raíz debe abrir Información sin restaurar una pestaña anterior")
+    else:
+        print("  [OK] la URL raíz abre Información aunque se haya usado otra pestaña")
     html = read("docs/index.html")
     if "js/ux_shell.js?v=" not in html:
         fail("index.html no carga ux_shell.js con versión")

@@ -3,7 +3,7 @@
  "base": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile",
  "como_se_genera": "python3 scripts/build_contrato.py",
  "contrato": "sif-api/catalogo",
- "data_release": "2026-12-19.82aeb7d621cb",
+ "data_release": "2026-12-19.082ead630698",
  "generado": "2026-12-19",
  "objetos": [
   {
@@ -550,7 +550,7 @@
     "factoring_leasing_maestro"
    ],
    "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
-   "bytes": 20938,
+   "bytes": 13204,
    "corte": "Lista vigente",
    "deriva_de": null,
    "descripcion": "Sociedades de factoring, leasing y financiamiento automotriz. Las sociedades nuevas se agregan cuando reportan estados financieros IFRS a la CMF con giro factoring o leasing; sus estados se publican desde entonces.",
@@ -2692,7 +2692,7 @@
  },
  "totales": {
   "alias": 19,
-  "bytes": 522323003,
+  "bytes": 522315269,
   "con_datos": 86,
   "con_filas": 85,
   "consultas": 159,

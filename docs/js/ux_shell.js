@@ -3,7 +3,7 @@
  * Sistema de Información Financiera de Chile
  *
  * Responsabilidades, todas de interfaz:
- *   1. Recordar la última pestaña usada (localStorage) y respetar los enlaces #sql=.
+ *   1. Abrir Información al entrar por la URL raíz y respetar los enlaces #sql=.
  *   2. Avisos breves (toasts) para acciones que hoy sólo dejaban un mensaje perdido.
  *   3. Reflejar el estado del motor DuckDB en la pestaña "Consultas SQL".
  *   4. Puente hacia la pestaña "Descargas": cualquier vista del sistema puede
@@ -15,30 +15,13 @@
 (function () {
   "use strict";
 
-  const TAB_KEY = "sif.ui.tab";
-  const VALID_TABS = ["info", "erd", "dict", "data", "sql", "downloads", "guia"];
   let toastHost = null;
 
-  // Pestaña inicial: un enlace compartido (#sql=...) siempre abre el terminal;
-  // si no, se retoma la última pestaña usada y, en su defecto, Información.
+  // La URL raíz es la portada, incluso si el visitante dejó abierto el Mapa u
+  // otra pestaña en una visita anterior. Los enlaces #sql= sí son rutas compartidas.
   function initialTab() {
     if (window.location.hash && window.location.hash.indexOf("#sql=") === 0) return "sql";
-    let saved = null;
-    try {
-      saved = window.localStorage.getItem(TAB_KEY);
-    } catch (e) {
-      saved = null;
-    }
-    return VALID_TABS.indexOf(saved) !== -1 ? saved : "info";
-  }
-
-  function rememberTab(tab) {
-    if (VALID_TABS.indexOf(tab) === -1) return;
-    try {
-      window.localStorage.setItem(TAB_KEY, tab);
-    } catch (e) {
-      /* almacenamiento no disponible (modo privado): se ignora */
-    }
+    return "info";
   }
 
   function toast(message, kind, duration) {
@@ -330,7 +313,6 @@
 
   window.MFCUI = {
     initialTab: initialTab,
-    rememberTab: rememberTab,
     toast: toast,
     openDownloads: openDownloads
   };

@@ -6,15 +6,15 @@
  "particiones": [
   {
    "archivo": "outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-   "bytes": 20938,
+   "bytes": 13204,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/factoring_leasing/factoring_leasing_maestro.parquet",
    "periodo": "factoring_leasing_maestro",
-   "sha256": "1039025a25aa249f05099dfde67215440d76dfd5fa86b02a387dc52ca44a4076"
+   "sha256": "16e3ae787fd38df067c49865ba91e429d03f9c5f80def96443d3343779a505d6"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 20938,
+  "bytes": 13204,
   "filas": 33
  },
  "version": "2.3.0"

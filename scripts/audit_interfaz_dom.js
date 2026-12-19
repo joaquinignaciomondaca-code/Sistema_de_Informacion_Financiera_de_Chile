@@ -4,7 +4,7 @@
  *
  * Complementa a scripts/audit_interfaz.py, que sólo mira texto: acá se ejecutan
  * los scripts de docs/ en un DOM y se comprueba el comportamiento —conmutación de
- * pestañas, memoria de pestaña, avisos, barra de contexto, autocompletado del
+ * pestañas, portada inicial, avisos, barra de contexto, autocompletado del
  * terminal y que la pestaña Descargas funcione de verdad: catálogo dibujado, filtros,
  * archivos por periodo, contexto del visor y traspaso a Consultas SQL.
  *
@@ -525,8 +525,13 @@ setTimeout(async () => {
     document.querySelector(".zoom-controls").style.display === "none");
 
   check("MFCUI disponible", window.MFCUI && typeof window.MFCUI.toast === "function");
-  window.MFCUI.rememberTab("sql");
-  check("recuerda la última pestaña", window.MFCUI.initialTab() === "sql");
+  window.localStorage.setItem("sif.ui.tab", "erd");
+  check("la URL raíz vuelve a Información aunque la visita previa terminara en Mapa",
+    window.MFCUI.initialTab() === "info");
+  window.history.replaceState({}, "", "/#sql=SELECT%201");
+  check("los enlaces compartidos #sql= siguen abriendo Consultas SQL",
+    window.MFCUI.initialTab() === "sql");
+  window.history.replaceState({}, "", "/");
   window.MFCUI.toast("prueba", "ok");
   check("aviso breve dibujado", document.querySelector(".toast-host .toast"));
 

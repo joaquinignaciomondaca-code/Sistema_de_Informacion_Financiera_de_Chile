@@ -8,7 +8,7 @@
     "particiones_rutas_y_conteos_iguales_por_objeto": true
   },
   "contrato": "sif/metricas-publicadas",
-  "data_release": "2026-12-19.82aeb7d621cb",
+  "data_release": "2026-12-19.082ead630698",
   "definiciones": {
     "alcance_principal": "Elementos en niveles visibles (núcleo, instituciones y contexto), según el alcance editorial de docs/vocabulario.json.",
     "auxiliares_sql": "Parquet compactos que DuckDB usa para algunas consultas; son copias de lectura, no objetos adicionales ni filas únicas de cobertura.",
@@ -29,12 +29,12 @@
     "api_v2": {
       "archivos_unicos": 740,
       "artefacto": "api/v2/catalog.json",
-      "bytes": 522323003,
+      "bytes": 522315269,
       "con_archivo": 86,
       "con_archivo_sin_filas": 1,
       "con_filas": 85,
       "consultas": 159,
-      "data_release": "2026-12-19.82aeb7d621cb",
+      "data_release": "2026-12-19.082ead630698",
       "filas": 20860119,
       "objetos": 90,
       "particiones": 740,
@@ -55,11 +55,11 @@
     "descargas": {
       "archivos_unicos": 740,
       "artefacto": "js/download_catalog.js",
-      "bytes_total": 522323003,
+      "bytes_total": 522315269,
       "elementos": 90,
       "filas_total": 20860119,
       "fuera_de_foco": {
-        "bytes": 1925480,
+        "bytes": 1917746,
         "elementos": 15,
         "filas": 102075
       },
@@ -140,7 +140,7 @@
           }
         },
         "factoring_leasing": {
-          "bytes": 906966,
+          "bytes": 899232,
           "elementos": 3,
           "etiqueta": "Factoring y Leasing",
           "filas": 53659,
@@ -286,7 +286,7 @@
   },
   "lecturas_duckdb": {
     "archivos_unicos": 744,
-    "bytes": 567296359,
+    "bytes": 567288625,
     "filas_almacenadas": 24625286,
     "nota": "Suma archivos del contrato y copias compactas de consulta; contiene filas repetidas entre recursos y no representa cobertura única."
   },

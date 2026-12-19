@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/assets/og_sif_1200x630.png">
   <meta name="twitter:image:alt" content="SIF — Sistema de Información Financiera de Chile">
 
-  <meta name="sif:data-release" content="2026-12-19.82aeb7d621cb">
+  <meta name="sif:data-release" content="2026-12-19.082ead630698">
 
   <script type="application/ld+json">
 {
@@ -43,7 +43,7 @@
   "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/",
   "datePublished": "2026-12-19",
   "dateModified": "2026-12-19",
-  "version": "2026-12-19.82aeb7d621cb",
+  "version": "2026-12-19.082ead630698",
   "creator": {
     "@type": "Person",
     "name": "Joaquín Mondaca",
@@ -124,7 +124,7 @@
         href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="css/app.css?v=fl-20261218-2220-analisis-destacado">
+  <link rel="stylesheet" href="css/app.css?v=fl-20261219-homepage-default-info">
 
   <!-- Arranque temprano de los dos JSON que necesita el render (2 KB y 34 KB).
        Se piden aquí, mientras se parsea el <head>, en vez de esperar a que se
@@ -459,7 +459,7 @@
                   <span class="info-strip-name">Bancos <span aria-hidden="true">↗</span></span><span class="info-strip-text">Balances B1/B2 y resultados R1 de la CMF.</span><span class="info-strip-meta" data-alcance="sector.bancos.resumen">3 elementos · más de 2 M filas · 2022–2026</span>
                 </button>
                 <button type="button" class="info-strip-item" data-portada="explorar" data-sector="agf">
-                  <span class="info-strip-name">Administradoras de fondos <span aria-hidden="true">↗</span></span><span class="info-strip-text">Balances y resultados IFRS de las AGF.</span><span class="info-strip-meta" data-alcance="sector.agf.resumen">3 elementos · más de 129 mil filas · 2010–2026</span>
+                  <span class="info-strip-name">Administradoras de fondos <span aria-hidden="true">↗</span></span><span class="info-strip-text">Balances y resultados IFRS de las AGF.</span><span class="info-strip-meta" data-alcance="sector.agf.resumen">3 elementos · más de 131 mil filas · 2010–2026</span>
                 </button>
                 <button type="button" class="info-strip-item" data-portada="explorar" data-sector="corredoras_bolsa">
                   <span class="info-strip-name">Corredoras de bolsa <span aria-hidden="true">↗</span></span><span class="info-strip-text">Entidades y estados financieros FECU IFRS.</span><span class="info-strip-meta" data-alcance="sector.corredoras_bolsa.resumen">4 elementos · más de 188 mil filas · 2010–2026</span>
@@ -891,30 +891,30 @@ SELECT (SELECT count(*) FROM crudo) AS filas,
        `python3 scripts/subir_etiqueta.py <motivo>` cuando cambia cualquier js/css:
        GitHub Pages cachea 10 minutos y, sin etiqueta nueva, quien ya entró sigue
        ejecutando el código viejo. `scripts/audit_interfaz.py` lo comprueba. -->
-  <script src="js/data_bundles.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/alcance.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/chart_renderer.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/erd_graph.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/sql_guard.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/duckdb_client.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/chat_terminal.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/busqueda_pregunta.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/sidebar.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/ux_shell.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/creditos.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/theme_switcher.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/estado_claves.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/data_dictionary.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/table_context.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/data_viewer.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/diccionario_seguros.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/download_utils.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/download_catalog.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/downloads_panel.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/portada.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/analisis_destacado.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/calidad_datos.js?v=fl-20261218-2220-analisis-destacado" defer></script>
-  <script src="js/como_usar.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/data_bundles.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/alcance.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/chart_renderer.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/erd_graph.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/sql_guard.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/duckdb_client.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/chat_terminal.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/busqueda_pregunta.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/sidebar.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/ux_shell.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/creditos.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/theme_switcher.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/estado_claves.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/data_dictionary.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/table_context.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/data_viewer.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/diccionario_seguros.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/download_utils.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/download_catalog.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/downloads_panel.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/portada.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/analisis_destacado.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/calidad_datos.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/como_usar.js?v=fl-20261219-homepage-default-info" defer></script>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -1038,7 +1038,6 @@ SELECT (SELECT count(*) FROM crudo) AS filas,
         }
         // No devolver foco a un panel que acaba de ocultarse al navegar.
         if (saleDelContenido) document.getElementById(TAB_REGISTRY[target].button).focus();
-        if (window.MFCUI && window.MFCUI.rememberTab) window.MFCUI.rememberTab(target);
       };
 
       Object.keys(TAB_REGISTRY).forEach((key) => {
@@ -1069,7 +1068,7 @@ SELECT (SELECT count(*) FROM crudo) AS filas,
         });
       }
 
-      // Al cargar se respeta la última pestaña usada; si no hay ninguna, se abre Información.
+      // La URL raíz abre siempre Información; los enlaces #sql= abren Consultas.
       window.switchMainTab(window.MFCUI && window.MFCUI.initialTab ? window.MFCUI.initialTab() : "info");
     });
   </script>
