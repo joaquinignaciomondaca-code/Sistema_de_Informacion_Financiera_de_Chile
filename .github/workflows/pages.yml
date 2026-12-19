@@ -1,6 +1,7 @@
 name: Publicar web (GitHub Pages)
 
-# La web ES el producto: `docs/` es el sitio estático (visor DuckDB-Wasm + Parquet). El horario de
+# La web ES el producto: `docs/` contiene el sitio estático (visor DuckDB-Wasm y metadatos); los
+# Parquet se sirven desde GitHub Raw y no se empaquetan en Pages. El horario de
 # cada 6 horas mantiene la publicación al día cuando un publicador usa GITHUB_TOKEN. Además, la
 # cadena de contrato y el regenerador de sitemap la disparan al terminar, porque esos commits no
 # generan un evento `push` que inicie otro workflow.
@@ -92,6 +93,14 @@ jobs:
           echo "enabled=true" >> "$GITHUB_OUTPUT"
           echo "Sitio actual: $(python3 -c 'import json;print(json.load(open("/tmp/pages.json")).get("html_url","?"))')"
 
+      - name: Capacidad: bloquear despliegues antes del límite operativo
+        if: steps.destino.outputs.enabled == 'true'
+        run: python3 scripts/audit_pages_capacity.py
+
+      - name: Preparar sitio sin Parquet
+        if: steps.destino.outputs.enabled == 'true'
+        run: python3 scripts/build_pages_site.py
+
       - name: Configurar Pages
         if: steps.destino.outputs.enabled == 'true'
         uses: actions/configure-pages@v6
@@ -100,7 +109,7 @@ jobs:
         if: steps.destino.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs
+          path: .pages-site
 
       - name: Desplegar
         if: steps.destino.outputs.enabled == 'true'

@@ -63,6 +63,7 @@ RECONCILIACION = API / "reconciliacion.csv"
 # (tarea 0.1) sigue abierta: hasta entonces el descriptor la marca provisional.
 SITIO = "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/"
 REPO = "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile"
+DATA_BASE = "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs"
 
 TIPOS = {
     "VARCHAR": "string",
@@ -82,7 +83,7 @@ TIPOS = {
 
 
 def _url(ruta: Path) -> str:
-    """URL pública de un archivo de `docs/`.
+    """URL pública de un archivo de `docs/` (Parquet en Raw, metadatos en Pages).
 
     Frictionless rechaza rutas con `..` («path is not safe»), así que el
     descriptor no puede usar rutas relativas al propio archivo: publica URLs
@@ -91,6 +92,8 @@ def _url(ruta: Path) -> str:
     rel = ruta.resolve().relative_to(DOCS.resolve()).as_posix()
     if not (DOCS / rel).exists():
         raise SystemExit(f"ERROR: {rel} no existe en docs/")
+    if rel.startswith("outputs/") and rel.endswith(".parquet"):
+        return DATA_BASE + "/" + rel
     return SITIO + rel
 
 

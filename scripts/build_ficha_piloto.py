@@ -28,6 +28,7 @@ FICHA_REL = Path("datos/ccaf_lista_entidades/index.html")
 FICHA = DOCS / FICHA_REL
 ID_API = "ccaf_lista_entidades"
 ID_MANIFIESTO = "ccaf_maestro"
+RAW_BASE = "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs"
 CONSULTA = (
     "SELECT rut_completo, razon_social, estado_vigencia "
     f"FROM {ID_API} ORDER BY razon_social;"
@@ -121,7 +122,7 @@ def construir() -> str:
         raise SystemExit("El SHA-256 físico no coincide con la partición publicada")
 
     rutas = {
-        "descarga": enlace_relativo(archivo),
+        "descarga": f"{RAW_BASE}/{archivo}",
         "esquema": enlace_relativo(f"api/v2/schema/{ID_API}.json"),
         "particiones": enlace_relativo(f"api/v2/partitions/{ID_API}.json"),
         "datapackage": enlace_relativo("api/v2/datapackage.json"),
@@ -334,7 +335,7 @@ def main() -> int:
         if actual != esperado:
             print(f"ATRASADA: {FICHA.relative_to(ROOT)} no coincide con los metadatos vigentes")
             return 1
-        print(f"FICHA PILOTO OK: {FICHA.relative_to(ROOT)} · {ID_API} · sin JavaScript · enlaces relativos")
+        print(f"FICHA PILOTO OK: {FICHA.relative_to(ROOT)} · {ID_API} · sin JavaScript · enlaces internos relativos y descarga Raw")
         return 0
     FICHA.parent.mkdir(parents=True, exist_ok=True)
     FICHA.write_text(esperado, encoding="utf-8")

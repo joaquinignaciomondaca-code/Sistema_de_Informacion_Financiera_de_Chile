@@ -16,8 +16,9 @@ Cómo se simula, sin trampa:
   * El cliente no ve el filesystem del repo: descarga el descriptor por HTTP,
     elige un recurso, se baja su Parquet y lo consulta.
 
-Lo único que no se reproduce es el CDN de GitHub Pages; el protocolo, el
-formato y el contenido son los mismos archivos que sirve el sitio.
+La web y los metadatos se sirven localmente; las URL de GitHub Raw del
+Data Package se redirigen al mismo árbol local de Parquet. Así se prueba el
+contrato sin depender de red ni del CDN de Pages.
 
 Pasos (uno por línea, reproducibles a mano):
 
@@ -85,11 +86,11 @@ paso("clave declarada", elegido["schema"].get("primaryKey") == ["sector", "rut_a
      str(elegido["schema"].get("primaryKey")))
 
 # 3. Descargar el Parquet y consultarlo.
-#    El descriptor publica URLs del sitio; aqui ese sitio es el que sirve
-#    localhost, asi que se reescribe solo el prefijo.
-sitio = paquete["sif"]["base_url"]
+#    El descriptor publica los Parquet en GitHub Raw. Para esta prueba local,
+#    se reescribe ese prefijo al servidor que sirve la copia de docs/.
 url = elegido["path"][0]
-local = base + url[len(sitio.rstrip("/")):] if url.startswith(sitio.rstrip("/")) else url
+raw = "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs"
+local = base + url[len(raw):] if url.startswith(raw) else url
 paso("resolver la URL publica", local.startswith(base), local.replace(base, "<sitio local>"))
 destino = salida / "aseguradoras.parquet"
 urllib.request.urlretrieve(local, destino)
@@ -185,7 +186,7 @@ def main() -> int:
     puerto = puerto_libre()
     httpd = servidor(puerto)
     base = f"http://127.0.0.1:{puerto}"
-    anotar("$ python3 -m http.server <puerto efímero> --directory docs   # sirve el sitio, como en producción")
+    anotar("$ python3 -m http.server <puerto efímero> --directory docs   # sitio y datos locales")
     anotar("$ cd <cliente externo> && <venv externo>/bin/python <cliente.py> "
            "http://127.0.0.1:<puerto efímero> <cliente externo>   # sin el repo")
     anotar("")

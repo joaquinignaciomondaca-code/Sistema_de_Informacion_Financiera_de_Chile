@@ -601,7 +601,8 @@
     "operationId": "getParquet",
     "parameters": [
      {
-      "example": "seguros/aseguradoras.parquet",
+      "allowReserved": true,
+      "example": "outputs/seguros/aseguradoras.parquet",
       "in": "path",
       "name": "ruta",
       "required": true,
@@ -623,7 +624,12 @@
       "description": "Parquet"
      }
     },
-    "summary": "Los Parquet publicados del sitio",
+    "servers": [
+     {
+      "url": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs"
+     }
+    ],
+    "summary": "Parquet publicados en GitHub Raw",
     "tags": [
      "datos"
     ]

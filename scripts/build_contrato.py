@@ -55,6 +55,7 @@ VERSION = VERSION_CONTRATO
 # Todo el contrato usa esta base absoluta; `--base` existe para generar una
 # copia apuntando a un espejo o a una ruta local.
 BASE = "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile"
+DATA_BASE = "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs"
 
 TITULOS_BANCOS = {
     "bancos_balance": "Líneas de balance bancario CMF (B1/B2)",
@@ -109,7 +110,7 @@ def cargar() -> dict:
             "reconciliacion": reconciliacion, "claves": claves}
 
 
-def construir_objetos(datos: dict, alias: dict[str, list[str]], base: str) -> tuple[list[dict], dict[str, dict], dict[str, dict], list[str]]:
+def construir_objetos(datos: dict, alias: dict[str, list[str]], base: str, data_base: str = DATA_BASE) -> tuple[list[dict], dict[str, dict], dict[str, dict], list[str]]:
     esquemas = datos["esquemas"]["objetos"]
     vistas = {v["name"]: v for v in ac.vistas_semanticas()}
     fichas_vocabulario = json.loads((DOCS / "vocabulario.json").read_text(encoding="utf-8")).get("tablas", [])
@@ -130,7 +131,9 @@ def construir_objetos(datos: dict, alias: dict[str, list[str]], base: str) -> tu
             huella = sha256(archivo)
             hashes.append(huella)
             partes.append({
-                "path": f"{base.rstrip('/')}/{rel}",
+                # La API sigue publicada en Pages; los Parquet se leen desde Raw
+                # para que el artefacto de Pages conserve sólo web y metadatos.
+                "path": f"{data_base.rstrip('/')}/{rel}",
                 "archivo": rel,
                 "periodo": periodo_de(rel),
                 "bytes": archivo.stat().st_size,
@@ -331,10 +334,12 @@ def construir_openapi(catalogo: list[dict], n_consultas: int, base: str,
                     "tags": ["contrato"],
                     "responses": {"200": {"description": "CSV", "content": {"text/csv": {"schema": {"type": "string"}}}}}}},
         "/outputs/{ruta}": {
-            "get": {"operationId": "getParquet", "summary": "Los Parquet publicados del sitio",
+            "get": {"operationId": "getParquet", "summary": "Parquet publicados en GitHub Raw",
+                    "servers": [{"url": DATA_BASE}],
                     "tags": ["datos"],
                     "parameters": [{"name": "ruta", "in": "path", "required": True,
-                                    "schema": {"type": "string"}, "example": "seguros/aseguradoras.parquet"}],
+                                    "allowReserved": True, "schema": {"type": "string"},
+                                    "example": "outputs/seguros/aseguradoras.parquet"}],
                     "responses": {"200": {"description": "Parquet",
                                           "content": {"application/vnd.apache.parquet": {"schema": {"type": "string", "format": "binary"}}}}}}},
     }
@@ -429,16 +434,17 @@ def escribir_json(ruta: Path, doc: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--base", default=BASE, help="URL base de lo generado (por defecto, la canónica)")
+    ap.add_argument("--data-base", default=DATA_BASE, help="base pública de outputs/ (por defecto, GitHub Raw)")
     ap.add_argument("--check", action="store_true", help="no escribe; falla si algo está atrasado")
     args = ap.parse_args()
 
     datos = cargar()
     alias = ac.alias_heredados()
-    catalogo, esquemas, particiones, hashes = construir_objetos(datos, alias, args.base)
+    catalogo, esquemas, particiones, hashes = construir_objetos(datos, alias, args.base, args.data_base)
     consultas = construir_consultas(catalogo)
     openapi = construir_openapi(catalogo, consultas["total"], args.base,
                                 [c["id"] for c in consultas["consultas"]])
-    vistas_sql = construir_vistas(catalogo, alias, args.base)
+    vistas_sql = construir_vistas(catalogo, alias, args.data_base)
 
     huella = hashlib.sha256("".join(sorted(hashes)).encode()).hexdigest()[:12]
     fechas = [t.get("ultima_actualizacion", "") for t in datos["manifiesto"].values()
