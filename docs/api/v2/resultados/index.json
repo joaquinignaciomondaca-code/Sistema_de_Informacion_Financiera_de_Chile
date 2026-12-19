@@ -6,7 +6,7 @@
  "generado": "2026-12-19",
  "total": 159,
  "filas": 6276,
- "bytes": 827123,
+ "bytes": 827125,
  "truncadas": 2,
  "max_filas": 500,
  "nota": "Resultados calculados en el build sobre el mismo Parquet que publica el sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una con su SQL a la vista para poder reproducirla o discutirla.",
@@ -1200,8 +1200,8 @@
     "bono_10_anos_pct"
    ],
    "truncado": false,
-   "bytes": 2043,
-   "sha256": "5ef583c3afbbd8e631562b8ce3d2fff6a1044ffc151b46de3a131c595d1eb8c8",
+   "bytes": 2044,
+   "sha256": "be9770435f69b3f9d27705fd174ea1ccac293420170d18e327c56f8c90a2cc6e",
    "url": "/api/v2/resultados/curva-de-bonos-en-pesos-promedio-mensual-ultimos-5c9393.json"
   },
   {
@@ -1234,8 +1234,8 @@
     "implicita_10_anos_pct"
    ],
    "truncado": false,
-   "bytes": 1732,
-   "sha256": "609dc4f5f7f17104ed9c4440f28018348b32ca0907ce7bbb42a431e49b37f16d",
+   "bytes": 1733,
+   "sha256": "eecb4dd1495cf6bce98c5eeb55959c07ed71f605a1da66677258de8b37a45273",
    "url": "/api/v2/resultados/inflacion-implicita-a-5-y-10-anos-promedio-mensu-f209af.json"
   },
   {
@@ -2347,7 +2347,7 @@
    ],
    "truncado": false,
    "bytes": 3472,
-   "sha256": "460ae076fa98e01d03e2e79e16b1a25933987afb7806c89345c1efb0b4cd161d",
+   "sha256": "f1d72e5de66d794137f5e6bf51399382b03bf1697ac99d6a18eb2a1d589baa24",
    "url": "/api/v2/resultados/evolucion-del-sector-activos-totales-por-trimest-6b53fd.json"
   },
   {
