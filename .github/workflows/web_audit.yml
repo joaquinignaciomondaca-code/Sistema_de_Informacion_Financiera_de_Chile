@@ -256,7 +256,7 @@ jobs:
       - name: 'Privacidad: el aviso coincide con los archivos publicados'
         run: |
           set +e
-          python -m pip install --disable-pip-version-check duckdb >/dev/null 2>&1
+          python -m pip install --disable-pip-version-check duckdb==2.0.1 >/dev/null 2>&1
           python scripts/auditar_personas_publicadas.py > personas.log 2>&1; n=$?
           grep -h "^\[FALLA\]" personas.log | head -10 | sed 's/%/%25/g' \
             | while IFS= read -r l; do echo "::error title=Privacidad::$l"; done
@@ -322,7 +322,7 @@ jobs:
       - name: 'Descargas pre-construidas: CSV/JSON al día con los Parquet publicados'
         run: |
           set +e
-          python -m pip install --disable-pip-version-check duckdb pyarrow==21.0.0 >/dev/null 2>&1
+          python -m pip install --disable-pip-version-check duckdb==2.0.1 pyarrow==21.0.0 >/dev/null 2>&1
           python scripts/build_download_exports.py --check > exportes.log 2>&1; n=$?
           if [ "$n" -ne 0 ]; then
             grep -h -E "^(INDICE|FALLA)" exportes.log | head -5 | sed 's/%/%25/g' \
@@ -356,7 +356,7 @@ jobs:
 
       - name: Auditar las consultas sugeridas contra los Parquet
         run: |
-          python -m pip install --disable-pip-version-check duckdb
+          python -m pip install --disable-pip-version-check duckdb==2.0.1
           set +e
           python scripts/audit_consultas_sugeridas.py --check > consultas.log 2>&1; n=$?
           grep -h -E "^(FALLA|  ·)" consultas.log | head -10 | sed 's/%/%25/g' | while IFS= read -r linea; do echo "::error title=Consultas sugeridas::$linea"; done
@@ -455,7 +455,7 @@ jobs:
 
       - name: 'Claves: la búsqueda no puede inventar una clave única (autoprueba)'
         run: |
-          python -m pip install --disable-pip-version-check duckdb >/dev/null 2>&1
+          python -m pip install --disable-pip-version-check duckdb==2.0.1 >/dev/null 2>&1
           python -m unittest -v pipelines.auto.tests.test_claves
 
       - name: 'RUT: regresiones de transformación de nro_rut y preservación de otros campos'

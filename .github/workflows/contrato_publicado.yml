@@ -82,7 +82,9 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependencias
-        run: python -m pip install --disable-pip-version-check duckdb pyarrow pandas==2.2.3
+        # La versión de DuckDB afecta el redondeo de algunos resultados publicados.
+        # Actualizarla deliberadamente junto con una regeneración verificada del contrato.
+        run: python -m pip install --disable-pip-version-check duckdb==2.0.1 pyarrow pandas==2.2.3
 
       # El guardián que gobierna a los publicadores se prueba antes de publicar:
       # si este flujo deja de cumplir el contrato de la rama, se sabe aquí.
