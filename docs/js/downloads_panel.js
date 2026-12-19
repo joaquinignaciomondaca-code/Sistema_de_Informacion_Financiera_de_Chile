@@ -68,6 +68,10 @@ class DownloadsPanelController {
     return this.items().find((x) => x.id === id) || null;
   }
 
+  urlParquet(ruta) {
+    return window.DuckDBClient?.absoluteUrl(ruta) || ruta;
+  }
+
   alcance() {
     const A = window.SIFAlcance;
     return A && A.disponible() ? A : null;
@@ -399,7 +403,7 @@ class DownloadsPanelController {
     }
 
     const botonParquet = item.archivosN === 1
-      ? `<a class="dl-btn dl-btn-primary" data-action="parquet" data-id="${item.id}" href="${item.archivos[0].ruta}" download="${item.id}.parquet">
+      ? `<a class="dl-btn dl-btn-primary" data-action="parquet" data-id="${item.id}" href="${this.urlParquet(item.archivos[0].ruta)}" download="${item.id}.parquet">
            Parquet · ${window.MFCDownload.bytes(item.bytes)}
          </a>`
       : `<button type="button" class="dl-btn dl-btn-primary" data-action="files" data-id="${item.id}" aria-expanded="${this.abiertos.has(item.id) ? "true" : "false"}">
@@ -462,7 +466,7 @@ class DownloadsPanelController {
     const filas = item.archivos
       .map((a) => {
         const etiqueta = a.periodo || a.ruta.split("/").slice(-2).join("/");
-        return `<a class="dl-file" href="${a.ruta}" download>
+        return `<a class="dl-file" href="${this.urlParquet(a.ruta)}" download>
           <span class="dl-file-name">${this.escapar(etiqueta)}</span>
           <span class="dl-file-size">${window.MFCDownload.bytes(a.bytes)}</span>
         </a>`;
@@ -497,7 +501,7 @@ class DownloadsPanelController {
     }
     const item = this.item(ctx.viewName);
     const parquet = item && item.archivosN === 1
-      ? `<a class="dl-btn dl-btn-ghost" href="${item.archivos[0].ruta}" download="${item.id}.parquet">Parquet original · ${window.MFCDownload.bytes(item.bytes)}</a>`
+      ? `<a class="dl-btn dl-btn-ghost" href="${this.urlParquet(item.archivos[0].ruta)}" download="${item.id}.parquet">Parquet original · ${window.MFCDownload.bytes(item.bytes)}</a>`
       : "";
     const enPantalla = ctx.rows.length
       ? `${window.MFCDownload.numero(ctx.rows.length)} ${ctx.rows.length === 1 ? "fila" : "filas"} en pantalla · ` +
@@ -953,7 +957,7 @@ class DownloadsPanelController {
       for (let i = 0; i < archivos.length; i += 1) {
         const a = archivos[i];
         this.avisar(`Descargando Parquet ${i + 1}/${archivos.length}…`, 4000);
-        const res = await fetch(a.ruta, { cache: "no-store" });
+        const res = await fetch(this.urlParquet(a.ruta), { cache: "no-store" });
         if (!res.ok) throw new Error(`No se pudo descargar ${a.ruta} (HTTP ${res.status}).`);
         zip.file(a.ruta.replace(/^outputs\//, ""), await res.arrayBuffer());
       }

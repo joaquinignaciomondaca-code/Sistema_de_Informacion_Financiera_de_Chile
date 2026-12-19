@@ -45,10 +45,15 @@ def sha256(ruta: Path) -> str:
 
 
 def local(url: str) -> Path | None:
-    """URL del sitio → archivo en docs/. Devuelve None si no es del sitio."""
+    """URL pública de Pages o GitHub Raw → archivo en docs/."""
     import re
 
-    m = re.match(r"https://[^/]+/Sistema_de_Informacion_Financiera_de_Chile/(.*)", url)
+    prefijos = (
+        r"https://[^/]+/Sistema_de_Informacion_Financiera_de_Chile/",
+        r"https://raw\.githubusercontent\.com/joaquinignaciomondaca-code/"
+        r"Sistema_de_Informacion_Financiera_de_Chile/main/docs/",
+    )
+    m = re.match("(?:" + "|".join(prefijos) + ")(.*)", url)
     return DOCS / m.group(1) if m else None
 
 

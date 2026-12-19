@@ -182,6 +182,8 @@ def ejecutar(raiz: Path, base: str) -> tuple[list[tuple[str, bool, str]], list[s
         ddl = r.read().decode("utf-8")
     local = ddl.replace("https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile",
                         str(raiz.resolve()))
+    local = local.replace("https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs",
+                          str(raiz.resolve()))
     con.execute(local)
     creadas = {f[0] for f in con.execute(
         "SELECT view_name FROM duckdb_views() WHERE NOT internal").fetchall()}

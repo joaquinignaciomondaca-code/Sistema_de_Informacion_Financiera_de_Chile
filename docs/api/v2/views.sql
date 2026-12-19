@@ -7,7 +7,7 @@
 --                (por ejemplo file:///home/yo/repo/docs) y ejecútelo igual.
 -- Algunas vistas usan copias compactas SQL-only en outputs/sql_query/ y no se ofrecen para descarga.
 
-SET VARIABLE sif_base = 'https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile';
+SET VARIABLE sif_base = 'https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs';
 
 CREATE OR REPLACE VIEW "afp_lista_entidades" AS
 SELECT * FROM read_parquet(getvariable('sif_base') || '/outputs/pensiones/afp_maestro_administradoras.parquet');

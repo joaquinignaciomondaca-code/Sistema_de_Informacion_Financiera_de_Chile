@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Guarda margen para los límites de tamaño de GitHub Pages y reporta el peso de datos.
+"""Guarda margen para los límites de GitHub Pages y reporta el peso del sitio y los datos.
 
 GitHub Pages admite sitios publicados de hasta 1 GiB. Este control falla antes,
-a 800 MiB: el repositorio documenta un timeout de despliegue con 867 MiB. También
-imprime el tamaño del conjunto Parquet publicado, útil para estimar transferencia;
-no presupone que una visita descargue todo ese conjunto.
+a 800 MiB. Calcula el artefacto como `build_pages_site.py` (excluye outputs/*.parquet)
+y también informa del tamaño del checkout y los datos fuente.
 
 Uso: python scripts/audit_pages_capacity.py
 """
@@ -22,14 +21,13 @@ CATALOG = DOCS / "api" / "v2" / "catalog.json"
 MIB = 1024**2
 GIB = 1024**3
 LIMITE_GH_PAGES = 800 * MIB
-# El AVISO se mueve con la nueva política de descargas: además del Parquet, el
-# sitio publica CSV y JSON ya generados (scripts/build_download_exports.py) para
+# El aviso controla el artefacto de Pages: conserva CSV y JSON ya generados
+# (scripts/build_download_exports.py) para
 # que Power BI y Data Studio consuman series largas sin generar nada en el
-# navegador. Con el tope de CSV en 10 MB por conjunto el bloque de exportes pesa
-# ~57 MiB del sitio de referencia. El aviso a 700 MiB obliga a revisar el
+# navegador. El aviso a 700 MiB obliga a revisar el
 # crecimiento antes de acercarse al bloqueo de 800 MiB.
 #
-# El umbral no es sólo el límite de 1 GiB de Pages: cada despliegue sube `docs/`
+# El umbral no es sólo el límite de 1 GiB de Pages: cada despliegue sube el artefacto
 # completo y el publicador espera al servidor con un tope de 10 minutos. Con el
 # tope anterior de 35 MB el sitio llegó a 867 MiB y un despliegue de `main` se
 # cayó por timeout (2026-11-09, «Timeout reached, aborting!»). El bloqueo
@@ -169,8 +167,15 @@ def main() -> int:
         return 1
 
     archivos = [p for p in DOCS.rglob("*") if p.is_file() and not p.is_symlink()]
-    total = sum(p.stat().st_size for p in archivos)
-    print(f"docs/: {total / MIB:.1f} MiB en {len(archivos):,} archivos")
+    total_fuente = sum(p.stat().st_size for p in archivos)
+    outputs = DOCS / "outputs"
+    artefacto = [
+        p for p in archivos
+        if not (p.suffix.lower() == ".parquet" and outputs in p.parents)
+    ]
+    total = sum(p.stat().st_size for p in artefacto)
+    print(f"docs/ en el repositorio: {total_fuente / MIB:.1f} MiB en {len(archivos):,} archivos")
+    print(f"Artefacto Pages (sin outputs/*.parquet): {total / MIB:.1f} MiB en {len(artefacto):,} archivos")
     print(f"Umbral preventivo: {LIMITE_GH_PAGES / MIB:.0f} MiB (límite documentado: 1 GiB)")
 
     if CATALOG.exists():
@@ -203,10 +208,10 @@ def main() -> int:
     print("OK: cada Parquet físico tiene una categoría, referencia y uso declarados.")
 
     if total >= LIMITE_GH_PAGES:
-        print("FALLA: docs/ llegó al umbral preventivo; reducir o externalizar archivos antes de publicar.")
+        print("FALLA: el artefacto de Pages llegó al umbral preventivo; reducir archivos antes de publicar.")
         return 1
     if total >= AVISO:
-        print(f"AVISO: el sitio está sobre {AVISO / MIB:.0f} MiB; revisar el crecimiento antes del próximo despliegue.")
+        print(f"AVISO: el artefacto está sobre {AVISO / MIB:.0f} MiB; revisar el crecimiento antes del próximo despliegue.")
     else:
         print("OK: el tamaño publicado conserva margen bajo el umbral preventivo.")
 

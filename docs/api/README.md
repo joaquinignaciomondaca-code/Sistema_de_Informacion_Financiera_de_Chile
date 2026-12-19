@@ -291,7 +291,7 @@ La base de los archivos sale de una variable de sesión, así que **el mismo
 archivo** sirve para el sitio, para una copia local o para un espejo:
 
 ```sql
-SET VARIABLE sif_base = 'https://…/Sistema_de_Informacion_Financiera_de_Chile';
+SET VARIABLE sif_base = 'https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs';
 CREATE OR REPLACE VIEW "afp_lista_entidades" AS
 SELECT * FROM read_parquet(getvariable('sif_base') || '/outputs/pensiones/afp_maestro_administradoras.parquet');
 ```
@@ -306,7 +306,7 @@ comentario al final, con su motivo.
 La fase 3 pedía SQL remoto. Un servidor DuckDB (Quack) no cabe en este
 despliegue: GitHub Pages sirve archivos y no ejecuta procesos, y Actions no
 recibe tráfico entrante. Lo que sí cabe se hace en el build: **las 159 consultas
-del catálogo se ejecutan** contra los mismos Parquet que publica el sitio y cada
+del catálogo se ejecutan** contra los mismos Parquet publicados en GitHub Raw y cada
 una queda como archivo.
 
 ```
@@ -328,7 +328,7 @@ está escrito ahí: cuesta una máquina y un certificado que hoy nadie pidió.
 
 Once rutas, todas GET y todas reales: los cinco documentos del contrato, el
 índice de resultados —y cada resultado—, el CSV de reconciliación, el de claves y
-los Parquet del sitio. **No hay `/query` ni SQL arbitrario por HTTP**; si algún
+los Parquet de GitHub Raw. **No hay `/query` ni SQL arbitrario por HTTP**; si algún
 día se añade, será una versión mayor (decisión D3).
 
 ## SDK de Python

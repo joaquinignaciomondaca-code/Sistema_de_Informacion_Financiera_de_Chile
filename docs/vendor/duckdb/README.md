@@ -90,7 +90,7 @@ Al cambiar de versión hay que actualizar también `DUCKDB_VERSION` en
   servir `.wasm` como `application/wasm`; si el tipo es incorrecto, el motor cae a
   `WebAssembly.instantiate` sobre el arreglo de bytes y sigue funcionando, pero más lento.
 * Las URL con las que el motor lee los Parquet llevan un sufijo `?cb=` único por
-  carga de página y Vercel publica los `.parquet` con `Cache-Control: no-store`
+  carga de página y GitHub Raw publica los `.parquet` con soporte de HTTP Range
   (ver `vercel.json`): Chrome/Edge en Windows reutiliza mal la caché HTTP en las
   lecturas de rango y el parser Thrift de Parquet muere con
   `TProtocolException: Invalid data` (ver

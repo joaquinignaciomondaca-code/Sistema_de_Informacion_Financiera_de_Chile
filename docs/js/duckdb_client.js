@@ -4,6 +4,7 @@
 // soportara el bundle "eh", se cae al CDN oficial como respaldo.
 const DUCKDB_VERSION = "1.28.0";
 const DUCKDB_LOCAL_DIR = "vendor/duckdb/";
+const SIF_DATA_RAW_BASE = "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/";
 // Los .mjs que publica upstream en dist/ importan "apache-arrow" como
 // especificador desnudo, que ningún navegador resuelve sin import map. Por eso
 // el respaldo usa endpoints que sí entregan el módulo con sus dependencias ya
@@ -563,6 +564,9 @@ class DuckDBClient {
 
 
   absoluteUrl(relativePath) {
+    if (typeof relativePath === "string" && relativePath.startsWith("outputs/") && relativePath.endsWith(".parquet")) {
+      return new URL(relativePath, SIF_DATA_RAW_BASE).href;
+    }
     return new URL(relativePath, document.baseURI).href;
   }
 
