@@ -4702,7 +4702,7 @@
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_tasas_corto_plazo.completo.csv",
-    "bytes": 88093,
+    "bytes": 88097,
     "filas": 3230
    },
    "json": {
@@ -5470,18 +5470,18 @@
    "archivos": [
     {
      "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-     "bytes": 20938
+     "bytes": 13204
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.completo.csv",
-    "bytes": 12062,
+    "bytes": 12070,
     "filas": 33
    },
    "json": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.completo.json",
-    "bytes": 26816
+    "bytes": 26822
    },
    "nota": null,
    "filas": 33,
@@ -5489,7 +5489,7 @@
     "archivos": [
      {
       "ruta": "outputs/factoring_leasing/factoring_leasing_maestro.parquet",
-      "bytes": 20938
+      "bytes": 13204
      }
     ],
     "where": "",
@@ -7053,7 +7053,7 @@
    }
   }
  },
- "generado": "2026-12-19T17:54:42+00:00",
+ "generado": "2026-12-19T19:07:09+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,
