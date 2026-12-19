@@ -124,7 +124,7 @@
         href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="css/app.css?v=fl-202609-30718-22908">
+  <link rel="stylesheet" href="css/app.css?v=fl-20261218-2220-analisis-destacado">
 
   <!-- Arranque temprano de los dos JSON que necesita el render (2 KB y 34 KB).
        Se piden aquí, mientras se parsea el <head>, en vez de esperar a que se
@@ -373,6 +373,42 @@
                 </div>
                 <p class="info-hero-aside-foot">Proyecto independiente. Sin respaldo de la CMF, del Banco Central ni de la Superintendencia de Pensiones. <a href="privacidad.html">Privacidad y límites</a></p>
               </aside>
+            </section>
+
+            <section class="info-block analisis-destacado" aria-labelledby="analisis-destacado-titulo" data-analisis-destacado
+              data-result-url="api/v2/resultados/acciones-en-seguros-4057a4.json"
+              data-catalog-url="api/v2/catalog.json"
+              data-query="SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;">
+              <div class="analisis-destacado-copy">
+                <p class="analisis-destacado-kicker">Una pregunta, una respuesta reproducible</p>
+                <h2 id="analisis-destacado-titulo">¿Qué acciones tienen mayor valor contable en las carteras de seguros?</h2>
+                <p>Una consulta agrupa por nemotécnico el valor reportado por las aseguradoras y cuenta en cuántas compañías aparece cada instrumento.</p>
+                <dl class="analisis-destacado-metadatos">
+                  <div><dt>Fuente</dt><dd><a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="noopener">CMF · carteras de seguros</a></dd></div>
+                  <div><dt>Período</dt><dd data-analisis-periodo>2026-11</dd></div>
+                  <div><dt>Unidad</dt><dd>M$ · miles de pesos chilenos</dd></div>
+                </dl>
+                <div class="analisis-destacado-acciones">
+                  <button class="info-hero-btn info-hero-btn-primary" type="button" data-analisis-sql>Abrir la consulta SQL</button>
+                  <a href="api/v2/resultados/acciones-en-seguros-4057a4.json" download>Descargar resultado JSON</a>
+                </div>
+              </div>
+              <div class="analisis-destacado-resultado">
+                <p class="analisis-destacado-tabla-titulo">Tres instrumentos del resultado</p>
+                  <p class="analisis-destacado-publicacion" data-analisis-publicacion>Edición de datos: 18 dic 2026</p>
+                <div class="analisis-destacado-tabla-scroll">
+                  <table>
+                    <caption class="sr-only">Nemotécnico, número de aseguradoras y valor contable reportado en miles de pesos</caption>
+                    <thead><tr><th scope="col">Instrumento</th><th scope="col">Aseguradoras</th><th scope="col">Valor (M$)</th></tr></thead>
+                    <tbody data-analisis-filas>
+                      <tr><td>CFIARR</td><td>14</td><td>237.278.783</td></tr>
+                      <tr><td>QUINENCO</td><td>6</td><td>132.611.080</td></tr>
+                      <tr><td>CFIFTIAA-E</td><td>5</td><td>128.702.343</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="analisis-destacado-nota">Valores contables reportados en el período; el resultado no mide exposición económica consolidada ni constituye una recomendación de inversión.</p>
+              </div>
             </section>
 
             <section class="info-block info-primary-block" id="catalogo-principal" aria-labelledby="catalogo-titulo">
@@ -855,29 +891,30 @@ SELECT (SELECT count(*) FROM crudo) AS filas,
        `python3 scripts/subir_etiqueta.py <motivo>` cuando cambia cualquier js/css:
        GitHub Pages cachea 10 minutos y, sin etiqueta nueva, quien ya entró sigue
        ejecutando el código viejo. `scripts/audit_interfaz.py` lo comprueba. -->
-  <script src="js/data_bundles.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/alcance.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/chart_renderer.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/erd_graph.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/sql_guard.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/duckdb_client.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/chat_terminal.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/busqueda_pregunta.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/sidebar.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/ux_shell.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/creditos.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/theme_switcher.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/estado_claves.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/data_dictionary.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/table_context.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/data_viewer.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/diccionario_seguros.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/download_utils.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/download_catalog.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/downloads_panel.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/portada.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/calidad_datos.js?v=fl-202609-30718-22908" defer></script>
-  <script src="js/como_usar.js?v=fl-202609-30718-22908" defer></script>
+  <script src="js/data_bundles.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/alcance.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/chart_renderer.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/erd_graph.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/sql_guard.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/duckdb_client.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/chat_terminal.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/busqueda_pregunta.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/sidebar.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/ux_shell.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/creditos.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/theme_switcher.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/estado_claves.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/data_dictionary.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/table_context.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/data_viewer.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/diccionario_seguros.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/download_utils.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/download_catalog.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/downloads_panel.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/portada.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/analisis_destacado.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/calidad_datos.js?v=fl-20261218-2220-analisis-destacado" defer></script>
+  <script src="js/como_usar.js?v=fl-20261218-2220-analisis-destacado" defer></script>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {

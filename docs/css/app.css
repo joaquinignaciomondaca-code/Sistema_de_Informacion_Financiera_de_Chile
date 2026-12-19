@@ -7247,3 +7247,82 @@ body {
   color: var(--text-secondary);
   font-size: 11px;
 }
+
+/* Ejemplo editorial de portada: un resultado real con procedencia visible. */
+.analisis-destacado {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-mint);
+  background: var(--surface-primary, var(--bg-secondary));
+}
+.analisis-destacado-copy,
+.analisis-destacado-resultado { min-width: 0; }
+.analisis-destacado-kicker,
+.analisis-destacado-tabla-titulo {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.analisis-destacado h2 {
+  max-width: 620px;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display, inherit);
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.16;
+}
+.analisis-destacado-copy > p:not(.analisis-destacado-kicker) {
+  max-width: 590px;
+  margin: 15px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.analisis-destacado-metadatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin: 23px 0 0;
+}
+.analisis-destacado-metadatos div { min-width: 105px; }
+.analisis-destacado-metadatos dt {
+  margin-bottom: 4px;
+  color: var(--text-tertiary, var(--text-secondary));
+  font-size: 11px;
+}
+.analisis-destacado-metadatos dd { margin: 0; color: var(--text-primary); font-size: 12px; font-weight: 600; }
+.analisis-destacado-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 25px; }
+.analisis-destacado-acciones a { color: var(--text-secondary); font-size: 12px; text-underline-offset: 3px; }
+.analisis-destacado-resultado { padding: 20px 22px 16px; border: 1px solid var(--border-color); background: var(--bg-primary); }
+.analisis-destacado-tabla-scroll { overflow-x: auto; }
+.analisis-destacado-publicacion { margin: -5px 0 7px; color: var(--text-tertiary, var(--text-secondary)); font-size: 12px; }
+.analisis-destacado table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.analisis-destacado th {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.analisis-destacado td { padding: 12px 8px; border-bottom: 1px solid var(--border-color); color: var(--text-primary); }
+.analisis-destacado th:last-child,
+.analisis-destacado td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.analisis-destacado td:nth-child(2) { text-align: center; font-variant-numeric: tabular-nums; }
+.analisis-destacado tbody tr:last-child td { border-bottom: 0; }
+.analisis-destacado-nota { margin: 12px 0 0; color: var(--text-tertiary, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .analisis-destacado { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 24px 18px; }
+  .analisis-destacado-resultado { padding: 16px 12px 12px; }
+  .analisis-destacado-metadatos { gap: 12px 18px; }
+}
