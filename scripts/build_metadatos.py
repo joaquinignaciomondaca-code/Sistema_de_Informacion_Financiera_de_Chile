@@ -14,7 +14,8 @@ Qué escribe:
  * el canonical de `docs/privacidad.html`;
  * `docs/robots.txt`, que permite todo y apunta al sitemap;
  * `docs/sitemap.xml`, generado escaneando páginas HTML indexables bajo `docs/`
-   (excluye `noindex` y archivos de verificación), con URLs canónicas y `lastmod`;
+   (excluye `noindex` y archivos de verificación), con URLs canónicas y `lastmod`
+   solo cuando la página declara una fecha real de modificación;
  * `docs/opensearch.xml`, descriptor para que los navegadores busquen dentro
    del sitio desde la barra de direcciones.
 
@@ -26,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -232,8 +234,8 @@ def _pagina_prioridad(ruta_relativa: Path) -> tuple[str, str, str]:
     return f"{BASE}/{ruta_relativa.as_posix()}", "0.5", "monthly"
 
 
-def sitemap(d: dict) -> str:
-    paginas: list[tuple[str, str, str]] = []
+def sitemap() -> str:
+    paginas: list[tuple[str, str, str, str | None]] = []
     for html in sorted(DOCS.rglob("*.html")):
         ruta_relativa = html.relative_to(DOCS)
         # Ignora páginas parciales o de plantilla que no son destino de navegación.
@@ -247,13 +249,19 @@ def sitemap(d: dict) -> str:
         # página para resultados de búsqueda ni un destino editorial.
         if ruta_relativa.parent == Path(".") and contenido.lstrip().startswith("google-site-verification:"):
             continue
-        paginas.append(_pagina_prioridad(ruta_relativa))
+        url, prioridad, frecuencia = _pagina_prioridad(ruta_relativa)
+        modificacion = re.search(
+            r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"', contenido
+        )
+        lastmod = modificacion.group(1) if modificacion else None
+        paginas.append((url, prioridad, frecuencia, lastmod))
 
     filas = "\n".join(
-        f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{d["generado"]}</lastmod>\n'
-        f'    <changefreq>{freq}</changefreq>\n'
-        f'    <priority>{prio}</priority>\n  </url>'
-        for url, prio, freq in paginas
+        f'  <url>\n    <loc>{url}</loc>\n'
+        + (f'    <lastmod>{lastmod}</lastmod>\n' if lastmod else "")
+        + f'    <changefreq>{freq}</changefreq>\n'
+        + f'    <priority>{prio}</priority>\n  </url>'
+        for url, prio, freq, lastmod in paginas
     )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -294,7 +302,7 @@ def main() -> int:
         INDICE: nuevo_html,
         PRIVACIDAD: con_bloque(privacidad, canonical_privacidad()),
         DOCS / "robots.txt": robots(),
-        DOCS / "sitemap.xml": sitemap(d),
+        DOCS / "sitemap.xml": sitemap(),
         DOCS / "opensearch.xml": opensearch(),
     }
 
