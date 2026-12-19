@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/fintech/fintech_rpsf_maestro.parquet",
-   "bytes": 34681,
+   "bytes": 34732,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fintech/fintech_rpsf_maestro.parquet",
    "periodo": "fintech_rpsf_maestro",
-   "sha256": "1b08ad32d70ce640e55c9bd483f71d58f1ab35efabde5e277781ade91a02652d"
+   "sha256": "19d46bb8bca7c7f5d2d714a082e8f0e768a71f8f0f2207458baeb7705ceab10f"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 34681,
-  "filas": 271
+  "bytes": 34732,
+  "filas": 272
  },
  "version": "2.3.0"
 }

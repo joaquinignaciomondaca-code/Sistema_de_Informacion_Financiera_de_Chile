@@ -3,7 +3,7 @@
  "id": "inscripciones-por-moneda-y-monto-7560ff",
  "titulo": "Inscripciones por moneda y monto",
  "origen": "explorador",
- "data_release": "2026-12-19.082ead630698",
+ "data_release": "2026-12-19.509b003b29aa",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -15,7 +15,7 @@
   "monto_inscrito",
   "clase_colateral_subyacente"
  ],
- "filas": 19,
+ "filas": 20,
  "truncado": false,
  "datos": [
   [
@@ -187,6 +187,15 @@
    "Línea N° 1278 - SECURITIZADORA SECURITY S.A.",
    "PESOS DE CHILE",
    60010000000.0,
+   null
+  ],
+  [
+   "1289",
+   "2026-12-14",
+   "SECURITIZADORA SECURITY S.A.",
+   "Línea N° 1289 - SECURITIZADORA SECURITY S.A.",
+   "UF",
+   5000000.0,
    null
   ]
  ],

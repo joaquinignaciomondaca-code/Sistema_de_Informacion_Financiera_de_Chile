@@ -8,7 +8,7 @@
     "particiones_rutas_y_conteos_iguales_por_objeto": true
   },
   "contrato": "sif/metricas-publicadas",
-  "data_release": "2026-12-19.082ead630698",
+  "data_release": "2026-12-19.509b003b29aa",
   "definiciones": {
     "alcance_principal": "Elementos en niveles visibles (núcleo, instituciones y contexto), según el alcance editorial de docs/vocabulario.json.",
     "auxiliares_sql": "Parquet compactos que DuckDB usa para algunas consultas; son copias de lectura, no objetos adicionales ni filas únicas de cobertura.",
@@ -27,17 +27,17 @@
   },
   "fuentes": {
     "api_v2": {
-      "archivos_unicos": 740,
+      "archivos_unicos": 741,
       "artefacto": "api/v2/catalog.json",
-      "bytes": 522315269,
+      "bytes": 522826727,
       "con_archivo": 86,
       "con_archivo_sin_filas": 1,
       "con_filas": 85,
       "consultas": 159,
-      "data_release": "2026-12-19.082ead630698",
-      "filas": 20860119,
+      "data_release": "2026-12-19.509b003b29aa",
+      "filas": 20893714,
       "objetos": 90,
-      "particiones": 740,
+      "particiones": 741,
       "por_estado": {
         "derivado": 7,
         "publicado": 79,
@@ -48,20 +48,20 @@
     "auxiliares_sql": {
       "archivos": 4,
       "artefactos": "outputs/sql_query/*.manifest.json",
-      "bytes": 44973356,
+      "bytes": 45437727,
       "excluidos_de_totales_api_y_descargas": true,
-      "filas_materializadas": 3765167
+      "filas_materializadas": 3794485
     },
     "descargas": {
-      "archivos_unicos": 740,
+      "archivos_unicos": 741,
       "artefacto": "js/download_catalog.js",
-      "bytes_total": 522315269,
+      "bytes_total": 522826727,
       "elementos": 90,
-      "filas_total": 20860119,
+      "filas_total": 20893714,
       "fuera_de_foco": {
-        "bytes": 1917746,
+        "bytes": 1921789,
         "elementos": 15,
-        "filas": 102075
+        "filas": 102351
       },
       "ocultos": {
         "bytes": 2589,
@@ -73,7 +73,7 @@
       },
       "por_sector": {
         "agf": {
-          "bytes": 1033842,
+          "bytes": 1035563,
           "elementos": 3,
           "etiqueta": "Administradoras Generales de Fondos",
           "filas": 131983,
@@ -140,10 +140,10 @@
           }
         },
         "factoring_leasing": {
-          "bytes": 899232,
+          "bytes": 903205,
           "elementos": 3,
           "etiqueta": "Factoring y Leasing",
-          "filas": 53659,
+          "filas": 53933,
           "fuentes": [
             "CMF"
           ],
@@ -154,17 +154,17 @@
           }
         },
         "ffmm": {
-          "bytes": 58765740,
+          "bytes": 59271434,
           "elementos": 7,
           "etiqueta": "Fondos Mutuos",
-          "filas": 3649574,
+          "filas": 3682893,
           "fuentes": [
             "CMF"
           ],
           "nivel": "nucleo",
           "periodo": {
             "desde": "2001-01",
-            "hasta": "2026-10"
+            "hasta": "2026-11"
           }
         },
         "fi": {
@@ -182,10 +182,10 @@
           }
         },
         "fintech": {
-          "bytes": 34681,
+          "bytes": 34732,
           "elementos": 1,
           "etiqueta": "Fintech y Finanzas Abiertas",
-          "filas": 271,
+          "filas": 272,
           "fuentes": [
             "CMF"
           ],
@@ -207,10 +207,10 @@
           }
         },
         "patrimonios_separados": {
-          "bytes": 65242,
+          "bytes": 65261,
           "elementos": 2,
           "etiqueta": "Patrimonios Separados",
-          "filas": 7981,
+          "filas": 7982,
           "fuentes": [
             "CMF"
           ],
@@ -272,22 +272,22 @@
         }
       },
       "principal": {
-        "bytes": 520394934,
+        "bytes": 520902349,
         "elementos": 74,
-        "filas": 20758044
+        "filas": 20791363
       },
       "variantes": 1
     },
     "inventario_etl": {
       "artefacto": "data_manifest.json",
-      "filas": 20860119,
+      "filas": 20893714,
       "tablas": 89
     }
   },
   "lecturas_duckdb": {
-    "archivos_unicos": 744,
-    "bytes": 567288625,
-    "filas_almacenadas": 24625286,
+    "archivos_unicos": 745,
+    "bytes": 568264454,
+    "filas_almacenadas": 24688199,
     "nota": "Suma archivos del contrato y copias compactas de consulta; contiene filas repetidas entre recursos y no representa cobertura única."
   },
   "puentes_reconciliacion": {

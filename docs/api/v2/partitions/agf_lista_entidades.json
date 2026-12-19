@@ -6,15 +6,15 @@
  "particiones": [
   {
    "archivo": "outputs/agf/agf_maestro.parquet",
-   "bytes": 15213,
+   "bytes": 16934,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/agf/agf_maestro.parquet",
    "periodo": "agf_maestro",
-   "sha256": "3c9758daa6bfac5f932ab096419bd9e88dc86b911fc793b6790d36e5826d745a"
+   "sha256": "9d2347b7ea6524263891276942df9e1e23a17f1895ecd79627b007ce04bb6bd8"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 15213,
+  "bytes": 16934,
   "filas": 72
  },
  "version": "2.3.0"

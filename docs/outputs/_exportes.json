@@ -2683,30 +2683,30 @@
    "archivos": [
     {
      "ruta": "outputs/ffmm/maestro_fondos_mutuos.parquet",
-     "bytes": 23954
+     "bytes": 24015
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/ffmm/maestro_fondos_mutuos.completo.csv",
-    "bytes": 61964,
-    "filas": 1336
+    "bytes": 62096,
+    "filas": 1339
    },
    "json": {
     "ruta": "outputs/ffmm/maestro_fondos_mutuos.completo.json",
-    "bytes": 210171
+    "bytes": 210636
    },
    "nota": null,
-   "filas": 1336,
+   "filas": 1339,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/ffmm/maestro_fondos_mutuos.parquet",
-      "bytes": 23954
+      "bytes": 24015
      }
     ],
     "where": "",
-    "filas": 1336
+    "filas": 1339
    }
   },
   "ffmm_cartera_nacional": {
@@ -2942,13 +2942,17 @@
     {
      "ruta": "outputs/ffmm/cartera_nacional/2026-10.parquet",
      "bytes": 445038
+    },
+    {
+     "ruta": "outputs/ffmm/cartera_nacional/2026-11.parquet",
+     "bytes": 446169
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 1619411,
+   "filas": 1648729,
    "firma": {
     "archivos": [
      {
@@ -3182,10 +3186,14 @@
      {
       "ruta": "outputs/ffmm/cartera_nacional/2026-10.parquet",
       "bytes": 445038
+     },
+     {
+      "ruta": "outputs/ffmm/cartera_nacional/2026-11.parquet",
+      "bytes": 446169
      }
     ],
     "where": "",
-    "filas": 1619411
+    "filas": 1648729
    }
   },
   "ffmm_cartera_extranjera": {
@@ -3292,14 +3300,14 @@
     },
     {
      "ruta": "outputs/ffmm/cartera_extranjera/2026.parquet",
-     "bytes": 576064
+     "bytes": 617851
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 1463678,
+   "filas": 1466066,
    "firma": {
     "archivos": [
      {
@@ -3404,11 +3412,11 @@
      },
      {
       "ruta": "outputs/ffmm/cartera_extranjera/2026.parquet",
-      "bytes": 576064
+      "bytes": 617851
      }
     ],
     "where": "",
-    "filas": 1463678
+    "filas": 1466066
    }
   },
   "ffmm_futuros": {
@@ -3515,14 +3523,14 @@
     },
     {
      "ruta": "outputs/ffmm/futuros_forwards/2026.parquet",
-     "bytes": 218895
+     "bytes": 236383
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 283592,
+   "filas": 285197,
    "firma": {
     "archivos": [
      {
@@ -3627,11 +3635,11 @@
      },
      {
       "ruta": "outputs/ffmm/futuros_forwards/2026.parquet",
-      "bytes": 218895
+      "bytes": 236383
      }
     ],
     "where": "",
-    "filas": 283592
+    "filas": 285197
    }
   },
   "ffmm_opciones": {
@@ -3738,21 +3746,21 @@
     },
     {
      "ruta": "outputs/ffmm/opciones/2026.parquet",
-     "bytes": 15737
+     "bytes": 15926
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/ffmm/opciones/opciones.completo.csv",
-    "bytes": 766513,
-    "filas": 5372
+    "bytes": 767274,
+    "filas": 5377
    },
    "json": {
     "ruta": "outputs/ffmm/opciones/opciones.completo.json",
-    "bytes": 3017024
+    "bytes": 3019880
    },
    "nota": null,
-   "filas": 5372,
+   "filas": 5377,
    "firma": {
     "archivos": [
      {
@@ -3857,11 +3865,11 @@
      },
      {
       "ruta": "outputs/ffmm/opciones/2026.parquet",
-      "bytes": 15737
+      "bytes": 15926
      }
     ],
     "where": "",
-    "filas": 5372
+    "filas": 5377
    }
   },
   "ffmm_balance": {
@@ -5416,54 +5424,54 @@
    "archivos": [
     {
      "ruta": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
-     "bytes": 548097
+     "bytes": 550905
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.completo.csv",
-    "bytes": 8982960,
-    "filas": 30718
+    "bytes": 9025792,
+    "filas": 30876
    },
    "json": null,
    "nota": null,
-   "filas": 30718,
+   "filas": 30876,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
-      "bytes": 548097
+      "bytes": 550905
      }
     ],
     "where": "",
-    "filas": 30718
+    "filas": 30876
    }
   },
   "factoring_leasing_resultados": {
    "archivos": [
     {
      "ruta": "outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.parquet",
-     "bytes": 337931
+     "bytes": 339096
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.completo.csv",
-    "bytes": 6516908,
-    "filas": 22908
+    "bytes": 6548365,
+    "filas": 23024
    },
    "json": null,
    "nota": null,
-   "filas": 22908,
+   "filas": 23024,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.parquet",
-      "bytes": 337931
+      "bytes": 339096
      }
     ],
     "where": "",
-    "filas": 22908
+    "filas": 23024
    }
   },
   "factoring_leasing_lista_entidades": {
@@ -5590,30 +5598,30 @@
    "archivos": [
     {
      "ruta": "outputs/securitizadoras/patrimonios_separados_maestro.parquet",
-     "bytes": 7945
+     "bytes": 7964
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/securitizadoras/patrimonios_separados_maestro.completo.csv",
-    "bytes": 3201,
-    "filas": 19
+    "bytes": 3323,
+    "filas": 20
    },
    "json": {
     "ruta": "outputs/securitizadoras/patrimonios_separados_maestro.completo.json",
-    "bytes": 7325
+    "bytes": 7676
    },
    "nota": null,
-   "filas": 19,
+   "filas": 20,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/securitizadoras/patrimonios_separados_maestro.parquet",
-      "bytes": 7945
+      "bytes": 7964
      }
     ],
     "where": "",
-    "filas": 19
+    "filas": 20
    }
   },
   "patrimonios_separados_balance": {
@@ -5710,7 +5718,7 @@
    "archivos": [
     {
      "ruta": "outputs/agf/agf_maestro.parquet",
-     "bytes": 15213
+     "bytes": 16934
     }
    ],
    "where": "",
@@ -5729,7 +5737,7 @@
     "archivos": [
      {
       "ruta": "outputs/agf/agf_maestro.parquet",
-      "bytes": 15213
+      "bytes": 16934
      }
     ],
     "where": "",
@@ -7026,34 +7034,34 @@
    "archivos": [
     {
      "ruta": "outputs/fintech/fintech_rpsf_maestro.parquet",
-     "bytes": 34681
+     "bytes": 34732
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/fintech/fintech_rpsf_maestro.completo.csv",
-    "bytes": 76514,
-    "filas": 271
+    "bytes": 76767,
+    "filas": 272
    },
    "json": {
     "ruta": "outputs/fintech/fintech_rpsf_maestro.completo.json",
-    "bytes": 156218
+    "bytes": 156789
    },
    "nota": null,
-   "filas": 271,
+   "filas": 272,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/fintech/fintech_rpsf_maestro.parquet",
-      "bytes": 34681
+      "bytes": 34732
      }
     ],
     "where": "",
-    "filas": 271
+    "filas": 272
    }
   }
  },
- "generado": "2026-12-19T19:10:55+00:00",
+ "generado": "2026-12-19T20:20:31+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,

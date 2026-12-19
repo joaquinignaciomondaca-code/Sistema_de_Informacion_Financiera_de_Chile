@@ -22,7 +22,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/seo-content.css?v=20261110-paletas">
-  <script src="../../js/theme_switcher.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="../../js/theme_switcher.js?v=fl-202609-30876-23024" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -42,7 +42,7 @@
           "@type": "Dataset",
           "name": "ffmm.cartera_nacional",
           "description": "Inversiones de cada fondo en instrumentos de emisores nacionales, instrumento por instrumento, al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
-          "temporalCoverage": "2022-01 a 2026-10",
+          "temporalCoverage": "2022-01 a 2026-11",
           "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_cartera_nacional.json",
           "creator": {
             "@type": "Organization",
@@ -63,7 +63,7 @@
           "@type": "Dataset",
           "name": "ffmm.cartera_extranjera",
           "description": "Inversiones de cada fondo en instrumentos de emisores extranjeros al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
-          "temporalCoverage": "2001-01 a 2026-10",
+          "temporalCoverage": "2001-01 a 2026-11",
           "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_cartera_extranjera.json",
           "creator": {
             "@type": "Organization",
@@ -84,7 +84,7 @@
           "@type": "Dataset",
           "name": "ffmm.futuros_forwards",
           "description": "Contratos de futuro y forward vigentes de cada fondo al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
-          "temporalCoverage": "2001-01 a 2026-10",
+          "temporalCoverage": "2001-01 a 2026-11",
           "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_futuros.json",
           "creator": {
             "@type": "Organization",
@@ -147,7 +147,7 @@
           "@type": "Dataset",
           "name": "ffmm.lista_entidades",
           "description": "Fondos mutuos que reportan cartera a la CMF: RUN, nombre vigente, primer y último mes informado y si reportó el último mes publicado (un fondo nuevo aparece aquí el mes en que informa por primera vez).",
-          "temporalCoverage": "2001-01 a 2026-10",
+          "temporalCoverage": "2001-01 a 2026-11",
           "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_lista_entidades.json",
           "creator": {
             "@type": "Organization",
@@ -182,7 +182,7 @@
       <p class="seo-kicker">Datos públicos · Chile · CMF</p>
       <h1>Fondos mutuos en Chile: carteras y estados financieros</h1>
       <p class="seo-lead">Consulta datos publicados por la CMF sobre fondos mutuos: posiciones nacionales y extranjeras por mes, contratos vigentes y estados financieros anuales. Las consultas SQL se ejecutan en tu navegador.</p>
-      <p class="seo-meta">Coberturas declaradas: 2001-01 a 2026-10 · 2010-12 a 2025-12 · 2022-01 a 2026-10. Última actualización de estos conjuntos: 2026-12-08.</p>
+      <p class="seo-meta">Coberturas declaradas: 2001-01 a 2026-11 · 2010-12 a 2025-12 · 2022-01 a 2026-11. Última actualización de estos conjuntos: 2026-12-19.</p>
       <div class="seo-actions">
         <a class="seo-button seo-button-primary" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/#sql=SELECT%20tipo_instrumento%2C%20count%28%2A%29%20AS%20posiciones%2C%20count%28DISTINCT%20run_fondo%29%20AS%20fondos%2C%20SUM%28valorizacion_miles_mf%29%20AS%20valorizacion_miles_mf%20FROM%20ffmm_cartera_nacional%20WHERE%20periodo%20%3D%20%28SELECT%20max%28periodo%29%20FROM%20ffmm_cartera_nacional%29%20GROUP%20BY%20tipo_instrumento%20ORDER%20BY%20valorizacion_miles_mf%20DESC%20LIMIT%2015%3B">Probar una consulta SQL</a>
         <a class="seo-button" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/">Abrir el explorador completo</a>
@@ -193,12 +193,12 @@
       <p>Los periodos y recuentos se leen del catálogo publicado. Abre el manifiesto para descargar por periodo o el esquema para revisar campos y definiciones.</p>
       <div class="seo-table-wrap"><table class="seo-table">
         <thead><tr><th>Conjunto y descripción</th><th>Periodo disponible</th><th>Filas</th><th>Recursos</th></tr></thead>
-        <tbody><tr><td><strong>ffmm.cartera_nacional</strong><span class="seo-description">Inversiones de cada fondo en instrumentos de emisores nacionales, instrumento por instrumento, al cierre de cada mes. Montos en miles de la moneda funcional del fondo.</span></td><td>2022-01 a 2026-10</td><td>1.619.411</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_cartera_nacional.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_cartera_nacional.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
-<tr><td><strong>ffmm.cartera_extranjera</strong><span class="seo-description">Inversiones de cada fondo en instrumentos de emisores extranjeros al cierre de cada mes. Montos en miles de la moneda funcional del fondo.</span></td><td>2001-01 a 2026-10</td><td>1.463.678</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_cartera_extranjera.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_cartera_extranjera.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
-<tr><td><strong>ffmm.futuros_forwards</strong><span class="seo-description">Contratos de futuro y forward vigentes de cada fondo al cierre de cada mes. Montos en miles de la moneda funcional del fondo.</span></td><td>2001-01 a 2026-10</td><td>283.592</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_futuros.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_futuros.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
+        <tbody><tr><td><strong>ffmm.cartera_nacional</strong><span class="seo-description">Inversiones de cada fondo en instrumentos de emisores nacionales, instrumento por instrumento, al cierre de cada mes. Montos en miles de la moneda funcional del fondo.</span></td><td>2022-01 a 2026-11</td><td>1.648.729</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_cartera_nacional.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_cartera_nacional.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
+<tr><td><strong>ffmm.cartera_extranjera</strong><span class="seo-description">Inversiones de cada fondo en instrumentos de emisores extranjeros al cierre de cada mes. Montos en miles de la moneda funcional del fondo.</span></td><td>2001-01 a 2026-11</td><td>1.466.066</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_cartera_extranjera.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_cartera_extranjera.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
+<tr><td><strong>ffmm.futuros_forwards</strong><span class="seo-description">Contratos de futuro y forward vigentes de cada fondo al cierre de cada mes. Montos en miles de la moneda funcional del fondo.</span></td><td>2001-01 a 2026-11</td><td>285.197</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_futuros.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_futuros.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
 <tr><td><strong>ffmm.balance</strong><span class="seo-description">Estado de situación financiera de cada fondo mutuo —vigente o extinto— al 31 de diciembre de cada año, línea por línea (16 líneas), con el comparativo del año anterior. Miles de la moneda del fondo (pesos, dólares o euros).</span></td><td>2010-12 a 2025-12</td><td>126.256</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_balance.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_balance.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
 <tr><td><strong>ffmm.resultados</strong><span class="seo-description">Estado de resultados integrales de cada fondo mutuo —vigente o extinto— del ejercicio completo, línea por línea (19 líneas), con el comparativo del año anterior. Miles de la moneda del fondo (pesos, dólares o euros).</span></td><td>2010-12 a 2025-12</td><td>149.929</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_resultados.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_resultados.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
-<tr><td><strong>ffmm.lista_entidades</strong><span class="seo-description">Fondos mutuos que reportan cartera a la CMF: RUN, nombre vigente, primer y último mes informado y si reportó el último mes publicado (un fondo nuevo aparece aquí el mes en que informa por primera vez).</span></td><td>2001-01 a 2026-10</td><td>1.336</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_lista_entidades.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_lista_entidades.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr></tbody>
+<tr><td><strong>ffmm.lista_entidades</strong><span class="seo-description">Fondos mutuos que reportan cartera a la CMF: RUN, nombre vigente, primer y último mes informado y si reportó el último mes publicado (un fondo nuevo aparece aquí el mes en que informa por primera vez).</span></td><td>2001-01 a 2026-11</td><td>1.339</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/ffmm_lista_entidades.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/ffmm_lista_entidades.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr></tbody>
       </table></div>
     </section>
     <section class="seo-section"><h2>Carteras mensuales y estados anuales</h2><p>La cartera nacional y la extranjera se publican por instrumento o emisor y cierre mensual. El catálogo también incluye futuros y otros contratos, además de balances y resultados anuales por fondo. Los periodos iniciales no son iguales entre conjuntos; la tabla de abajo muestra el corte exacto de cada uno.</p>

@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
-   "bytes": 548097,
+   "bytes": 550905,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
    "periodo": "factoring_leasing_balance_serie_ifrs_cmf",
-   "sha256": "883d92a43bc40b46cd2903f527c10cfd7a62f4198ade12414f2a548d24586be1"
+   "sha256": "df5e678ec012ea421e3ad4cdb650bbb18e1ae58aa3b3a0e11508d184f1e5e4b7"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 548097,
-  "filas": 30718
+  "bytes": 550905,
+  "filas": 30876
  },
  "version": "2.3.0"
 }

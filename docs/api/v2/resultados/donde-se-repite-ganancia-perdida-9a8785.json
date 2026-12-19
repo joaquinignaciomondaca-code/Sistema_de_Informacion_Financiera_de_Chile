@@ -3,7 +3,7 @@
  "id": "donde-se-repite-ganancia-perdida-9a8785",
  "titulo": "Dónde se repite 'Ganancia (pérdida)'",
  "origen": "explorador",
- "data_release": "2026-12-19.082ead630698",
+ "data_release": "2026-12-19.509b003b29aa",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -12,32 +12,44 @@
   "filas",
   "estados"
  ],
- "filas": 6,
+ "filas": 8,
  "truncado": false,
  "datos": [
   [
    "ERFG",
    1,
-   941,
-   941
+   944,
+   944
   ],
   [
    "ERFG",
    2,
-   941,
-   941
+   944,
+   944
   ],
   [
    "ERFG",
    3,
+   2,
+   2
+  ],
+  [
+   "ERFG",
+   4,
    1,
    1
   ],
   [
    "ERI",
    1,
-   969,
-   969
+   972,
+   972
+  ],
+  [
+   "ERI",
+   2,
+   1,
+   1
   ],
   [
    "ERNG",

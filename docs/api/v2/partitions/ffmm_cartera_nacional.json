@@ -409,12 +409,19 @@
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-10.parquet",
    "periodo": "2026-10",
    "sha256": "bbed2ba5bf3150cc391822b71d08d6e9cda41c5af013ac3e3e070cf0f5f1ba3c"
+  },
+  {
+   "archivo": "outputs/ffmm/cartera_nacional/2026-11.parquet",
+   "bytes": 446169,
+   "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-11.parquet",
+   "periodo": "2026-11",
+   "sha256": "c9d6ef03a48f90f70413bea3a82938509a7d52c318f4c6b03aa372e635293ab5"
   }
  ],
  "total": {
-  "archivos": 58,
-  "bytes": 26539123,
-  "filas": 1619411
+  "archivos": 59,
+  "bytes": 26985292,
+  "filas": 1648729
  },
  "version": "2.3.0"
 }

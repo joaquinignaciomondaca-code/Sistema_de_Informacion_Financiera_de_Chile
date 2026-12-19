@@ -365,10 +365,10 @@
    "title": "agf.balance"
   },
   {
-   "bytes": 15213,
+   "bytes": 16934,
    "description": "Catálogo oficial de Administradoras Generales de Fondos (AGF) autorizadas por la Comisión para el Mercado Financiero (CMF) bajo la Ley N° 20.712. Incluye 52 gestoras vigentes y 16 no vigentes/canceladas, junto con su grupo financiero controlador y el número de fondos de inversión administrados.",
    "format": "parquet",
-   "hash": "2200a074745f550ac2d68cb2f5784ccd24f2660676566b869a67bca1719dfd89",
+   "hash": "0e855de2a66b4d380c366ba814599e248defb9b1e6c7d062d8e7c7dda0906561",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -512,10 +512,10 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 15213,
+      "bytes": 16934,
       "filas": 72,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/agf/agf_maestro.parquet",
-      "sha256": "3c9758daa6bfac5f932ab096419bd9e88dc86b911fc793b6790d36e5826d745a"
+      "sha256": "9d2347b7ea6524263891276942df9e1e23a17f1895ecd79627b007ce04bb6bd8"
      }
     ],
     "puente": "alias",
@@ -3665,10 +3665,10 @@
    "title": "corredoras.resultados"
   },
   {
-   "bytes": 548097,
-   "description": "30,718 filas de cuentas ESF; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
+   "bytes": 550905,
+   "description": "30,876 filas de cuentas ESF; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
    "format": "parquet",
-   "hash": "f99d69c3b078f54042cd9308b0ceb136b834abdaa4d5225a00c2fe12ca2dfe08",
+   "hash": "73a26fdc62e7a4542e2c136ba14128eee451934690bd0ecc596f30af593f5ad2",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -3796,9 +3796,9 @@
      "valor_archivo",
      "valor_texto_original",
      "cuenta",
+     "orden",
      "periodo",
      "fuente_archivo",
-     "orden",
      "nombre_reportado"
     ]
    },
@@ -3815,7 +3815,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 30718,
+    "filas": 30876,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "factoring_leasing_balance_serie_ifrs_cmf",
@@ -3823,16 +3823,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 548097,
-      "filas": 30718,
+      "bytes": 550905,
+      "filas": 30876,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/factoring_leasing/factoring_leasing_balance_serie_ifrs_cmf.parquet",
-      "sha256": "883d92a43bc40b46cd2903f527c10cfd7a62f4198ade12414f2a548d24586be1"
+      "sha256": "df5e678ec012ea421e3ad4cdb650bbb18e1ae58aa3b3a0e11508d184f1e5e4b7"
      }
     ],
     "puente": "alias",
     "sector": "factoring_leasing",
     "sql_view": "factoring_leasing_balance",
-    "ultima_actualizacion": "2026-12-04",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -4069,10 +4069,10 @@
    "title": "factoring_leasing.lista_entidades"
   },
   {
-   "bytes": 337931,
-   "description": "22,908 filas de cuentas ER; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
+   "bytes": 339096,
+   "description": "23,024 filas de cuentas ER; no son estados agregados. Monedas, taxonomías y tipo I/C separados; importes no enteros y repeticiones preservados. Sin conversión, deduplicación ni suma; cifras no cotejadas en su totalidad.",
    "format": "parquet",
-   "hash": "d919f3d4fa3042e8865bd05bcb02879d4fca1b461016e4d5081c79a1984b6a2e",
+   "hash": "c60992e6b81657379ff7fb95957c00e60a4f1f6abe0a2b68e995de2091fa5900",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4202,10 +4202,6 @@
      "cuenta",
      "periodo",
      "fuente_archivo",
-     "nombre_reportado",
-     "rut",
-     "nombre_catalogo",
-     "rut_dv",
      "orden"
     ]
    },
@@ -4222,7 +4218,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 22908,
+    "filas": 23024,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "factoring_leasing_resultados_serie_ifrs_cmf",
@@ -4230,16 +4226,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 337931,
-      "filas": 22908,
+      "bytes": 339096,
+      "filas": 23024,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/factoring_leasing/factoring_leasing_resultados_serie_ifrs_cmf.parquet",
-      "sha256": "2551aa6853fbb7dd4cc887ea17e4c3079ddf9fe59a5133576e026a9c30176086"
+      "sha256": "6b031c24951e8a8aedcab88097f235258ad22fe253258ccc3dfe7f0d73245a9e"
      }
     ],
     "puente": "alias",
     "sector": "factoring_leasing",
     "sql_view": "factoring_leasing_resultados",
-    "ultima_actualizacion": "2026-12-04",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -4535,10 +4531,10 @@
    "title": "ffmm.balance"
   },
   {
-   "bytes": 25691526,
+   "bytes": 25733313,
    "description": "Inversiones de cada fondo en instrumentos de emisores extranjeros al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "2dbfbe548bfca7891f5d0e2fb20d6d22d037ebe909d8b14d0e6dec315de6b190",
+   "hash": "dbe75d644cfec13ae5a67aee6ecbfc10c21327203629a0b92da86ddf3f34eb7a",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4737,11 +4733,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2001-01 a 2026-10",
+    "corte": "2001-01 a 2026-11",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 1463678,
+    "filas": 1466066,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_cartera_extranjera",
@@ -4899,17 +4895,17 @@
       "sha256": "81b45ae3ec7f7493aacc049b789c6e82f51ee0d741d677c5679a2c25878eae55"
      },
      {
-      "bytes": 576064,
-      "filas": 27771,
+      "bytes": 617851,
+      "filas": 30159,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_extranjera/2026.parquet",
-      "sha256": "ec5c44578d6543dfe5bcdde4a2957214443f78de464c1480e6eab76b5c48dc2d"
+      "sha256": "b928c6b7445ba2051c3687dd948df5fa5708e043857d1d75514f0fc0ce201b9a"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_cartera_extranjera",
-    "ultima_actualizacion": "2026-12-08",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -4924,10 +4920,10 @@
    "title": "ffmm.cartera_extranjera"
   },
   {
-   "bytes": 26539123,
+   "bytes": 26985292,
    "description": "Inversiones de cada fondo en instrumentos de emisores nacionales, instrumento por instrumento, al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "eb4c9da615d2e5900f59f9bf3c5d98092e654f4a29f605298eee17735a542e1e",
+   "hash": "db11ed16ff5320355233eeec737a60878f75cc4f3a5dfd3db8647f34c735357b",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -4994,7 +4990,8 @@
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-07.parquet",
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-08.parquet",
     "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-09.parquet",
-    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-10.parquet"
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-10.parquet",
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-11.parquet"
    ],
    "profile": "tabular-data-resource",
    "schema": {
@@ -5158,11 +5155,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2022-01 a 2026-10",
+    "corte": "2022-01 a 2026-11",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 1619411,
+    "filas": 1648729,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_cartera_nacional",
@@ -5516,13 +5513,19 @@
       "filas": 29215,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-10.parquet",
       "sha256": "bbed2ba5bf3150cc391822b71d08d6e9cda41c5af013ac3e3e070cf0f5f1ba3c"
+     },
+     {
+      "bytes": 446169,
+      "filas": 29318,
+      "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/cartera_nacional/2026-11.parquet",
+      "sha256": "c9d6ef03a48f90f70413bea3a82938509a7d52c318f4c6b03aa372e635293ab5"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_cartera_nacional",
-    "ultima_actualizacion": "2026-12-08",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -5537,10 +5540,10 @@
    "title": "ffmm.cartera_nacional"
   },
   {
-   "bytes": 3666215,
+   "bytes": 3683703,
    "description": "Contratos de futuro y forward vigentes de cada fondo al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "e1564208ef6528e7ca2b6c3034da9239f9f46ec393585dc559c48e0dc4b3916c",
+   "hash": "bdd44af6263edc064042b29358ac141f9f0e7dd13f7a94a1753827f439ffd0e4",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -5673,11 +5676,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2001-01 a 2026-10",
+    "corte": "2001-01 a 2026-11",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 283592,
+    "filas": 285197,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_futuros",
@@ -5835,17 +5838,17 @@
       "sha256": "0b8aafe58058937150fa80e5a406179aabce71e7a6d6e2dd0974480515fb3c96"
      },
      {
-      "bytes": 218895,
-      "filas": 17707,
+      "bytes": 236383,
+      "filas": 19312,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/futuros_forwards/2026.parquet",
-      "sha256": "66f988101c194b87bc0a64f4da7a94185cff8465b9d91ea1d80f8a56c2ea2e94"
+      "sha256": "0a1423a04e485b215a6d71029f99710fd45bcf48789c095004eae0ba60c1265b"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_futuros",
-    "ultima_actualizacion": "2026-12-08",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -5860,10 +5863,10 @@
    "title": "ffmm.futuros_forwards"
   },
   {
-   "bytes": 23954,
+   "bytes": 24015,
    "description": "Fondos mutuos que reportan cartera a la CMF: RUN, nombre vigente, primer y último mes informado y si reportó el último mes publicado (un fondo nuevo aparece aquí el mes en que informa por primera vez).",
    "format": "parquet",
-   "hash": "872e7c49afc730e981372f001bcf43181ac6be3215976d163e481815349baff2",
+   "hash": "ff31ef111b7f580eabdd8e3904a4c88c09f708abe27ded4c1dbc8aa19a87f6ce",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -5928,11 +5931,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": "declarada",
-    "corte": "2001-01 a 2026-10",
+    "corte": "2001-01 a 2026-11",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 1336,
+    "filas": 1339,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_maestro",
@@ -5940,16 +5943,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 23954,
-      "filas": 1336,
+      "bytes": 24015,
+      "filas": 1339,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/maestro_fondos_mutuos.parquet",
-      "sha256": "07c877fdc30e4a2fee2db7fd4f200a3f8cbd77ba8f8bdadde73257d6fa043b09"
+      "sha256": "55430d640a528fe749838849587ac80a1148bd6c2512ffc9577637af52a167ba"
      }
     ],
     "puente": "alias",
     "sector": "ffmm",
     "sql_view": "ffmm_lista_entidades",
-    "ultima_actualizacion": "2026-12-08",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -5964,10 +5967,10 @@
    "title": "ffmm.lista_entidades"
   },
   {
-   "bytes": 536093,
+   "bytes": 536282,
    "description": "Contratos de opciones vigentes de cada fondo al cierre de cada mes. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "135325e1bd5c78e6182e5519ea5fbb14f9593ef196c5f80e4364be56ff8df1ec",
+   "hash": "e34e48e12e5d5216e3b4b9e7d054ef52a4e0cec4cb28cbdccdaf0089a0779da0",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -6130,11 +6133,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Comisión para el Mercado Financiero (CMF). Reproducción autorizada citando la fuente.",
     "clave_origen": null,
-    "corte": "2001-01 a 2026-10",
+    "corte": "2001-01 a 2026-11",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 5372,
+    "filas": 5377,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "ffmm_opciones",
@@ -6292,17 +6295,17 @@
       "sha256": "f8217fbc3c89a6f28e2f8288fff0b1a300820202f6acfc7dd664d01cd6367af5"
      },
      {
-      "bytes": 15737,
-      "filas": 76,
+      "bytes": 15926,
+      "filas": 81,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/opciones/2026.parquet",
-      "sha256": "c026043512ce348786de39aa333beeeb64a7c71888e9da0fd42f4d2d40e269a6"
+      "sha256": "f85264e933836fd90b9304a85c10ecb0e540b95f6d0fe9cce1608ef1b866d786"
      }
     ],
     "puente": "directo",
     "sector": "ffmm",
     "sin_clave": "sin_clave",
     "sql_view": "ffmm_opciones",
-    "ultima_actualizacion": "2026-12-08",
+    "ultima_actualizacion": "2026-12-19",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -9106,10 +9109,10 @@
    "title": "fi.resultados"
   },
   {
-   "bytes": 34681,
+   "bytes": 34732,
    "description": "Registro de Prestadores de Servicios Financieros (RPSF) de la CMF. Catálogo integral de las entidades FinTech que operan bajo el perímetro regulatorio de la Ley Fintec en Chile. Incluye personas jurídicas y naturales, estado de vigencia, número y fecha de inscripción oficial, código institucional CMF y total de servicios autorizados.",
    "format": "parquet",
-   "hash": "0eab20dbca06e6d07f910550741504b1f8c9cd7e102ab3d84e1c1642483cf963",
+   "hash": "08194ab69b0f9a179b9a68adaf2c186e505a57d639743478831e9ed9687acf06",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -9242,7 +9245,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": "2026-09-23",
-    "filas": 271,
+    "filas": 272,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "fintech_rpsf_maestro",
@@ -9250,10 +9253,10 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 34681,
-      "filas": 271,
+      "bytes": 34732,
+      "filas": 272,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fintech/fintech_rpsf_maestro.parquet",
-      "sha256": "1b08ad32d70ce640e55c9bd483f71d58f1ab35efabde5e277781ade91a02652d"
+      "sha256": "19d46bb8bca7c7f5d2d714a082e8f0e768a71f8f0f2207458baeb7705ceab10f"
      }
     ],
     "puente": "alias",
@@ -11660,10 +11663,10 @@
    "title": "patrimonios_separados.balance"
   },
   {
-   "bytes": 7945,
+   "bytes": 7964,
    "description": "Inscripciones de títulos de deuda de securitización (patrimonios separados) por registro automático: número, fecha, securitizadora, tipo, moneda, monto inscrito y vencimiento. La clase de colateral no está en el listado CMF: queda vacía en las inscripciones agregadas automáticamente.",
    "format": "parquet",
-   "hash": "ccdf35fd60b7b0d83a2376ffce12b0e5fb7e53a61a475a806099e046d39fde1c",
+   "hash": "e02a180e7518ea5154e13002ae4b2c520465c15c884f94bf49f0ec1dba896109",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -11756,7 +11759,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": "2026-09-28",
-    "filas": 19,
+    "filas": 20,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "patrimonios_separados_maestro",
@@ -11764,10 +11767,10 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 7945,
-      "filas": 19,
+      "bytes": 7964,
+      "filas": 20,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/securitizadoras/patrimonios_separados_maestro.parquet",
-      "sha256": "14177f9652c142815190a3aa8934872abc23630d14c8a8d46f4c533ded3e3134"
+      "sha256": "ab733f04a2bf61f15c12960445027e222c6a672c871b9196374d89e389cb47ca"
      }
     ],
     "puente": "alias",
@@ -19275,9 +19278,9 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-19.082ead630698",
+  "data_release": "2026-12-19.509b003b29aa",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
-  "filas_unicas": 20860119,
+  "filas_unicas": 20893714,
   "identificador": {
    "aliases": "los nombres heredados se publican por recurso en sif.aliases y no son identificadores",
    "regla": "el name del recurso es el nombre del objeto del contrato y el de su vista SQL (D2)",

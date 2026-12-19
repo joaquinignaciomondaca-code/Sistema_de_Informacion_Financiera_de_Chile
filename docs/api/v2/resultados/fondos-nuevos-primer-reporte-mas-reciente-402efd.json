@@ -3,7 +3,7 @@
  "id": "fondos-nuevos-primer-reporte-mas-reciente-402efd",
  "titulo": "Fondos nuevos (primer reporte más reciente)",
  "origen": "explorador",
- "data_release": "2026-12-19.082ead630698",
+ "data_release": "2026-12-19.509b003b29aa",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -15,24 +15,9 @@
  "truncado": false,
  "datos": [
   [
-   "10782",
-   "REND CONSERVADOR",
-   "2025-10"
-  ],
-  [
-   "10802",
-   "FM BCH AHORRO",
-   "2025-10"
-  ],
-  [
    "10813",
    "ESTRUCT NOMINAL 2030",
    "2025-12"
-  ],
-  [
-   "10819",
-   "FFMM PRU RENTA CORTO",
-   "2025-11"
   ],
   [
    "10827",
@@ -113,6 +98,21 @@
    "10940",
    "DEUDA LP PESOS",
    "2026-10"
+  ],
+  [
+   "10943",
+   "FM PRU ACCIONES EEUU",
+   "2026-11"
+  ],
+  [
+   "10950",
+   "CAPITAL UF",
+   "2026-11"
+  ],
+  [
+   "10951",
+   "DEUDA CHILE 107",
+   "2026-11"
   ]
  ],
  "sql": "SELECT run_fondo, nombre_fondo, primer_periodo FROM ffmm_lista_entidades ORDER BY primer_periodo DESC, nombre_fondo LIMIT 20;",

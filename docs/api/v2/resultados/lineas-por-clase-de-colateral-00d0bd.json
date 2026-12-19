@@ -3,7 +3,7 @@
  "id": "lineas-por-clase-de-colateral-00d0bd",
  "titulo": "Líneas por clase de colateral",
  "origen": "explorador",
- "data_release": "2026-12-19.082ead630698",
+ "data_release": "2026-12-19.509b003b29aa",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -31,8 +31,8 @@
   ],
   [
    null,
-   1,
-   "SECURITIZADORA SECURITY S.A."
+   2,
+   "SECURITIZADORA SECURITY S.A., SECURITIZADORA SECURITY S.A."
   ]
  ],
  "sql": "SELECT clase_colateral_subyacente, count(*) as lineas, string_agg(razon_social_administradora, ', ') as administradoras FROM patrimonios_separados_lista_entidades GROUP BY clase_colateral_subyacente ORDER BY lineas DESC;",

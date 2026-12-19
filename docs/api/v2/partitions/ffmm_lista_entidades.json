@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/ffmm/maestro_fondos_mutuos.parquet",
-   "bytes": 23954,
+   "bytes": 24015,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/ffmm/maestro_fondos_mutuos.parquet",
    "periodo": "maestro_fondos_mutuos",
-   "sha256": "07c877fdc30e4a2fee2db7fd4f200a3f8cbd77ba8f8bdadde73257d6fa043b09"
+   "sha256": "55430d640a528fe749838849587ac80a1148bd6c2512ffc9577637af52a167ba"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 23954,
-  "filas": 1336
+  "bytes": 24015,
+  "filas": 1339
  },
  "version": "2.3.0"
 }
