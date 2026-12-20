@@ -15,6 +15,14 @@ memoria:
 
     python3 scripts/subir_etiqueta.py mapa-y-cifras
 
+Después de subir la etiqueta, regenera las páginas temáticas, que copian el
+`?v=` de `theme_switcher.js`:
+
+    python3 scripts/build_landing_pages.py
+
+(`web_audit` las audita con `--check` en cada PR y falla si quedaron con la
+etiqueta vieja.)
+
 Escribe la misma etiqueta en las 22 referencias, con la forma
 
     fl-AAAAMMDD-HHMM-<motivo>
