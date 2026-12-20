@@ -272,7 +272,7 @@ class Sif:
 
         Si se conectó con `cache=`, `destino` es la carpeta de datos de ese
         caché. Un archivo que ya está y cuyo hash coincide no se vuelve a bajar:
-        eso es lo que evita gastar ancho de banda de Pages en la segunda pasada.
+        eso evita volver a transferirlo en la segunda pasada.
         """
         ident = self._objeto(nombre)["id"]
         if destino is None:
@@ -287,11 +287,25 @@ class Sif:
             if salida.exists() and _sha256(salida) == parte["sha256"]:
                 guardados.append(salida)  # ya estaba y sigue intacto
                 continue
-            if self.local:
-                origen = _ruta_file_uri(self.base) / parte["archivo"]
+            base_datos = os.environ.get("SIF_CHILE_DATA_BASE")
+            if self.local or (base_datos and _es_ruta_local(base_datos)):
+                origen_base = self.base if self.local else base_datos
+                origen = (
+                    _ruta_file_uri(origen_base)
+                    if origen_base.startswith("file://")
+                    else Path(origen_base).expanduser()
+                ) / parte["archivo"]
                 salida.write_bytes(origen.read_bytes())
             else:
-                url = f"{self.base}/{parte['archivo']}"
+                # El contrato vive en Pages, pero los Parquet se publican en
+                # GitHub Raw. Cada partición declara su ruta canónica; la
+                # variable permite apuntar las descargas a otro espejo.
+                url = (
+                    f"{base_datos.rstrip('/')}/{parte['archivo']}"
+                    if base_datos
+                    else parte.get("path")
+                    or f"{BASE_DATOS_CANONICA}/{parte['archivo']}"
+                )
                 with urllib.request.urlopen(url, timeout=120) as r:
                     salida.write_bytes(r.read())
             obtenido = _sha256(salida)
