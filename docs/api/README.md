@@ -315,10 +315,13 @@ v2/resultados/cartera-extranjera-por-pais-emisor-…json     columnas, filas, da
 ```
 
 Cada resultado lleva `data_release`, el `sql` que lo produjo, `max_filas` (500),
-`truncado` y `filas`. La salida se ordena con `ORDER BY ALL` para que el archivo
-no cambie cuando el dato no cambia, y `build_resultados.py --check` falla si
-quedó atrasado. **No es SQL arbitrario**: es el catálogo publicado, con su SQL a
-la vista para poder reproducirlo o discutirlo.
+`truncado` y `filas`. `truncado: true` significa que el generador recortó filas
+al tope de 500; no indica si el SQL ya tenía un `LIMIT` propio. El campo
+`significado_truncado` repite esta definición en el resultado y en el índice.
+La salida se ordena con `ORDER BY ALL` para que el archivo no cambie cuando el
+dato no cambia, y `build_resultados.py --check` falla si quedó atrasado.
+**No es SQL arbitrario**: es el catálogo publicado, con su SQL a la vista para
+poder reproducirlo o discutirlo.
 
 La receta para levantar un servidor Quack propio —con TLS, token y cuotas— está
 en [`servidor/README.md`](servidor/README.md). No está desplegada, y el motivo

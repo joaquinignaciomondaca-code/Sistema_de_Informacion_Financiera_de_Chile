@@ -45,6 +45,10 @@ BASE = "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Fina
 # Tope de filas por resultado: el mismo criterio que el servidor MCP. Una
 # consulta que devuelve más es una descarga, y para eso ya están los Parquet.
 MAX_FILAS = 500
+SIGNIFICADO_TRUNCADO = (
+    "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL "
+    "forma parte de la consulta y no se refleja en este indicador."
+)
 
 
 def _json(valor):
@@ -196,6 +200,7 @@ def construir() -> tuple[dict[str, str], dict]:
             "data_release": catalogo["data_release"],
             "generado": catalogo["generado"],
             "max_filas": MAX_FILAS,
+            "significado_truncado": SIGNIFICADO_TRUNCADO,
             **cuerpo,
             "sql": c["sql"].strip(),
             "como_se_genera": "python3 scripts/build_resultados.py",
@@ -236,6 +241,7 @@ def construir() -> tuple[dict[str, str], dict]:
         "bytes": sum(i["bytes"] for i in indice),
         "truncadas": sum(1 for i in indice if i["truncado"]),
         "max_filas": MAX_FILAS,
+        "significado_truncado": SIGNIFICADO_TRUNCADO,
         "aliases": ALIAS_IDS_RESULTADOS,
         "nota": ("Resultados calculados en el build sobre el mismo Parquet que publica el "
                  "sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una "

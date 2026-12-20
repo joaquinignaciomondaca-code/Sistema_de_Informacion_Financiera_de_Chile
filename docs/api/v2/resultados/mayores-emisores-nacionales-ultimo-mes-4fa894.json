@@ -1,81 +1,83 @@
 {
  "contrato": "sif-api/resultado",
  "id": "mayores-emisores-nacionales-ultimo-mes-4fa894",
- "titulo": "Mayores emisores nacionales, último mes",
+ "titulo": "Emisores presentes en más fondos nacionales, último mes",
  "origen": "explorador",
  "data_release": "2026-12-20.24ec36ae702f",
  "generado": "2026-12-20",
  "max_filas": 500,
+ "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
  "columnas": [
   "periodo",
   "rut_emisor",
   "fondos",
-  "valorizacion_miles_mf"
+  "posiciones"
  ],
  "filas": 10,
  "truncado": false,
  "datos": [
   [
    "2026-11",
-   "97029000",
-   131,
-   13017545393.0
+   "97006000",
+   195,
+   2265
   ],
   [
    "2026-11",
    "97036000",
    194,
-   5619779160.0
-  ],
-  [
-   "2026-11",
-   "97006000",
-   195,
-   5526121510.0
-  ],
-  [
-   "2026-11",
-   "97080000",
-   160,
-   5051538609.0
+   1768
   ],
   [
    "2026-11",
    "97004000",
    183,
-   5043684914.0
-  ],
-  [
-   "2026-11",
-   "60805000",
-   138,
-   4845314711.0
-  ],
-  [
-   "2026-11",
-   "97018000",
-   157,
-   4774466966.0
+   2252
   ],
   [
    "2026-11",
    "97023000",
    170,
-   4525062023.0
+   1737
+  ],
+  [
+   "2026-11",
+   "97080000",
+   160,
+   1874
+  ],
+  [
+   "2026-11",
+   "97018000",
+   157,
+   2098
+  ],
+  [
+   "2026-11",
+   "97030000",
+   147,
+   1207
+  ],
+  [
+   "2026-11",
+   "60805000",
+   138,
+   3090
+  ],
+  [
+   "2026-11",
+   "97029000",
+   131,
+   1044
   ],
   [
    "2026-11",
    "99500410",
    126,
-   2343506927.0
-  ],
-  [
-   "2026-11",
-   "76362099",
-   121,
-   1564868174.0
+   860
   ]
  ],
- "sql": "SELECT periodo, rut_emisor, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 10;",
- "como_se_genera": "python3 scripts/build_resultados.py"
+ "sql": "SELECT periodo, rut_emisor, count(DISTINCT run_fondo) AS fondos, count(*) AS posiciones FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY fondos DESC, posiciones DESC, rut_emisor LIMIT 10;",
+ "como_se_genera": "python3 scripts/build_resultados.py",
+ "alias_de": "emisores-presentes-en-mas-fondos-nacionales-ulti-7e7cfd"
 }

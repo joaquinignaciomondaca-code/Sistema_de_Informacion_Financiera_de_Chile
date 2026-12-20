@@ -6,6 +6,7 @@
  "data_release": "2026-12-20.24ec36ae702f",
  "generado": "2026-12-20",
  "max_filas": 500,
+ "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
  "columnas": [
   "rut_completo",
   "razon_social",

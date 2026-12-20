@@ -106,6 +106,12 @@ class Contrato(unittest.TestCase):
         self.assertIn("moneda_funcional", [columna[0] for columna in resultado.description])
         self.assertEqual(len(resultado.fetchall()), 2)
 
+    def test_consulta_acepta_id_historico_de_ranking_redefinido(self):
+        resultado = self.sif.consulta("mayores-emisores-nacionales-ultimo-mes-4fa894", limite=1)
+        self.assertEqual([columna[0] for columna in resultado.description],
+                         ["periodo", "rut_emisor", "fondos", "posiciones"])
+        self.assertEqual(len(resultado.fetchall()), 1)
+
     def test_toda_tabla_con_datos_responde(self):
         # Una vista creada no sirve de nada si al consultarla revienta.
         for objeto in self.sif.tablas(estado="publicado")[:10]:
