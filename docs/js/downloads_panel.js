@@ -195,7 +195,7 @@ class DownloadsPanelController {
             <h2 id="dl-title">Descargas</h2>
             <p>Busca un conjunto y descarga sus datos completos en Parquet, CSV o Excel.</p>
             <details class="dl-download-help"><summary>Información sobre las descargas</summary>
-              <p>El Parquet original se descarga directamente. CSV y Excel se generan con el motor que corre en tu navegador. Consulta las filas, el período y el tamaño antes de descargar. Los datos pueden contener errores: revísalos antes de usarlos.</p>
+              <p>El Parquet original se descarga directamente. Cuando hay un CSV o JSON completo precalculado, se descarga como archivo publicado; en los demás casos el CSV y el Excel se generan con el motor que corre en tu navegador. Consulta las filas, el período y el tamaño antes de descargar. Los datos pueden contener errores: revísalos antes de usarlos.</p>
             </details>
           </div>
           <div class="dl-hero-stats" aria-label="Resumen del catálogo principal y archivo; no cambia con los filtros">${statsHtml}
@@ -250,7 +250,7 @@ class DownloadsPanelController {
         <footer class="dl-notas">
           <b>Cómo leer esta pestaña.</b>
           <span><b>Parquet</b> es el archivo tal como se publica: liviano, sin truncamientos y listo para Python, DuckDB, Power BI o R.
-          <b>CSV</b> y <b>Excel</b> se generan en tu navegador a partir de la vista publicada; si el volumen supera las 250.000 filas se entrega un .ZIP
+          Los CSV y JSON completos disponibles se descargan como archivos publicados. Cuando no hay CSV precalculado, el <b>CSV</b> y el <b>Excel</b> se generan en tu navegador a partir de la vista publicada; si el volumen supera las 250.000 filas se entrega un .ZIP
           con partes manejables. Los conteos de filas provienen de los manifiestos publicados junto a los datos.</span>
           
         </footer>

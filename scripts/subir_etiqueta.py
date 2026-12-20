@@ -111,7 +111,7 @@ def main() -> int:
         print(f"ETIQUETA: ya estaba en «{nueva}» ({cuantos} activos)")
         return 0
     INDICE.write_text(nuevo_texto, encoding="utf-8")
-    print(f"ETIQUETA: «{actual}» → «{nueva}» en {cuantos} activos locales")
+    print(f"ETIQUETA: «{actual}» -> «{nueva}» en {cuantos} activos locales")
     return 0
 
 

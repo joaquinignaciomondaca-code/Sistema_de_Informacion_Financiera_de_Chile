@@ -27,6 +27,13 @@ BASE_CANONICA = (
     "https://joaquinignaciomondaca-code.github.io/"
     "Sistema_de_Informacion_Financiera_de_Chile"
 )
+# GitHub Pages omits the large Parquet files to stay within its storage limit.
+# The SDK reads the same contract from Pages, then points DuckDB at the files in
+# the repository's raw content endpoint.
+BASE_DATOS_CANONICA = (
+    "https://raw.githubusercontent.com/joaquinignaciomondaca-code/"
+    "Sistema_de_Informacion_Financiera_de_Chile/main/docs"
+)
 # Variable de entorno para trabajar contra una copia local sin tocar código.
 ENTORNO_BASE = "SIF_CHILE_BASE"
 
@@ -146,10 +153,13 @@ class Sif:
 
     def _reescribir_base(self, ddl: str) -> str:
         """Cambia la base de `views.sql` por la de este cliente."""
+        base_datos = self.base if self.local else (
+            os.environ.get("SIF_CHILE_DATA_BASE") or BASE_DATOS_CANONICA
+        ).strip().rstrip("/")
         lineas = []
         for linea in ddl.splitlines():
             if linea.strip().startswith("SET VARIABLE sif_base"):
-                lineas.append(f"SET VARIABLE sif_base = '{self.base}';")
+                lineas.append(f"SET VARIABLE sif_base = '{base_datos}';")
             else:
                 lineas.append(linea)
         return "\n".join(lineas)

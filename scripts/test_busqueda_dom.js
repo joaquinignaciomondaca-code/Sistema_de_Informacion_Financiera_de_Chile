@@ -67,6 +67,10 @@ async function cargar(indicePromise) {
   assert.equal(resultados.children.length, 0, "un resultado vacío no debe dejar botones obsoletos");
   assert.deepEqual(prueba.solicitudes(), { fetch: 0, xhr: 0, beacon: 0 }, "escribir una consulta no debe enviar solicitudes ni telemetría");
 
+  const inflacion = window.busquedaPregunta.buscar(indice, "inflación");
+  assert.equal(inflacion[0]?.tabla.id, "macro_inflacion_ipc",
+    "la consulta genérica inflación prioriza el IPC observado sobre expectativas e inflación implícita");
+
   entrada.value = "inflación IPC";
   entrada.dispatchEvent(new window.Event("input", { bubbles: true }));
   assert.match(estado.textContent, /resultado\(s\).*relevancia/i);

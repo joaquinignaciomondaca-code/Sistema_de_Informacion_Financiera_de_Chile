@@ -499,6 +499,9 @@ jobs:
           fi
           exit $n
 
+      - name: 'Resultados precalculados: ORDER BY con OFFSET y bytes UTF-8 estables'
+        run: python scripts/test_build_resultados.py
+
       - name: 'Test de contrato: rutas, esquemas, vistas, consultas, hashes y cobertura (y autoprueba)'
         run: |
           set +e
