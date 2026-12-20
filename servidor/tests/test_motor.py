@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import threading
+from pathlib import Path
 
 import pytest
 
 from servidor.app import Limites, Motor, Ocupado, Timeout
+
+RAIZ = Path(__file__).resolve().parents[2]
 
 
 def test_consulta_real(motor, entidades_esperadas):
@@ -14,6 +17,15 @@ def test_consulta_real(motor, entidades_esperadas):
     assert r["columnas"] == ["n"]
     assert r["datos"] == [[entidades_esperadas]]
     assert r["data_release"]
+
+
+def test_base_file_uri_local():
+    m = Motor(base=(RAIZ / "docs").as_uri(), limites=Limites(pool=1))
+    try:
+        r = m.consultar("SELECT count(*) AS n FROM seguros_lista_entidades", 1)
+        assert r["ok"] and r["datos"][0][0] > 0
+    finally:
+        m.cerrar()
 
 
 def test_truncado(motor):

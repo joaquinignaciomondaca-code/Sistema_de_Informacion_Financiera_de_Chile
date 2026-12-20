@@ -16,7 +16,8 @@ def test_health(cliente):
     # Los objetos salen del catálogo publicado y las vistas de `views.sql`: fijarlos a
     # mano hacía que el check `servidor` se pusiera rojo cada vez que el contrato
     # derivado añadía una vista (el 2026-11-19 eran 109, no 105, sin regresión alguna).
-    objetivos = json.loads((RAIZ / "docs" / "api" / "v2" / "catalog.json").read_text())
+    objetivos = json.loads((RAIZ / "docs" / "api" / "v2" / "catalog.json")
+                          .read_text(encoding="utf-8"))
     r = cliente.get("/health")
     assert r.status_code == 200
     c = r.json()
@@ -90,7 +91,7 @@ def test_resultado(cliente):
     # tiene que vigilar es que el resultado publicado se sirva íntegro y sin truncar.
     ruta = (RAIZ / "docs" / "api" / "v2" / "resultados"
             / "companias-que-reportan-en-el-ultimo-mes-7ece34.json")
-    publicado = json.loads(ruta.read_text())
+    publicado = json.loads(ruta.read_text(encoding="utf-8"))
     r = cliente.get("/v2/resultado/companias-que-reportan-en-el-ultimo-mes-7ece34")
     assert r.status_code == 200
     c = r.json()
