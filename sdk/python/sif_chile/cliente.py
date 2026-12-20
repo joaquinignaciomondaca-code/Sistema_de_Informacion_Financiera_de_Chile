@@ -78,6 +78,7 @@ class Sif:
         self._catalogo: dict[str, Any] | None = None
         self._con = None
         self._consultas: dict[str, Any] | None = None
+        self._aliases_consultas: dict[str, str] | None = None
         if conectar:
             self._abrir()
 
@@ -262,7 +263,15 @@ class Sif:
 
     def consulta(self, ident: str, limite: int | None = None) -> Any:
         """Ejecuta una de las consultas publicadas, por su id."""
-        for c in self.consultas():
+        consultas = self.consultas()
+        for c in consultas:
+            if c["id"] == ident:
+                return self.sql(c["sql"], limite=limite)
+        if self._aliases_consultas is None:
+            indice = self._json("api/v2/resultados/index.json")
+            self._aliases_consultas = indice.get("aliases", {})
+        ident = self._aliases_consultas.get(ident, ident)
+        for c in consultas:
             if c["id"] == ident:
                 return self.sql(c["sql"], limite=limite)
         raise KeyError(f"No hay ninguna consulta con id «{ident}».")

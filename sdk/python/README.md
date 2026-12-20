@@ -42,7 +42,10 @@ se crean ejecutando el `views.sql` publicado, con la base que use el cliente.
 
 `sif.consultas()` es lo que usa la web: cada consulta tiene un id estable
 (`slug` + 6 hex del SHA-1 de su SQL), así que un enlace o un ejemplo puede
-citarla sin copiar el SQL.
+citarla sin copiar el SQL. `sif.consulta(id)` también acepta los IDs históricos
+publicados como alias en `api/v2/resultados/index.json`. Los resultados pueden
+añadir columnas, como `periodo`; usa los nombres de columna del resultado y no
+dependas de posiciones fijas.
 
 ## Servidor MCP (para agentes)
 

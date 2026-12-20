@@ -1,0 +1,111 @@
+{
+ "contrato": "sif-api/resultado",
+ "id": "fondos-mutuos-posiciones-por-tipo-sin-sumar-valo-449882",
+ "titulo": "Fondos mutuos: posiciones por tipo, sin sumar valorizaciones de moneda funcional",
+ "origen": "terminal",
+ "data_release": "2026-12-20.24ec36ae702f",
+ "generado": "2026-12-20",
+ "max_filas": 500,
+ "columnas": [
+  "periodo",
+  "tipo_instrumento",
+  "posiciones",
+  "fondos"
+ ],
+ "filas": 15,
+ "truncado": false,
+ "datos": [
+  [
+   "2026-11",
+   "BB",
+   10124,
+   141
+  ],
+  [
+   "2026-11",
+   "BE",
+   5510,
+   121
+  ],
+  [
+   "2026-11",
+   "DPC",
+   4754,
+   120
+  ],
+  [
+   "2026-11",
+   "ACC",
+   1888,
+   49
+  ],
+  [
+   "2026-11",
+   "BTU",
+   1571,
+   118
+  ],
+  [
+   "2026-11",
+   "BTP",
+   1515,
+   104
+  ],
+  [
+   "2026-11",
+   "PDBC",
+   1039,
+   129
+  ],
+  [
+   "2026-11",
+   "CFM",
+   738,
+   162
+  ],
+  [
+   "2026-11",
+   "LH",
+   542,
+   31
+  ],
+  [
+   "2026-11",
+   "BU",
+   486,
+   58
+  ],
+  [
+   "2026-11",
+   "CFI",
+   334,
+   80
+  ],
+  [
+   "2026-11",
+   "PE",
+   311,
+   51
+  ],
+  [
+   "2026-11",
+   "DPL",
+   229,
+   41
+  ],
+  [
+   "2026-11",
+   "BNEE",
+   114,
+   11
+  ],
+  [
+   "2026-11",
+   "BS",
+   99,
+   32
+  ]
+ ],
+ "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;",
+ "como_se_genera": "python3 scripts/build_resultados.py"
+}
