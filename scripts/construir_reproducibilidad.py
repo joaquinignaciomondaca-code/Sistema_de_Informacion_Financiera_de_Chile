@@ -25,8 +25,9 @@ archivos planos, regenerables con un solo comando:
 
   * `validacion_resumen.csv`
       Una fila por objeto: fuente y otros metadatos declarados, modalidad,
-      periodo/cobertura, registros y ruta. No lista resultados de pruebas ni
-      tolerancias; es un resumen descriptivo, no un certificado de calidad.
+      extremos de periodo normalizados, rango editorial, registros y ruta. No
+      lista resultados de pruebas ni tolerancias; es un resumen descriptivo,
+      no un certificado de calidad.
 
 Estos artefactos documentan la publicación, pero no reemplazan los datos de las
 fuentes ni prueban por sí solos su validez semántica. Parte de los campos del
@@ -50,6 +51,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -271,6 +273,46 @@ def validacion(tablas_diccionario: list[dict]) -> str:
         sector = tabla.get("sector", "")
         nombre_tabla = (tabla.get("name", "") or "").split(".")[-1]
         info = rango.get((sector, nombre_tabla))
+        corte = str(tabla.get("corte", "") or "")
+        manifiesto_tabla = {}
+        ruta_manifest = tabla.get("file_parquet")
+        if ruta_manifest:
+            candidato = os.path.join(DOCS, ruta_manifest)
+            if os.path.isfile(candidato):
+                try:
+                    manifiesto_tabla = leer_json(candidato)
+                except Exception:
+                    manifiesto_tabla = {}
+        periodos_publicados = manifiesto_tabla.get("periodos")
+        if isinstance(periodos_publicados, list):
+            periodos_publicados = sorted(
+                str(p).strip() for p in periodos_publicados if str(p).strip()
+            )
+        elif isinstance(periodos_publicados, dict):
+            periodos_publicados = sorted(str(p).strip() for p in periodos_publicados if str(p).strip())
+        else:
+            periodos_publicados = []
+
+        # El corte es texto editorial (p. ej. «2024-12 a 2026-11»). Exponer
+        # extremos separados para máquinas y conservar el texto completo aparte.
+        extremos = []
+        patron_periodo = r"(?<!\d)(\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?)(?!\d)"
+        if " a " in corte:
+            izquierda, derecha = corte.split(" a ", 1)
+            for parte in (izquierda, derecha):
+                match = re.search(patron_periodo, parte)
+                extremos.append(match.group(1) if match else "")
+        else:
+            encontrados = re.findall(patron_periodo, corte)
+            if encontrados:
+                extremos = [encontrados[0], encontrados[-1]]
+        primer_periodo = info["desde"] if info else (
+            periodos_publicados[0] if periodos_publicados else (extremos[0] if extremos else "")
+        )
+        ultimo_periodo = info["hasta"] if info else (
+            periodos_publicados[-1] if periodos_publicados else (extremos[-1] if extremos else "")
+        )
+        cantidad_periodos = info["periodos"] if info else (len(periodos_publicados) or "")
         filas.append([
             tabla.get("name", ""),
             vista,
@@ -278,9 +320,10 @@ def validacion(tablas_diccionario: list[dict]) -> str:
             tabla.get("norma", ""),
             tabla.get("modo", ""),
             tabla.get("ultima_actualizacion", ""),
-            info["desde"] if info else tabla.get("corte", ""),
-            info["hasta"] if info else tabla.get("corte", ""),
-            info["periodos"] if info else "",
+            primer_periodo,
+            ultimo_periodo,
+            corte,
+            cantidad_periodos,
             info["filas"] if info else tabla.get("registros_reales", ""),
             tabla.get("file_parquet", ""),
             (doc.get("origen") or tabla.get("origen", "")).replace("\n", " ").strip(),
@@ -288,7 +331,7 @@ def validacion(tablas_diccionario: list[dict]) -> str:
     filas.sort()
     return csv_texto(
         ["tabla", "vista", "sector", "norma", "modo", "ultima_actualizacion",
-         "primer_periodo", "ultimo_periodo", "periodos", "registros", "archivo", "fuente"],
+         "primer_periodo", "ultimo_periodo", "rango_periodo", "periodos", "registros", "archivo", "fuente"],
         filas,
     )
 
@@ -317,7 +360,7 @@ complementarios para inspeccionar archivos y cobertura.
 | `diccionario.json` | El mismo contenido estructurado en JSON, para cargarlo con pandas o DuckDB. |
 | `inventario_fuentes.csv` | Ruta, tamaño y SHA-256 de los archivos Parquet/JSON de datos y metadata bajo `docs/outputs`; se incluye el conteo de filas cuando está disponible. Excluye `indice_busqueda.json`, que es un artefacto de interfaz con su propio control. |
 | `cobertura_por_periodo.csv` | Registros por tabla y periodo, leídos de los manifiestos de publicación. |
-| `validacion_resumen.csv` | Fuente, norma, modalidad, fecha/rango, periodos, registros y ruta por objeto. Combina metadatos del manifiesto/diccionario con conteos de manifiestos; **no contiene resultados de pruebas, tolerancias ni una certificación de calidad**. |
+| `validacion_resumen.csv` | Fuente, norma, modalidad, primer y último periodo estructurados, rango editorial, periodos, registros y ruta por objeto. Combina metadatos del manifiesto/diccionario con conteos de manifiestos; **no contiene resultados de pruebas, tolerancias ni una certificación de calidad**. |
 
 ## Cómo se verifica un archivo
 

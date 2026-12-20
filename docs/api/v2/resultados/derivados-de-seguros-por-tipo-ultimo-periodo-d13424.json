@@ -29,6 +29,12 @@
   ],
   [
    "vida",
+   "swap",
+   4920,
+   null
+  ],
+  [
+   "vida",
    "forward",
    1342,
    null
@@ -38,12 +44,6 @@
    "opcion",
    13,
    5289077
-  ],
-  [
-   "vida",
-   "swap",
-   4920,
-   null
   ]
  ],
  "sql": "SELECT sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados_ultima_particion WHERE periodo = (SELECT max(periodo) FROM seguros_derivados_ultima_particion) GROUP BY sector, tipo_registro ORDER BY sector, contratos DESC;",

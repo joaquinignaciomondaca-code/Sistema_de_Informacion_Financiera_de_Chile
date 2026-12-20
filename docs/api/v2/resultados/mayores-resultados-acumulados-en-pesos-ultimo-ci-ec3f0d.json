@@ -15,14 +15,9 @@
  "truncado": false,
  "datos": [
   [
-   "10218",
-   "FONDO DE INVERSIÓN ETF SINGULAR S&P 500",
-   23515.5
-  ],
-  [
-   "7002",
-   "CFINCIMENT",
-   24160.3
+   "9368",
+   "CFIBPBIM-E",
+   108875.4
   ],
   [
    "7010",
@@ -30,54 +25,14 @@
    89241.5
   ],
   [
-   "7014",
-   "FONDO DE INVERSIÓN RENTAS INMOBILIARIAS",
-   57731.6
-  ],
-  [
    "7099",
    "Fondo Moneda Renta CLP",
    61699.7
   ],
   [
-   "7210",
-   "FONDO DE INVERSION LARRAINVIAL DEUDA CHILE",
-   14431.7
-  ],
-  [
-   "7219",
-   "LV - PATIO RENTA INMOBILIARIA I FONDO DE INVERSION",
-   15402.2
-  ],
-  [
-   "7224",
-   "CFIBTGRCA",
-   33631.4
-  ],
-  [
-   "9069",
-   "FONDO DE INVERSIÓN ASSET RENTAS RESIDENCIALES",
-   19519.3
-  ],
-  [
-   "9082",
-   "FONDO DE INVERSION ACTIVA DEUDA HIPOTECARIA CON SUBSIDIO HABITACIONAL II",
-   19966.8
-  ],
-  [
-   "9212",
-   "FONDO MONEDA DEUDA CHILE FONDO DE INVERSION",
-   18807.0
-  ],
-  [
-   "9252",
-   "FI BANCHILE DEUDA CHILENA",
-   35008.9
-  ],
-  [
-   "9289",
-   "CFIFALCFIW",
-   20753.2
+   "7014",
+   "FONDO DE INVERSIÓN RENTAS INMOBILIARIAS",
+   57731.6
   ],
   [
    "9332",
@@ -85,14 +40,64 @@
    53851.4
   ],
   [
+   "9706",
+   "FONDO DE INVERSIÓN ETF SINGULAR GLOBAL EQUITIES",
+   41898.0
+  ],
+  [
+   "9252",
+   "FI BANCHILE DEUDA CHILENA",
+   35008.9
+  ],
+  [
+   "7224",
+   "CFIBTGRCA",
+   33631.4
+  ],
+  [
+   "9969",
+   "BICE ALTERNATIVOS FONDO DE INVERSION",
+   24789.8
+  ],
+  [
+   "7002",
+   "CFINCIMENT",
+   24160.3
+  ],
+  [
+   "10218",
+   "FONDO DE INVERSIÓN ETF SINGULAR S&P 500",
+   23515.5
+  ],
+  [
    "9333",
    "FI BANCHILE MARKETPLUS ESTADOS UNIDOS",
    21342.2
   ],
   [
-   "9368",
-   "CFIBPBIM-E",
-   108875.4
+   "9289",
+   "CFIFALCFIW",
+   20753.2
+  ],
+  [
+   "9082",
+   "FONDO DE INVERSION ACTIVA DEUDA HIPOTECARIA CON SUBSIDIO HABITACIONAL II",
+   19966.8
+  ],
+  [
+   "9069",
+   "FONDO DE INVERSIÓN ASSET RENTAS RESIDENCIALES",
+   19519.3
+  ],
+  [
+   "9212",
+   "FONDO MONEDA DEUDA CHILE FONDO DE INVERSION",
+   18807.0
+  ],
+  [
+   "7219",
+   "LV - PATIO RENTA INMOBILIARIA I FONDO DE INVERSION",
+   15402.2
   ],
   [
    "9661",
@@ -100,19 +105,14 @@
    14438.0
   ],
   [
+   "7210",
+   "FONDO DE INVERSION LARRAINVIAL DEUDA CHILE",
+   14431.7
+  ],
+  [
    "9705",
    "FONDO DE INVERSIÓN ETF SINGULAR CHILE CORPORATIVO",
    14191.8
-  ],
-  [
-   "9706",
-   "FONDO DE INVERSIÓN ETF SINGULAR GLOBAL EQUITIES",
-   41898.0
-  ],
-  [
-   "9969",
-   "BICE ALTERNATIVOS FONDO DE INVERSION",
-   24789.8
   ]
  ],
  "sql": "SELECT run_fondo, nombre_fondo, round(valor_miles_mf / 1e3, 1) AS resultado_mm FROM fi_resultados WHERE contexto = 'PeriodoActual' AND codigo_cuenta = 'ResultadoDelEjercicio' AND moneda = 'CLP' AND periodo = (SELECT max(periodo) FROM fi_resultados) ORDER BY valor_miles_mf DESC LIMIT 20;",

@@ -16,82 +16,10 @@
  "truncado": false,
  "datos": [
   [
-   "generales",
-   "BB",
-   1222,
-   1153506066
-  ],
-  [
-   "generales",
-   "BE",
-   778,
-   543771007
-  ],
-  [
-   "vida",
-   "BB",
-   1656,
-   2738739678
-  ],
-  [
-   "vida",
-   "BBPNEE",
-   78,
-   312533874
-  ],
-  [
    "vida",
    "BE",
    6581,
    15855157414
-  ],
-  [
-   "vida",
-   "BEC",
-   167,
-   483392802
-  ],
-  [
-   "vida",
-   "BNEE",
-   1140,
-   3587280903
-  ],
-  [
-   "vida",
-   "BTP",
-   550,
-   677299571
-  ],
-  [
-   "vida",
-   "BTU",
-   700,
-   1511255482
-  ],
-  [
-   "vida",
-   "BU",
-   1752,
-   4260902766
-  ],
-  [
-   "vida",
-   "CLEAS",
-   12399,
-   6077559100
-  ],
-  [
-   "vida",
-   "CS",
-   612,
-   1390720134
-  ],
-  [
-   "vida",
-   "DPL",
-   83,
-   591982959
   ],
   [
    "vida",
@@ -101,9 +29,81 @@
   ],
   [
    "vida",
+   "CLEAS",
+   12399,
+   6077559100
+  ],
+  [
+   "vida",
+   "BU",
+   1752,
+   4260902766
+  ],
+  [
+   "vida",
+   "BNEE",
+   1140,
+   3587280903
+  ],
+  [
+   "vida",
+   "BB",
+   1656,
+   2738739678
+  ],
+  [
+   "vida",
+   "BTU",
+   700,
+   1511255482
+  ],
+  [
+   "vida",
+   "CS",
+   612,
+   1390720134
+  ],
+  [
+   "generales",
+   "BB",
+   1222,
+   1153506066
+  ],
+  [
+   "vida",
    "MHB",
    8361,
    1115709959
+  ],
+  [
+   "vida",
+   "BTP",
+   550,
+   677299571
+  ],
+  [
+   "vida",
+   "DPL",
+   83,
+   591982959
+  ],
+  [
+   "generales",
+   "BE",
+   778,
+   543771007
+  ],
+  [
+   "vida",
+   "BEC",
+   167,
+   483392802
+  ],
+  [
+   "vida",
+   "BBPNEE",
+   78,
+   312533874
   ]
  ],
  "sql": "SELECT sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = '2026-09' GROUP BY sector, tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 15;",

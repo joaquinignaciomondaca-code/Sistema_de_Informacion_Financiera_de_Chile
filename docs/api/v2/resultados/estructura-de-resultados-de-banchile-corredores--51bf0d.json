@@ -18,68 +18,44 @@
  "truncado": false,
  "datos": [
   [
-   "Estado de otros resultados integrales",
-   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
-   "31.00.00",
+   "Estado de resultados",
+   "Otros resultados",
+   "30.00.00",
    1,
-   "Total ingresos (gastos) registrados con abono (cargo) a patrimonio",
-   1096241
+   "Utilidad (pérdida) del ejercicio",
+   37523886
   ],
   [
-   "Estado de otros resultados integrales",
-   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
-   "31.20.00",
-   2,
-   "Activos financieros a valor razonable por patrimonio",
-   1466934
-  ],
-  [
-   "Estado de otros resultados integrales",
-   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
-   "31.50.00",
-   2,
-   "Impuesto a la renta de otros resultados integrales",
-   -370693
-  ],
-  [
-   "Estado de otros resultados integrales",
-   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
-   "32.00.00",
+   "Estado de resultados",
+   "Resultado por intermediación",
+   "30.10.00",
    1,
-   "Total resultados integrales reconocidos del ejercicio",
-   38620127
+   "Total resultado por intermediación",
+   63561732
   ],
   [
    "Estado de resultados",
-   "Gastos de administración y comercialización",
-   "30.50.00",
-   1,
-   "Total gastos de administración y comercialización",
-   -69237820
-  ],
-  [
-   "Estado de resultados",
-   "Gastos de administración y comercialización",
-   "30.50.01",
+   "Resultado por intermediación",
+   "30.10.01",
    2,
-   "Remuneraciones y gastos de personal",
-   -44482771
+   "Comisiones por operaciones bursátiles",
+   14377807
   ],
   [
    "Estado de resultados",
-   "Gastos de administración y comercialización",
-   "30.50.02",
+   "Resultado por intermediación",
+   "30.10.03",
    2,
-   "Gastos de comercialización",
-   -5025988
+   "Gastos por comisiones y servicios",
+   -1298755
   ],
   [
    "Estado de resultados",
-   "Gastos de administración y comercialización",
-   "30.50.03",
+   "Resultado por intermediación",
+   "30.10.04",
    2,
-   "Otros gastos de administración",
-   -19729061
+   "Otras comisiones",
+   50482680
   ],
   [
    "Estado de resultados",
@@ -115,11 +91,91 @@
   ],
   [
    "Estado de resultados",
-   "Otros resultados",
-   "30.00.00",
+   "Resultado por instrumentos financieros",
+   "30.30.00",
    1,
-   "Utilidad (pérdida) del ejercicio",
-   37523886
+   "Total resultado por instrumentos financieros",
+   56043145
+  ],
+  [
+   "Estado de resultados",
+   "Resultado por instrumentos financieros",
+   "30.30.01",
+   2,
+   "A valor razonable",
+   50866889
+  ],
+  [
+   "Estado de resultados",
+   "Resultado por instrumentos financieros",
+   "30.30.02",
+   2,
+   "A valor razonable - Instrumentos financieros derivados",
+   -437758
+  ],
+  [
+   "Estado de resultados",
+   "Resultado por instrumentos financieros",
+   "30.30.04",
+   2,
+   "A costo amortizado - Operaciones de financiamiento",
+   5614014
+  ],
+  [
+   "Estado de resultados",
+   "Resultado por operaciones de financiamiento",
+   "30.40.00",
+   1,
+   "Total resultado por operaciones de financiamiento",
+   -11321377
+  ],
+  [
+   "Estado de resultados",
+   "Resultado por operaciones de financiamiento",
+   "30.40.01",
+   2,
+   "Gastos por financiamiento",
+   -10855103
+  ],
+  [
+   "Estado de resultados",
+   "Resultado por operaciones de financiamiento",
+   "30.40.02",
+   2,
+   "Otros gastos financieros",
+   -466274
+  ],
+  [
+   "Estado de resultados",
+   "Gastos de administración y comercialización",
+   "30.50.00",
+   1,
+   "Total gastos de administración y comercialización",
+   -69237820
+  ],
+  [
+   "Estado de resultados",
+   "Gastos de administración y comercialización",
+   "30.50.01",
+   2,
+   "Remuneraciones y gastos de personal",
+   -44482771
+  ],
+  [
+   "Estado de resultados",
+   "Gastos de administración y comercialización",
+   "30.50.02",
+   2,
+   "Gastos de comercialización",
+   -5025988
+  ],
+  [
+   "Estado de resultados",
+   "Gastos de administración y comercialización",
+   "30.50.03",
+   2,
+   "Otros gastos de administración",
+   -19729061
   ],
   [
    "Estado de resultados",
@@ -170,92 +226,36 @@
    -9669846
   ],
   [
-   "Estado de resultados",
-   "Resultado por instrumentos financieros",
-   "30.30.00",
+   "Estado de otros resultados integrales",
+   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
+   "31.00.00",
    1,
-   "Total resultado por instrumentos financieros",
-   56043145
+   "Total ingresos (gastos) registrados con abono (cargo) a patrimonio",
+   1096241
   ],
   [
-   "Estado de resultados",
-   "Resultado por instrumentos financieros",
-   "30.30.01",
+   "Estado de otros resultados integrales",
+   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
+   "31.20.00",
    2,
-   "A valor razonable",
-   50866889
+   "Activos financieros a valor razonable por patrimonio",
+   1466934
   ],
   [
-   "Estado de resultados",
-   "Resultado por instrumentos financieros",
-   "30.30.02",
+   "Estado de otros resultados integrales",
+   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
+   "31.50.00",
    2,
-   "A valor razonable - Instrumentos financieros derivados",
-   -437758
+   "Impuesto a la renta de otros resultados integrales",
+   -370693
   ],
   [
-   "Estado de resultados",
-   "Resultado por instrumentos financieros",
-   "30.30.04",
-   2,
-   "A costo amortizado - Operaciones de financiamiento",
-   5614014
-  ],
-  [
-   "Estado de resultados",
-   "Resultado por intermediación",
-   "30.10.00",
+   "Estado de otros resultados integrales",
+   "Ingresos (gastos) registrados con abono (cargo) a patrimonio",
+   "32.00.00",
    1,
-   "Total resultado por intermediación",
-   63561732
-  ],
-  [
-   "Estado de resultados",
-   "Resultado por intermediación",
-   "30.10.01",
-   2,
-   "Comisiones por operaciones bursátiles",
-   14377807
-  ],
-  [
-   "Estado de resultados",
-   "Resultado por intermediación",
-   "30.10.03",
-   2,
-   "Gastos por comisiones y servicios",
-   -1298755
-  ],
-  [
-   "Estado de resultados",
-   "Resultado por intermediación",
-   "30.10.04",
-   2,
-   "Otras comisiones",
-   50482680
-  ],
-  [
-   "Estado de resultados",
-   "Resultado por operaciones de financiamiento",
-   "30.40.00",
-   1,
-   "Total resultado por operaciones de financiamiento",
-   -11321377
-  ],
-  [
-   "Estado de resultados",
-   "Resultado por operaciones de financiamiento",
-   "30.40.01",
-   2,
-   "Gastos por financiamiento",
-   -10855103
-  ],
-  [
-   "Estado de resultados",
-   "Resultado por operaciones de financiamiento",
-   "30.40.02",
-   2,
-   "Otros gastos financieros",
-   -466274
+   "Total resultados integrales reconocidos del ejercicio",
+   38620127
   ]
  ],
  "sql": "SELECT estado_financiero, seccion, codigo_fecu, nivel, cuenta, valor_miles_clp FROM corredoras_bolsa_resultados WHERE rut = '96571220' AND periodo = '2025-12' ORDER BY codigo_fecu;",

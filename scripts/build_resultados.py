@@ -27,6 +27,7 @@ import datetime as dt
 import decimal
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -63,12 +64,103 @@ def _conectar():
     return con
 
 
+def _orden_superior(sql: str) -> tuple[int, int, int] | None:
+    """Encuentra el ORDER BY del nivel exterior y el final antes de LIMIT."""
+    profundidad = 0
+    comilla = None
+    comentario_linea = False
+    comentario_bloque = False
+    orden = None
+    limite = None
+    i = 0
+    while i < len(sql):
+        actual = sql[i]
+        siguiente = sql[i + 1] if i + 1 < len(sql) else ""
+        if comentario_linea:
+            if actual in "\r\n":
+                comentario_linea = False
+            i += 1
+            continue
+        if comentario_bloque:
+            if actual == "*" and siguiente == "/":
+                comentario_bloque = False
+                i += 2
+            else:
+                i += 1
+            continue
+        if comilla:
+            if actual == comilla:
+                if siguiente == comilla:
+                    i += 2
+                    continue
+                comilla = None
+            i += 1
+            continue
+        if actual == "-" and siguiente == "-":
+            comentario_linea = True
+            i += 2
+            continue
+        if actual == "/" and siguiente == "*":
+            comentario_bloque = True
+            i += 2
+            continue
+        if actual in ("'", '"', "`"):
+            comilla = actual
+            i += 1
+            continue
+        if actual == "(":
+            profundidad += 1
+            i += 1
+            continue
+        if actual == ")":
+            profundidad = max(0, profundidad - 1)
+            i += 1
+            continue
+        if profundidad == 0:
+            if orden is None:
+                match = re.match(r"order\s+by\b", sql[i:], flags=re.IGNORECASE)
+                if match and (i == 0 or not (sql[i - 1].isalnum() or sql[i - 1] == "_")):
+                    orden = (i, i + match.end())
+                    i += match.end()
+                    continue
+            elif limite is None:
+                match = re.match(r"limit\b", sql[i:], flags=re.IGNORECASE)
+                if match and (i == 0 or not (sql[i - 1].isalnum() or sql[i - 1] == "_")):
+                    limite = i
+                    break
+        i += 1
+    if orden is None:
+        return None
+    return orden[0], orden[1], limite if limite is not None else len(sql)
+
+
+def _agregar_desempate(sql: str, columnas: list[str], orden: tuple[int, int, int]) -> str:
+    """Añade desempates de salida al ORDER BY sin cambiar sus claves primarias."""
+    _, despues_by, fin_orden = orden
+    expresion = sql[despues_by:fin_orden].strip()
+    if re.fullmatch(r"ALL(?:\s+(?:ASC|DESC))?(?:\s+NULLS\s+(?:FIRST|LAST))?", expresion, re.IGNORECASE):
+        return sql
+    desempates = ", ".join('"' + nombre.replace('"', '""') + '"' for nombre in columnas)
+    if not desempates:
+        return sql
+    prefijo = sql[:fin_orden].rstrip()
+    sufijo = sql[fin_orden:]
+    separador = " " if sufijo and not sufijo[0].isspace() else ""
+    return f"{prefijo}, {desempates}{separador}{sufijo}"
+
+
 def _consulta(con, c: dict) -> dict:
     cuerpo = c["sql"].strip().rstrip(";")
-    # `ORDER BY ALL`: sin esto, un GROUP BY con empates devuelve las filas en
-    # otro orden en cada corrida y el archivo cambia sin que cambie el dato.
+    orden_superior = _orden_superior(cuerpo)
+    if orden_superior:
+        descripcion = con.execute(f"SELECT * FROM ({cuerpo}) LIMIT 0").description
+        columnas = [d[0] for d in descripcion]
+        cuerpo = _agregar_desempate(cuerpo, columnas, orden_superior)
+        orden = ""
+    else:
+        orden = " ORDER BY ALL"
     resultado = con.execute(
-        f"SELECT * FROM ({cuerpo}) ORDER BY ALL LIMIT {MAX_FILAS + 1}")
+        f"SELECT * FROM ({cuerpo}){orden} LIMIT {MAX_FILAS + 1}")
     columnas = [d[0] for d in resultado.description]
     filas = resultado.fetchall()
     truncado = len(filas) > MAX_FILAS
@@ -180,11 +272,8 @@ def main() -> int:
     for viejo in SALIDA.glob("*.json"):
         viejo.unlink()
     for nombre, contenido in archivos.items():
-        # El SHA-256 del índice se calcula sobre UTF-8 con LF. Path.write_text()
-        # traduce `\n` a CRLF en Windows y deja los hashes incorrectos aunque el
-        # JSON se lea igual; escribir los bytes conserva el contenido firmado.
-        (SALIDA / nombre).write_bytes(contenido.encode("utf-8"))
-    (SALIDA / "index.json").write_bytes(texto_indice.encode("utf-8"))
+        (SALIDA / nombre).write_text(contenido, encoding="utf-8")
+    (SALIDA / "index.json").write_text(texto_indice, encoding="utf-8")
     print(f"Resultados: {resumen['total']} archivos · {resumen['filas']} filas · "
           f"{resumen['bytes'] / 1024:.0f} KB · {resumen['truncadas']} truncada(s)")
     print(f"Índice: {(SALIDA / 'index.json').relative_to(RAIZ)}")

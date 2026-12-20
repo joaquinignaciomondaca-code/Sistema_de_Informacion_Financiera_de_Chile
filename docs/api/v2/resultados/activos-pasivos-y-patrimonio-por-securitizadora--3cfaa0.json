@@ -20,12 +20,21 @@
  "datos": [
   [
    "2026-06",
-   "AMERIS SECURITIZADORA S.A.",
+   "SECURITIZADORA SECURITY S.A.",
    "individual",
    "CLP",
-   446.7,
-   11.1,
-   435.6
+   7867.8,
+   826.7,
+   7041.1
+  ],
+  [
+   "2026-06",
+   "VOLCOM SECURITIZADORA S.A.",
+   "individual",
+   "CLP",
+   2893.1,
+   1323.8,
+   1569.3
   ],
   [
    "2026-06",
@@ -65,15 +74,6 @@
   ],
   [
    "2026-06",
-   "SECURITIZADORA SECURITY S.A.",
-   "individual",
-   "CLP",
-   7867.8,
-   826.7,
-   7041.1
-  ],
-  [
-   "2026-06",
    "SECURITIZADORA SUDAMERICANA S.A.",
    "individual",
    "CLP",
@@ -83,21 +83,21 @@
   ],
   [
    "2026-06",
+   "AMERIS SECURITIZADORA S.A.",
+   "individual",
+   "CLP",
+   446.7,
+   11.1,
+   435.6
+  ],
+  [
+   "2026-06",
    "TRANSA SECURITIZADORA S.A.",
    "individual",
    "CLP",
    441.1,
    0.6,
    440.5
-  ],
-  [
-   "2026-06",
-   "VOLCOM SECURITIZADORA S.A.",
-   "individual",
-   "CLP",
-   2893.1,
-   1323.8,
-   1569.3
   ]
  ],
  "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM securitizadoras_balance WHERE periodo = '2026-06' AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",

@@ -14,20 +14,8 @@
  "truncado": false,
  "datos": [
   [
-   "BANCO BICE",
-   30
-  ],
-  [
-   "BANCO CHILE",
-   12
-  ],
-  [
-   "BANCO DE CREDITO E INVERSIONES",
-   18
-  ],
-  [
-   "BANCO SANTANDER",
-   14
+   "GOLDMAN SACHS",
+   82
   ],
   [
    "BANCO SCOTIABANK",
@@ -38,24 +26,24 @@
    52
   ],
   [
+   "BANCO BICE",
+   30
+  ],
+  [
    "BICE",
    27
-  ],
-  [
-   "BNP PARIBAS",
-   12
-  ],
-  [
-   "BTGPACTUAL",
-   13
   ],
   [
    "Banco Santander Chile",
    23
   ],
   [
-   "GOLDMAN SACHS",
-   82
+   "SCOTIABANK",
+   20
+  ],
+  [
+   "BANCO DE CREDITO E INVERSIONES",
+   18
   ],
   [
    "Hsbc Bank (Chile)",
@@ -70,8 +58,20 @@
    15
   ],
   [
-   "SCOTIABANK",
-   20
+   "BANCO SANTANDER",
+   14
+  ],
+  [
+   "BTGPACTUAL",
+   13
+  ],
+  [
+   "BANCO CHILE",
+   12
+  ],
+  [
+   "BNP PARIBAS",
+   12
   ]
  ],
  "sql": "SELECT contraparte, count(*) AS contratos FROM fi_futuros WHERE periodo = '2026-06' GROUP BY contraparte ORDER BY contratos DESC, contraparte LIMIT 15;",

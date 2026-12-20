@@ -15,14 +15,14 @@
  "truncado": false,
  "datos": [
   [
-   "10725",
-   "CFITELCO-E",
-   465456.2
+   "9252",
+   "FI BANCHILE DEUDA CHILENA",
+   1087673.4
   ],
   [
-   "7002",
-   "CFINCIMENT",
-   369513.8
+   "7099",
+   "Fondo Moneda Renta CLP",
+   1014232.3
   ],
   [
    "7010",
@@ -35,24 +35,29 @@
    657257.6
   ],
   [
-   "7031",
-   "CFICGSCH-I",
-   347422.0
+   "9368",
+   "CFIBPBIM-E",
+   617972.2
   ],
   [
-   "7099",
-   "Fondo Moneda Renta CLP",
-   1014232.3
+   "9289",
+   "CFIFALCFIW",
+   607989.7
   ],
   [
-   "7184",
-   "CFIBPDCCHA",
-   299848.8
+   "9212",
+   "FONDO MONEDA DEUDA CHILE FONDO DE INVERSION",
+   511427.4
   ],
   [
-   "7210",
-   "FONDO DE INVERSION LARRAINVIAL DEUDA CHILE",
-   362838.9
+   "10725",
+   "CFITELCO-E",
+   465456.2
+  ],
+  [
+   "9194",
+   "CFIFALCTAC",
+   431102.8
   ],
   [
    "7224",
@@ -60,9 +65,24 @@
    375387.3
   ],
   [
-   "9069",
-   "FONDO DE INVERSIÓN ASSET RENTAS RESIDENCIALES",
-   327444.3
+   "9332",
+   "FI BANCHILE MARKETPLUS GLOBAL",
+   369521.6
+  ],
+  [
+   "7002",
+   "CFINCIMENT",
+   369513.8
+  ],
+  [
+   "7210",
+   "FONDO DE INVERSION LARRAINVIAL DEUDA CHILE",
+   362838.9
+  ],
+  [
+   "7031",
+   "CFICGSCH-I",
+   347422.0
   ],
   [
    "9082",
@@ -75,34 +95,9 @@
    334734.5
   ],
   [
-   "9194",
-   "CFIFALCTAC",
-   431102.8
-  ],
-  [
-   "9212",
-   "FONDO MONEDA DEUDA CHILE FONDO DE INVERSION",
-   511427.4
-  ],
-  [
-   "9252",
-   "FI BANCHILE DEUDA CHILENA",
-   1087673.4
-  ],
-  [
-   "9289",
-   "CFIFALCFIW",
-   607989.7
-  ],
-  [
-   "9332",
-   "FI BANCHILE MARKETPLUS GLOBAL",
-   369521.6
-  ],
-  [
-   "9368",
-   "CFIBPBIM-E",
-   617972.2
+   "9069",
+   "FONDO DE INVERSIÓN ASSET RENTAS RESIDENCIALES",
+   327444.3
   ],
   [
    "9705",
@@ -113,6 +108,11 @@
    "9743",
    "FONDO DE INVERSION CMB-LV INFRAESTRUCTURA III",
    307230.8
+  ],
+  [
+   "7184",
+   "CFIBPDCCHA",
+   299848.8
   ]
  ],
  "sql": "SELECT run_fondo, nombre_fondo, round(valor_miles_mf / 1e3, 1) AS patrimonio_mm FROM fi_balance WHERE contexto = 'PeriodoActual' AND codigo_cuenta = 'TotalPatrimonioNeto' AND moneda = 'CLP' AND periodo = (SELECT max(periodo) FROM fi_balance) ORDER BY valor_miles_mf DESC LIMIT 20;",

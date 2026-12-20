@@ -15,49 +15,34 @@
  "truncado": false,
  "datos": [
   [
-   "10813",
-   "ESTRUCT NOMINAL 2030",
-   "2025-12"
+   "10950",
+   "CAPITAL UF",
+   "2026-11"
   ],
   [
-   "10827",
-   "RISKY CHUCK 107",
-   "2026-04"
+   "10951",
+   "DEUDA CHILE 107",
+   "2026-11"
   ],
   [
-   "10850",
-   "MODERATE BRAD 107",
-   "2026-05"
+   "10943",
+   "FM PRU ACCIONES EEUU",
+   "2026-11"
   ],
   [
-   "10851",
-   "CONSERVATIVE 107",
-   "2026-05"
+   "10940",
+   "DEUDA LP PESOS",
+   "2026-10"
   ],
   [
-   "10862",
-   "RUTPAY",
-   "2026-07"
+   "10938",
+   "RENTA UF IV",
+   "2026-10"
   ],
   [
-   "10871",
-   "FFMM PRU LARGO PLAZO",
-   "2026-06"
-  ],
-  [
-   "10882",
-   "ESTRUCTURADO UF II",
-   "2026-06"
-  ],
-  [
-   "10888",
-   "RENTA CORTO PLAZO",
-   "2026-07"
-  ],
-  [
-   "10892",
-   "ESTRUCTURADO UF",
-   "2026-07"
+   "10901",
+   "ESTRUCT. DEUDA UF IV",
+   "2026-08"
   ],
   [
    "10899",
@@ -65,9 +50,14 @@
    "2026-08"
   ],
   [
-   "10901",
-   "ESTRUCT. DEUDA UF IV",
+   "10917",
+   "RENTA UF III",
    "2026-08"
+  ],
+  [
+   "10892",
+   "ESTRUCTURADO UF",
+   "2026-07"
   ],
   [
    "10902",
@@ -85,34 +75,44 @@
    "2026-07"
   ],
   [
-   "10917",
-   "RENTA UF III",
-   "2026-08"
+   "10888",
+   "RENTA CORTO PLAZO",
+   "2026-07"
   ],
   [
-   "10938",
-   "RENTA UF IV",
-   "2026-10"
+   "10862",
+   "RUTPAY",
+   "2026-07"
   ],
   [
-   "10940",
-   "DEUDA LP PESOS",
-   "2026-10"
+   "10882",
+   "ESTRUCTURADO UF II",
+   "2026-06"
   ],
   [
-   "10943",
-   "FM PRU ACCIONES EEUU",
-   "2026-11"
+   "10871",
+   "FFMM PRU LARGO PLAZO",
+   "2026-06"
   ],
   [
-   "10950",
-   "CAPITAL UF",
-   "2026-11"
+   "10851",
+   "CONSERVATIVE 107",
+   "2026-05"
   ],
   [
-   "10951",
-   "DEUDA CHILE 107",
-   "2026-11"
+   "10850",
+   "MODERATE BRAD 107",
+   "2026-05"
+  ],
+  [
+   "10827",
+   "RISKY CHUCK 107",
+   "2026-04"
+  ],
+  [
+   "10813",
+   "ESTRUCT NOMINAL 2030",
+   "2025-12"
   ]
  ],
  "sql": "SELECT run_fondo, nombre_fondo, primer_periodo FROM ffmm_lista_entidades ORDER BY primer_periodo DESC, nombre_fondo LIMIT 20;",

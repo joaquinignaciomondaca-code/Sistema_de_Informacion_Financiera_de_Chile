@@ -23,27 +23,27 @@
   ],
   [
    "generales",
-   "77096952",
-   "FID CHILE SEGUROS GENERALES S.A.",
-   "2019-12"
+   null,
+   "IBERTY MUTUAL SURETY SEGUROS CHILE S.A.                    2",
+   "2026-10"
   ],
   [
-   "generales",
-   "77591207",
-   "EVEREST",
-   "2022-06"
+   "vida",
+   "78340993",
+   "PRINCIPAL SEGUROS DE VIDA S.A.",
+   "2026-04"
+  ],
+  [
+   "vida",
+   "99225000",
+   "Chubb Seguros Chile S.A.",
+   "2026-03"
   ],
   [
    "generales",
    "78027718",
    "LIBERTY MUTUAL SURETY SEGUROS CHILE S.A.",
    "2024-12"
-  ],
-  [
-   "generales",
-   null,
-   "IBERTY MUTUAL SURETY SEGUROS CHILE S.A.                    2",
-   "2026-10"
   ],
   [
    "vida",
@@ -58,22 +58,22 @@
    "2024-09"
   ],
   [
+   "generales",
+   "77591207",
+   "EVEREST",
+   "2022-06"
+  ],
+  [
    "vida",
    "77205281",
    "DIVINA PASTORA SEGUROS DE VIDA S.A.",
    "2020-06"
   ],
   [
-   "vida",
-   "78340993",
-   "PRINCIPAL SEGUROS DE VIDA S.A.",
-   "2026-04"
-  ],
-  [
-   "vida",
-   "99225000",
-   "Chubb Seguros Chile S.A.",
-   "2026-03"
+   "generales",
+   "77096952",
+   "FID CHILE SEGUROS GENERALES S.A.",
+   "2019-12"
   ]
  ],
  "sql": "SELECT sector, rut_aseguradora, nombre_aseguradora, primer_periodo FROM seguros_lista_entidades ORDER BY primer_periodo DESC, nombre_aseguradora LIMIT 10;",
