@@ -343,11 +343,23 @@ def modo_publicacion_rut() -> str:
     `SIF_PUBLICAR_RUT_EMISOR=publicar` repone el RUT de las personas naturales;
     cualquier otro valor (o ninguno) deja el modo prudente, que lo omite. El
     cambio de modo es deliberado y queda registrado en `rut_omitido_por_ley`.
+
+    Publicar exige además `SIF_RUT_LEGAL_REVISION=aprobada`: la medida tiene
+    vigencia legal propia (Ley 21.719, desde 2026-12-01) y debe pasar por una
+    revisión jurídica registrada antes de que el interruptor sirva. Sin esa
+    marca, el modo `publicar` lanza ValueError en vez de publicar.
     """
     valor = (os.environ.get("SIF_PUBLICAR_RUT_EMISOR") or MODO_SUPRIMIR).strip().lower()
     if valor not in (MODO_SUPRIMIR, MODO_PUBLICAR):
         raise ValueError(
             f"SIF_PUBLICAR_RUT_EMISOR={valor!r} no es válido: usar {MODO_SUPRIMIR!r} o {MODO_PUBLICAR!r}"
+        )
+    if valor == MODO_PUBLICAR and os.environ.get("SIF_RUT_LEGAL_REVISION", "").strip() != "aprobada":
+        raise ValueError(
+            "SIF_PUBLICAR_RUT_EMISOR=publicar exige además SIF_RUT_LEGAL_REVISION=aprobada: "
+            "publicar los RUT de personas naturales requiere revisión legal previa "
+            "(Ley 21.719, vigente desde 2026-12-01; ver PRIVACIDAD.md y "
+            "archive/notas/decision_publicacion_rut_2026-10-22.md)"
         )
     return valor
 

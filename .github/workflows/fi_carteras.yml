@@ -5,7 +5,7 @@ on:
 # Días fijos 1,4,7,…,28 y no '* */3': en cron `*/3` significa «cada 3 días del mes»,
     # no «cada 3 días». Ese último solo existe hasta el 28: con 31 nunca corría, y en los
     # meses de 30 el salto final era de 2 días. La lista de días no tiene ese hueco.
-    # Los días 1,4,7,…,28 de cada mes (15:00 UTC). Los fondos presentan la cartera trimestral con sus estados
+    # Día fijo de la secuencia 1,4,7,…,28, escalonado entre flujos (15:00 UTC). Los fondos presentan la cartera trimestral con sus estados
     # financieros (60 días; 90 el cierre anual). El publicador espera 75/100 días desde el cierre,
     # exige el 90 % de los fondos del trimestre anterior y no repite trimestres ya publicados.
     # La carga histórica avanza por tramos de hasta 4,5 horas por corrida.
@@ -46,6 +46,10 @@ on:
         description: 'Descargas simultáneas (default 16; máx 32)'
         default: '16'
         type: string
+      releer:
+        description: 'Rotación de sal: releer los trimestres publicados cuyos seudónimos EMI- se calcularon sin SIF_PRIV_SALT'
+        default: false
+        type: boolean
       historico_pactos:
         description: 'Sondear y recuperar solo pactos VRC/CRV anteriores a 2020'
         default: false
@@ -84,6 +88,9 @@ jobs:
     # lectura/escritura sin encoding explícito dependa del locale del runner.
     env:
       PYTHONUTF8: '1'
+      # Sal de seudonimización: sin ella los EMI- se calculan sin sal y son reversibles por
+      # fuerza bruta. El secreto vive sólo en Settings → Secrets and variables → Actions.
+      SIF_PRIV_SALT: ${{ secrets.SIF_PRIV_SALT }}
     outputs:
       publicados: ${{ steps.publicar.outputs.publicados }}
     steps:
@@ -103,6 +110,15 @@ jobs:
       - name: Probar la escritura estable y el parser de pactos
         run: python -m unittest -v pipelines.auto.tests.test_estable fi.tests.test_actualizar_carteras
 
+      # Compuerta de privacidad: sin sal, los seudónimos EMI- se reproducen con una tabla de
+      # hashes sobre cuerpos de RUT de ~8 dígitos. No se publica nada en ese estado.
+      - name: Exigir la sal de seudonimización (SIF_PRIV_SALT)
+        run: |
+          if [ -z "${SIF_PRIV_SALT}" ]; then
+            echo "::error title=SIF_PRIV_SALT::Falta el secreto de repositorio SIF_PRIV_SALT (Settings → Secrets and variables → Actions). Sin sal, los seudónimos EMI-/BIEN- son reversibles por fuerza bruta; este flujo no publica en ese estado."
+            exit 1
+          fi
+
       - name: Descargar, validar y publicar los trimestres pendientes
         id: publicar
         env:
@@ -111,6 +127,7 @@ jobs:
           MINUTOS: ${{ inputs.minutos }}
           PERIODOS: ${{ inputs.max_periodos }}
           HILOS: ${{ inputs.hilos }}
+          RELEER: ${{ inputs.releer == true }}
           HISTORICO_PACTOS: ${{ inputs.historico_pactos == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[fi-pactos-backfill]')) }}
         run: |
           if [ "${HISTORICO_PACTOS:-false}" = "true" ]; then
@@ -121,6 +138,7 @@ jobs:
             args=()
             if [ -n "${DESDE}" ]; then args+=(--desde "${DESDE}"); fi
             if [ -n "${HASTA}" ]; then args+=(--hasta "${HASTA}"); fi
+            if [ "${RELEER:-false}" = "true" ]; then args+=(--releer); fi
             python -m fi.scripts.actualizar_carteras --minutos "${MINUTOS:-270}" \
               --max-periodos "${PERIODOS:-0}" --hilos "${HILOS:-16}" "${args[@]}"
           fi

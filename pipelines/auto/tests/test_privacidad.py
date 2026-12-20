@@ -167,8 +167,13 @@ class DataFrameTest(unittest.TestCase):
         from unittest import mock
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("SIF_PUBLICAR_RUT_EMISOR", None)
+            os.environ.pop("SIF_RUT_LEGAL_REVISION", None)
             self.assertEqual(privacidad.modo_publicacion_rut(), privacidad.MODO_SUPRIMIR)
             os.environ["SIF_PUBLICAR_RUT_EMISOR"] = "publicar"
+            # Sin la revisión legal registrada, el modo publicar no pasa la compuerta.
+            with self.assertRaises(ValueError):
+                privacidad.modo_publicacion_rut()
+            os.environ["SIF_RUT_LEGAL_REVISION"] = "aprobada"
             self.assertEqual(privacidad.modo_publicacion_rut(), privacidad.MODO_PUBLICAR)
             os.environ["SIF_PUBLICAR_RUT_EMISOR"] = "otra-cosa"
             with self.assertRaises(ValueError):

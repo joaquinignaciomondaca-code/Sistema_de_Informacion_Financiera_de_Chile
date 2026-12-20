@@ -60,3 +60,7 @@ snapshot/
 *.egg-info/
 build/
 dist/
+
+# Secretos locales del repositorio (nunca se versionan; el valor canónico
+# vive en Settings → Secrets and variables → Actions del repo de GitHub)
+.secrets/

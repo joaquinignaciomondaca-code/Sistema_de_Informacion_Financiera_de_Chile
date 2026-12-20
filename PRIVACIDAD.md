@@ -4,7 +4,7 @@
 Financiera de Chile (en adelante, «el proyecto»).
 **Canal para ejercer derechos:** [issues del repositorio](https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues)
 —abrir un issue titulado «Derechos Ley 21.719»—.
-**Versión:** 1.0 · 22 de octubre de 2026.
+**Versión:** 1.1 · 20 de diciembre de 2026.
 **Norma aplicable:** Ley 21.719, que entra en vigencia el 1 de diciembre de 2026.
 
 Este documento cumple el deber de información y transparencia del artículo 14 ter
@@ -71,6 +71,16 @@ una tabla privada que no se publica, y el artículo 2 letra k de la Ley 21.719
 reserva la palabra «anonimización» para el procedimiento irreversible. Por eso la
 bandera se llama `rut_omitido_por_ley` y no `anonimizado_por_ley`.
 
+**Sal de seudonimización.** Los seudónimos `EMI-` y `BIEN-` se calculan con
+SHA-256 sobre el identificador y una **sal secreta** (`SIF_PRIV_SALT`), guardada
+como secreto del repositorio y nunca publicada: sin sal, el seudónimo se puede
+reproducir con una tabla de hashes sobre un espacio acotado de RUT y roles. Los
+seudónimos generados **antes del 2026-12-20** se calcularon sin sal; desde esa
+fecha los flujos de publicación exigen la sal (una corrida sin ella no publica)
+y la historia se relee desde la fuente para rotarlos. Hasta completar esa
+relectura, los identificadores antiguos siguen siendo reproducibles: se tratan
+como dato público, no como garantía de opacidad.
+
 **El criterio cubre las 90 tablas, la columna sólo existe donde hay algo que
 omitir.** La compuerta aplica `es_probable_persona_natural` a las 94 columnas de
 RUT publicadas y falla si aparece un objeto que publique RUT de personas sin
@@ -82,9 +92,12 @@ constante en falso: una columna que ocupa espacio y no informa nada.
 **Cambiar de criterio es configuración, no código.** La variable de entorno
 `SIF_PUBLICAR_RUT_EMISOR` admite `suprimir` (por omisión, lo descrito aquí) y
 `publicar`, que repone el RUT de las personas naturales y deja la bandera en
-falso. La compuerta `scripts/auditar_personas_publicadas.py` verifica que la
-bandera y el contenido de `rut_emisor` coincidan, y rechaza una publicación que
-mezcle los dos modos.
+falso. El modo `publicar` exige además `SIF_RUT_LEGAL_REVISION=aprobada`: sin
+una revisión jurídica previa registrada en esa variable, el interruptor no sirve
+(Ley 21.719, vigente desde el 1 de diciembre de 2026; la decisión pendiente está
+en `archive/notas/decision_publicacion_rut_2026-10-22.md`). La compuerta
+`scripts/auditar_personas_publicadas.py` verifica que la bandera y el contenido
+de `rut_emisor` coincidan, y rechaza una publicación que mezcle los dos modos.
 
 ## 3. Base de licitud
 

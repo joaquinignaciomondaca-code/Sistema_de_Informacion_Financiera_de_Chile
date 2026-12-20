@@ -175,6 +175,17 @@
         toast("Motor SQL no disponible: " + (primero ? primero.label : "sin detalle") + ". Ver diagnóstico en Consultas SQL.", "info");
       }
     });
+
+    // Si duckdb_client.js no carga (404, bloqueo de red o extensión), nunca llega
+    // duckdb-ready y el diagnóstico quedaría en su texto inicial: aquí se explica igual,
+    // porque el aviso sólo tiene sentido si el visitante entró a Consultas SQL.
+    window.addEventListener("load", () => {
+      if (window.DuckDBClient || !alert || !errorEl) return;
+      errorEl.innerHTML = "No se cargó <code>js/duckdb_client.js</code>: sin ese archivo el motor " +
+        "no puede arrancar. Revisa si el navegador o una extensión bloqueó el archivo y usa " +
+        "«Copiar diagnóstico» para capturar el estado.";
+      alert.hidden = false;
+    });
   }
 
   function escapeHtml(value) {

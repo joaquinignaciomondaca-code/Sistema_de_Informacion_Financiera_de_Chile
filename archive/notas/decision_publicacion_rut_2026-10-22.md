@@ -1,6 +1,11 @@
 # Publicar el RUT del emisor en `fi.cartera_nacional`: plan y justificación
 
-**Estado:** propuesta, no ejecutada. Sustituye la regla vigente sólo si se aprueba.
+**Estado:** propuesta, no ejecutada. **No ejecutar sin revisión legal previa:** desde el
+2026-12-01 la Ley 21.719 está vigente y publicar estos RUT es tratamiento de datos personales
+con reglas propias. La compuerta técnica lo respeta: `SIF_PUBLICAR_RUT_EMISOR=publicar` exige
+además `SIF_RUT_LEGAL_REVISION=aprobada` (ver `pipelines/auto/privacidad.py`), y sin esa marca
+el modo `publicar` lanza error en vez de publicar. La revisión debe quedar firmada por quien
+pueda evaluar la publicación bajo la ley antes de tocar configuración alguna.
 **Objeto:** reponer `rut_emisor` para las 202.835 filas que hoy se publican sin identificador.
 **Fecha:** 2026-10-22. **Vigencia legal relevante:** 2026-12-01 (Ley 21.719).
 
