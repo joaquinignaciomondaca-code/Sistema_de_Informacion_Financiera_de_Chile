@@ -7,54 +7,75 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "contraparte",
   "pactos",
   "tasa_pacto_promedio"
  ],
- "filas": 8,
+ "filas": 10,
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "ITAU CORPBANCA",
-   58,
-   0.41344827586206906
+   84,
+   0.4155952380952378
   ],
   [
-   "SCOTIABANK CHILE",
-   50,
-   0.41359999999999997
-  ],
-  [
+   "2026-11",
    "BANCO SANTANDER ESPANA",
    37,
    0.551351351351351
   ],
   [
-   "SCOTIABANK",
-   30,
-   0.4100000000000001
+   "2026-11",
+   "SCOTIABANK CHILE",
+   29,
+   0.4193103448275862
   ],
   [
+   "2026-11",
    "BBVA ESPA#A",
    25,
    4.831999999999998
   ],
   [
+   "2026-11",
    "BANCO BTG PACTUAL CHILE",
-   10,
-   0.44000000000000006
+   22,
+   0.42931818181818165
   ],
   [
-   "BANCO ITAU CHILE",
-   5,
-   5.04
+   "2026-11",
+   "SCOTIABANK",
+   22,
+   0.42636363636363633
   ],
   [
+   "2026-11",
+   "BANCO BCI",
+   3,
+   0.4000000000000001
+  ],
+  [
+   "2026-11",
+   "BANCO BICE",
+   3,
+   0.416
+  ],
+  [
+   "2026-11",
    "CONSORCIO CORREDORES DE BOLSA S.A.",
    3,
    0.4000000000000001
+  ],
+  [
+   "2026-11",
+   "J P MORGAN SECURITIES PLC",
+   3,
+   4.31
   ]
  ],
- "sql": "SELECT COALESCE(NULLIF(TRIM(nombre), ''), 'Sin nombre informado') AS contraparte, count(*) AS pactos, AVG(tasa_pacto) AS tasa_pacto_promedio FROM seguros_pactos WHERE periodo = '2026-09' GROUP BY 1 ORDER BY pactos DESC LIMIT 10;",
+ "sql": "SELECT periodo, COALESCE(NULLIF(TRIM(nombre), ''), 'Sin nombre informado') AS contraparte, count(*) AS pactos, AVG(tasa_pacto) AS tasa_pacto_promedio FROM seguros_pactos WHERE periodo = (SELECT max(periodo) FROM seguros_pactos) GROUP BY ALL ORDER BY pactos DESC LIMIT 10;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

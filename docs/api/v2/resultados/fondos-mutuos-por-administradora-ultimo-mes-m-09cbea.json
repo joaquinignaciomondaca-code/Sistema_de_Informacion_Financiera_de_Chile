@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "rut_administradora",
   "inversiones",
   "valor_final_m_clp"
@@ -15,56 +16,66 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "96955500",
-   128,
-   1202257535
+   125,
+   1202268395
   ],
   [
+   "2026-11",
    "76036521",
    22,
-   670932019
+   684720658
   ],
   [
+   "2026-11",
    "77750920",
    110,
-   429256796
+   432969589
   ],
   [
+   "2026-11",
    "96514410",
-   82,
-   267086802
+   91,
+   288207250
   ],
   [
+   "2026-11",
    "91999000",
    46,
-   220528875
+   224085197
   ],
   [
-   "96667040",
-   53,
-   112482049
-  ],
-  [
-   "96767630",
-   30,
-   104827270
-  ],
-  [
+   "2026-11",
    "96980650",
-   21,
-   90241697
+   26,
+   179932192
   ],
   [
+   "2026-11",
+   "96667040",
+   54,
+   111254862
+  ],
+  [
+   "2026-11",
    "96634320",
    18,
-   69066541
+   100086385
   ],
   [
-   "96530900",
-   69,
-   57680557
+   "2026-11",
+   "96767630",
+   28,
+   87717430
+  ],
+  [
+   "2026-11",
+   "96836390",
+   11,
+   65328971
   ]
  ],
- "sql": "SELECT rut_administradora, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_fondos_mutuos WHERE periodo = '2026-09' GROUP BY rut_administradora ORDER BY valor_final_m_clp DESC LIMIT 10;",
+ "sql": "SELECT periodo, rut_administradora, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_fondos_mutuos WHERE periodo = (SELECT max(periodo) FROM seguros_fondos_mutuos) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

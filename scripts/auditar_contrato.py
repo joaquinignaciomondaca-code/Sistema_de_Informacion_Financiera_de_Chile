@@ -42,6 +42,7 @@ sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
+from compatibilidad_resultados import ALIAS_IDS_RESULTADOS  # noqa: E402
 
 V2 = DOCS / "api" / API_VERSION
 
@@ -170,7 +171,7 @@ def main() -> int:
         if set(enum) != conocidos:
             problemas.append(f"{ruta}: el enum de ids no cubre los 90 objetos")
     enum_consultas = openapi["paths"]["/api/v2/resultados/{id}.json"]["get"]["parameters"][0]["schema"]["enum"]
-    if set(enum_consultas) != vistos:
+    if set(enum_consultas) != vistos | set(ALIAS_IDS_RESULTADOS):
         problemas.append("/api/v2/resultados/{id}.json: el enum no cubre las consultas")
     for ruta in openapi["paths"]:
         if ruta.startswith("/outputs") or ruta.startswith("/api/"):
@@ -188,10 +189,12 @@ def main() -> int:
         if indice.get("data_release") != catalogo["data_release"]:
             problemas.append("resultados/index.json: data_release distinto del catálogo")
         listados = {c["id"]: c for c in indice.get("consultas", [])}
+        if indice.get("aliases") != ALIAS_IDS_RESULTADOS:
+            problemas.append("resultados/index.json: faltan aliases de compatibilidad")
         if set(listados) != vistos:
             problemas.append(f"resultados/index.json: {len(set(listados) ^ vistos)} consultas "
                              f"sin resultado o de más")
-        sobrantes = {p.stem for p in resultados.glob("*.json")} - vistos - {"index"}
+        sobrantes = {p.stem for p in resultados.glob("*.json")} - vistos - set(ALIAS_IDS_RESULTADOS) - {"index"}
         for nombre in sorted(sobrantes)[:5]:
             problemas.append(f"resultados/{nombre}.json no corresponde a ninguna consulta")
         for ident, c in por_id.items():
@@ -214,6 +217,23 @@ def main() -> int:
                 problemas.append(f"resultados/{ident}.json: el sha256 del índice no coincide")
             if declarado.get("filas") != doc.get("filas"):
                 problemas.append(f"resultados/{ident}.json: el índice declara otras filas")
+            if re.search(r"último\s+(?:mes|trimestre|per[ií]odo)|ultimo\s+(?:mes|trimestre|periodo)", c["titulo"], re.IGNORECASE):
+                if re.search(r"\bperiodo\s*=\s*'\d{4}-\d{2}'", c["sql"], re.IGNORECASE):
+                    problemas.append(f"{ident}: una consulta de último período fija una fecha literal")
+                if not ({"periodo", "periodo_corte"} & set(doc.get("columnas", []))):
+                    problemas.append(f"{ident}: el resultado de último período no expone el corte usado")
+        for alias_id, canonico in ALIAS_IDS_RESULTADOS.items():
+            ruta_alias = resultados / f"{alias_id}.json"
+            ruta_canonica = resultados / f"{canonico}.json"
+            if not ruta_alias.exists() or not ruta_canonica.exists():
+                problemas.append(f"resultados/{alias_id}.json: falta el alias o su destino {canonico}")
+                continue
+            doc_alias, doc_canonico = leer_json(ruta_alias), leer_json(ruta_canonica)
+            if doc_alias.get("alias_de") != canonico or doc_alias.get("id") != alias_id:
+                problemas.append(f"resultados/{alias_id}.json: mapeo de alias incorrecto")
+            for campo in ("columnas", "datos", "filas", "sql", "data_release"):
+                if doc_alias.get(campo) != doc_canonico.get(campo):
+                    problemas.append(f"resultados/{alias_id}.json: {campo} difiere del resultado canónico")
         print(f"Resultados: {len(por_id)} consultas con su JSON, SQL, tope y sha256 verificados")
 
     # 5. Vistas -------------------------------------------------------------

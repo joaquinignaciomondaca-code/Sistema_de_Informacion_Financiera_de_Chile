@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "sector",
   "tipo_instrumento",
   "instrumentos",
@@ -16,96 +17,111 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "vida",
    "BE",
-   6581,
-   15855157414
+   6444,
+   16089084271
   ],
   [
+   "2026-11",
    "vida",
    "MHA",
-   63544,
-   7769745874
+   63960,
+   7884753110
   ],
   [
+   "2026-11",
    "vida",
    "CLEAS",
-   12399,
-   6077559100
+   12320,
+   6017933746
   ],
   [
+   "2026-11",
    "vida",
    "BU",
-   1752,
-   4260902766
+   1686,
+   4223569963
   ],
   [
+   "2026-11",
    "vida",
    "BNEE",
-   1140,
-   3587280903
+   1153,
+   3813045321
   ],
   [
+   "2026-11",
    "vida",
    "BB",
-   1656,
-   2738739678
+   1676,
+   2676308773
   ],
   [
-   "vida",
-   "BTU",
-   700,
-   1511255482
-  ],
-  [
+   "2026-11",
    "vida",
    "CS",
-   612,
-   1390720134
+   645,
+   1422738847
   ],
   [
-   "generales",
-   "BB",
-   1222,
-   1153506066
+   "2026-11",
+   "vida",
+   "BTU",
+   696,
+   1362510961
   ],
   [
+   "2026-11",
    "vida",
    "MHB",
-   8361,
-   1115709959
+   9053,
+   1275727994
   ],
   [
+   "2026-11",
+   "generales",
+   "BB",
+   1229,
+   1134155264
+  ],
+  [
+   "2026-11",
    "vida",
    "BTP",
-   550,
-   677299571
+   541,
+   630783425
   ],
   [
-   "vida",
-   "DPL",
-   83,
-   591982959
-  ],
-  [
-   "generales",
-   "BE",
-   778,
-   543771007
-  ],
-  [
+   "2026-11",
    "vida",
    "BEC",
-   167,
-   483392802
+   178,
+   569945596
   ],
   [
+   "2026-11",
    "vida",
-   "BBPNEE",
-   78,
-   312533874
+   "DPL",
+   87,
+   564413878
+  ],
+  [
+   "2026-11",
+   "generales",
+   "BE",
+   760,
+   531877901
+  ],
+  [
+   "2026-11",
+   "vida",
+   "BS",
+   153,
+   336577485
   ]
  ],
- "sql": "SELECT sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = '2026-09' GROUP BY sector, tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 15;",
+ "sql": "SELECT periodo, sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

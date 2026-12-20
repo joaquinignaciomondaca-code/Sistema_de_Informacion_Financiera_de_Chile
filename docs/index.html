@@ -378,7 +378,7 @@
             <section class="info-block analisis-destacado" aria-labelledby="analisis-destacado-titulo" data-analisis-destacado
               data-result-url="api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"
               data-catalog-url="api/v2/catalog.json"
-              data-query="SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;">
+              data-query="SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;">
               <div class="analisis-destacado-copy">
                 <p class="analisis-destacado-kicker">Una pregunta, una respuesta reproducible</p>
                 <h2 id="analisis-destacado-titulo">¿Qué acciones y cuotas de fondos de inversión tienen mayor valor contable en las carteras de seguros?</h2>
@@ -594,25 +594,25 @@
           <!-- Chips de consultas rápidas sugeridas -->
           <!-- Chips de consultas rápidas sugeridas: el núcleo (seguros, fondos mutuos y de inversión) -->
           <div class="quick-chips" aria-label="Consultas sugeridas">
-            <div class="chip" data-query="SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;">
+            <div class="chip" data-query="SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;">
               Acciones y cuotas de fondos en seguros
             </div>
-            <div class="chip" data-query="SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;">
+            <div class="chip" data-query="SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 15;">
               Fondos mutuos: cartera nacional por tipo
             </div>
-            <div class="chip" data-query="SELECT sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija_ultimo_periodo) GROUP BY sector, tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 10;">
+            <div class="chip" data-query="SELECT periodo, sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija_ultimo_periodo) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;">
               Renta fija de seguros (último período)
             </div>
-            <div class="chip" data-query="SELECT sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados_ultima_particion WHERE periodo = (SELECT max(periodo) FROM seguros_derivados_ultima_particion) GROUP BY sector, tipo_registro ORDER BY sector, contratos DESC;">
+            <div class="chip" data-query="SELECT periodo, sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados_ultima_particion WHERE periodo = (SELECT max(periodo) FROM seguros_derivados_ultima_particion) GROUP BY ALL ORDER BY sector, contratos DESC;">
               Derivados de seguros por tipo (último período)
             </div>
-            <div class="chip" data-query="SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY pais_emisor ORDER BY posiciones DESC, pais_emisor ASC LIMIT 15;">
+            <div class="chip" data-query="SELECT periodo, pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY ALL ORDER BY posiciones DESC, pais_emisor ASC LIMIT 15;">
               Cartera extranjera FFMM por país (último período)
             </div>
-            <div class="chip" data-query="SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY tipo_instrumento ORDER BY posiciones DESC LIMIT 15;">
+            <div class="chip" data-query="SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;">
               Fondos de inversión: cartera nacional por tipo (último período)
             </div>
-            <div class="chip" data-query="SELECT sector, rut_aseguradora, nombre_aseguradora, primer_periodo, meses_reportados FROM seguros_lista_entidades WHERE reporta_ultimo_mes ORDER BY sector, nombre_aseguradora;">
+            <div class="chip" data-query="SELECT (SELECT max(ultimo_periodo) FROM seguros_lista_entidades WHERE reporta_ultimo_mes) AS periodo, sector, rut_aseguradora, nombre_aseguradora, primer_periodo, meses_reportados FROM seguros_lista_entidades WHERE reporta_ultimo_mes ORDER BY sector, nombre_aseguradora;">
               Aseguradoras que reportan
             </div>
           </div>

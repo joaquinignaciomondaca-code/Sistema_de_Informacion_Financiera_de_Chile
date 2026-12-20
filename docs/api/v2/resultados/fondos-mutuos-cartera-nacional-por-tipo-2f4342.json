@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "tipo_instrumento",
   "posiciones",
   "fondos",
@@ -16,96 +17,111 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "DPC",
    4754,
    120,
    18858549769.0
   ],
   [
+   "2026-11",
    "BB",
    10124,
    141,
    17904285735.0
   ],
   [
+   "2026-11",
    "CFM",
    738,
    162,
    13443480644.0
   ],
   [
+   "2026-11",
    "PDBC",
    1039,
    129,
    13016586651.0
   ],
   [
+   "2026-11",
    "BE",
    5510,
    121,
    7660708147.0
   ],
   [
+   "2026-11",
    "ACC",
    1888,
    49,
    4678299495.0
   ],
   [
+   "2026-11",
    "BTU",
    1571,
    118,
    3203811330.0
   ],
   [
+   "2026-11",
    "BTP",
    1515,
    104,
    1641142365.0
   ],
   [
+   "2026-11",
    "DPL",
    229,
    41,
    1381517825.0
   ],
   [
+   "2026-11",
    "CFI",
    334,
    80,
    983174379.0
   ],
   [
+   "2026-11",
    "PE",
    311,
    51,
    818875317.0
   ],
   [
+   "2026-11",
    "BU",
    486,
    58,
    731104164.0
   ],
   [
+   "2026-11",
    "BS",
    99,
    32,
    71582308.0
   ],
   [
+   "2026-11",
    "OIIF",
    6,
    1,
    42075460.0
   ],
   [
+   "2026-11",
    "BNEE",
    114,
    11,
    31061926.0
   ]
  ],
- "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
+ "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

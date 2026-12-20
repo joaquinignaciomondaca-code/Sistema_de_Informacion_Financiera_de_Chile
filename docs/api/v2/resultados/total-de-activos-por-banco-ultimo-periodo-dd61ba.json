@@ -7,99 +7,123 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "codigo_institucion",
   "razon_social",
   "importe_clp"
  ],
- "filas": 17,
+ "filas": 18,
  "truncado": false,
  "datos": [
   [
+   "2026-10",
    "016",
    "Banco de Credito e Inversiones",
-   86558813882872
+   92493451396716
   ],
   [
+   "2026-10",
    "037",
    "Banco Santander-Chile",
-   71738399336873
+   76530013859197
   ],
   [
+   "2026-10",
    "012",
    "Banco del Estado de Chile",
-   60686733767800
+   63023150259900
   ],
   [
+   "2026-10",
    "001",
    "Banco de Chile",
-   55804006014866
+   55890064351087
   ],
   [
+   "2026-10",
    "039",
    "Banco Itau Chile",
-   49223814364316
+   53121733360639
   ],
   [
+   "2026-10",
    "014",
    "Scotiabank Chile",
-   44357478628116
+   44571141100429
   ],
   [
+   "2026-10",
    "028",
    "Banco BICE",
-   22346953735043
+   22175028178999
   ],
   [
+   "2026-10",
    "055",
    "Banco Consorcio",
-   12089202752410
+   11966010570932
   ],
   [
+   "2026-10",
    "059",
    "Banco BTG Pactual Chile",
-   8018692238735
+   9479800456045
   ],
   [
+   "2026-10",
    "051",
    "Banco Falabella",
-   8009334377830
+   8434716923785
   ],
   [
+   "2026-10",
    "009",
    "Banco Internacional",
-   6693863105386
+   7283124866560
   ],
   [
+   "2026-10",
    "031",
    "HSBC Bank (Chile)",
-   1752497095484
+   2133794915375
   ],
   [
+   "2026-10",
    "041",
    "JP Morgan Chase Bank N.A.",
-   1511895473894
+   2099758104614
   ],
   [
+   "2026-10",
    "053",
    "Banco Ripley",
-   1497399549063
+   1609189996971
   ],
   [
+   "2026-10",
    "062",
    "Tanner Banco Digital",
-   1115973818859
+   1381947948652
   ],
   [
+   "2026-10",
    "060",
    "China Construction Bank",
-   331726399371
+   366970316580
   ],
   [
+   "2026-10",
    "061",
    "Bank of China, Agencia en Chile",
-   141589840577
+   132889082389
+  ],
+  [
+   "2026-10",
+   "063",
+   null,
+   41140072765
   ]
  ],
- "sql": "SELECT codigo_institucion, razon_social, importe_clp FROM bancos_balance WHERE modelo_cmf = 'MB1' AND codigo_cuenta = '100000000' AND codigo_institucion <> '999' AND periodo = '2026-08' ORDER BY importe_clp DESC;",
+ "sql": "SELECT periodo, codigo_institucion, razon_social, importe_clp FROM bancos_balance WHERE modelo_cmf = 'MB1' AND codigo_cuenta = '100000000' AND codigo_institucion <> '999' AND periodo = (SELECT max(periodo) FROM bancos_balance) ORDER BY importe_clp DESC;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

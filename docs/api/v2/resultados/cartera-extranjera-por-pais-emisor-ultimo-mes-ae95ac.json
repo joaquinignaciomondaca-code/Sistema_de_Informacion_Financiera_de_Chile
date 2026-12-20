@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "pais_emisor",
   "posiciones",
   "fondos"
@@ -15,81 +16,96 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "US",
-   1100,
-   146
+   1054,
+   142
   ],
   [
+   "2026-11",
    "LU",
-   524,
-   141
-  ],
-  [
-   "IE",
    489,
-   103
+   140
   ],
   [
+   "2026-11",
+   "IE",
+   470,
+   97
+  ],
+  [
+   "2026-11",
    "BR",
-   100,
-   14
+   96,
+   10
   ],
   [
-   "GB",
-   84,
-   42
-  ],
-  [
+   "2026-11",
    "MX",
-   70,
+   73,
    7
   ],
   [
+   "2026-11",
+   "GB",
+   70,
+   36
+  ],
+  [
+   "2026-11",
    "CA",
-   46,
+   48,
    5
   ],
   [
+   "2026-11",
    "IG",
-   32,
-   13
+   23,
+   9
   ],
   [
+   "2026-11",
    "PE",
    19,
    6
   ],
   [
+   "2026-11",
    "CO",
-   11,
+   9,
    3
   ],
   [
+   "2026-11",
    "AU",
    8,
    2
   ],
   [
+   "2026-11",
    "DE",
-   7,
-   7
+   6,
+   6
   ],
   [
+   "2026-11",
+   "KR",
+   6,
+   6
+  ],
+  [
+   "2026-11",
    "NL",
    5,
    4
   ],
   [
-   "FR",
-   4,
-   4
-  ],
-  [
+   "2026-11",
    "AT",
-   3,
+   2,
    1
   ]
  ],
- "sql": "SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera WHERE periodo = '2026-09' GROUP BY pais_emisor ORDER BY posiciones DESC LIMIT 15;",
+ "sql": "SELECT periodo, pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

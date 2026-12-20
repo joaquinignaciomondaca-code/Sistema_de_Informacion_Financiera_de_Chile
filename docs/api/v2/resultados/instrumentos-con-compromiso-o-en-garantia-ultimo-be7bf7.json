@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "situacion_instrumento",
   "posiciones",
   "fondos"
@@ -15,26 +16,30 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "1",
-   28291,
-   364
+   28242,
+   362
   ],
   [
+   "2026-11",
    "2",
-   1040,
-   27
+   1007,
+   30
   ],
   [
+   "2026-11",
    "3",
-   32,
+   36,
    4
   ],
   [
+   "2026-11",
    "5",
-   3,
-   1
+   33,
+   2
   ]
  ],
- "sql": "SELECT situacion_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = '2026-09' GROUP BY situacion_instrumento ORDER BY situacion_instrumento;",
+ "sql": "SELECT periodo, situacion_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY situacion_instrumento;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

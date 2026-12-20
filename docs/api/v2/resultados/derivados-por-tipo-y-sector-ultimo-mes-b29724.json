@@ -7,51 +7,51 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "sector",
   "tipo_registro",
   "contratos",
   "valor_razonable_m_clp"
  ],
- "filas": 6,
+ "filas": 5,
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "generales",
    "forward",
-   18,
+   13,
    null
   ],
   [
+   "2026-11",
    "generales",
    "swap",
    13,
    null
   ],
   [
+   "2026-11",
    "vida",
    "swap",
-   4734,
+   4920,
    null
   ],
   [
+   "2026-11",
    "vida",
    "forward",
-   1345,
+   1342,
    null
   ],
   [
+   "2026-11",
    "vida",
    "opcion",
    13,
-   -2100395
-  ],
-  [
-   "vida",
-   "futuro",
-   4,
-   null
+   5289077
   ]
  ],
- "sql": "SELECT sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados WHERE periodo = '2026-09' GROUP BY sector, tipo_registro ORDER BY sector, contratos DESC;",
+ "sql": "SELECT periodo, sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados WHERE periodo = (SELECT max(periodo) FROM seguros_derivados) GROUP BY ALL ORDER BY sector, contratos DESC;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

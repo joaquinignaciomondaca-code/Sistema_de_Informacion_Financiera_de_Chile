@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "nemotecnico",
   "aseguradoras",
   "valor_final_m_clp"
@@ -15,56 +16,66 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "BAVNO-C",
    8,
-   537315050
+   495075061
   ],
   [
-   "BTU0281155",
-   5,
-   426595774
-  ],
-  [
+   "2026-11",
    "USP0091LAE67",
    7,
-   417226430
+   434960456
   ],
   [
+   "2026-11",
    "BTU0210750",
    8,
-   347645636
+   344659527
   ],
   [
-   "UCHI-F1108",
-   12,
-   271480354
+   "2026-11",
+   "BTU0281155",
+   5,
+   322509115
   ],
   [
+   "2026-11",
    "US168863EA21",
    1,
-   260750993
+   280063433
   ],
   [
-   "BTU0001028",
-   32,
-   229318602
+   "2026-11",
+   "UCHI-F1108",
+   12,
+   269941350
   ],
   [
+   "2026-11",
    "BSWTR-I",
    13,
-   223702089
+   227256884
   ],
   [
-   "BENTE-M",
-   14,
-   218311396
+   "2026-11",
+   "USP32133CH47",
+   6,
+   224050944
   ],
   [
+   "2026-11",
    "UBCIAH0913",
    8,
-   218244793
+   221487184
+  ],
+  [
+   "2026-11",
+   "CLEASISE0999012018",
+   1,
+   217898694
   ]
  ],
- "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = '2026-09' GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
+ "sql": "SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

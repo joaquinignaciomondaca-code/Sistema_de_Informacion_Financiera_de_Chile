@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "activo_objeto",
   "posicion",
   "contratos",
@@ -16,96 +17,111 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "PROM",
    "V",
-   331,
-   941050908.0
+   368,
+   1140947397.0
   ],
   [
-   "UF",
-   "V",
-   302,
-   2721490155.0
-  ],
-  [
+   "2026-11",
    "PROM",
    "C",
-   254,
-   234988066.0
+   305,
+   317509053.0
   ],
   [
+   "2026-11",
+   "UF",
+   "V",
+   296,
+   2639436044.0
+  ],
+  [
+   "2026-11",
    "UF",
    "C",
-   172,
-   1977578274.0
+   164,
+   1915104360.0
   ],
   [
+   "2026-11",
    "$$",
    "C",
-   139,
-   620900354.0
+   121,
+   527883213.0
   ],
   [
+   "2026-11",
    "DOLAR",
    "V",
-   130,
-   368525336.0
+   120,
+   340411429.0
   ],
   [
+   "2026-11",
    "$$",
    "V",
-   118,
-   545201022.0
+   103,
+   486136152.0
   ],
   [
-   "EUR",
-   "C",
-   22,
-   40405773.0
-  ],
-  [
-   "USD",
-   "V",
-   13,
-   234707365.0
-  ],
-  [
+   "2026-11",
    "NDX",
    "C",
-   12,
-   12636110.0
+   36,
+   27954556.0
   ],
   [
-   "DOLAR",
-   "C",
-   8,
-   32966260.0
-  ],
-  [
+   "2026-11",
    "SPX",
    "C",
-   7,
-   9600310.0
+   18,
+   16179809.0
   ],
   [
+   "2026-11",
+   "SPX",
+   "V",
+   14,
+   2245905.0
+  ],
+  [
+   "2026-11",
+   "NDX",
+   "V",
+   13,
+   936966.0
+  ],
+  [
+   "2026-11",
+   "USD",
+   "V",
+   7,
+   148570865.0
+  ],
+  [
+   "2026-11",
+   "EUR",
+   "C",
+   6,
+   20767889.0
+  ],
+  [
+   "2026-11",
    "ESZ6 Index",
    "C",
    5,
-   54779896.0
+   58962500.0
   ],
   [
-   "BTP0581029",
-   "C",
-   4,
-   35167840.0
-  ],
-  [
+   "2026-11",
    "EUR",
    "V",
-   4,
-   3310440.0
+   5,
+   22113096.0
   ]
  ],
- "sql": "SELECT activo_objeto, posicion, count(*) AS contratos, SUM(monto_comprometido_miles_mf) AS monto_comprometido_miles_mf FROM ffmm_futuros WHERE periodo = '2026-09' GROUP BY activo_objeto, posicion ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;",
+ "sql": "SELECT periodo, activo_objeto, posicion, count(*) AS contratos, SUM(monto_comprometido_miles_mf) AS monto_comprometido_miles_mf FROM ffmm_futuros WHERE periodo = (SELECT max(periodo) FROM ffmm_futuros) GROUP BY ALL ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "nemotecnico",
   "aseguradoras",
   "unidades",
@@ -16,66 +17,76 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "CFIARR",
    14,
    3331579.0,
-   232537909
+   237278783
   ],
   [
+   "2026-11",
    "QUINENCO",
    6,
-   31154321.0,
-   149616757
+   28757849.0,
+   132611080
   ],
   [
+   "2026-11",
    "CFIFTIAA-E",
    5,
    4695341.0,
-   129656948
+   128702343
   ],
   [
+   "2026-11",
    "CFIPIONERO",
    5,
    7108151.0,
-   115049458
+   117991140
   ],
   [
+   "2026-11",
    "CFIAINFA-E",
    3,
    63750000.0,
-   80319010
+   85157331
   ],
   [
+   "2026-11",
    "CFINFGLB-E",
    3,
    1883056.0,
-   80148281
+   80028088
   ],
   [
-   "CFINRENTAS",
-   8,
-   34491174.0,
-   74192358
-  ],
-  [
-   "CFICLI3A-E",
-   4,
-   2437259.0,
-   74015746
-  ],
-  [
+   "2026-11",
    "CFIAMRCI-E",
    5,
    66336210.0,
-   73991751
+   74876499
   ],
   [
-   "CFIADCSU-E",
+   "2026-11",
+   "CFINRENTAS",
+   8,
+   34491174.0,
+   73593018
+  ],
+  [
+   "2026-11",
+   "CFICLI3A-E",
    4,
-   1829145.0,
-   68525284
+   2437259.0,
+   73203686
+  ],
+  [
+   "2026-11",
+   "CFIGRC4I-E",
+   3,
+   1764474.0,
+   70289770
   ]
  ],
- "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(unidades) AS unidades, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = '2026-09' GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
+ "sql": "SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(unidades) AS unidades, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

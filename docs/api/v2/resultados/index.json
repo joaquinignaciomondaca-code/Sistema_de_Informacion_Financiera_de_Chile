@@ -5,10 +5,15 @@
  "data_release": "2026-12-20.24ec36ae702f",
  "generado": "2026-12-20",
  "total": 159,
- "filas": 6291,
- "bytes": 828443,
+ "filas": 6285,
+ "bytes": 849518,
  "truncadas": 2,
  "max_filas": 500,
+ "aliases": {
+  "acciones-en-seguros-4057a4": "acciones-y-cuotas-de-fondos-en-seguros-4057a4",
+  "acciones-con-mayor-inversion-ultimo-mes-m-3ccad2": "acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2",
+  "evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e": "evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e"
+ },
  "nota": "Resultados calculados en el build sobre el mismo Parquet que publica el sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una con su SQL a la vista para poder reproducirla o discutirla.",
  "como_se_genera": "python3 scripts/build_resultados.py",
  "consultas": [
@@ -18,6 +23,7 @@
    "origen": "explorador",
    "filas": 67,
    "columnas": [
+    "periodo",
     "sector",
     "rut_aseguradora",
     "nombre_aseguradora",
@@ -25,8 +31,8 @@
     "meses_reportados"
    ],
    "truncado": false,
-   "bytes": 7341,
-   "sha256": "6f3cdb98cf466727db6927b475b9146a09d81def8c6ec292d50facf0c66d1ba0",
+   "bytes": 8387,
+   "sha256": "10ba6316070ba835cbef89d47df330a1e63f0fda651dce2cf47cdd3f4b7f8036",
    "url": "/api/v2/resultados/companias-que-reportan-en-el-ultimo-mes-7ece34.json"
   },
   {
@@ -68,14 +74,15 @@
    "origen": "explorador",
    "filas": 15,
    "columnas": [
+    "periodo",
     "sector",
     "tipo_instrumento",
     "instrumentos",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1518,
-   "sha256": "024b36b362a0ff6ffdb1d0855b7784fc0e08082c1654ee3f8e89851a163ebdfd",
+   "bytes": 1762,
+   "sha256": "89ec904d590d38ebc9aaece58dbc9107a3719608e8a5a386e71ca5406da79fcf",
    "url": "/api/v2/resultados/renta-fija-por-tipo-de-instrumento-ultimo-mes-m-1373a7.json"
   },
   {
@@ -84,13 +91,14 @@
    "origen": "explorador",
    "filas": 10,
    "columnas": [
+    "periodo",
     "nemotecnico",
     "aseguradoras",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1166,
-   "sha256": "448069e1c34b745a8da1aba081817f5c49704596b9e5da97c3d85fa231439651",
+   "bytes": 1367,
+   "sha256": "41920a37643ab75f3c692e08d063ea792673213b706d835b26f8b9aab7409369",
    "url": "/api/v2/resultados/instrumentos-de-renta-fija-con-mas-inversion-ult-28a38b.json"
   },
   {
@@ -99,14 +107,15 @@
    "origen": "explorador",
    "filas": 10,
    "columnas": [
+    "periodo",
     "nemotecnico",
     "aseguradoras",
     "unidades",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1341,
-   "sha256": "af1035cce1ff6d9219e5d846159ede9a0df8e0b9188455def9267c53ea5d7d13",
+   "bytes": 1529,
+   "sha256": "21e48885c3bb953a391591508b74e035b9eddb2e03f059108db42f365688ea2f",
    "url": "/api/v2/resultados/acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2.json"
   },
   {
@@ -130,13 +139,14 @@
    "origen": "explorador",
    "filas": 10,
    "columnas": [
+    "periodo",
     "rut_administradora",
     "inversiones",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1139,
-   "sha256": "fcf3da82f31a1974fc146615214800a517c91d3462e0032e91be269940fa7826",
+   "bytes": 1326,
+   "sha256": "85b394c9b93319117888c83cc72e98a1fdcb8d702b7bd20cca8114a1c34cbc72",
    "url": "/api/v2/resultados/fondos-mutuos-por-administradora-ultimo-mes-m-09cbea.json"
   },
   {
@@ -145,13 +155,14 @@
    "origen": "explorador",
    "filas": 10,
    "columnas": [
+    "periodo",
     "ciudad",
     "inmuebles",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1107,
-   "sha256": "c937bfb9d573a21c9eeb0b4efb5cda7608ff3ef06216f02094b6dad7095883c8",
+   "bytes": 1306,
+   "sha256": "ede1cf39bfe8f15432be54255f6b8116dfd04457783064b48cd863052fc1c51d",
    "url": "/api/v2/resultados/bienes-raices-por-ciudad-ultimo-mes-m-f260c4.json"
   },
   {
@@ -160,13 +171,14 @@
    "origen": "explorador",
    "filas": 15,
    "columnas": [
+    "periodo",
     "tipo_instrumento",
     "inversiones",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1286,
-   "sha256": "db7b9239671ca81a71a271d8c5d19871251414ad204ed96ff28b4579cbc73c56",
+   "bytes": 1550,
+   "sha256": "ff55b2b005dfcdc0c1e49ba630e69089156b2ddae5723727887d4f722b55bc24",
    "url": "/api/v2/resultados/otras-inversiones-por-tipo-de-instrumento-ultimo-383e40.json"
   },
   {
@@ -175,30 +187,32 @@
    "origen": "explorador",
    "filas": 10,
    "columnas": [
+    "periodo",
     "pais",
     "tipo_registro",
     "instrumentos",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1265,
-   "sha256": "bfff7b672faf8bc1e3f2247067c4b707a4ea241f4968ff271c269d609de8ab65",
+   "bytes": 1449,
+   "sha256": "83dcce3e51eff8f8347589d71b41199f1a8eac7f5951ec43391e0b204b0e8113",
    "url": "/api/v2/resultados/inversiones-en-el-extranjero-por-pais-ultimo-mes-8e4420.json"
   },
   {
    "id": "derivados-por-tipo-y-sector-ultimo-mes-b29724",
    "titulo": "Derivados por tipo y sector, último mes",
    "origen": "explorador",
-   "filas": 6,
+   "filas": 5,
    "columnas": [
+    "periodo",
     "sector",
     "tipo_registro",
     "contratos",
     "valor_razonable_m_clp"
    ],
    "truncado": false,
-   "bytes": 992,
-   "sha256": "4d421acd173ab0b564995ccfc2416b24a08569985f341bd8a0395572f74e38eb",
+   "bytes": 1053,
+   "sha256": "414bcc6f432eb3f6d9a39f13c7e5f0fd2293d1033836b1c836d22010f1b615e2",
    "url": "/api/v2/resultados/derivados-por-tipo-y-sector-ultimo-mes-b29724.json"
   },
   {
@@ -207,28 +221,30 @@
    "origen": "explorador",
    "filas": 10,
    "columnas": [
+    "periodo",
     "contraparte",
     "contratos",
     "aseguradoras"
    ],
    "truncado": false,
-   "bytes": 1172,
-   "sha256": "a10877a966e4745cb1fa8653cafd6f4cfdc559019a4740674ef58dbdcf2c42ba",
+   "bytes": 1371,
+   "sha256": "04d7f1b92d6c2e110ae53ce3c77c43cb07fc22d66577b9c2e88c5585960f6ff4",
    "url": "/api/v2/resultados/principales-contrapartes-de-derivados-ultimo-mes-78a3a3.json"
   },
   {
    "id": "pactos-contrapartes-y-tasa-promedio-ultimo-mes-5e68eb",
    "titulo": "Pactos: contrapartes y tasa promedio, último mes",
    "origen": "explorador",
-   "filas": 8,
+   "filas": 10,
    "columnas": [
+    "periodo",
     "contraparte",
     "pactos",
     "tasa_pacto_promedio"
    ],
    "truncado": false,
-   "bytes": 1189,
-   "sha256": "101d983f5aa72126a4824e1d04cf022da8819ae436e734ce21600db65c38847a",
+   "bytes": 1488,
+   "sha256": "3bad69b10ce4ec3b8b474fe3d1aff4b99a4c7fc4fdd3494e2f10ea11b5552c4d",
    "url": "/api/v2/resultados/pactos-contrapartes-y-tasa-promedio-ultimo-mes-5e68eb.json"
   },
   {
@@ -272,14 +288,15 @@
    "origen": "explorador",
    "filas": 434,
    "columnas": [
+    "periodo",
     "run_fondo",
     "nombre_fondo",
     "primer_periodo",
     "meses_reportados"
    ],
    "truncado": false,
-   "bytes": 27940,
-   "sha256": "5b477ef13b79a8966f1b567d88109a614bf0f5817f71e31025f5c5c80810c1ee",
+   "bytes": 34121,
+   "sha256": "c5a5073b250f4a4ce208e30914f85514b26af3a0197af1008b96db3f53195c09",
    "url": "/api/v2/resultados/fondos-que-reportan-en-el-ultimo-mes-9f4a5f.json"
   },
   {
@@ -319,14 +336,15 @@
    "origen": "explorador",
    "filas": 15,
    "columnas": [
+    "periodo",
     "tipo_instrumento",
     "posiciones",
     "fondos",
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1555,
-   "sha256": "02c2d30aa9df371e48c17cc76eb86ee1bf92a5be96a27aa36fc9b581e78b6ce9",
+   "bytes": 1826,
+   "sha256": "74a0c86e0094c001c2ef83ebe9ac8a545107f189690ac97e78b2b2631bf18737",
    "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342.json"
   },
   {
@@ -335,13 +353,14 @@
    "origen": "explorador",
    "filas": 10,
    "columnas": [
+    "periodo",
     "rut_emisor",
     "fondos",
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1162,
-   "sha256": "b139f85ac597288759a772c08d004d2328c0c355710d0febc046f40f63c05136",
+   "bytes": 1356,
+   "sha256": "6755b24044dc53a07cf5d1aed88194929843d12159228204df788239a54c4720",
    "url": "/api/v2/resultados/mayores-emisores-nacionales-ultimo-mes-4fa894.json"
   },
   {
@@ -350,13 +369,14 @@
    "origen": "explorador",
    "filas": 4,
    "columnas": [
+    "periodo",
     "situacion_instrumento",
     "posiciones",
     "fondos"
    ],
    "truncado": false,
-   "bytes": 807,
-   "sha256": "6f0bfb8d041ad1f4c76bb8ddb69568d44a721fc67359b3cefff053dfc6d2d132",
+   "bytes": 907,
+   "sha256": "b9e383cb0f12a5a32f96c9abb8b20e36e46f366e7aa458d90f82b702a69acf83",
    "url": "/api/v2/resultados/instrumentos-con-compromiso-o-en-garantia-ultimo-be7bf7.json"
   },
   {
@@ -365,13 +385,14 @@
    "origen": "explorador",
    "filas": 15,
    "columnas": [
+    "periodo",
     "pais_emisor",
     "posiciones",
     "fondos"
    ],
    "truncado": false,
-   "bytes": 1109,
-   "sha256": "5203a6df1417ce32779ed8d1555e938ecb15b505358944e93583b45d6477eefd",
+   "bytes": 1370,
+   "sha256": "da2c53b41efdef6996299d7265d204a3af31406abe113014b443e53e340ea8c0",
    "url": "/api/v2/resultados/cartera-extranjera-por-pais-emisor-ultimo-mes-ae95ac.json"
   },
   {
@@ -395,14 +416,15 @@
    "origen": "explorador",
    "filas": 15,
    "columnas": [
+    "periodo",
     "activo_objeto",
     "posicion",
     "contratos",
     "monto_comprometido_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1499,
-   "sha256": "4f37512cc6dd04f99bab38735f01704ab0a87e80ec7e1f1ecde96f1c8ab7a89a",
+   "bytes": 1733,
+   "sha256": "5a051acc85274e4976d74db820aeb6166a149de593cf416d4a87b812bef32e17",
    "url": "/api/v2/resultados/forwards-y-futuros-por-activo-objeto-ultimo-mes-7cfde7.json"
   },
   {
@@ -424,8 +446,9 @@
    "id": "opciones-del-ultimo-mes-845434",
    "titulo": "Opciones del último mes",
    "origen": "explorador",
-   "filas": 18,
+   "filas": 5,
    "columnas": [
+    "periodo",
     "run_fondo",
     "nombre_fondo",
     "activo_objeto",
@@ -437,8 +460,8 @@
     "inversion_primas_miles_mf"
    ],
    "truncado": false,
-   "bytes": 3130,
-   "sha256": "dda5b6f29e53c3a9be75b9d19f06fa7b5293629607fac9a8ba1d0cbeb83d7802",
+   "bytes": 1592,
+   "sha256": "a77ff885c134178028ceb7a3094aa757b0415da3c7c71e48d414af454280fe15",
    "url": "/api/v2/resultados/opciones-del-ultimo-mes-845434.json"
   },
   {
@@ -577,6 +600,7 @@
    "origen": "explorador",
    "filas": 500,
    "columnas": [
+    "periodo",
     "run_fondo",
     "nombre_fondo",
     "administradora",
@@ -584,8 +608,8 @@
     "trimestres_con_cartera"
    ],
    "truncado": true,
-   "bytes": 76270,
-   "sha256": "63594028320140ef9dd173adbedb98cc2ea49e30f9f77cd8b171db1c81952415",
+   "bytes": 83385,
+   "sha256": "972ee61c0dd7d3984b6ea34074d1fc282f924bd56d616e612f79f31513a4ea3d",
    "url": "/api/v2/resultados/fondos-que-reportan-cartera-en-el-ultimo-trimest-43ddd6.json"
   },
   {
@@ -620,16 +644,17 @@
    "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6",
    "titulo": "Cartera nacional por tipo de instrumento, último trimestre",
    "origen": "explorador",
-   "filas": 30,
+   "filas": 31,
    "columnas": [
+    "periodo",
     "tipo_instrumento",
     "posiciones",
     "fondos",
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 2194,
-   "sha256": "174bb047b51e7011e1716527337d34de71ee8c220e27917fd28d3fc9935f2ff4",
+   "bytes": 2718,
+   "sha256": "e74ede0b19dc3ea3cb4bc182a322d2577d2b5f8ab25618971921b60c8188cb8d",
    "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6.json"
   },
   {
@@ -638,28 +663,30 @@
    "origen": "explorador",
    "filas": 20,
    "columnas": [
+    "periodo",
     "rut_emisor",
     "fondos",
     "posiciones"
    ],
    "truncado": false,
-   "bytes": 1382,
-   "sha256": "810e32919cea9d711bed2479882688d30945b36831f686f0a20905a5f7bb5bce",
+   "bytes": 1714,
+   "sha256": "5cbcd4769dd099f907109264e461886223dbf0eb38489ea6fbd9b9fe566ff64b",
    "url": "/api/v2/resultados/mayores-emisores-nacionales-ultimo-trimestre-ed27b2.json"
   },
   {
    "id": "cartera-extranjera-por-pais-emisor-ultimo-trimes-9c339d",
    "titulo": "Cartera extranjera por país emisor, último trimestre",
    "origen": "explorador",
-   "filas": 43,
+   "filas": 46,
    "columnas": [
+    "periodo",
     "pais_emisor",
     "posiciones",
     "fondos"
    ],
    "truncado": false,
-   "bytes": 1928,
-   "sha256": "6435dd19059d034f0ad05bab3c526a6bfc406eea966250f9b03f633f9cf85898",
+   "bytes": 2712,
+   "sha256": "c9675ed3201d85c235f80480cb5ee107c7d61bbad522c14cc2724b1ccd5c3f7a",
    "url": "/api/v2/resultados/cartera-extranjera-por-pais-emisor-ultimo-trimes-9c339d.json"
   },
   {
@@ -683,14 +710,15 @@
    "origen": "explorador",
    "filas": 20,
    "columnas": [
+    "periodo",
     "activo_objeto",
     "posicion",
     "contratos",
     "fondos"
    ],
    "truncado": false,
-   "bytes": 1471,
-   "sha256": "91f5f286d5f87eebe18d0f5885d8e095d19910bfcb6b8d02e72dca9ccfacb465",
+   "bytes": 1781,
+   "sha256": "d0b6ce168d24ffcc550387fcf9451218b3a37a2d639f6d20b164f83004b423ec",
    "url": "/api/v2/resultados/forwards-y-futuros-por-activo-objeto-ultimo-trim-23a13d.json"
   },
   {
@@ -699,12 +727,13 @@
    "origen": "explorador",
    "filas": 15,
    "columnas": [
+    "periodo",
     "contraparte",
     "contratos"
    ],
    "truncado": false,
-   "bytes": 1125,
-   "sha256": "7a521f28a810c68cc782fbaf2ea4192d05023baf747cf9c32172a09bc1f6ab6e",
+   "bytes": 1374,
+   "sha256": "7554638987275beeaa21cf5828708bdb7a93e4eeab243ac74c681467aaed3265",
    "url": "/api/v2/resultados/contrapartes-de-derivados-ultimo-trimestre-7d2cb1.json"
   },
   {
@@ -726,16 +755,17 @@
    "id": "pactos-por-tipo-de-operacion-y-contraparte-ultim-ff7185",
    "titulo": "Pactos por tipo de operación y contraparte, último trimestre",
    "origen": "explorador",
-   "filas": 8,
+   "filas": 10,
    "columnas": [
+    "periodo",
     "tipo_operacion",
     "contraparte",
     "pactos",
     "tasa_prom_pct"
    ],
    "truncado": false,
-   "bytes": 1288,
-   "sha256": "d36296320568dd410f2fb62a7630a071d5a0c911048e3ecf36efd14859c684a6",
+   "bytes": 1588,
+   "sha256": "050c5d57efcd028da6878c0e53442d3a26a7bbbb588d47256457bdc82a3d274f",
    "url": "/api/v2/resultados/pactos-por-tipo-de-operacion-y-contraparte-ultim-ff7185.json"
   },
   {
@@ -887,7 +917,7 @@
    "id": "activos-pasivos-y-patrimonio-por-agf-ultimo-trim-116d13",
    "titulo": "Activos, pasivos y patrimonio por AGF, último trimestre (MM$)",
    "origen": "explorador",
-   "filas": 53,
+   "filas": 51,
    "columnas": [
     "periodo",
     "razon_social",
@@ -898,8 +928,8 @@
     "patrimonio_mm"
    ],
    "truncado": false,
-   "bytes": 8334,
-   "sha256": "91206ad1809994224a8402f4e83859d56696474100d1dfdb53abb5bcf240bcf7",
+   "bytes": 8100,
+   "sha256": "ebe8490bbb00ae7f1b0dbd5267efd6f4ac8a3534eba855d0e606f6ddd88de26c",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-agf-ultimo-trim-116d13.json"
   },
   {
@@ -1070,15 +1100,16 @@
    "id": "total-de-activos-por-banco-ultimo-periodo-dd61ba",
    "titulo": "Total de activos por banco (último periodo)",
    "origen": "explorador",
-   "filas": 17,
+   "filas": 18,
    "columnas": [
+    "periodo",
     "codigo_institucion",
     "razon_social",
     "importe_clp"
    ],
    "truncado": false,
-   "bytes": 1747,
-   "sha256": "554e46460228f82aca319ed762b12363c90089ea8dadc5e8f3ef9bd18752c8d7",
+   "bytes": 2096,
+   "sha256": "ce51e320a972d506dc5c17ea4d5f62d3c6d98903a42213c4528e20c33ae799bd",
    "url": "/api/v2/resultados/total-de-activos-por-banco-ultimo-periodo-dd61ba.json"
   },
   {
@@ -1124,15 +1155,16 @@
    "id": "utilidad-del-ejercicio-por-banco-ultimo-periodo-c1244e",
    "titulo": "Utilidad del ejercicio por banco (último periodo)",
    "origen": "explorador",
-   "filas": 17,
+   "filas": 18,
    "columnas": [
+    "periodo",
     "codigo_institucion",
     "razon_social",
     "importe_clp"
    ],
    "truncado": false,
-   "bytes": 1706,
-   "sha256": "fd6305d780e3a2fc28c66bd7cafcff4762464ca9e3d523ac9a62ffec15f1f391",
+   "bytes": 2061,
+   "sha256": "e7ed578116559c6ed9e2840f8cf0e60862cbe4423ac52152203440cee1e8a807",
    "url": "/api/v2/resultados/utilidad-del-ejercicio-por-banco-ultimo-periodo-c1244e.json"
   },
   {
@@ -1838,7 +1870,7 @@
    "id": "activos-pasivos-y-patrimonio-por-intermediario-u-7d28ba",
    "titulo": "Activos, pasivos y patrimonio por intermediario, último trimestre (MM$)",
    "origen": "explorador",
-   "filas": 33,
+   "filas": 32,
    "columnas": [
     "periodo",
     "razon_social",
@@ -1848,8 +1880,8 @@
     "patrimonio_mm"
    ],
    "truncado": false,
-   "bytes": 5092,
-   "sha256": "a1cdc7491f4da2f5104a334f7cf9b5839cea3955e7d73d4674c6e6ec224445d0",
+   "bytes": 5006,
+   "sha256": "05efa292a2c8b973cc1ae5dedc62ab6bf981fa2c43b484cdcc8f8d08db363cc5",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-intermediario-u-7d28ba.json"
   },
   {
@@ -1871,7 +1903,7 @@
    "id": "balance-completo-de-banchile-corredores-ultimo-t-31f63c",
    "titulo": "Balance completo de Banchile Corredores, último trimestre",
    "origen": "explorador",
-   "filas": 40,
+   "filas": 41,
    "columnas": [
     "periodo",
     "seccion",
@@ -1881,8 +1913,8 @@
     "valor_miles_clp"
    ],
    "truncado": false,
-   "bytes": 4895,
-   "sha256": "c91ca23a7bd4a7674dd9f21c6c96cbf7979840c7fd9629154740f6455d084ad0",
+   "bytes": 5051,
+   "sha256": "023db6fcbe26b7e2dcad7782a8668e46c40647b44891130aeb0d4f52c3375b7f",
    "url": "/api/v2/resultados/balance-completo-de-banchile-corredores-ultimo-t-31f63c.json"
   },
   {
@@ -1981,8 +2013,8 @@
     "patrimonio_mm"
    ],
    "truncado": false,
-   "bytes": 2012,
-   "sha256": "fd8c795950d42bb6d4c75d2135138e0cc7ed02c5c3372cd896e5cdc3f13bb046",
+   "bytes": 2051,
+   "sha256": "d9409a5f8f893a1bf31a799abb4e27cf07779799f301a27cafe91210f47f5ca5",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-securitizadora--3cfaa0.json"
   },
   {
@@ -2331,8 +2363,8 @@
     "patrimonio_mm"
    ],
    "truncado": false,
-   "bytes": 1576,
-   "sha256": "1b3a6bc2b45b0e0e8f7a906157b21edf7984d11b6ea25865ed67646a4354856c",
+   "bytes": 1606,
+   "sha256": "461bd6338441b9136a448b61bf870efee8bdbb2eda856a41b0e87cadc5c9a21c",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-ccaf-ultimo-tri-bca2ef.json"
   },
   {
@@ -2500,13 +2532,14 @@
    "origen": "terminal",
    "filas": 10,
    "columnas": [
+    "periodo",
     "nemotecnico",
     "aseguradoras",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1150,
-   "sha256": "6d8cf672ae36b8c84f632000fcdd7d5650b3511099fb08a40f87fcf6ff10bd98",
+   "bytes": 1304,
+   "sha256": "48b4be818a0d9718623b41cbb9e2924f7a189da13d730c0ef17a3818ec08fb62",
    "url": "/api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"
   },
   {
@@ -2515,14 +2548,15 @@
    "origen": "terminal",
    "filas": 15,
    "columnas": [
+    "periodo",
     "tipo_instrumento",
     "posiciones",
     "fondos",
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1531,
-   "sha256": "9e7bf369506be48184a5015c2bbd2098a5be4ae3f03e14d8d1878cd2cdc5080f",
+   "bytes": 1750,
+   "sha256": "4f2f9d927633334dbe5964889994bece6c1da1ac92c36946fc0d703207d61fd2",
    "url": "/api/v2/resultados/fondos-mutuos-cartera-nacional-por-tipo-2f4342.json"
   },
   {
@@ -2531,14 +2565,15 @@
    "origen": "terminal",
    "filas": 10,
    "columnas": [
+    "periodo",
     "sector",
     "tipo_instrumento",
     "instrumentos",
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1299,
-   "sha256": "3b57bebcda365025249e05328df786102a4b59a674a6474059aed769f1ab6e8e",
+   "bytes": 1440,
+   "sha256": "bdf81fd5ebe736d94743aef3218e522ee2980e80b4bf934d2473c1c2bc056ffa",
    "url": "/api/v2/resultados/renta-fija-de-seguros-ultimo-periodo-acf3bb.json"
   },
   {
@@ -2547,14 +2582,15 @@
    "origen": "terminal",
    "filas": 5,
    "columnas": [
+    "periodo",
     "sector",
     "tipo_registro",
     "contratos",
     "valor_razonable_m_clp"
    ],
    "truncado": false,
-   "bytes": 1025,
-   "sha256": "c556551dfdad3ff69378e00a67e3d04864ba73342dc034cbae4129839454126f",
+   "bytes": 1099,
+   "sha256": "0f51ed895d1b5a9154b36891413786e9a8e5794863e652d13d37be7c6bc33ae1",
    "url": "/api/v2/resultados/derivados-de-seguros-por-tipo-ultimo-periodo-d13424.json"
   },
   {
@@ -2563,13 +2599,14 @@
    "origen": "terminal",
    "filas": 15,
    "columnas": [
+    "periodo",
     "pais_emisor",
     "posiciones",
     "fondos"
    ],
    "truncado": false,
-   "bytes": 1201,
-   "sha256": "e9655abaff0c864be280fd91d1cc6232fbdea966fa87de7b93b412068fb47c8a",
+   "bytes": 1425,
+   "sha256": "61cab91dc0868968232439f8531b937df3a6d04595af2daf3c4908ad2e18caaf",
    "url": "/api/v2/resultados/cartera-extranjera-ffmm-por-pais-ultimo-periodo-038f43.json"
   },
   {
@@ -2578,14 +2615,15 @@
    "origen": "terminal",
    "filas": 15,
    "columnas": [
+    "periodo",
     "tipo_instrumento",
     "posiciones",
     "fondos",
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1571,
-   "sha256": "31fc433b8e736bcbaa28b51e9278044fbe37377a5cb69902dd4b87dce8a98c07",
+   "bytes": 1790,
+   "sha256": "5c8af3cf2d44b516e1a52dd7eb9df9bd4f600f381fe8e4d8db8f7f2c160c41dd",
    "url": "/api/v2/resultados/fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb.json"
   },
   {
@@ -2594,6 +2632,7 @@
    "origen": "terminal",
    "filas": 67,
    "columnas": [
+    "periodo",
     "sector",
     "rut_aseguradora",
     "nombre_aseguradora",
@@ -2601,8 +2640,8 @@
     "meses_reportados"
    ],
    "truncado": false,
-   "bytes": 7308,
-   "sha256": "d68b1cb7a490e3403fc93bb4708d6e04d6de8b07ad60e783629f4f082b352451",
+   "bytes": 8354,
+   "sha256": "ab7b708f699fde00a79a771975de07d8456e6b5dbcb6b99b7cb66d762aa92954",
    "url": "/api/v2/resultados/aseguradoras-que-reportan-7ece34.json"
   }
  ]

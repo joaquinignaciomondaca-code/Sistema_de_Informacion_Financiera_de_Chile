@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "ciudad",
   "inmuebles",
   "valor_final_m_clp"
@@ -15,56 +16,66 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "SANTIAGO",
-   23517,
-   8449451968
+   23502,
+   8492716722
   ],
   [
+   "2026-11",
    "ANTOFAGASTA",
-   99,
-   341312609
+   106,
+   339756430
   ],
   [
+   "2026-11",
    "VINA DEL MAR",
    214,
-   320546438
+   325876535
   ],
   [
+   "2026-11",
    "VALPARAISO",
-   261,
-   311406543
+   254,
+   310805097
   ],
   [
+   "2026-11",
    "CONCEPCION",
-   723,
-   217085360
+   710,
+   203638838
   ],
   [
+   "2026-11",
    "COLINA",
-   313,
-   149540082
+   398,
+   190174094
   ],
   [
+   "2026-11",
    "TALCA",
-   1070,
-   147303055
+   1065,
+   151990046
   ],
   [
+   "2026-11",
+   "RANCAGUA",
+   350,
+   146719860
+  ],
+  [
+   "2026-11",
    "COQUIMBO",
    409,
-   144266024
+   145267963
   ],
   [
-   "RANCAGUA",
-   349,
-   136322032
-  ],
-  [
+   "2026-11",
    "SAN BERNARDO",
-   515,
-   135523066
+   514,
+   135909762
   ]
  ],
- "sql": "SELECT ciudad, count(*) AS inmuebles, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_bienes_raices WHERE periodo = '2026-09' GROUP BY ciudad ORDER BY valor_final_m_clp DESC LIMIT 10;",
+ "sql": "SELECT periodo, ciudad, count(*) AS inmuebles, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_bienes_raices WHERE periodo = (SELECT max(periodo) FROM seguros_bienes_raices) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }
