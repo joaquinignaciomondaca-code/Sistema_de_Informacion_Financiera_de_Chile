@@ -26,7 +26,7 @@ Extrae, valida y publica archivos financieros y series que las entidades reporta
 | Sectores del catálogo | **15**; fuentes directas: CMF, Banco Central y SPensiones. El padrón CCAF conserva procedencia histórica de SUSESO |
 | Objetos publicados | **90** (86 con archivo, 85 con filas) · más de 20 millones de filas · **≈488 MB** en 728 archivos referenciados por el catálogo |
 | Consultas sugeridas listas para usar | **159** |
-| Actualización | **21 workflows** en GitHub Actions (18 con horario; 3 sin `schedule`) |
+| Actualización | **22 workflows** en GitHub Actions (18 con horario; 4 sin `schedule`) |
 | Verificación | Auditorías de datos, interfaz, privacidad, automatización y pruebas unitarias en CI |
 
 Las auditorías de CI comprueban reglas concretas; no constituyen una certificación
@@ -286,6 +286,7 @@ La ausencia de un workflow no implica ausencia de procesamiento automático. El 
 | `pages.yml` | cada 6 h (03:15, 09:15, 15:15, 21:15) y push a `main` | Despliegue de `docs/` en GitHub Pages |
 | `seo-sitemap-github-action.yml` | diario 04:00 | nada: regenera metadatos y sitemap desde el catálogo fuente; excluye páginas noindex y verificación |
 | `seo_indexnow.yml` | tras publicar GitHub Pages, push manual o `workflow_dispatch` | nada: avisa IndexNow (Bing, Yandex, Naver) para descubrir el sitemap |
+| `sdk_publicado.yml` | tras publicar GitHub Pages | nada: instala el SDK y consulta un Parquet del sitio publicado |
 | `lighthouse.yml` | `pull_request` o `workflow_dispatch` | nada: mide SEO, accesibilidad y rendimiento de páginas clave y guarda los informes por 14 días |
 
 Cada publicador deja su rastro en la cabecera del archivo de datos y en `data_manifest.json`; los horarios

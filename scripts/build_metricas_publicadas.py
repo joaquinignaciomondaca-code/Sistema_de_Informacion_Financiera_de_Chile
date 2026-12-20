@@ -975,7 +975,7 @@ def main() -> int:
         etiqueta_oculta = "oculto" if cantidad_oculta == 1 else "ocultos"
         print(
             "Métricas publicadas reconciliadas: "
-            f"{f['inventario_etl']['tablas']} tablas ETL → {f['api_v2']['objetos']} objetos API; "
+            f"{f['inventario_etl']['tablas']} tablas ETL -> {f['api_v2']['objetos']} objetos API; "
             f"{f['descargas']['principal']['elementos']} visibles + "
             f"{f['descargas']['fuera_de_foco']['elementos']} fuera + "
             f"{cantidad_oculta} {etiqueta_oculta}; "
