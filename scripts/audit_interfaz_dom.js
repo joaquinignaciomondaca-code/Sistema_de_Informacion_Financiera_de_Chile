@@ -634,8 +634,8 @@ setTimeout(async () => {
   check("el fallo de DuckDB ofrece una alternativa y aclara los formatos",
     Boolean(descargasMotor && /Abrir Descargas/.test(descargasMotor.textContent) &&
       /Parquet original/.test(alert.textContent) &&
-      /CSV\/JSON combinados ya se generan en el servidor/.test(alert.textContent) &&
-      /el Excel se genera en el navegador/.test(alert.textContent)));
+      /generar un CSV o Excel desde tu navegador/.test(alert.textContent) &&
+      /resultados JSON precalculados de la API/.test(alert.textContent)));
   if (descargasMotor) descargasMotor.click();
   check("la alternativa abre Descargas, enfoca su pestaña y conserva el Parquet directo",
     document.getElementById("downloads-container").style.display === "flex" &&
