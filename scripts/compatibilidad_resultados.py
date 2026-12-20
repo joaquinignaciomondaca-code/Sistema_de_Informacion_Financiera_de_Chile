@@ -24,4 +24,7 @@ ALIAS_IDS_RESULTADOS: dict[str, str] = {
     "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb": (
         "fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9"
     ),
+    "mayores-emisores-nacionales-ultimo-mes-4fa894": (
+        "emisores-presentes-en-mas-fondos-nacionales-ulti-7e7cfd"
+    ),
 }

@@ -171,7 +171,7 @@ const EXPLORER_TREE = [
             sector: "ffmm",
             chips: [
               { label: "Cartera nacional por tipo de instrumento, último mes", query: "SELECT (SELECT max(periodo) FROM ffmm_cartera_nacional) AS periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;" },
-              { label: "Mayores emisores nacionales, último mes", query: "SELECT periodo, rut_emisor, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 10;" },
+              { label: "Emisores presentes en más fondos nacionales, último mes", query: "SELECT periodo, rut_emisor, count(DISTINCT run_fondo) AS fondos, count(*) AS posiciones FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY fondos DESC, posiciones DESC, rut_emisor LIMIT 10;" },
               { label: "Instrumentos con compromiso o en garantía, último mes", query: "SELECT periodo, situacion_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY situacion_instrumento;" },
               { label: "Cartera extranjera por país emisor, último mes", query: "SELECT periodo, pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;" },
               { label: "Fondos con inversión extranjera por mes", query: "SELECT periodo, count(DISTINCT run_fondo) AS fondos, count(*) AS posiciones FROM ffmm_cartera_extranjera GROUP BY periodo ORDER BY periodo DESC LIMIT 24;" }
@@ -190,7 +190,7 @@ const EXPLORER_TREE = [
             status: "active",
             sector: "ffmm",
             chips: [
-              { label: "Forwards y futuros por activo objeto, último mes", query: "SELECT periodo, activo_objeto, posicion, count(*) AS contratos, SUM(monto_comprometido_miles_mf) AS monto_comprometido_miles_mf FROM ffmm_futuros WHERE periodo = (SELECT max(periodo) FROM ffmm_futuros) GROUP BY ALL ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;" },
+              { label: "Forwards y futuros por activo objeto, último mes", query: "SELECT periodo, activo_objeto, posicion, count(*) AS contratos, count(DISTINCT run_fondo) AS fondos FROM ffmm_futuros WHERE periodo = (SELECT max(periodo) FROM ffmm_futuros) GROUP BY ALL ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;" },
               { label: "Contratos vigentes por mes", query: "SELECT periodo, count(*) AS contratos, count(DISTINCT run_fondo) AS fondos FROM ffmm_futuros GROUP BY periodo ORDER BY periodo DESC LIMIT 24;" },
               { label: "Opciones del último mes", query: "SELECT periodo, run_fondo, nombre_fondo, activo_objeto, nemotecnico, tipo_opcion, fecha_expiracion, numero_contratos, precio_ejercicio, inversion_primas_miles_mf FROM ffmm_opciones WHERE periodo = (SELECT max(periodo) FROM ffmm_opciones) ORDER BY run_fondo;" }
             ],

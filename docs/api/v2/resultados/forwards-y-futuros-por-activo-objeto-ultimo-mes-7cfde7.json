@@ -6,12 +6,13 @@
  "data_release": "2026-12-20.24ec36ae702f",
  "generado": "2026-12-20",
  "max_filas": 500,
+ "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
  "columnas": [
   "periodo",
   "activo_objeto",
   "posicion",
   "contratos",
-  "monto_comprometido_miles_mf"
+  "fondos"
  ],
  "filas": 15,
  "truncado": false,
@@ -21,107 +22,107 @@
    "PROM",
    "V",
    368,
-   1140947397.0
+   70
   ],
   [
    "2026-11",
    "PROM",
    "C",
    305,
-   317509053.0
+   51
   ],
   [
    "2026-11",
    "UF",
    "V",
    296,
-   2639436044.0
+   40
   ],
   [
    "2026-11",
    "UF",
    "C",
    164,
-   1915104360.0
+   31
   ],
   [
    "2026-11",
    "$$",
    "C",
    121,
-   527883213.0
+   13
   ],
   [
    "2026-11",
    "DOLAR",
    "V",
    120,
-   340411429.0
+   6
   ],
   [
    "2026-11",
    "$$",
    "V",
    103,
-   486136152.0
+   14
   ],
   [
    "2026-11",
    "NDX",
    "C",
    36,
-   27954556.0
+   3
   ],
   [
    "2026-11",
    "SPX",
    "C",
    18,
-   16179809.0
+   3
   ],
   [
    "2026-11",
    "SPX",
    "V",
    14,
-   2245905.0
+   1
   ],
   [
    "2026-11",
    "NDX",
    "V",
    13,
-   936966.0
+   1
   ],
   [
    "2026-11",
    "USD",
    "V",
    7,
-   148570865.0
+   4
   ],
   [
    "2026-11",
    "EUR",
    "C",
    6,
-   20767889.0
+   2
   ],
   [
    "2026-11",
    "ESZ6 Index",
    "C",
    5,
-   58962500.0
+   5
   ],
   [
    "2026-11",
    "EUR",
    "V",
    5,
-   22113096.0
+   2
   ]
  ],
- "sql": "SELECT periodo, activo_objeto, posicion, count(*) AS contratos, SUM(monto_comprometido_miles_mf) AS monto_comprometido_miles_mf FROM ffmm_futuros WHERE periodo = (SELECT max(periodo) FROM ffmm_futuros) GROUP BY ALL ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;",
+ "sql": "SELECT periodo, activo_objeto, posicion, count(*) AS contratos, count(DISTINCT run_fondo) AS fondos FROM ffmm_futuros WHERE periodo = (SELECT max(periodo) FROM ffmm_futuros) GROUP BY ALL ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tempfile
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -65,9 +66,40 @@ class SemanticaMonetaria(unittest.TestCase):
         self.assertIn("moneda_funcional", resultado["columnas"])
 
     def test_ffmm_no_suma_valorizaciones_sin_moneda_funcional(self):
+        for consulta in self.por_titulo.values():
+            sql = consulta["sql"].casefold()
+            if re.search(r"\bfrom\s+ffmm_(?:cartera_nacional|futuros)\b", sql):
+                self.assertNotRegex(
+                    sql,
+                    r"\bsum\s*\(\s*(?:[a-z_]\w*\.)?(?:valorizacion|monto_comprometido)_miles_mf\s*\)",
+                    consulta["titulo"],
+                )
+
+    def test_consultas_que_suman_miles_mf_declaran_moneda(self):
+        for consulta in self.por_titulo.values():
+            sql = consulta["sql"].casefold()
+            if not re.search(r"\bsum\s*\(\s*(?:[a-z_]\w*\.)?\w+_miles_mf\s*\)", sql):
+                continue
+            fuente_financiera = re.search(r"\bfrom\s+(?:fi|ffmm)_\w+", sql)
+            if fuente_financiera:
+                moneda_controlada = (
+                    "moneda_funcional" in sql
+                    or re.search(r"\bmoneda\s*=\s*'[^']+'", sql)
+                    or re.search(r"\bgroup\s+by\b[^;]*\bmoneda\b", sql)
+                )
+                self.assertTrue(moneda_controlada, consulta["titulo"])
+
+    def test_resultado_de_cartera_fi_no_recorta_combinaciones_por_sql(self):
         consulta = next(c for titulo, c in self.por_titulo.items()
-                        if titulo.startswith("Cartera nacional por tipo de instrumento, último mes"))
-        self.assertNotIn("sum(valorizacion_miles_mf)", consulta["sql"].casefold())
+                        if titulo == "Fondos de inversión: cartera nacional por tipo y moneda funcional (último período)")
+        self.assertNotRegex(consulta["sql"], r"\bLIMIT\b", consulta["titulo"])
+        resultado = json.loads((RAIZ / "docs/api/v2/resultados" / f"{consulta['id']}.json")
+                               .read_text(encoding="utf-8"))
+        self.assertIn("moneda_funcional", resultado["columnas"])
+
+    def test_truncado_documenta_que_no_mide_el_limit_del_sql(self):
+        indice = json.loads((RAIZ / "docs/api/v2/resultados/index.json").read_text(encoding="utf-8"))
+        self.assertIn("un LIMIT del SQL", indice["significado_truncado"])
 
 
 if __name__ == "__main__":
