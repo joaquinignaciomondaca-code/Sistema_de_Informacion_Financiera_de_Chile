@@ -42,9 +42,7 @@ import re
 import threading
 import time
 from contextlib import asynccontextmanager
-from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
 
 import duckdb
 from fastapi import FastAPI, Query, Request
@@ -121,11 +119,12 @@ class Motor:
         self.limites = limites or Limites()
         valor = base or os.environ.get("SIF_CHILE_BASE") or _cliente.BASE_CANONICA
         self.base, self.local = _normalizar(valor)
+        self.base_sql = (
+            str(_cliente._ruta_file_uri(self.base)).replace("\\", "/")
+            if self.local else self.base
+        )
         self._cerrado = False
-        # El SDK normaliza una carpeta a file://, pero no acepta que le pasen ya
-        # la URI: en modo local le damos la ruta de filesystem.
-        base_sdk = urlsplit(self.base).path if self.local else self.base
-        self._lectura = _cliente.Sif(base=base_sdk, conectar=False)
+        self._lectura = _cliente.Sif(base=self.base, conectar=False)
         self.catalogo = self._lectura.catalogo
         self.data_release = self.catalogo.get("data_release")
         self._con = duckdb.connect()
@@ -158,14 +157,13 @@ class Motor:
             # Modo local: acotar el disco a la carpeta de datos. DuckDB 2.0 no
             # bloquea glob/read_text con allowed_directories (verificado), así que
             # el guardia AST es quien cierra esas funciones; esto acota el resto.
-            ruta = urlsplit(self.base).path
-            con.execute("SET allowed_directories = [?]", [ruta])
+            con.execute("SET allowed_directories = [?]", [self.base_sql])
         con.execute("SET lock_configuration = true")
         ddl = self._lectura._leer("api/v2/views.sql").decode("utf-8")
         con.execute(self._reescribir_base(ddl))
 
     def _reescribir_base(self, ddl: str) -> str:
-        base = self.base.replace("'", "''")
+        base = self.base_sql.replace("'", "''")
         lineas = []
         for linea in ddl.splitlines():
             if linea.strip().startswith("SET VARIABLE sif_base"):
@@ -176,7 +174,7 @@ class Motor:
 
     def _nuevo_cursor(self):
         cur = self._con.cursor()
-        cur.execute("SET VARIABLE sif_base = ?", [self.base])
+        cur.execute("SET VARIABLE sif_base = ?", [self.base_sql])
         return cur
 
     def consultar(self, sql: str, limite: int | None = None) -> dict[str, Any]:
@@ -237,10 +235,7 @@ class Motor:
 def _normalizar(base: str) -> tuple[str, bool]:
     """Devuelve (base_normalizada, es_local). Una carpeta se vuelve URI file://."""
     if base.startswith("file://") or "://" not in base:
-        ruta = Path(base.replace("file://", "")).expanduser().resolve()
-        if not ruta.is_dir():
-            raise FileNotFoundError(f"No existe la carpeta SIF_CHILE_BASE: {ruta}")
-        return ruta.as_uri(), True
+        return _cliente._normalizar_base(base), True
     return base.rstrip("/"), False
 
 

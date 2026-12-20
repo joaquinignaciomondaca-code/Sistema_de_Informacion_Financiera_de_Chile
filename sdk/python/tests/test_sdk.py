@@ -38,6 +38,17 @@ class Contrato(unittest.TestCase):
         self.assertEqual(len(self.sif.tablas()), catalogo["totales"]["objetos"])
         self.assertEqual(len(self.sif.tablas()), 90)
 
+    def test_base_file_uri_funciona_en_windows_y_posix(self):
+        with sif_chile.connect(base=DOCS.as_uri()) as sif:
+            self.assertEqual(len(sif.tablas()), 90)
+
+    def test_file_uri_local_decodifica_espacios(self):
+        with tempfile.TemporaryDirectory(prefix="sif base local ") as temporal:
+            ruta = Path(temporal) / "contrato.txt"
+            ruta.write_text("lectura local", encoding="utf-8")
+            cliente = sif_chile.cliente.Sif(base=Path(temporal).as_uri(), conectar=False)
+            self.assertEqual(cliente._leer("contrato.txt"), b"lectura local")
+
     def test_esquema_coincide_con_el_archivo(self):
         doc = json.loads((DOCS / "api" / "v2" / "schema" / "bancos_balance.json").read_text(encoding="utf-8"))
         leido = self.sif.esquema("bancos_balance")

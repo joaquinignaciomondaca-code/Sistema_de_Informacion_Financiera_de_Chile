@@ -18,6 +18,8 @@ import os
 import urllib.request
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import urlsplit
+from urllib.request import url2pathname
 
 from . import guardia
 
@@ -35,11 +37,21 @@ def _es_ruta_local(base: str) -> bool:
     return "://" not in base
 
 
+def _ruta_file_uri(base: str) -> Path:
+    """Convierte un ``file://`` URI a una ruta nativa en Windows o POSIX."""
+    partes = urlsplit(base)
+    ruta = partes.path
+    if partes.netloc and partes.netloc.lower() != "localhost":
+        ruta = f"//{partes.netloc}{ruta}"
+    return Path(url2pathname(ruta))
+
+
 def _normalizar_base(base: str | None) -> str:
     """Una base es una URL o una carpeta. Las dos se tratan igual."""
     valor = (base or os.environ.get(ENTORNO_BASE) or BASE_CANONICA).strip()
     if _es_ruta_local(valor):
-        ruta = Path(valor).expanduser().resolve()
+        ruta = (_ruta_file_uri(valor) if valor.startswith("file://")
+                else Path(valor).expanduser()).resolve()
         if not ruta.is_dir():
             raise FileNotFoundError(f"No existe la carpeta indicada en base: {ruta}")
         return ruta.as_uri()
@@ -68,7 +80,7 @@ class Sif:
     def _leer(self, relativa: str) -> bytes:
         """Lee un archivo del contrato, por HTTP o del disco."""
         if self.local:
-            return (Path(self.base.replace("file://", "")) / relativa).read_bytes()
+            return (_ruta_file_uri(self.base) / relativa).read_bytes()
 
         destino = self._cache / "contrato" / relativa.replace("/", "__") if self._cache else None
         if destino and destino.exists():
@@ -266,7 +278,7 @@ class Sif:
                 guardados.append(salida)  # ya estaba y sigue intacto
                 continue
             if self.local:
-                origen = Path(self.base.replace("file://", "")) / parte["archivo"]
+                origen = _ruta_file_uri(self.base) / parte["archivo"]
                 salida.write_bytes(origen.read_bytes())
             else:
                 url = f"{self.base}/{parte['archivo']}"
