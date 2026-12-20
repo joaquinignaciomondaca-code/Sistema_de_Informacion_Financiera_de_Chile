@@ -4990,30 +4990,30 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_uf.parquet",
-     "bytes": 35795
+     "bytes": 35810
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_uf.completo.csv",
-    "bytes": 132157,
-    "filas": 4736
+    "bytes": 132185,
+    "filas": 4737
    },
    "json": {
     "ruta": "outputs/macro/macro_uf.completo.json",
-    "bytes": 316834
+    "bytes": 316901
    },
    "nota": null,
-   "filas": 4736,
+   "filas": 4737,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_uf.parquet",
-      "bytes": 35795
+      "bytes": 35810
      }
     ],
     "where": "",
-    "filas": 4736
+    "filas": 4737
    }
   },
   "macro_utm": {
@@ -5410,7 +5410,7 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_series_catalogo.parquet",
-     "bytes": 10973
+     "bytes": 10975
     }
    ],
    "where": "",
@@ -5429,7 +5429,7 @@
     "archivos": [
      {
       "ruta": "outputs/macro/macro_series_catalogo.parquet",
-      "bytes": 10973
+      "bytes": 10975
      }
     ],
     "where": "",
@@ -7077,7 +7077,7 @@
    }
   }
  },
- "generado": "2026-12-20T17:00:57+00:00",
+ "generado": "2026-12-20T17:08:41+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,
