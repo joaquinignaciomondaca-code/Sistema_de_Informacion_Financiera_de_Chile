@@ -6,7 +6,7 @@
  "generado": "2026-12-19",
  "total": 159,
  "filas": 6291,
- "bytes": 828375,
+ "bytes": 828377,
  "truncadas": 2,
  "max_filas": 500,
  "nota": "Resultados calculados en el build sobre el mismo Parquet que publica el sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una con su SQL a la vista para poder reproducirla o discutirla.",
@@ -1344,8 +1344,8 @@
     "uf_var_mensual_pct"
    ],
    "truncado": false,
-   "bytes": 1797,
-   "sha256": "8ccc5bed378876a422006900bfecc72029220b59a2ab07878bdc78b57995e431",
+   "bytes": 1798,
+   "sha256": "0a58be7e13287a5348bc0e943e83a382f0f921101c7e14e791ebd5fdb70a587b",
    "url": "/api/v2/resultados/uf-valor-de-cierre-de-cada-mes-y-variacion-mensu-73d97c.json"
   },
   {
@@ -1359,8 +1359,8 @@
     "utm_valor_clp"
    ],
    "truncado": false,
-   "bytes": 1797,
-   "sha256": "9892fe02c21e14f6059cfd5e76398a8a3a09a56fc359ae4bc9c74abb643550b4",
+   "bytes": 1798,
+   "sha256": "5ecd736eb4c750c8fd60cf149dc9e97818f13a8a1fa6598196e7e54dcf69dea4",
    "url": "/api/v2/resultados/uf-y-utm-vigentes-ultimo-valor-de-cada-mes-249a2e.json"
   },
   {
@@ -1598,7 +1598,7 @@
    ],
    "truncado": false,
    "bytes": 7838,
-   "sha256": "40f153f98529f1e1fb3d722f88798b8431fa774f44c7df7620ee289c34def46b",
+   "sha256": "10ebcc730550b9434c37843f93eae420e9f3fe328521043c4d700f9099b7763f",
    "url": "/api/v2/resultados/catalogo-series-frecuencia-unidad-y-ultima-fecha-4573aa.json"
   },
   {
@@ -1615,7 +1615,7 @@
    ],
    "truncado": false,
    "bytes": 1531,
-   "sha256": "0c9c5cfdbd98fb1c78797584e31689239543627f4bd1bbf857cb7bdf0e4edd99",
+   "sha256": "56192dc3cc0ff5ef2b7d296de2defbf0d79a0a9dab9e0ecc457c5c26a9789fb2",
    "url": "/api/v2/resultados/estado-de-la-ultima-consulta-al-bcch-por-grupo-b5c6d8.json"
   },
   {
