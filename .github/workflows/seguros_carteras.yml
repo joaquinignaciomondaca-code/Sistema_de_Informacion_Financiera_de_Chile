@@ -5,7 +5,7 @@ on:
 # Días fijos 1,4,7,…,28 y no '* */3': en cron `*/3` significa «cada 3 días del mes»,
     # no «cada 3 días». Ese último solo existe hasta el 28: con 31 nunca corría, y en los
     # meses de 30 el salto final era de 2 días. La lista de días no tiene ese hueco.
-    # Los días 1,4,7,…,28 de cada mes (14:00 UTC). Las compañías informan el mes M hasta mediados de M+1 y la CMF
+    # Día fijo de la secuencia 1,4,7,…,28, escalonado entre flujos (14:00 UTC). Las compañías informan el mes M hasta mediados de M+1 y la CMF
     # lo publica después; cualquiera de los tres intentos lo recoge. Es incremental: los meses ya
     # publicados no se descargan, y si el mes pendiente aún no está la corrida termina sin cambios.
     - cron: '0 14 22 * *'
@@ -72,6 +72,10 @@ jobs:
   validar-y-publicar:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
+    env:
+      # Sal de seudonimización: sin ella los property_id BIEN- se calculan sin sal y son
+      # reversibles por fuerza bruta. Vive sólo en Settings → Secrets and variables → Actions.
+      SIF_PRIV_SALT: ${{ secrets.SIF_PRIV_SALT }}
     outputs:
       publicados: ${{ steps.publicar.outputs.publicados }}
     steps:
@@ -104,6 +108,15 @@ jobs:
       - name: Diagnóstico de los meses pendientes (no escribe)
         continue-on-error: true
         run: python -m seguros.scripts.actualizar_carteras --diagnostico --cache /tmp/cmf1835 --max-periodos "${{ inputs.max_periodos || '240' }}"
+
+      # Compuerta de privacidad: sin sal, los seudónimos BIEN- se reproducen con una tabla de
+      # hashes sobre roles de alcance acotado. No se publica nada en ese estado.
+      - name: Exigir la sal de seudonimización (SIF_PRIV_SALT)
+        run: |
+          if [ -z "${SIF_PRIV_SALT}" ]; then
+            echo "::error title=SIF_PRIV_SALT::Falta el secreto de repositorio SIF_PRIV_SALT (Settings → Secrets and variables → Actions). Sin sal, los seudónimos EMI-/BIEN- son reversibles por fuerza bruta; este flujo no publica en ese estado."
+            exit 1
+          fi
 
       - name: Descargar, validar y publicar los meses pendientes
         id: publicar

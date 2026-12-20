@@ -11,18 +11,18 @@ Extrae, valida y publica archivos financieros y series que las entidades reporta
 
 **▶ [Abrir el sistema](https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/)** — sin instalar nada, las consultas corren en tu navegador.
 
-**Visibilidad y referencia:** [plan gratuito de visibilidad orgánica](docs/seo/plan-visibilidad-organica.md) · [tutorial: consultar carteras de seguros con Python y DuckDB](docs/guias/consulta-cartera-seguros-python/index.html) · [cómo citar el software](CITATION.cff) · [perfil y proyectos del autor](https://github.com/joaquinignaciomondaca-code).
+**Referencia:** [tutorial: consultar carteras de seguros con Python y DuckDB](docs/guias/consulta-cartera-seguros-python/index.html) · [cómo citar el software](CITATION.cff) · [perfil y proyectos del autor](https://github.com/joaquinignaciomondaca-code).
 
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![DuckDB-Wasm 1.28.0](https://img.shields.io/badge/DuckDB--Wasm-1.28.0-FFF000?logo=duckdb&logoColor=black)
 ![SQL local en el navegador](https://img.shields.io/badge/SQL-local%20en%20el%20navegador-2ea44f)
 ![Datos](https://img.shields.io/badge/datos-90%20objetos%20%C2%B7%20m%C3%A1s%20de%2019%20M%20filas-blue)
-![Serie](https://img.shields.io/badge/serie-2001--01%20%E2%86%92%202026--09-informational)
+![Serie](https://img.shields.io/badge/serie-2001--01%20%E2%86%92%202026--11-informational)
 ![Sitio en GitHub Pages](https://img.shields.io/badge/sitio-GitHub%20Pages-2ea44f?logo=github&logoColor=white)
 
 | En números | |
 |---|---|
-| Historia cubierta | **25 años** · 2001-01 → 2026-09 |
+| Historia cubierta | **25 años** · 2001-01 → 2026-11 (la serie más larga; cada objeto publica su propio último período en su manifiesto) |
 | Sectores del catálogo | **15**; fuentes directas: CMF, Banco Central y SPensiones. El padrón CCAF conserva procedencia histórica de SUSESO |
 | Objetos publicados | **90** (86 con archivo, 85 con filas) · más de 20 millones de filas · **≈488 MB** en 728 archivos referenciados por el catálogo |
 | Consultas sugeridas listas para usar | **159** |
@@ -38,7 +38,7 @@ cada conjunto antes de publicar un análisis.
 
 Los recuentos tienen unidades distintas: `data_manifest.json` registra **89 entradas ETL**; el contrato API publica **90 objetos lógicos**, porque la tabla fuente de líneas bancarias se materializa como dos vistas filtradas; y el catálogo de descargas distribuye esos 90 elementos en **74 visibles + 15 fuera del foco + 1 oculto**. «Objetos», «tablas de origen» y «elementos de navegación» no son sinónimos. Filas, bytes, IDs, particiones y rutas se contrastan automáticamente en [`metricas_publicadas.json`](docs/metricas_publicadas.json).
 
-Para leer estos términos: **objeto** es un recurso con ID propio en el catálogo API; **entrada ETL** es una unidad del manifiesto de extracción; **elemento de descarga** es una opción del catálogo, cuyo nivel visible es una clasificación editorial. «**Conjunto de datos**» se usa aquí en sentido general y no como un nivel adicional del contrato. Una **vista SQL** es un nombre consultable por DuckDB: puede corresponder a un objeto, ser un alias o una vista auxiliar; las cuatro auxiliares no son objetos ni descargas. Una **consulta** es una instrucción SQL, no un objeto de datos. **Filas** cuenta registros por objeto o archivo; no implica unicidad global y una ruta compartida puede aparecer en más de un objeto. La **unidad de observación** depende de cada tabla y fuente: el catálogo API no ofrece un campo uniforme para ella, así que hay que revisarla en la ficha, el esquema y la documentación de la fuente, sin inferirla del conteo de filas o de una clave aparente.
+Para leer estos términos: **objeto** es un recurso con ID propio en el catálogo API; **entrada ETL** es una unidad del manifiesto de extracción; **elemento de descarga** es una opción del catálogo, con nivel editorial. No son sinónimos, y «conjunto de datos» no es un nivel adicional del contrato. **Filas** cuenta registros por objeto o archivo y no implica unicidad global; la **unidad de observación** varía por tabla y fuente y se revisa en la ficha de cada objeto. Las definiciones completas —vista SQL, consulta, vistas auxiliares— están en [`docs/api/README.md`](docs/api/README.md); el estándar de nombres de tablas, en [`docs/NAMING.md`](docs/NAMING.md).
 
 ---
 
@@ -69,15 +69,16 @@ GROUP BY pais_emisor
 ORDER BY posiciones DESC;
 ```
 
-Resultado real, último período publicado (2026-09, verificado el 2026-10-20):
+Resultado real, último período publicado (2026-11, verificado el 2026-12-20):
 
 | pais_emisor | posiciones | fondos |
 |---|---:|---:|
-| US | 1.100 | 146 |
-| LU | 524 | 141 |
-| IE | 489 | 103 |
-| BR | 100 | 14 |
-| GB | 84 | 42 |
+| US | 1.054 | 142 |
+| LU | 489 | 140 |
+| IE | 470 | 97 |
+| BR | 96 | 10 |
+| MX | 73 | 7 |
+| GB | 70 | 36 |
 
 Luxemburgo e Irlanda por delante de Brasil y Reino Unido: el patrón esperable de domiciliación de vehículos de fondos, visible en una consulta.
 
@@ -129,23 +130,23 @@ La web publica **159 consultas sugeridas** organizadas por sector, para no parti
 
 ## 3. Los datos
 
-**Actualización FI (2026-10-02):** el balance y los resultados de FIRES/FINRE desde XML FIEF
+**Fondos de inversión (estado al 2026-12-20):** el balance y los resultados de FIRES/FINRE desde XML FIEF
 se publican con contextos separados, cuadraturas y cotejo por cuenta/columna. El cierre más reciente,
-**2026-06**, incluye **908 fondos**, 66.864 filas de balance, 97.860 de resultados y **35.570
-reglas contables validadas en ese cierre**. El backfill ya cubre **16 cierres entre 2022-03 y 2026-06**
-(985.908 filas de balance y 1.164.000 de resultados), pero aún faltan 2023-06, 2025-03 y cierres
-anteriores a 2022; no se presenta como una serie continua. La corrida del 2026-10-04 se detuvo al
-releer cierres históricos porque la CMF rechazó parte de las descargas; el último cierre y las carteras
-siguen en 2026-06. Seis documentos y los contextos adicionales defectuosos se excluyen con motivo
-explícito. [Fuente, controles y ejecución](fi/README.md).
+**2026-09**, incluye **924 fondos**, 68.208 filas de balance y 99.480 de resultados (en el cierre
+2026-06, verificado el 2026-10-02, se validaron 35.570 reglas contables). El backfill cubre
+**18 cierres entre 2022-03 y 2026-09** (1.101.198 filas de balance y 1.329.450 de resultados), pero
+aún faltan 2025-03 y los cierres anteriores a 2022; no se presenta como una serie continua.
+**2023-06** y **2026-09** están publicados como cierres parciales (documentos negados por la CMF,
+piso declarado en `fi_eeff_control.json`). Seis documentos y los contextos adicionales defectuosos
+se excluyen con motivo explícito. [Fuente, controles y ejecución](fi/README.md).
 
 *Cifras del catálogo publicado (`docs/api/v2/catalog.json`); cada serie muestra su propio último período publicado.*
 
 | Sector | Elementos | Filas (suma por objeto) | Serie | Fuente |
 |---|---:|---:|---|---|
 | Seguros de Vida y Generales | 24 | 11.361.979 | 2016-11 → 2026-11 | CMF · Circular 1835 |
-| Fondos Mutuos | 7 | 3.682.893 | Carteras 2001-01 → 2026-09; EEFF 2010-12 → 2025-12 | CMF · Circulares 1333 y 1997 |
-| Fondos de Inversión | 9 | 3.516.961 | Carteras 2020-03 → 2026-06; pactos 2012-03 → 2026-06; EEFF 2022-03 → 2026-06 (16 cierres, backfill parcial) | CMF · LUF / Circular 1998 · XML FIEF |
+| Fondos Mutuos | 7 | 3.682.893 | Carteras 2001-01 → 2026-11; EEFF 2010-12 → 2025-12 | CMF · Circulares 1333 y 1997 |
+| Fondos de Inversión | 9 | 3.516.961 | Carteras 2020-03 → 2026-09; pactos 2012-03 → 2026-09; EEFF 2022-03 → 2026-09 (18 cierres, backfill parcial) | CMF · LUF / Circular 1998 · XML FIEF |
 | Corredoras de Bolsa | 4 | 188.228 | 2010-12 → 2026-09 | CMF · FECU IFRS |
 | Administradoras Generales de Fondos | 3 | 131.983 | 2010-06 → 2026-09 | CMF · IFRS |
 | Macroeconomía y Tasas | 24 | 41.973 | diaria / mensual / trimestral | BCCh |
@@ -164,11 +165,11 @@ explícito. [Fuente, controles y ejecución](fi/README.md).
 
 ### Operaciones REPO (pactos): cobertura vigente
 
-- **Seguros:** `seguros_pactos`, mensual, hasta **2026-09** (218 filas en septiembre; 11.371 en la serie).
-- **Fondos de inversión:** `fi_pactos`, trimestral, hasta **2026-06** (40 filas en junio; 1.698 en la serie), con VRC y CRV. Por prudencia, los dos últimos períodos disponibles se tratan como cautelares (**2026-03** y **2026-06**); sus datos se conservan, pero no se consideran definitivos para comparaciones concluyentes.
+- **Seguros:** `seguros_pactos`, mensual, hasta **2026-11** (239 filas en noviembre; 11.795 en la serie).
+- **Fondos de inversión:** `fi_pactos`, trimestral, hasta **2026-09** (59 filas en septiembre; 1.757 en la serie), con VRC y CRV. Por prudencia, los dos últimos períodos disponibles se tratan como cautelares; hoy son **2026-06** y **2026-09**. Sus datos se conservan, pero no se consideran definitivos para comparaciones concluyentes.
 - **Fondos mutuos:** no hay una tabla independiente de pactos/REPO en la extracción actual; su ausencia no equivale a cero operaciones.
 
-Las corridas del 2026-10-04 terminaron bien sin período nuevo; una actualización posterior incorporó seguros 2026-09 (218 filas; `data_manifest.json` registra `ultima_actualizacion=2026-10-21`). FI sigue en 2026-06, con los dos cierres recientes en cautela. [Cobertura, fuentes, unidades y consultas SQL](archive/notas/cobertura_repos_pactos_2026-10-07.md).
+Seguros llegó a 2026-11 (239 filas; manifiesto actualizado el 2026-12-18) y FI a 2026-09 (59 filas), con los dos cierres más recientes en cautela. [Cobertura, fuentes, unidades y consultas SQL](archive/notas/cobertura_repos_pactos_2026-10-07.md).
 
 Cada tabla publica su **manifiesto** —períodos, archivos y registros—, de modo que se puede verificar qué contiene la web. Donde la fuente es un archivo descargable único (banca B1/B2/R1, y los TXT IFRS de AGF, securitizadoras, cajas de compensación y factoring/leasing) el manifiesto además guarda el **SHA-256 del archivo de origen**, y ahí se puede comprobar que lo publicado sale exactamente de lo descargado. En los estados financieros de fondos mutuos cada fila lleva el nombre y el SHA-256 del XML de origen (`fuente_archivo`, `sha256_archivo`). En seguros, carteras de fondos mutuos, fondos de inversión y corredoras el extractor guarda el SHA-256 de lo que devolvió la CMF (`sha256_origen` en el manifiesto) **solo para los períodos que se publiquen desde el 2026-09-29**: los anteriores se descargaron sin registrar hash y no se pueden reconstruir. En fondos de inversión, que son miles de páginas por trimestre, se guarda un hash que las resume. Macroeconomía, pensiones, fintech y los registros vigentes (listas de entidades) no tienen hash de origen.
 
@@ -187,7 +188,7 @@ Un dato financiero mal extraído es peor que no tener el dato. Cada flujo aplica
 - **Legibilidad**: más de 1 % de filas ilegibles en un archivo aborta el proceso.
 - **Esquema**: si la fuente cambia las columnas, el flujo falla en vez de publicar basura.
 
-Cuando algo falla, la web dice «no disponible». Nunca un número inventado.
+Cuando algo falla, la web dice «no disponible»: ninguna cifra se rellena a mano ni se estima para completar un vacío.
 
 **Normalización de identificadores RUT.** Antes del 2026-09-29 convivían formatos con puntos, con guion y sin dígito verificador según la industria, por lo que un `JOIN` podía devolver cero filas en silencio. El normalizador documentado en [`pipelines/auto/rut.py`](pipelines/auto/rut.py) aplica reglas por nombre de columna: `rut` y claves foráneas `rut_<entidad>` se expresan como cuerpo; `rut_dv` y campos `*_dv` se normalizan a cuerpo-DV (si la entrada es parseable y no trae DV, el código lo calcula); `rut_completo` y campos `*_completo` usan puntos y DV para cuerpos de al menos seis cifras; los identificadores de cuatro o cinco cifras quedan en formato cuerpo-DV sin puntos (los RUN de fondos son un caso observado). El antiguo `rut_formateado` pasa a `rut_completo`; si coexiste `rut_cuerpo` con `rut`, el auxiliar se combina y se retira. Cuando la fuente CMF usa el campo `nro_rut`, se conserva ese nombre, se separa el cuerpo en `nro_rut` y, si la entrada trae DV, este queda en `nro_rut_dv`; las claves `nro_rut_<...>` usan el cuerpo. Los campos `run_*` quedan fuera de esta normalización RUT. La normalización es por columna reconocida, no una afirmación de que todos los identificadores distintos representen la misma entidad. Sus pruebas cubren DV, ceros iniciales, idempotencia y conservación de otros campos; `scripts/audit_rut_formatos.py` vigila los formatos publicados y pasó sobre 887 archivos. El historial y la comparación de formatos están en [`archive/notas/rut_formatos_2026-09-29.md`](archive/notas/rut_formatos_2026-09-29.md).
 
@@ -257,28 +258,28 @@ Para agentes, el SDK expone un servidor MCP de dos herramientas (`sif_buscar`, `
 
 ## 6. Se mantiene solo
 
-Hay **21 workflows** en GitHub Actions: **18 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml` y `lighthouse.yml` son los tres sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
+Hay **22 workflows** en GitHub Actions: **18 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml`, `sdk_publicado.yml` y `lighthouse.yml` son los cuatro sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
 
 La ausencia de un workflow no implica ausencia de procesamiento automático. El catálogo distingue tres modalidades: **Automático** (extracción, validación y publicación programadas), **Híbrido** (extracción o curación inicial local desde fuentes no estructuradas, seguida de validación y compilación reproducibles) y **Manual** (intervención todavía no respaldada por un compilador reproducible). El balance de patrimonios separados es actualmente híbrido: la CMF publica los estados como PDF, la consolidación inicial se hace fuera de Actions y `05_publicar_balance_patrimonios.py` ejecuta las validaciones y genera el Parquet.
 
 <details>
-<summary>Calendario de los 21 flujos (18 con horario)</summary>
+<summary>Calendario de los 22 flujos (18 con horario)</summary>
 
 | Flujo | Frecuencia (UTC) | Publica |
 |---|---|---|
 | `contrato_publicado.yml` | cada 2 h, al minuto 23 | nada: regenera esquemas, catálogo, resultados y métricas derivados de los datos publicados |
 | `macro.yml` | diario 10:00 | Macro BCCh: 51 series nativas → 23 tablas temáticas (tasas, tipo de cambio, precios, actividad, laboral, materias primas, sector externo, expectativas) + catálogo |
-| `factoring_leasing_backfill.yml` | cada 3 días, 12:20 | Serie IFRS de balance y resultados |
-| `bancos_cmf_mensual.yml` | cada 3 días, 13:00 | Particiones B1/B2/R1 de la CMF (incremental) |
-| `ifrs_sectores.yml` | cada 3 días, 13:30 | Estados IFRS de AGF, securitizadoras y CCAF |
+| `factoring_leasing_backfill.yml` | día 4 de cada mes, 12:20 | Serie IFRS de balance y resultados |
+| `bancos_cmf_mensual.yml` | día 1 de cada mes, 13:00 | Particiones B1/B2/R1 de la CMF (incremental) |
+| `ifrs_sectores.yml` | día 19 de cada mes, 13:30 | Estados IFRS de AGF, securitizadoras y CCAF |
 | `ifrs_sondeo.yml` | día 5, 13:40 | nada: describe qué sociedades del TXT IFRS quedan fuera (solo lectura) |
-| `corredoras_eeff.yml` | cada 3 días, 13:45 | FECU IFRS de corredores y agentes de valores |
-| `seguros_carteras.yml` | cada 3 días, 14:00 | Cartera de inversiones Circular 1835 |
-| `ffmm_carteras.yml` | cada 3 días, 14:00 | Cartera de fondos mutuos Circular 1333 |
+| `corredoras_eeff.yml` | día 1 de cada mes, 13:45 | FECU IFRS de corredores y agentes de valores |
+| `seguros_carteras.yml` | día 22 de cada mes, 14:00 | Cartera de inversiones Circular 1835 |
+| `ffmm_carteras.yml` | día 7 de cada mes, 14:00 | Cartera de fondos mutuos Circular 1333 |
 | `web_audit.yml` | lunes 14:00, push y PR | nada: auditorías del sitio + guardián de frescura |
-| `ffmm_eeff.yml` | cada 3 días, 14:20 | Balance y estado de resultados anuales de fondos mutuos (XML IFRS, Circular 1997) |
-| `fi_carteras.yml` | cada 3 días, 15:00 | Cartera y pactos de fondos de inversión |
-| `fi_eeff.yml` | cada 3 días, 15:35 | Balance y resultados anuales de fondos de inversión (XML IFRS) |
+| `ffmm_eeff.yml` | día 10 de cada mes, 14:20 | Balance y estado de resultados anuales de fondos mutuos (XML IFRS, Circular 1997) |
+| `fi_carteras.yml` | día 13 de cada mes, 15:00 | Cartera y pactos de fondos de inversión |
+| `fi_eeff.yml` | día 16 de cada mes, 15:35 | Balance y resultados anuales de fondos de inversión (XML IFRS) |
 | `entidades.yml` | días 10, 20 y 28, 12:30 | Altas y vigencia de las listas de entidades |
 | `normativa_cmf.yml` | lunes a viernes, 13:23 | Feed de normativa publicada por la CMF |
 | `pensiones_carteras.yml` | día 10, 10:25 | Revisión de estado; ingesta BDP solo con runner privado habilitado y gates aprobados |
@@ -290,7 +291,10 @@ La ausencia de un workflow no implica ausencia de procesamiento automático. El 
 | `lighthouse.yml` | `pull_request` o `workflow_dispatch` | nada: mide SEO, accesibilidad y rendimiento de páginas clave y guarda los informes por 14 días |
 
 Cada publicador deja su rastro en la cabecera del archivo de datos y en `data_manifest.json`; los horarios
-son los `cron` reales de `.github/workflows/*.yml`.
+son los `cron` reales de `.github/workflows/*.yml`. Los nueve flujos de extracción que antes decían
+«cada 3 días» corren ahora **un día fijo al mes**, escalonado sobre la secuencia 1,4,7,…,28 para no
+concentrar todas las corridas el día 1; el porqué y la tabla completa están en
+[`revision_compuerta_y_crons_2026-11-05.md`](archive/notas/revision_compuerta_y_crons_2026-11-05.md).
 
 </details>
 
@@ -323,7 +327,7 @@ flowchart LR
     end
 
     subgraph Repo["Repositorio · pipelines"]
-        WF[".github/workflows · 21 flujos (18 con horario)"]
+        WF[".github/workflows · 22 flujos (18 con horario)"]
         PL["pipelines/ y scripts por sector · extrae, valida, publica"]
         AUD["scripts/audit_*.py · auditorías en CI"]
     end

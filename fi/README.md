@@ -11,23 +11,26 @@ reportantes a la CMF.
 
 ## Balance y estado de resultados
 
-### Publicación y backfill (estado al 2026-10-04)
+### Publicación y backfill (estado al 2026-12-20)
 
-El cierre más reciente publicado es **2026-06**: censo local de **1.679** RUN; **908** fondos
-con estados, **765** con ausencia explícita de información y **6** excluidos (5 negativas de
-descarga CMF, 1 moneda COP no expuesta en la ficha HTML). Para junio:
+El cierre más reciente publicado es **2026-09** (parcial, ver abajo): censo local de **1.709** RUN; **924** fondos
+con estados, **776** con ausencia explícita de información y **9** excluidos (rechazos de
+descarga CMF). Para septiembre:
 
-- Balance: **66.864 filas**; resultados: **97.860 filas**.
-- Auditoría del cierre 2026-06: **35.570 reglas contables validadas**, cero fallas.
-- Contextos excluidos con motivo: 253 de balance y 135 de resultados. No implican descartar
-  el actual válido del fondo, ni se rellenan sus importes.
+- Balance: **68.208 filas**; resultados: **99.480 filas**.
+- Auditoría del cierre 2026-09: **36.204 reglas contables validadas**, cero fallas.
+- En el cierre 2026-06 (auditado el 2026-10-02) los contextos excluidos con motivo fueron 253 de
+  balance y 135 de resultados. No implican descartar el actual válido del fondo, ni se rellenan
+  sus importes.
 
-Desde la publicación inicial del 2026-10-01 se completó un backfill **parcial**: hay **16 cierres
-publicados entre 2022-03 y 2026-06**, con **985.908 filas de balance** y **1.164.000 de resultados**.
-No se publica una serie continua: faltan los cierres **2023-06** y **2025-03**, además de la
-historia anterior a 2022. El intento programado del 2026-10-04 no completó el backfill: la CMF
-rechazó 175 de 782 descargas XML de 2023-06 (`ACCION NO PERMITIDA 16`); en 2025-03 quedaron
-3 rechazos y 1 envío pendiente. Las compuertas conservaron los períodos válidos ya publicados.
+Desde la publicación inicial del 2026-10-01 se completó un backfill **parcial**: hay **18 cierres
+publicados entre 2022-03 y 2026-09**, con **1.101.198 filas de balance** y **1.329.450 de resultados**.
+No se publica una serie continua: falta el cierre **2025-03**, además de la
+historia anterior a 2022. **2023-06** se publicó parcial (607 de 782 documentos; la CMF rechazó
+175 con `ACCION NO PERMITIDA 16`) y **2026-09** también (8 documentos negados sobre 924 validados),
+con el piso declarado en `fi_eeff_control.json → parciales`. El intento programado del 2026-10-04
+no completó el backfill de 2023-06; en 2025-03 quedaron 3 rechazos y 1 envío pendiente.
+Las compuertas conservaron los períodos válidos ya publicados.
 
 Esa negativa es permanente, no un corte pasajero: reintentar el cierre completo cada tres días
 dejaba el flujo en rojo sin recuperar un solo documento. Desde el 2026-11-04 el cierre se
@@ -248,14 +251,14 @@ WHERE contexto = 'PeriodoActual'
 ORDER BY periodo DESC, patrimonio_miles_clp DESC;
 ```
 
-## Carteras y pactos (estado al 2026-10-07)
+## Carteras y pactos (estado al 2026-12-20)
 
 La CMF no publica un archivo masivo de carteras FI: cada fondo tiene, por trimestre, una
 página por tipo de cartera y otra de pactos. `scripts/actualizar_carteras.py` las recorre.
 
 - **`fi_pactos`** reúne operaciones VRC (venta con compromiso de retrocompra) y CRV (compra con
-  compromiso de retroventa). El manifiesto registra **1.698 filas** en **55 cierres con operaciones**,
-  desde **2012-03** hasta **2026-06**; junio de 2026 aporta **40 filas**. La auditoría encontró y
+  compromiso de retroventa). El manifiesto registra **1.757 filas** en **56 cierres con operaciones**,
+  desde **2012-03** hasta **2026-09**; septiembre de 2026 aporta **59 filas**. La auditoría encontró y
   quitó 18 filas de plantilla histórica (2012-03–2014-03) que traían `Nemotecnico`, `ISIN` y montos
   cero; `2012-06`, `2013-03` y `2013-06` quedaron correctamente como cierres sondeados sin operaciones.
 - El barrido histórico exclusivo de pactos cubrió **2008-03–2019-12**, los **48 cierres** y los
@@ -263,13 +266,13 @@ página por tipo de cartera y otra de pactos. `scripts/actualizar_carteras.py` l
   operaciones reales (**921 filas**) y **19** no devolvieron operaciones reales. Se excluyeron **125 filas
   centinela** de relleno y no se fabricaron operaciones ni montos cero. `pactos/historico_control.json`
   conserva el resultado y las huellas SHA-256 por cierre; `periodos_sondeados` distingue la consulta
-  completa de los 55 períodos que sí tienen filas.
+  completa de los 56 períodos que sí tienen filas.
 - El backfill de Actions (2026-10-07) completó las 48 consultas históricas sin fallas de descarga;
-  la revisión posterior encontró y corrigió las plantillas descritas arriba. El cierre 2026-09 aún
-  está dentro del plazo de presentación y no se espera todavía.
+  la revisión posterior encontró y corrigió las plantillas descritas arriba. El cierre 2026-09 ya
+  está publicado (59 filas).
 - **Cautela móvil:** para análisis, se recomienda tratar siempre los dos cierres trimestrales más
   recientes de `fi_pactos` como cautelares por posible rezago de carga de la fuente CMF. Hoy son
-  **2026-03** y **2026-06**. Los registros se conservan, pero no se consideran definitivos para
+  **2026-06** y **2026-09**. Los registros se conservan, pero no se consideran definitivos para
   comparaciones concluyentes; al publicarse un trimestre nuevo, la ventana se desplaza al nuevo par.
   Es una precaución por posible falta de carga, no un fallo del extractor.
 - El workflow es incremental; valida encabezados, cuadratura contra la fila TOTAL, legibilidad y

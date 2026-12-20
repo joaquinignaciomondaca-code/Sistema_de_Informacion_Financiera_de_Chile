@@ -1005,10 +1005,15 @@ def main(argv=None) -> int:
     ap.add_argument("--hilos", type=int, default=TRABAJADORES, help="descargas simultáneas (máx 32)")
     ap.add_argument("--fondos", nargs="*", help="solo estos RUN (pruebas; no escribe)")
     ap.add_argument("--solo-data-manifest", action="store_true")
+    ap.add_argument("--releer", action="store_true",
+                    help="relee también los trimestres ya publicados cuyos seudónimos EMI- se "
+                         "calcularon sin sal; exige SIF_PRIV_SALT (rotación de la sal de privacidad)")
     a = ap.parse_args(argv)
     if a.solo_data_manifest:
         actualizar_data_manifest(cargar_control())
         return 0
+    if a.releer and not privacidad.sal_privada():
+        ap.error("--releer exige SIF_PRIV_SALT: sin sal los seudónimos no cambian y la corrida no sirve")
     inicio = time.monotonic()
     gha = bool(os.environ.get("GITHUB_ACTIONS"))
     SALIDA.mkdir(parents=True, exist_ok=True)
@@ -1043,6 +1048,15 @@ def main(argv=None) -> int:
         pendientes = sorted(todos)
     else:
         pendientes = sorted((todos - publicados) | (reintentables & todos))
+        if a.releer:
+            # Rotación de sal: sólo los trimestres cuyos seudónimos se calcularon sin ella
+            # (los publicados antes de fijar SIF_PRIV_SALT no traen la marca o la traen falsa).
+            # Al reescribirlos se marcan con la sal presente, así que una segunda corrida
+            # --releer los salta: el progreso de la rotación es resumible entre corridas.
+            sin_sal = {p for p, meta in control["periodos"].items()
+                       if not (meta or {}).get("seudonimos_con_sal")}
+            pendientes = sorted(set(pendientes) | (todos & sin_sal))
+            print(f"Releer con sal: {len(todos & sin_sal)} trimestres publicados sin sal.")
     recientes = set(trimestres(desde, hasta)[-2:])
     print(f"Trimestres publicados: {len(control['periodos'])}. "
           f"Pendientes: {len(pendientes)} ({len(reintentables)} reintentables).")
@@ -1076,7 +1090,11 @@ def main(argv=None) -> int:
         control["periodos"][periodo] = {"registros": conteo, "n_fondos_con_cartera": len(con_cartera),
                                         "fondos_con_cartera": sorted(con_cartera, key=int),
                                         "avisos": len(avisos), "detalle_avisos": avisos[:20],
-                                        "sha256_origen": origen}
+                                        "sha256_origen": origen,
+                                        # Marca de rotación: ¿los seudónimos EMI- de este cierre se
+                                        # calcularon con SIF_PRIV_SALT? Sin la marca (o en falsa) el
+                                        # cierre entra en --releer hasta que se relee con sal.
+                                        "seudonimos_con_sal": bool(privacidad.sal_privada())}
         for run in con_cartera:
             i = control["fondos"].setdefault(run, {"primer": None, "ultimo": None, "trimestres": 0})
             i["primer"] = min(i["primer"] or periodo, periodo)

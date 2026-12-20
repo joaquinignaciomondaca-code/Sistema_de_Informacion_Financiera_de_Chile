@@ -402,5 +402,21 @@ class PactosHistoricosTest(unittest.TestCase):
                 ac.SALIDA = salida_anterior
 
 
+class ReleerSalTest(unittest.TestCase):
+    """`--releer` rota seudónimos: sin SIF_PRIV_SALT la corrida no arranca."""
+
+    def test_releer_exige_sif_priv_salt(self):
+        import os
+        from contextlib import redirect_stderr
+        from io import StringIO
+
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("SIF_PRIV_SALT", None)
+            with redirect_stderr(StringIO()) as stderr:
+                with self.assertRaises(SystemExit):
+                    ac.main(["--releer"])
+            self.assertIn("SIF_PRIV_SALT", stderr.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

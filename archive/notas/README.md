@@ -3,7 +3,7 @@
 <!-- Generado por scripts/build_indice_notas.py. No editar a mano:
      --check falla si no coincide con las notas de la carpeta. -->
 
-Las 71 notas de esta carpeta. Cada una registra una decisión, una
+Las 70 notas de esta carpeta. Cada una registra una decisión, una
 medición o una corrección, con la fecha en que se hizo y el motivo. Se citan
 desde el código, la web y las respuestas a las revisiones externas, así que
 están escritas para poder verificarse: qué se afirmó, contra qué se contrastó
@@ -12,6 +12,10 @@ y qué quedó abierto.
 Para añadir una: crea `AAAA-MM-DD_tema.md` con un `# Título` y ejecuta
 `python3 scripts/build_indice_notas.py`; el índice se rehace solo.
 
+
+## diciembre de 2026
+
+- [Revisión externa del 2026-12-20: qué se corrigió y qué queda abierto](revision_externa_2026-12-20.md) — revisión externa del repositorio completo (2.048 archivos, 22 workflows, ~783 pruebas)
 
 ## noviembre de 2026
 
@@ -80,7 +84,6 @@ Para añadir una: crea `AAAA-MM-DD_tema.md` con un `# Título` y ejecuta
 - [Traspaso para la auditoría de eficiencia y funcionalidades](traspaso_auditoria_2026-09-29.md) — la sesión que audite rendimiento y funcionalidades.
 - [Auditoría de formatos de RUT entre industrias](rut_formatos_2026-09-29.md) — todas las columnas rut y run_ de los Parquet publicados en docs/outputs/.
 - [Revisión del README — 2026-09-29](revision_readme_2026-09-29.md) — Revisión línea por línea del README.md, contrastando cada afirmación contra el
-- [El README como pieza de venta — 2026-09-29](readme_como_pieza_de_venta_2026-09-29.md) — La revisión anterior preguntaba ¿es cierto?.
 - [Auditoría y medición de eficiencia — 2026-09-29](auditoria_eficiencia_2026-09-29.md) — revisar el proyecto completo; todo es susceptible de auditoría y de
 - [Rediseño de interfaz y cambio de nombre (2026-09-28)](rediseno_ui_2026-09-28.md) — Objeto: el sitio estático de docs/ (ahora Sistema de Información Financiera de
 - [Serie IFRS CMF para Factoring y Leasing: extracción y publicación automática](factoring_leasing_serie_cmf_plan_2026-09-27.md) — El backfill descarga el histórico del índice CMF para los RUT del catálogo de Factoring/Leasing.
@@ -90,7 +93,6 @@ Para añadir una: crea `AAAA-MM-DD_tema.md` con un `# Título` y ejecuta
 
 ## Sin fecha en el nombre
 
-- [Informe de Auditoría de Visibilidad IA — SIF Chile](auditoria_visibilidad_ia.md) — Generado aplicando el skill comunitario ai-visibility-audit (wakqasahmed/ai-visibility-skills) — modelo de 6 pilares.
 - [Capacidad y tráfico del sitio](capacidad_trafico.md) — - El sitio y la API son archivos estáticos; DuckDB-Wasm procesa SQL en la pestaña del visitante.
 - [Borrador de consulta técnica a CMF: tipo de registro 6 en B.11/B.14](consulta_cmf_registro_tipo6_1835.md) — en pausa; no se requiere una consulta para incorporar los registros tipo 6 como datos de origen conservados y normalizados.
 - [Fuentes XML/XBRL por industria (auditoría y oportunidades)](fuentes_xml_por_industria.md) — Fecha de revisión: 2026-09-27
