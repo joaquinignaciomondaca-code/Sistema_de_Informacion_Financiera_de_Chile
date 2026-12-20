@@ -10,6 +10,8 @@ descargas verifiquen el hash.
 """
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import os
 import tempfile
@@ -129,6 +131,63 @@ class Datos(unittest.TestCase):
             otra = self.sif.descargar("afp_lista_entidades", tmp)
             self.assertEqual(otra[0], rutas[0])
             self.assertEqual(otra[0].stat().st_mtime_ns, antes)
+
+    def test_descarga_remota_usa_la_ruta_raw_del_contrato(self):
+        datos = b"parquet de prueba"
+        parte = {
+            "archivo": "outputs/macro/macro_uf.parquet",
+            "path": "https://raw.example/sif/docs/outputs/macro/macro_uf.parquet",
+            "sha256": hashlib.sha256(datos).hexdigest(),
+        }
+        cliente = sif_chile.Sif(base=sif_chile.BASE_CANONICA, conectar=False)
+        with patch.object(cliente, "_objeto", return_value={"id": "macro_uf"}), \
+                patch.object(cliente, "particiones", return_value={"particiones": [parte]}), \
+                patch.dict(os.environ, {}, clear=True), \
+                patch("urllib.request.urlopen", return_value=io.BytesIO(datos)) as abrir, \
+                tempfile.TemporaryDirectory() as tmp:
+            rutas = cliente.descargar("macro_uf", tmp)
+            self.assertEqual(rutas[0].read_bytes(), datos)
+        abrir.assert_called_once_with(parte["path"], timeout=120)
+
+    def test_base_de_datos_remota_permite_override_de_descarga(self):
+        datos = b"parquet de prueba"
+        parte = {
+            "archivo": "outputs/macro/macro_uf.parquet",
+            "path": "https://raw.example/original.parquet",
+            "sha256": hashlib.sha256(datos).hexdigest(),
+        }
+        cliente = sif_chile.Sif(base=sif_chile.BASE_CANONICA, conectar=False)
+        override = "https://mirror.example/docs/"
+        with patch.object(cliente, "_objeto", return_value={"id": "macro_uf"}), \
+                patch.object(cliente, "particiones", return_value={"particiones": [parte]}), \
+                patch.dict(os.environ, {"SIF_CHILE_DATA_BASE": override}), \
+                patch("urllib.request.urlopen", return_value=io.BytesIO(datos)) as abrir, \
+                tempfile.TemporaryDirectory() as tmp:
+            cliente.descargar("macro_uf", tmp)
+        abrir.assert_called_once_with(
+            "https://mirror.example/docs/outputs/macro/macro_uf.parquet", timeout=120
+        )
+
+    def test_override_local_de_base_de_datos_descarga_archivo_local(self):
+        datos = b"parquet local de prueba"
+        parte = {
+            "archivo": "outputs/macro/macro_uf.parquet",
+            "path": "https://raw.example/original.parquet",
+            "sha256": hashlib.sha256(datos).hexdigest(),
+        }
+        cliente = sif_chile.Sif(base=sif_chile.BASE_CANONICA, conectar=False)
+        with tempfile.TemporaryDirectory() as base_datos, \
+                tempfile.TemporaryDirectory() as destino:
+            fuente = Path(base_datos) / parte["archivo"]
+            fuente.parent.mkdir(parents=True)
+            fuente.write_bytes(datos)
+            with patch.object(cliente, "_objeto", return_value={"id": "macro_uf"}), \
+                    patch.object(cliente, "particiones", return_value={"particiones": [parte]}), \
+                    patch.dict(os.environ, {"SIF_CHILE_DATA_BASE": base_datos}), \
+                    patch("urllib.request.urlopen") as abrir:
+                rutas = cliente.descargar("macro_uf", destino)
+                self.assertEqual(rutas[0].read_bytes(), datos)
+        abrir.assert_not_called()
 
 
 class Guardia(unittest.TestCase):

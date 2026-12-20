@@ -6,7 +6,7 @@
  "generado": "2026-12-20",
  "total": 159,
  "filas": 6291,
- "bytes": 828377,
+ "bytes": 828443,
  "truncadas": 2,
  "max_filas": 500,
  "nota": "Resultados calculados en el build sobre el mismo Parquet que publica el sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una con su SQL a la vista para poder reproducirla o discutirla.",
@@ -94,8 +94,8 @@
    "url": "/api/v2/resultados/instrumentos-de-renta-fija-con-mas-inversion-ult-28a38b.json"
   },
   {
-   "id": "acciones-con-mayor-inversion-ultimo-mes-m-3ccad2",
-   "titulo": "Acciones con mayor inversión, último mes (M$)",
+   "id": "acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2",
+   "titulo": "Acciones y cuotas de fondos con mayor inversión, último mes (M$)",
    "origen": "explorador",
    "filas": 10,
    "columnas": [
@@ -105,13 +105,13 @@
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1315,
-   "sha256": "7ab22d1f519fc37274479f0824d5e4eb1889ef7cb9d3846b3f0045269c9bf1ec",
-   "url": "/api/v2/resultados/acciones-con-mayor-inversion-ultimo-mes-m-3ccad2.json"
+   "bytes": 1341,
+   "sha256": "af1035cce1ff6d9219e5d846159ede9a0df8e0b9188455def9267c53ea5d7d13",
+   "url": "/api/v2/resultados/acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2.json"
   },
   {
-   "id": "evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e",
-   "titulo": "Evolución de la inversión en acciones por sector (M$)",
+   "id": "evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e",
+   "titulo": "Evolución de acciones y cuotas de fondos por sector (M$)",
    "origen": "explorador",
    "filas": 24,
    "columnas": [
@@ -120,9 +120,9 @@
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1827,
-   "sha256": "06249f21293901839ae386f450c2a99efeba8691eb66fc68a6deab0adc0ff71a",
-   "url": "/api/v2/resultados/evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e.json"
+   "bytes": 1829,
+   "sha256": "d3a99dc24d236750ab2d6d5543c158b40056eae3a1e721553e4ede0f32a2e3e9",
+   "url": "/api/v2/resultados/evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e.json"
   },
   {
    "id": "fondos-mutuos-por-administradora-ultimo-mes-m-09cbea",
@@ -2495,8 +2495,8 @@
    "url": "/api/v2/resultados/distribucion-regional-28aee1.json"
   },
   {
-   "id": "acciones-en-seguros-4057a4",
-   "titulo": "Acciones en seguros",
+   "id": "acciones-y-cuotas-de-fondos-en-seguros-4057a4",
+   "titulo": "Acciones y cuotas de fondos en seguros",
    "origen": "terminal",
    "filas": 10,
    "columnas": [
@@ -2505,9 +2505,9 @@
     "valor_final_m_clp"
    ],
    "truncado": false,
-   "bytes": 1112,
-   "sha256": "468dccce4f45eefef582c50f31b5497270e21749163f0166c4e606c1ce1e4de3",
-   "url": "/api/v2/resultados/acciones-en-seguros-4057a4.json"
+   "bytes": 1150,
+   "sha256": "6d8cf672ae36b8c84f632000fcdd7d5650b3511099fb08a40f87fcf6ff10bd98",
+   "url": "/api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"
   },
   {
    "id": "fondos-mutuos-cartera-nacional-por-tipo-2f4342",

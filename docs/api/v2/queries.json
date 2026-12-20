@@ -68,10 +68,10 @@
     ],
     "tipo": "no_vacia"
    },
-   "id": "acciones-con-mayor-inversion-ultimo-mes-m-3ccad2",
+   "id": "acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2",
    "origen": "explorador",
    "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(unidades) AS unidades, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = '2026-09' GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
-   "titulo": "Acciones con mayor inversión, último mes (M$)"
+   "titulo": "Acciones y cuotas de fondos con mayor inversión, último mes (M$)"
   },
   {
    "espera": {
@@ -80,10 +80,10 @@
     ],
     "tipo": "no_vacia"
    },
-   "id": "evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e",
+   "id": "evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e",
    "origen": "explorador",
    "sql": "SELECT periodo, sector, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones GROUP BY periodo, sector ORDER BY periodo DESC, sector LIMIT 24;",
-   "titulo": "Evolución de la inversión en acciones por sector (M$)"
+   "titulo": "Evolución de acciones y cuotas de fondos por sector (M$)"
   },
   {
    "espera": {
@@ -1839,10 +1839,10 @@
     ],
     "tipo": "no_vacia"
    },
-   "id": "acciones-en-seguros-4057a4",
+   "id": "acciones-y-cuotas-de-fondos-en-seguros-4057a4",
    "origen": "terminal",
    "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
-   "titulo": "Acciones en seguros"
+   "titulo": "Acciones y cuotas de fondos en seguros"
   },
   {
    "espera": {

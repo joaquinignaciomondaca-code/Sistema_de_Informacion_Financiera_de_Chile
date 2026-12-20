@@ -376,13 +376,13 @@
             </section>
 
             <section class="info-block analisis-destacado" aria-labelledby="analisis-destacado-titulo" data-analisis-destacado
-              data-result-url="api/v2/resultados/acciones-en-seguros-4057a4.json"
+              data-result-url="api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"
               data-catalog-url="api/v2/catalog.json"
               data-query="SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;">
               <div class="analisis-destacado-copy">
                 <p class="analisis-destacado-kicker">Una pregunta, una respuesta reproducible</p>
-                <h2 id="analisis-destacado-titulo">¿Qué acciones tienen mayor valor contable en las carteras de seguros?</h2>
-                <p>Una consulta agrupa por nemotécnico el valor reportado por las aseguradoras y cuenta en cuántas compañías aparece cada instrumento.</p>
+                <h2 id="analisis-destacado-titulo">¿Qué acciones y cuotas de fondos de inversión tienen mayor valor contable en las carteras de seguros?</h2>
+                <p>Una consulta agrupa por nemotécnico el valor contable reportado por las aseguradoras y cuenta en cuántas compañías aparece cada instrumento.</p>
                 <dl class="analisis-destacado-metadatos">
                   <div><dt>Fuente</dt><dd><a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="noopener">CMF · carteras de seguros</a></dd></div>
                   <div><dt>Período</dt><dd data-analisis-periodo>2026-11</dd></div>
@@ -390,7 +390,7 @@
                 </dl>
                 <div class="analisis-destacado-acciones">
                   <button class="info-hero-btn info-hero-btn-primary" type="button" data-analisis-sql>Abrir la consulta SQL</button>
-                  <a href="api/v2/resultados/acciones-en-seguros-4057a4.json" download>Descargar resultado JSON</a>
+                  <a href="api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json" download>Descargar resultado JSON</a>
                 </div>
               </div>
               <div class="analisis-destacado-resultado">
@@ -595,7 +595,7 @@
           <!-- Chips de consultas rápidas sugeridas: el núcleo (seguros, fondos mutuos y de inversión) -->
           <div class="quick-chips" aria-label="Consultas sugeridas">
             <div class="chip" data-query="SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;">
-              Acciones en seguros
+              Acciones y cuotas de fondos en seguros
             </div>
             <div class="chip" data-query="SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;">
               Fondos mutuos: cartera nacional por tipo

@@ -10,7 +10,8 @@ lo haría un tercero, y falla si el contrato promete algo que no está.
   1d.3  `views.sql` crea las 105 vistas de catálogo y las auxiliares temporales
         de consultas; los 4 objetos vacíos no crean ninguna, con su motivo escrito.
   1d.4  Las 159 consultas publicadas corren y devuelven filas; el vacío solo se
-        admite si la tabla de la consulta está declarada vacía.
+        admite si la tabla de la consulta está declarada vacía. El ejemplo
+        principal describe las acciones y cuotas que realmente contiene.
   1d.5  Los ejemplos del README siguen siendo ciertos: el cruce devuelve un
         subconjunto de `bancos_lista_entidades`, y el período histórico fijado
         (2026-09) mantiene los mismos cinco países en cabeza.
@@ -35,9 +36,11 @@ from __future__ import annotations
 import argparse
 import functools
 import hashlib
+import html
 import http.server
 import json
 import os
+import re
 import shutil
 import socket
 import sys
@@ -222,6 +225,41 @@ def ejecutar(raiz: Path, base: str) -> tuple[list[tuple[str, bool, str]], list[s
            if fallidas or sin_filas else f"las {len(consultas)} consultas corren y devuelven filas")
     for f in (fallidas + sin_filas)[:5]:
         avisos.append(f"1d.4 · {f}")
+
+    # --- 1d.4 · semántica y resultado del ejemplo de portada -----------------
+    portada = (raiz / "index.html").read_text(encoding="utf-8")
+    hero = re.search(r"<section\b[^>]*\bdata-analisis-destacado\b[^>]*>", portada, re.S)
+    semantica_ok = False
+    detalle_semantica = "falta el análisis destacado o no se pudo asociar con una consulta"
+    if hero:
+        apertura = hero.group(0)
+
+        def atributo(nombre: str) -> str:
+            encontrado = re.search(rf'\b{re.escape(nombre)}="([^"]*)"', apertura)
+            return html.unescape(encontrado.group(1)) if encontrado else ""
+
+        consulta_portada = atributo("data-query").strip()
+        ruta_resultado = atributo("data-result-url")
+        cuerpo = portada[hero.end():]
+        h2 = re.search(r"<h2\b[^>]*>(.*?)</h2>", cuerpo, re.S)
+        titulo_portada = html.unescape(re.sub(r"<[^>]+>", "", h2.group(1))).casefold() if h2 else ""
+        consulta = next((c for c in consultas if c["sql"].strip() == consulta_portada), None)
+        resultado_id = re.search(r"api/v2/resultados/([^/]+)\.json(?:[?#]|$)", ruta_resultado)
+        semantica_ok = bool(
+            consulta
+            and "seguros_acciones" in consulta["sql"].casefold()
+            and "cuotas" in titulo_portada
+            and "fondos" in titulo_portada
+            and "cuotas" in consulta["titulo"].casefold()
+            and resultado_id
+            and resultado_id.group(1) == consulta["id"]
+        )
+        detalle_semantica = (
+            f"{consulta['id']} nombra acciones y cuotas de fondos y enlaza su resultado"
+            if semantica_ok and consulta
+            else "la pregunta, el título de consulta, la tabla mixta y el resultado no coinciden"
+        )
+    anotar("1d.4 semántica portada", semantica_ok, detalle_semantica)
 
     # --- 1d.5 · los ejemplos del README ------------------------------------
     sql_cruce = """
