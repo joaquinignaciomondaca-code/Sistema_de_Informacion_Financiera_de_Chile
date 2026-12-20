@@ -15,9 +15,29 @@
  "truncado": false,
  "datos": [
   [
+   "SANTIAGO",
+   23517,
+   8449451968
+  ],
+  [
    "ANTOFAGASTA",
    99,
    341312609
+  ],
+  [
+   "VINA DEL MAR",
+   214,
+   320546438
+  ],
+  [
+   "VALPARAISO",
+   261,
+   311406543
+  ],
+  [
+   "CONCEPCION",
+   723,
+   217085360
   ],
   [
    "COLINA",
@@ -25,9 +45,9 @@
    149540082
   ],
   [
-   "CONCEPCION",
-   723,
-   217085360
+   "TALCA",
+   1070,
+   147303055
   ],
   [
    "COQUIMBO",
@@ -43,26 +63,6 @@
    "SAN BERNARDO",
    515,
    135523066
-  ],
-  [
-   "SANTIAGO",
-   23517,
-   8449451968
-  ],
-  [
-   "TALCA",
-   1070,
-   147303055
-  ],
-  [
-   "VALPARAISO",
-   261,
-   311406543
-  ],
-  [
-   "VINA DEL MAR",
-   214,
-   320546438
   ]
  ],
  "sql": "SELECT ciudad, count(*) AS inmuebles, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_bienes_raices WHERE periodo = '2026-09' GROUP BY ciudad ORDER BY valor_final_m_clp DESC LIMIT 10;",

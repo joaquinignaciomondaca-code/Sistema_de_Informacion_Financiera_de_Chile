@@ -17,11 +17,25 @@
  "truncado": false,
  "datos": [
   [
-   "AMERIS SECURITIZADORA S.A.",
+   "VOLCOM SECURITIZADORA S.A.",
    "individual",
    "CLP",
-   null,
-   23.3
+   635.5,
+   462.3
+  ],
+  [
+   "SECURITIZADORA SECURITY S.A.",
+   "individual",
+   "CLP",
+   1609.3,
+   377.4
+  ],
+  [
+   "EF SECURITIZADORA S.A.",
+   "individual",
+   "CLP",
+   1283.5,
+   300.4
   ],
   [
    "BCI SECURITIZADORA S.A.",
@@ -31,11 +45,25 @@
    129.2
   ],
   [
-   "EF SECURITIZADORA S.A.",
+   "AMERIS SECURITIZADORA S.A.",
    "individual",
    "CLP",
-   1283.5,
-   300.4
+   null,
+   23.3
+  ],
+  [
+   "TRANSA SECURITIZADORA S.A.",
+   "individual",
+   "CLP",
+   160.8,
+   3.9
+  ],
+  [
+   "SECURITIZADORA SUDAMERICANA S.A.",
+   "individual",
+   "CLP",
+   53.6,
+   2.3
   ],
   [
    "SANTANDER S.A. SOCIEDAD SECURITIZADORA",
@@ -50,34 +78,6 @@
    "CLP",
    307.5,
    -247.8
-  ],
-  [
-   "SECURITIZADORA SECURITY S.A.",
-   "individual",
-   "CLP",
-   1609.3,
-   377.4
-  ],
-  [
-   "SECURITIZADORA SUDAMERICANA S.A.",
-   "individual",
-   "CLP",
-   53.6,
-   2.3
-  ],
-  [
-   "TRANSA SECURITIZADORA S.A.",
-   "individual",
-   "CLP",
-   160.8,
-   3.9
-  ],
-  [
-   "VOLCOM SECURITIZADORA S.A.",
-   "individual",
-   "CLP",
-   635.5,
-   462.3
   ]
  ],
  "sql": "SELECT razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Ingresos de actividades ordinarias') / 1e6, 1) AS ingresos_mm, round(max(valor) FILTER (WHERE cuenta = 'Ganancia (pérdida)') / 1e6, 1) AS ganancia_mm FROM securitizadoras_resultados WHERE periodo = '2025-12' AND estado_financiero IN ('ERFG', 'ERNG') AND repeticion = 1 GROUP BY ALL ORDER BY ganancia_mm DESC NULLS LAST;",

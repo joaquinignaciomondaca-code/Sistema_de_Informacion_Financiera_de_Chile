@@ -15,34 +15,9 @@
  "truncado": false,
  "datos": [
   [
-   "Ameris Capital",
-   1,
-   53
-  ],
-  [
-   "BTG Pactual",
-   1,
-   60
-  ],
-  [
-   "Banco de Chile / Quiñenco",
-   1,
-   41
-  ],
-  [
-   "Compass Group",
-   1,
-   79
-  ],
-  [
-   "Credicorp Capital",
-   1,
-   43
-  ],
-  [
-   "Grupo BICE / Matte",
-   1,
-   72
+   "Independiente / No Bancario",
+   37,
+   425
   ],
   [
    "Grupo LarrainVial",
@@ -50,29 +25,49 @@
    100
   ],
   [
-   "Grupo Santander",
+   "Compass Group",
    1,
-   8
+   79
   ],
   [
-   "Grupo Security",
+   "Grupo BICE / Matte",
    1,
-   0
+   72
   ],
   [
-   "Independiente / No Bancario",
-   37,
-   425
-  ],
-  [
-   "Itaú Corpbanca",
+   "BTG Pactual",
    1,
-   1
+   60
   ],
   [
    "Moneda Asset Management / Patria",
    1,
    55
+  ],
+  [
+   "Ameris Capital",
+   1,
+   53
+  ],
+  [
+   "Credicorp Capital",
+   1,
+   43
+  ],
+  [
+   "Banco de Chile / Quiñenco",
+   1,
+   41
+  ],
+  [
+   null,
+   2,
+   26
+  ],
+  [
+   "Toesca Asset Management",
+   1,
+   23
   ],
   [
    "Principal Financial Group",
@@ -85,14 +80,9 @@
    9
   ],
   [
-   "Scotiabank",
+   "Grupo Santander",
    1,
-   0
-  ],
-  [
-   "Toesca Asset Management",
-   1,
-   23
+   8
   ],
   [
    "Zurich Financial Services",
@@ -100,9 +90,19 @@
    7
   ],
   [
-   null,
-   2,
-   26
+   "Itaú Corpbanca",
+   1,
+   1
+  ],
+  [
+   "Scotiabank",
+   1,
+   0
+  ],
+  [
+   "Grupo Security",
+   1,
+   0
   ]
  ],
  "sql": "SELECT grupo_controlador, count(*) as cantidad_agf, sum(fondos_inversion_administrados) as total_fondos FROM agf_lista_entidades WHERE estado_vigencia = 'Vigente' GROUP BY grupo_controlador ORDER BY total_fondos DESC;",

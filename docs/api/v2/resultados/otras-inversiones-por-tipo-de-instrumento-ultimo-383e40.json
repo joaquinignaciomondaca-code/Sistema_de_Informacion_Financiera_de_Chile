@@ -15,14 +15,19 @@
  "truncado": false,
  "datos": [
   [
-   "ATP",
-   8,
-   29151887
+   "OIND",
+   1128,
+   631544208
   ],
   [
-   "CJ",
-   47,
-   511204
+   "OIED",
+   104,
+   388663797
+  ],
+  [
+   "PPEN",
+   9,
+   370654877
   ],
   [
    "CT",
@@ -30,9 +35,24 @@
    293816717
   ],
   [
+   "PCNP",
+   7,
+   227719099
+  ],
+  [
    "CTE",
    64,
    112444016
+  ],
+  [
+   "PCOM",
+   5,
+   64668272
+  ],
+  [
+   "ATP",
+   8,
+   29151887
   ],
   [
    "IMEQ",
@@ -45,9 +65,19 @@
    16441119
   ],
   [
+   "PHIP",
+   4,
+   9605700
+  ],
+  [
    "IMOT",
    23,
    9127080
+  ],
+  [
+   "PSFI",
+   2,
+   3965691
   ],
   [
    "IMVH",
@@ -55,39 +85,9 @@
    2906519
   ],
   [
-   "OIED",
-   104,
-   388663797
-  ],
-  [
-   "OIND",
-   1128,
-   631544208
-  ],
-  [
-   "PCNP",
-   7,
-   227719099
-  ],
-  [
-   "PCOM",
-   5,
-   64668272
-  ],
-  [
-   "PHIP",
-   4,
-   9605700
-  ],
-  [
-   "PPEN",
-   9,
-   370654877
-  ],
-  [
-   "PSFI",
-   2,
-   3965691
+   "CJ",
+   47,
+   511204
   ]
  ],
  "sql": "SELECT tipo_instrumento, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_otras_inversiones WHERE periodo = '2026-09' GROUP BY tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 15;",

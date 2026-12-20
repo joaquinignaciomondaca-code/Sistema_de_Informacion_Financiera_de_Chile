@@ -20,14 +20,14 @@
    "COOPEUCH, CAPUAL, DETACOOP, COOCRETAL"
   ],
   [
-   "Región de Valparaíso",
-   1,
-   "COONFIA"
-  ],
-  [
    "Región del Maule",
    2,
    "ORIENCOOP, AHORROCOOP"
+  ],
+  [
+   "Región de Valparaíso",
+   1,
+   "COONFIA"
   ]
  ],
  "sql": "SELECT region, count(*) as total_entidades, string_agg(nombre_fantasia, ', ') as instituciones FROM cooperativas_lista_entidades GROUP BY region ORDER BY total_entidades DESC;",

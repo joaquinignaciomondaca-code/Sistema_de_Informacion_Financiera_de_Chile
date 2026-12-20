@@ -14,8 +14,8 @@
  "truncado": false,
  "datos": [
   [
-   "DE LA ARAUCANÃA",
-   1
+   "METROPOLITANA",
+   67
   ],
   [
    "DE VALPARAÃSO",
@@ -26,8 +26,8 @@
    2
   ],
   [
-   "METROPOLITANA",
-   67
+   "DE LA ARAUCANÃA",
+   1
   ]
  ],
  "sql": "SELECT region, COUNT(*) AS total_entidades FROM fintech_rpsf_lista_entidades WHERE region != '' GROUP BY region ORDER BY total_entidades DESC;",

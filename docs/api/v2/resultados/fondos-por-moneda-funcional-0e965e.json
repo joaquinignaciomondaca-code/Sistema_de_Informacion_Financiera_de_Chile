@@ -14,20 +14,20 @@
  "truncado": false,
  "datos": [
   [
-   "$$",
-   404
+   "PROM",
+   468
   ],
   [
-   "COP",
-   1
+   "$$",
+   404
   ],
   [
    "EUR",
    48
   ],
   [
-   "PROM",
-   468
+   "COP",
+   1
   ]
  ],
  "sql": "SELECT moneda_funcional, count(*) AS fondos FROM fi_lista_entidades WHERE reporta_ultimo_periodo GROUP BY moneda_funcional ORDER BY fondos DESC;",

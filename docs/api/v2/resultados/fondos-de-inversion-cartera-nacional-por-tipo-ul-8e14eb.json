@@ -16,16 +16,22 @@
  "truncado": false,
  "datos": [
   [
-   "ACC",
-   854,
-   38,
-   2939903939.0
+   "OTDN",
+   26169,
+   145,
+   4159369434.0
   ],
   [
-   "BB",
-   1820,
-   37,
-   1982745301.0
+   "OTROD",
+   6498,
+   27,
+   512904502.0
+  ],
+  [
+   "MH",
+   3853,
+   33,
+   1457199705.0
   ],
   [
    "BE",
@@ -34,28 +40,34 @@
    2374265874.0
   ],
   [
+   "BB",
+   1820,
+   37,
+   1982745301.0
+  ],
+  [
+   "PE",
+   1021,
+   53,
+   728675478.0
+  ],
+  [
    "BPF",
    878,
    2,
    5683534.0
   ],
   [
-   "BS",
-   172,
-   29,
-   279157847.0
+   "ACC",
+   854,
+   38,
+   2939903939.0
   ],
   [
-   "BTP",
-   165,
-   24,
-   283502492.0
-  ],
-  [
-   "BTU",
-   178,
-   24,
-   198038742.0
+   "OIIF",
+   410,
+   17,
+   237937015.0
   ],
   [
    "CFI",
@@ -70,40 +82,28 @@
    595685358.0
   ],
   [
+   "BTU",
+   178,
+   24,
+   198038742.0
+  ],
+  [
+   "BS",
+   172,
+   29,
+   279157847.0
+  ],
+  [
+   "BTP",
+   165,
+   24,
+   283502492.0
+  ],
+  [
    "DPC",
    123,
    26,
    61147999.0
-  ],
-  [
-   "MH",
-   3853,
-   33,
-   1457199705.0
-  ],
-  [
-   "OIIF",
-   410,
-   17,
-   237937015.0
-  ],
-  [
-   "OTDN",
-   26169,
-   145,
-   4159369434.0
-  ],
-  [
-   "OTROD",
-   6498,
-   27,
-   512904502.0
-  ],
-  [
-   "PE",
-   1021,
-   53,
-   728675478.0
   ]
  ],
  "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY tipo_instrumento ORDER BY posiciones DESC LIMIT 15;",

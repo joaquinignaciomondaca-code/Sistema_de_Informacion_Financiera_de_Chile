@@ -27,6 +27,7 @@ import datetime as dt
 import decimal
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -65,10 +66,14 @@ def _conectar():
 
 def _consulta(con, c: dict) -> dict:
     cuerpo = c["sql"].strip().rstrip(";")
-    # `ORDER BY ALL`: sin esto, un GROUP BY con empates devuelve las filas en
-    # otro orden en cada corrida y el archivo cambia sin que cambie el dato.
+    # Respetar el ORDER BY de la consulta publicada. Si no hay orden declarado,
+    # ordenar por todas las columnas para que el resultado sea reproducible.
+    # Un empate en una consulta ordenada debe resolverse en su SQL con una
+    # columna de desempate antes de LIMIT.
+    tiene_orden = bool(re.search(r"\border\s+by\b", cuerpo, flags=re.IGNORECASE))
+    orden = "" if tiene_orden else " ORDER BY ALL"
     resultado = con.execute(
-        f"SELECT * FROM ({cuerpo}) ORDER BY ALL LIMIT {MAX_FILAS + 1}")
+        f"SELECT * FROM ({cuerpo}){orden} LIMIT {MAX_FILAS + 1}")
     columnas = [d[0] for d in resultado.description]
     filas = resultado.fetchall()
     truncado = len(filas) > MAX_FILAS
@@ -180,11 +185,8 @@ def main() -> int:
     for viejo in SALIDA.glob("*.json"):
         viejo.unlink()
     for nombre, contenido in archivos.items():
-        # El SHA-256 del índice se calcula sobre UTF-8 con LF. Path.write_text()
-        # traduce `\n` a CRLF en Windows y deja los hashes incorrectos aunque el
-        # JSON se lea igual; escribir los bytes conserva el contenido firmado.
-        (SALIDA / nombre).write_bytes(contenido.encode("utf-8"))
-    (SALIDA / "index.json").write_bytes(texto_indice.encode("utf-8"))
+        (SALIDA / nombre).write_text(contenido, encoding="utf-8")
+    (SALIDA / "index.json").write_text(texto_indice, encoding="utf-8")
     print(f"Resultados: {resumen['total']} archivos · {resumen['filas']} filas · "
           f"{resumen['bytes'] / 1024:.0f} KB · {resumen['truncadas']} truncada(s)")
     print(f"Índice: {(SALIDA / 'index.json').relative_to(RAIZ)}")

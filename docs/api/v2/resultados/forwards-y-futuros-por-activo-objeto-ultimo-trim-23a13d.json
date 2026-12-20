@@ -16,16 +16,64 @@
  "truncado": false,
  "datos": [
   [
-   "$$",
-   "C",
-   14,
+   "PROM",
+   "V",
+   96,
+   11
+  ],
+  [
+   "USD",
+   "V",
+   59,
+   8
+  ],
+  [
+   "MONEDA",
+   "V",
+   53,
+   8
+  ],
+  [
+   "CLP",
+   "V",
+   51,
    2
   ],
   [
-   "$$",
+   "CLP",
+   "C",
+   38,
+   6
+  ],
+  [
+   "UF",
+   "C",
+   37,
+   5
+  ],
+  [
+   "PROM",
+   "C",
+   29,
+   6
+  ],
+  [
+   "UF",
    "V",
-   15,
-   2
+   26,
+   4
+  ],
+  [
+   "Dolar",
+   "V",
+   22,
+   4
+  ],
+  [
+   "MXN",
+   "C",
+   17,
+   1
   ],
   [
    "BRL",
@@ -34,16 +82,28 @@
    1
   ],
   [
+   "COP",
+   "C",
+   16,
+   3
+  ],
+  [
+   "$$",
+   "V",
+   15,
+   2
+  ],
+  [
+   "$$",
+   "C",
+   14,
+   2
+  ],
+  [
    "BRL",
    "V",
    12,
    1
-  ],
-  [
-   "BTP0600433",
-   "C",
-   7,
-   3
   ],
   [
    "CLF",
@@ -58,46 +118,10 @@
    1
   ],
   [
-   "CLP",
+   "BTP0600433",
    "C",
-   38,
-   6
-  ],
-  [
-   "CLP",
-   "V",
-   51,
-   2
-  ],
-  [
-   "COP",
-   "C",
-   16,
+   7,
    3
-  ],
-  [
-   "Dolar",
-   "V",
-   22,
-   4
-  ],
-  [
-   "ICP",
-   "V",
-   6,
-   2
-  ],
-  [
-   "MONEDA",
-   "V",
-   53,
-   8
-  ],
-  [
-   "MXN",
-   "C",
-   17,
-   1
   ],
   [
    "PEN",
@@ -106,34 +130,10 @@
    2
   ],
   [
-   "PROM",
-   "C",
-   29,
-   6
-  ],
-  [
-   "PROM",
+   "ICP",
    "V",
-   96,
-   11
-  ],
-  [
-   "UF",
-   "C",
-   37,
-   5
-  ],
-  [
-   "UF",
-   "V",
-   26,
-   4
-  ],
-  [
-   "USD",
-   "V",
-   59,
-   8
+   6,
+   2
   ]
  ],
  "sql": "SELECT activo_objeto, posicion, count(*) AS contratos, count(DISTINCT run_fondo) AS fondos FROM fi_futuros WHERE periodo = '2026-06' GROUP BY activo_objeto, posicion ORDER BY contratos DESC LIMIT 20;",

@@ -15,9 +15,9 @@
  "truncado": false,
  "datos": [
   [
-   "BANCO BBVA ESPAÑA",
-   207,
-   1
+   "BANCO SANTANDER CHILE",
+   600,
+   9
   ],
   [
    "BANCO DE CHILE",
@@ -25,14 +25,19 @@
    11
   ],
   [
-   "BANCO ITAU CORPBANCA",
-   310,
+   "CITIBANK N.A.",
+   402,
+   1
+  ],
+  [
+   "SCOTIABANK CHILE",
+   381,
    3
   ],
   [
-   "BANCO SANTANDER CHILE",
-   600,
-   9
+   "BANCO ITAU CORPBANCA",
+   310,
+   3
   ],
   [
    "BANCO SANTANDER MADRID",
@@ -45,24 +50,19 @@
    4
   ],
   [
-   "CITIBANK N.A.",
-   402,
+   "SCOTIABANK",
+   226,
+   7
+  ],
+  [
+   "BANCO BBVA ESPAÑA",
+   207,
    1
   ],
   [
    "ITAU CORPBANCA",
    197,
    5
-  ],
-  [
-   "SCOTIABANK",
-   226,
-   7
-  ],
-  [
-   "SCOTIABANK CHILE",
-   381,
-   3
   ]
  ],
  "sql": "SELECT COALESCE(NULLIF(TRIM(nombre), ''), 'Sin nombre informado') AS contraparte, count(*) AS contratos, count(DISTINCT rut_aseguradora) AS aseguradoras FROM seguros_derivados WHERE periodo = '2026-09' GROUP BY 1 ORDER BY contratos DESC LIMIT 10;",

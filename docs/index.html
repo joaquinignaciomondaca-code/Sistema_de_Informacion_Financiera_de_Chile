@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/assets/og_sif_1200x630.png">
   <meta name="twitter:image:alt" content="SIF — Sistema de Información Financiera de Chile">
 
-  <meta name="sif:data-release" content="2026-12-19.9dfc43d5711a">
+  <meta name="sif:data-release" content="2026-12-19.082ead630698">
 
   <script type="application/ld+json">
 {
@@ -43,7 +43,7 @@
   "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/",
   "datePublished": "2026-12-19",
   "dateModified": "2026-12-19",
-  "version": "2026-12-19.9dfc43d5711a",
+  "version": "2026-12-19.082ead630698",
   "creator": {
     "@type": "Person",
     "name": "Joaquín Mondaca",
@@ -124,7 +124,7 @@
         href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="css/app.css?v=fi-eeff-5631b4b621eb">
+  <link rel="stylesheet" href="css/app.css?v=fl-20261219-homepage-default-info">
 
   <!-- Arranque temprano de los dos JSON que necesita el render (2 KB y 34 KB).
        Se piden aquí, mientras se parsea el <head>, en vez de esperar a que se
@@ -298,7 +298,7 @@
             <button type="button" role="tab" aria-selected="false" aria-controls="sql-container" class="panel-tab-btn" id="tab-btn-sql" title="Consultas SQL sobre las vistas publicadas, ejecutadas en tu navegador">
               Consultas SQL
             </button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="downloads-container" class="panel-tab-btn" id="tab-btn-downloads" title="Descargas: catálogo publicado con filas, peso y periodo; Parquet, CSV y JSON ya generados, Excel desde el navegador">
+            <button type="button" role="tab" aria-selected="false" aria-controls="downloads-container" class="panel-tab-btn" id="tab-btn-downloads" title="Descargas: Parquet original; CSV y Excel se preparan en tu navegador">
               Descargas
             </button>
             <button type="button" role="tab" aria-selected="false" aria-controls="guia-container" class="panel-tab-btn" id="tab-btn-guia" title="Guía: cómo usar los datos desde el navegador, con código y desde un agente de IA; manuales y archivos auditables">
@@ -434,7 +434,7 @@
                 <article class="info-core-card" data-sector="fi">
                   <div class="info-core-head"><span class="info-card-icon">FI</span><div><h3>Fondos de inversión</h3><span class="info-core-source">CMF · Ley Única de Fondos · IFRS</span></div></div>
                   <p>Carteras trimestrales, inversiones valorizadas y estados financieros por fondo.</p>
-                  <p class="info-core-meta" data-alcance="sector.fi.resumen">9 elementos · más de 3,5 M filas · 2012–2026</p>
+                  <p class="info-core-meta" data-alcance="sector.fi.resumen">9 elementos · más de 3,3 M filas · 2012–2026</p>
                   <div class="info-core-actions"><button type="button" class="info-core-btn" data-portada="explorar" data-sector="fi">Ver conjuntos de fondos de inversión <span aria-hidden="true">→</span></button><button type="button" class="info-core-btn" data-portada="mapa" data-sector="fi">Ver relaciones</button></div>
                 </article>
               </div>
@@ -444,7 +444,7 @@
               <nav class="seo-topic-nav" aria-label="Guías de datos financieros por mercado">
                 <span class="seo-topic-nav-label">Guías de datos por mercado</span>
                   <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/carteras-inversion-seguros-chile/">Carteras de seguros</a>
-                  <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">Carteras de fondos mutuos</a>
+                  <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">Fondos mutuos</a>
                   <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-inversion-datos-chile/">Fondos de inversión</a>
                   <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/guias/consulta-cartera-seguros-python/">Tutorial: carteras de seguros con Python y DuckDB</a>
               </nav>
@@ -582,7 +582,7 @@
               <strong>El motor SQL no pudo iniciarse en este navegador.</strong>
               <div id="sql-engine-error">Motivo no informado.</div>
               <div class="engine-alert-env" id="sql-engine-env"></div>
-              <div class="engine-alert-hint">Para seguir sin SQL, abre Descargas y baja el Parquet original del conjunto. Los CSV/JSON combinados ya se generan en el servidor (Power BI y Data Studio los leen directamente); el Excel se genera en el navegador. Si el problema persiste, copia el diagnóstico y compártelo para revisarlo.</div>
+              <div class="engine-alert-hint">Para seguir sin SQL, abre Descargas y baja el Parquet original del conjunto. También puedes generar un CSV o Excel desde tu navegador. Si necesitas una cifra concreta, revisa los resultados JSON precalculados de la API. Si el problema persiste, copia el diagnóstico y compártelo para revisarlo.</div>
             </div>
             <div class="engine-alert-actions">
               <button class="engine-retry-btn engine-downloads-btn" id="btn-engine-downloads" type="button" title="Abrir el catálogo y descargar el Parquet original">Abrir Descargas</button>
@@ -666,7 +666,7 @@
               <tbody>
                 <tr><td data-label="">Ver una tabla y sus filas</td><td data-label="Usa"><strong>Visor de datos</strong>: elige el conjunto en el explorador.</td></tr>
                 <tr><td data-label="">Escribir una consulta SQL</td><td data-label="Usa"><strong>Consultas SQL</strong>: el motor corre en tu navegador sobre los Parquet publicados.</td></tr>
-                <tr><td data-label="">Descargar los datos</td><td data-label="Usa"><strong>Descargas</strong>: Parquet, CSV o JSON (ya generados para Power BI y Data Studio), Excel desde el navegador; con filas, periodo y peso a la vista.</td></tr>
+                <tr><td data-label="">Descargar los datos</td><td data-label="Usa"><strong>Descargas</strong>: Parquet original o CSV y Excel generados en tu navegador; con filas, periodo y peso a la vista. Los resultados JSON de consultas están en la API.</td></tr>
                 <tr><td data-label="">Una cifra sin descargar el conjunto</td><td data-label="Usa"><code>api/v2/resultados/{id}.json</code>, con las 159 consultas ya ejecutadas.</td></tr>
                 <tr><td data-label="">Programar en Python o R</td><td data-label="Usa">SDK de Python, o <code>views.sql</code> y DuckDB sobre los Parquet.</td></tr>
                 <tr><td data-label="">Consultar desde un agente de IA</td><td data-label="Usa"><code>llms.txt</code> para el contrato y el servidor MCP para las consultas.</td></tr>
@@ -709,7 +709,7 @@
                   <h3>Descargar un conjunto</h3>
                   <ol class="uso-steps">
                     <li>Abre <strong>Descargas</strong>: cada fila indica filas, periodo y peso antes de bajar nada.</li>
-                    <li>Elige el formato: Parquet para analizar, CSV o JSON (ya generados, para Power BI y Data Studio) para una planilla, Excel para revisión manual.</li>
+                    <li>Elige Parquet para analizar, o genera CSV y Excel en tu navegador. Los JSON precalculados corresponden a consultas del catálogo y están en la API.</li>
                     <li>Verifica el archivo con el <code>sha256</code> de <code>partitions/{id}.json</code> si lo vas a citar o a republicar.</li>
                     <li>Los Parquet admiten peticiones HTTP <code>Range</code>: puedes leer una muestra sin descargar el archivo completo.</li>
                   </ol>
@@ -840,11 +840,11 @@ sif-mcp                       # stdio
               <div class="uso-cols">
                 <div class="uso-card uso-card-wide">
                   <h3>Cómo sumar sin sobreestimar</h3>
-                  <p>Algunas tablas publican la misma fila más de una vez. Sumar una columna sin agrupar cuenta esas filas dos veces y sobreestima el total. El sitio mide la repetición objeto por objeto: <b data-calidad="repetidas">237.185</b> filas repetidas de <b data-alcance="visible.filas">más de 20 millones</b> (más de <b data-calidad="pct-repetidas">1,1 %</b>), en <b data-calidad="objetos">22 de 90</b> objetos; el caso más grave es <b data-calidad="peor-objeto">ffmm_cartera_nacional</b> con <b data-calidad="peor">166.404</b> (<b data-calidad="peor-pct">10,1 %</b>). En <span data-calidad="ejemplo-periodo">2026-11</span>, sumar sin agrupar sobreestima <b data-calidad="sobreestima">9,4 %</b>.</p>
+                  <p>Algunas tablas publican la misma fila más de una vez. Sumar una columna sin agrupar cuenta esas filas dos veces y sobreestima el total. El sitio mide la repetición objeto por objeto: <b data-calidad="repetidas">234.239</b> filas repetidas de <b data-alcance="visible.filas">más de 20 millones</b> (más de <b data-calidad="pct-repetidas">1,1 %</b>), en <b data-calidad="objetos">22 de 90</b> objetos; el caso más grave es <b data-calidad="peor-objeto">ffmm_cartera_nacional</b> con <b data-calidad="peor">163.541</b> (<b data-calidad="peor-pct">10,1 %</b>). En <span data-calidad="ejemplo-periodo">2026-10</span>, sumar sin agrupar sobreestima <b data-calidad="sobreestima">9,7 %</b>.</p>
                   <p>El criterio y las decisiones de publicación están en <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/archive/notas/claves_duplicados_2026-10-23.md" rel="noopener">la nota de claves duplicadas</a>.</p>
                   <p>La medición es reproducible: esta consulta se ejecuta sobre los datos publicados, sin ningún cálculo previo de la página.</p>
-                  <pre class="uso-code"><code data-calidad-sql>-- ffmm_cartera_nacional, 2026-11: filas publicadas frente a filas distintas
-WITH crudo AS (SELECT * FROM ffmm_cartera_nacional WHERE periodo = '2026-11'),
+                  <pre class="uso-code"><code data-calidad-sql>-- ffmm_cartera_nacional, 2026-10: filas publicadas frente a filas distintas
+WITH crudo AS (SELECT * FROM ffmm_cartera_nacional WHERE periodo = '2026-10'),
      mes   AS (SELECT DISTINCT * FROM crudo)
 SELECT (SELECT count(*) FROM crudo) AS filas,
        (SELECT count(*) FROM mes)   AS distintas;</code></pre>
@@ -891,30 +891,30 @@ SELECT (SELECT count(*) FROM crudo) AS filas,
        `python3 scripts/subir_etiqueta.py <motivo>` cuando cambia cualquier js/css:
        GitHub Pages cachea 10 minutos y, sin etiqueta nueva, quien ya entró sigue
        ejecutando el código viejo. `scripts/audit_interfaz.py` lo comprueba. -->
-  <script src="js/data_bundles.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/alcance.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/chart_renderer.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/erd_graph.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/sql_guard.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/duckdb_client.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/chat_terminal.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/busqueda_pregunta.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/sidebar.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/ux_shell.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/creditos.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/theme_switcher.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/estado_claves.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/data_dictionary.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/table_context.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/data_viewer.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/diccionario_seguros.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/download_utils.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/download_catalog.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/downloads_panel.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/portada.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/analisis_destacado.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/calidad_datos.js?v=fi-eeff-5631b4b621eb" defer></script>
-  <script src="js/como_usar.js?v=fi-eeff-5631b4b621eb" defer></script>
+  <script src="js/data_bundles.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/alcance.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/chart_renderer.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/erd_graph.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/sql_guard.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/duckdb_client.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/chat_terminal.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/busqueda_pregunta.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/sidebar.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/ux_shell.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/creditos.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/theme_switcher.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/estado_claves.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/data_dictionary.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/table_context.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/data_viewer.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/diccionario_seguros.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/download_utils.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/download_catalog.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/downloads_panel.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/portada.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/analisis_destacado.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/calidad_datos.js?v=fl-20261219-homepage-default-info" defer></script>
+  <script src="js/como_usar.js?v=fl-20261219-homepage-default-info" defer></script>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {

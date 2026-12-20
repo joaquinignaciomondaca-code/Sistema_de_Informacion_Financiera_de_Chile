@@ -70,10 +70,28 @@
         "variacion del ipc"
       ],
       "tablas": [
-        "macro_inflacion_ipc",
-        "macro_expectativas_inflacion",
-        "macro_expectativas_operadores",
+        "macro_inflacion_ipc"
+      ]
+    },
+    {
+      "termino": "inflacion implicita",
+      "alias": [
+        "breakeven",
+        "inflacion en bonos"
+      ],
+      "tablas": [
         "macro_inflacion_implicita"
+      ]
+    },
+    {
+      "termino": "expectativas de inflacion",
+      "alias": [
+        "inflacion esperada",
+        "expectativas de precios"
+      ],
+      "tablas": [
+        "macro_expectativas_inflacion",
+        "macro_expectativas_operadores"
       ]
     },
     {

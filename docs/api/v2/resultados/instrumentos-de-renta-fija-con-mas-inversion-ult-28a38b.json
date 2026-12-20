@@ -20,34 +20,19 @@
    537315050
   ],
   [
-   "BENTE-M",
-   14,
-   218311396
-  ],
-  [
-   "BSWTR-I",
-   13,
-   223702089
-  ],
-  [
-   "BTU0001028",
-   32,
-   229318602
-  ],
-  [
-   "BTU0210750",
-   8,
-   347645636
-  ],
-  [
    "BTU0281155",
    5,
    426595774
   ],
   [
-   "UBCIAH0913",
+   "USP0091LAE67",
+   7,
+   417226430
+  ],
+  [
+   "BTU0210750",
    8,
-   218244793
+   347645636
   ],
   [
    "UCHI-F1108",
@@ -60,9 +45,24 @@
    260750993
   ],
   [
-   "USP0091LAE67",
-   7,
-   417226430
+   "BTU0001028",
+   32,
+   229318602
+  ],
+  [
+   "BSWTR-I",
+   13,
+   223702089
+  ],
+  [
+   "BENTE-M",
+   14,
+   218311396
+  ],
+  [
+   "UBCIAH0913",
+   8,
+   218244793
   ]
  ],
  "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = '2026-09' GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",

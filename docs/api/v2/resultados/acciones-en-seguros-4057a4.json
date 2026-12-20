@@ -15,24 +15,14 @@
  "truncado": false,
  "datos": [
   [
-   "CFIAINFA-E",
-   3,
-   85157331
-  ],
-  [
-   "CFIAMRCI-E",
-   5,
-   74876499
-  ],
-  [
    "CFIARR",
    14,
    237278783
   ],
   [
-   "CFICLI3A-E",
-   4,
-   73203686
+   "QUINENCO",
+   6,
+   132611080
   ],
   [
    "CFIFTIAA-E",
@@ -40,9 +30,14 @@
    128702343
   ],
   [
-   "CFIGRC4I-E",
+   "CFIPIONERO",
+   5,
+   117991140
+  ],
+  [
+   "CFIAINFA-E",
    3,
-   70289770
+   85157331
   ],
   [
    "CFINFGLB-E",
@@ -50,19 +45,24 @@
    80028088
   ],
   [
+   "CFIAMRCI-E",
+   5,
+   74876499
+  ],
+  [
    "CFINRENTAS",
    8,
    73593018
   ],
   [
-   "CFIPIONERO",
-   5,
-   117991140
+   "CFICLI3A-E",
+   4,
+   73203686
   ],
   [
-   "QUINENCO",
-   6,
-   132611080
+   "CFIGRC4I-E",
+   3,
+   70289770
   ]
  ],
  "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
