@@ -11,18 +11,27 @@
   const consultaBtn = root.querySelector("[data-analisis-sql]");
 
   function pintarFilas(resultado) {
-    if (!Array.isArray(resultado.datos) || !filasEl) return;
+    if (!Array.isArray(resultado.columnas) || !Array.isArray(resultado.datos) || !filasEl) return;
+    const indice = Object.fromEntries(resultado.columnas.map((nombre, posicion) => [nombre, posicion]));
+    const nemotecnico = indice.nemotecnico;
+    const aseguradoras = indice.aseguradoras;
+    const valor = indice.valor_final_m_clp;
+    if ([nemotecnico, aseguradoras, valor].some((posicion) => posicion === undefined)) return;
     const datos = resultado.datos
-      .filter((fila) => Array.isArray(fila) && fila.length >= 3)
-      .sort((a, b) => Number(b[2]) - Number(a[2]))
+      .filter((fila) => Array.isArray(fila) && fila.length > Math.max(nemotecnico, aseguradoras, valor))
+      .sort((a, b) => (Number(b[valor]) || 0) - (Number(a[valor]) || 0))
       .slice(0, 3);
     if (!datos.length) return;
 
     const numero = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
+    const formatearNumero = (valorNumerico) => {
+      if (valorNumerico === null || valorNumerico === "" || !Number.isFinite(Number(valorNumerico))) return "—";
+      return numero.format(Number(valorNumerico));
+    };
     const fragmento = document.createDocumentFragment();
     datos.forEach((fila) => {
       const tr = document.createElement("tr");
-      [String(fila[0]), numero.format(Number(fila[1])), numero.format(Number(fila[2]))].forEach((valor) => {
+      [String(fila[nemotecnico] ?? "—"), formatearNumero(fila[aseguradoras]), formatearNumero(fila[valor])].forEach((valor) => {
         const td = document.createElement("td");
         td.textContent = valor;
         tr.appendChild(td);
@@ -44,6 +53,9 @@
         catalogoRespuesta.json(),
       ]);
       pintarFilas(resultado);
+      const periodoColumna = resultado.columnas?.findIndex((nombre) => nombre === "periodo" || nombre === "periodo_corte");
+      const periodoResultado = periodoColumna >= 0 ? resultado.datos?.[0]?.[periodoColumna] : null;
+      if (periodoResultado && periodoEl) periodoEl.textContent = String(periodoResultado);
       if (resultado.generado && publicacionEl) {
         const fecha = new Date(`${resultado.generado}T00:00:00Z`);
         if (!Number.isNaN(fecha.getTime())) {
@@ -56,7 +68,7 @@
         ? catalogo.objetos.find((item) => item.id === "seguros_acciones")
         : null;
       const periodo = objeto && String(objeto.frescura || "").match(/\d{4}-\d{2}/);
-      if (periodo && periodoEl) periodoEl.textContent = periodo[0];
+      if (!periodoResultado && periodo && periodoEl) periodoEl.textContent = periodo[0];
     } catch (_error) {
       // La portada conserva la muestra fechada incluida en el HTML si no hay red.
     }

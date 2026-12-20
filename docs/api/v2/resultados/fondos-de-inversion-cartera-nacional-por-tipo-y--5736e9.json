@@ -1,0 +1,143 @@
+{
+ "contrato": "sif-api/resultado",
+ "id": "fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9",
+ "titulo": "Fondos de inversión: cartera nacional por tipo y moneda funcional (último período)",
+ "origen": "terminal",
+ "data_release": "2026-12-20.24ec36ae702f",
+ "generado": "2026-12-20",
+ "max_filas": 500,
+ "columnas": [
+  "periodo",
+  "moneda_funcional",
+  "tipo_instrumento",
+  "posiciones",
+  "fondos",
+  "valorizacion_miles_mf"
+ ],
+ "filas": 15,
+ "truncado": false,
+ "datos": [
+  [
+   "2026-09",
+   "$$",
+   "ACC",
+   830,
+   35,
+   2939890576.0
+  ],
+  [
+   "2026-09",
+   "PROM",
+   "ACC",
+   24,
+   3,
+   13363.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "ACIN",
+   48,
+   11,
+   293452286.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "ACN",
+   51,
+   13,
+   553572102.0
+  ],
+  [
+   "2026-09",
+   "PROM",
+   "ACN",
+   8,
+   5,
+   559105.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "ACON",
+   5,
+   3,
+   97102916.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "BB",
+   1820,
+   37,
+   1982745301.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "BBNEE",
+   26,
+   12,
+   80892522.0
+  ],
+  [
+   "2026-09",
+   "PROM",
+   "BBNEE",
+   2,
+   2,
+   9310.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "BE",
+   2058,
+   40,
+   2374237379.0
+  ],
+  [
+   "2026-09",
+   "PROM",
+   "BE",
+   24,
+   2,
+   28495.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "BNEE",
+   102,
+   17,
+   180692682.0
+  ],
+  [
+   "2026-09",
+   "PROM",
+   "BNEE",
+   17,
+   5,
+   71008.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "BPF",
+   878,
+   2,
+   5683534.0
+  ],
+  [
+   "2026-09",
+   "$$",
+   "BS",
+   156,
+   24,
+   268613295.0
+  ]
+ ],
+ "sql": "SELECT c.periodo, COALESCE(NULLIF(TRIM(f.moneda_funcional), ''), 'Sin moneda funcional informada') AS moneda_funcional, c.tipo_instrumento, count(*) AS posiciones, count(DISTINCT c.run_fondo) AS fondos, SUM(c.valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo AS c LEFT JOIN fi_lista_entidades AS f USING (run_fondo) WHERE c.periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY ALL ORDER BY c.tipo_instrumento, moneda_funcional, valorizacion_miles_mf DESC LIMIT 15;",
+ "como_se_genera": "python3 scripts/build_resultados.py"
+}

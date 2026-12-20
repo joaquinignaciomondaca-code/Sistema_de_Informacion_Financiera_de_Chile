@@ -12,4 +12,16 @@ ALIAS_IDS_RESULTADOS: dict[str, str] = {
     "evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e": (
         "evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e"
     ),
+    "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342": (
+        "cartera-nacional-por-tipo-de-instrumento-ultimo--7f6daf"
+    ),
+    "fondos-mutuos-cartera-nacional-por-tipo-2f4342": (
+        "fondos-mutuos-posiciones-por-tipo-sin-sumar-valo-449882"
+    ),
+    "cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6": (
+        "cartera-nacional-por-tipo-de-instrumento-y-moned-af06e3"
+    ),
+    "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb": (
+        "fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9"
+    ),
 }

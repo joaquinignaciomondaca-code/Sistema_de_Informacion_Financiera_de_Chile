@@ -5,14 +5,18 @@
  "data_release": "2026-12-20.24ec36ae702f",
  "generado": "2026-12-20",
  "total": 159,
- "filas": 6285,
- "bytes": 849518,
+ "filas": 6303,
+ "bytes": 850994,
  "truncadas": 2,
  "max_filas": 500,
  "aliases": {
   "acciones-en-seguros-4057a4": "acciones-y-cuotas-de-fondos-en-seguros-4057a4",
   "acciones-con-mayor-inversion-ultimo-mes-m-3ccad2": "acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2",
-  "evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e": "evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e"
+  "evolucion-de-la-inversion-en-acciones-por-sector-e3ef3e": "evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e",
+  "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342": "cartera-nacional-por-tipo-de-instrumento-ultimo--7f6daf",
+  "fondos-mutuos-cartera-nacional-por-tipo-2f4342": "fondos-mutuos-posiciones-por-tipo-sin-sumar-valo-449882",
+  "cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6": "cartera-nacional-por-tipo-de-instrumento-y-moned-af06e3",
+  "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb": "fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9"
  },
  "nota": "Resultados calculados en el build sobre el mismo Parquet que publica el sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una con su SQL a la vista para poder reproducirla o discutirla.",
  "como_se_genera": "python3 scripts/build_resultados.py",
@@ -331,7 +335,7 @@
    "url": "/api/v2/resultados/fondos-que-dejaron-de-reportar-289026.json"
   },
   {
-   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342",
+   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--7f6daf",
    "titulo": "Cartera nacional por tipo de instrumento, último mes",
    "origen": "explorador",
    "filas": 15,
@@ -339,13 +343,12 @@
     "periodo",
     "tipo_instrumento",
     "posiciones",
-    "fondos",
-    "valorizacion_miles_mf"
+    "fondos"
    ],
    "truncado": false,
-   "bytes": 1826,
-   "sha256": "74a0c86e0094c001c2ef83ebe9ac8a545107f189690ac97e78b2b2631bf18737",
-   "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342.json"
+   "bytes": 1486,
+   "sha256": "f2369657ecfb252e326b1c1c15641225272cccd3bab6186a7779d686c319e8fe",
+   "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--7f6daf.json"
   },
   {
    "id": "mayores-emisores-nacionales-ultimo-mes-4fa894",
@@ -641,21 +644,22 @@
    "url": "/api/v2/resultados/fondos-por-moneda-funcional-0e965e.json"
   },
   {
-   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6",
+   "id": "cartera-nacional-por-tipo-de-instrumento-y-moned-af06e3",
    "titulo": "Cartera nacional por tipo de instrumento, último trimestre",
    "origen": "explorador",
-   "filas": 31,
+   "filas": 49,
    "columnas": [
     "periodo",
+    "moneda_funcional",
     "tipo_instrumento",
     "posiciones",
     "fondos",
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 2718,
-   "sha256": "e74ede0b19dc3ea3cb4bc182a322d2577d2b5f8ab25618971921b60c8188cb8d",
-   "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6.json"
+   "bytes": 4464,
+   "sha256": "3559b22dc2dbc58e20cf16bfcaeb44edc521b1e59d526c29df273a4dbca8ed62",
+   "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-y-moned-af06e3.json"
   },
   {
    "id": "mayores-emisores-nacionales-ultimo-trimestre-ed27b2",
@@ -2543,21 +2547,20 @@
    "url": "/api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"
   },
   {
-   "id": "fondos-mutuos-cartera-nacional-por-tipo-2f4342",
-   "titulo": "Fondos mutuos: cartera nacional por tipo",
+   "id": "fondos-mutuos-posiciones-por-tipo-sin-sumar-valo-449882",
+   "titulo": "Fondos mutuos: posiciones por tipo, sin sumar valorizaciones de moneda funcional",
    "origen": "terminal",
    "filas": 15,
    "columnas": [
     "periodo",
     "tipo_instrumento",
     "posiciones",
-    "fondos",
-    "valorizacion_miles_mf"
+    "fondos"
    ],
    "truncado": false,
-   "bytes": 1750,
-   "sha256": "4f2f9d927633334dbe5964889994bece6c1da1ac92c36946fc0d703207d61fd2",
-   "url": "/api/v2/resultados/fondos-mutuos-cartera-nacional-por-tipo-2f4342.json"
+   "bytes": 1459,
+   "sha256": "41b3db8c378ccb1e79a06499a69690bc8533075cd9953e6943828774f5712165",
+   "url": "/api/v2/resultados/fondos-mutuos-posiciones-por-tipo-sin-sumar-valo-449882.json"
   },
   {
    "id": "renta-fija-de-seguros-ultimo-periodo-acf3bb",
@@ -2610,21 +2613,22 @@
    "url": "/api/v2/resultados/cartera-extranjera-ffmm-por-pais-ultimo-periodo-038f43.json"
   },
   {
-   "id": "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb",
-   "titulo": "Fondos de inversión: cartera nacional por tipo (último período)",
+   "id": "fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9",
+   "titulo": "Fondos de inversión: cartera nacional por tipo y moneda funcional (último período)",
    "origen": "terminal",
    "filas": 15,
    "columnas": [
     "periodo",
+    "moneda_funcional",
     "tipo_instrumento",
     "posiciones",
     "fondos",
     "valorizacion_miles_mf"
    ],
    "truncado": false,
-   "bytes": 1790,
-   "sha256": "5c8af3cf2d44b516e1a52dd7eb9df9bd4f600f381fe8e4d8db8f7f2c160c41dd",
-   "url": "/api/v2/resultados/fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb.json"
+   "bytes": 2151,
+   "sha256": "0e97eab133a74d95d5699fb693459d49c6de623b4493e974a842ac58cd6329d5",
+   "url": "/api/v2/resultados/fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9.json"
   },
   {
    "id": "aseguradoras-que-reportan-7ece34",

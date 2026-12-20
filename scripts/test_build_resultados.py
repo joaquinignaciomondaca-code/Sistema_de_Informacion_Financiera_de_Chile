@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import tempfile
+import json
 import unittest
 from pathlib import Path
 
 import duckdb
 
 from build_resultados import _agregar_desempate, _escribir_utf8, _orden_superior
+
+RAIZ = Path(__file__).resolve().parent.parent
 
 
 class OrdenResultados(unittest.TestCase):
@@ -42,6 +45,29 @@ class OrdenResultados(unittest.TestCase):
             contenido = '{"nombre":"Compañía"}\n'
             _escribir_utf8(destino, contenido)
             self.assertEqual(destino.read_bytes(), contenido.encode("utf-8"))
+
+
+class SemanticaMonetaria(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        contrato = json.loads((RAIZ / "docs/api/v2/queries.json").read_text(encoding="utf-8"))
+        cls.por_titulo = {consulta["titulo"]: consulta for consulta in contrato["consultas"]}
+
+    def test_la_cartera_fi_separa_montos_por_moneda_funcional(self):
+        consulta = next(c for titulo, c in self.por_titulo.items()
+                        if titulo == "Cartera nacional por tipo de instrumento, último trimestre")
+        sql = consulta["sql"].casefold()
+        self.assertIn("left join fi_lista_entidades", sql)
+        self.assertIn("f.moneda_funcional", sql)
+        self.assertIn("sin moneda funcional informada", sql)
+        resultado = json.loads((RAIZ / "docs/api/v2/resultados" / f"{consulta['id']}.json")
+                               .read_text(encoding="utf-8"))
+        self.assertIn("moneda_funcional", resultado["columnas"])
+
+    def test_ffmm_no_suma_valorizaciones_sin_moneda_funcional(self):
+        consulta = next(c for titulo, c in self.por_titulo.items()
+                        if titulo.startswith("Cartera nacional por tipo de instrumento, último mes"))
+        self.assertNotIn("sum(valorizacion_miles_mf)", consulta["sql"].casefold())
 
 
 if __name__ == "__main__":

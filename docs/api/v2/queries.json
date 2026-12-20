@@ -236,9 +236,9 @@
     ],
     "tipo": "no_vacia"
    },
-   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342",
+   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--7f6daf",
    "origen": "explorador",
-   "sql": "SELECT (SELECT max(periodo) FROM ffmm_cartera_nacional) AS periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
+   "sql": "SELECT (SELECT max(periodo) FROM ffmm_cartera_nacional) AS periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;",
    "titulo": "Cartera nacional por tipo de instrumento, último mes"
   },
   {
@@ -461,13 +461,14 @@
   {
    "espera": {
     "tablas": [
-     "fi_cartera_nacional"
+     "fi_cartera_nacional",
+     "fi_lista_entidades"
     ],
     "tipo": "no_vacia"
    },
-   "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6",
+   "id": "cartera-nacional-por-tipo-de-instrumento-y-moned-af06e3",
    "origen": "explorador",
-   "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional) GROUP BY ALL ORDER BY posiciones DESC;",
+   "sql": "SELECT c.periodo, COALESCE(NULLIF(TRIM(f.moneda_funcional), ''), 'Sin moneda funcional informada') AS moneda_funcional, c.tipo_instrumento, count(*) AS posiciones, count(DISTINCT c.run_fondo) AS fondos, SUM(c.valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional AS c LEFT JOIN fi_lista_entidades AS f USING (run_fondo) WHERE c.periodo = (SELECT max(periodo) FROM fi_cartera_nacional) GROUP BY ALL ORDER BY c.tipo_instrumento, moneda_funcional, valorizacion_miles_mf DESC;",
    "titulo": "Cartera nacional por tipo de instrumento, último trimestre"
   },
   {
@@ -1851,10 +1852,10 @@
     ],
     "tipo": "no_vacia"
    },
-   "id": "fondos-mutuos-cartera-nacional-por-tipo-2f4342",
+   "id": "fondos-mutuos-posiciones-por-tipo-sin-sumar-valo-449882",
    "origen": "terminal",
-   "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
-   "titulo": "Fondos mutuos: cartera nacional por tipo"
+   "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;",
+   "titulo": "Fondos mutuos: posiciones por tipo, sin sumar valorizaciones de moneda funcional"
   },
   {
    "espera": {
@@ -1897,16 +1898,18 @@
   },
   {
    "espera": {
-    "tablas": [],
+    "tablas": [
+     "fi_lista_entidades"
+    ],
     "tipo": "no_vacia",
     "vistas_auxiliares": [
      "fi_cartera_nacional_ultimo_periodo"
     ]
    },
-   "id": "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb",
+   "id": "fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9",
    "origen": "terminal",
-   "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;",
-   "titulo": "Fondos de inversión: cartera nacional por tipo (último período)"
+   "sql": "SELECT c.periodo, COALESCE(NULLIF(TRIM(f.moneda_funcional), ''), 'Sin moneda funcional informada') AS moneda_funcional, c.tipo_instrumento, count(*) AS posiciones, count(DISTINCT c.run_fondo) AS fondos, SUM(c.valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo AS c LEFT JOIN fi_lista_entidades AS f USING (run_fondo) WHERE c.periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY ALL ORDER BY c.tipo_instrumento, moneda_funcional, valorizacion_miles_mf DESC LIMIT 15;",
+   "titulo": "Fondos de inversión: cartera nacional por tipo y moneda funcional (último período)"
   },
   {
    "espera": {

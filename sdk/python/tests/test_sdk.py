@@ -93,6 +93,19 @@ class Contrato(unittest.TestCase):
         filas = self.sif.consulta(primera["id"], limite=2).fetchall()
         self.assertLessEqual(len(filas), 2)
 
+    def test_consulta_acepta_id_historico_de_resultado(self):
+        resultado = self.sif.consulta("acciones-en-seguros-4057a4", limite=1)
+        self.assertEqual([columna[0] for columna in resultado.description],
+                         ["periodo", "nemotecnico", "aseguradoras", "valor_final_m_clp"])
+        self.assertEqual(len(resultado.fetchall()), 1)
+
+    def test_consulta_acepta_id_historico_con_esquema_actualizado(self):
+        resultado = self.sif.consulta(
+            "cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6", limite=2
+        )
+        self.assertIn("moneda_funcional", [columna[0] for columna in resultado.description])
+        self.assertEqual(len(resultado.fetchall()), 2)
+
     def test_toda_tabla_con_datos_responde(self):
         # Una vista creada no sirve de nada si al consultarla revienta.
         for objeto in self.sif.tablas(estado="publicado")[:10]:
