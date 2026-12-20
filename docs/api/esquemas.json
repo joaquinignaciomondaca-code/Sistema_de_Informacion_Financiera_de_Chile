@@ -2977,8 +2977,8 @@
     {
      "criterio_contable": "No aplica",
      "nombre": "run_fondo",
-     "rol": "FK · PK parcial",
-     "significado": "RUN del fondo, sin DV; une directamente con fi.lista_entidades. Forma parte de la clave: cada cierre trae una fila por fondo y cuenta.",
+     "rol": "PK parcial · FK",
+     "significado": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
      "tipo": "VARCHAR"
     },
     {
@@ -3136,13 +3136,13 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2022-03 a 2026-06",
+   "corte": "2022-03 a 2026-09",
    "estado": "publicado",
-   "filas": 1032990,
+   "filas": 1101198,
    "manifest_id": "fi_balance",
    "nivel": "nucleo",
    "nombre_visible": "fi.balance",
-   "particiones": 17,
+   "particiones": 18,
    "puente": "directo",
    "sector": "fi"
   },
@@ -4293,8 +4293,8 @@
     {
      "criterio_contable": "No aplica",
      "nombre": "run_fondo",
-     "rol": "FK · PK parcial",
-     "significado": "RUN del fondo, sin DV; une directamente con fi.lista_entidades. Forma parte de la clave: cada cierre trae una fila por fondo y cuenta.",
+     "rol": "PK parcial · FK",
+     "significado": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
      "tipo": "VARCHAR"
     },
     {
@@ -4452,13 +4452,13 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2022-03 a 2026-06",
+   "corte": "2022-03 a 2026-09",
    "estado": "publicado",
-   "filas": 1229970,
+   "filas": 1329450,
    "manifest_id": "fi_resultados",
    "nivel": "nucleo",
    "nombre_visible": "fi.resultados",
-   "particiones": 17,
+   "particiones": 18,
    "puente": "directo",
    "sector": "fi"
   },
@@ -12767,8 +12767,8 @@
   "columnas_sin_documentar": 3,
   "columnas_sin_valores": 1,
   "con_esquema": 90,
-  "filas_por_objeto": 20893714,
-  "filas_unicas": 20893714,
+  "filas_por_objeto": 21061402,
+  "filas_unicas": 21061402,
   "objetos": 90,
   "sin_esquema": 0,
   "tablas_manifiesto": 89,

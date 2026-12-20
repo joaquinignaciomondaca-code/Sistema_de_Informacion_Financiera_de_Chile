@@ -212,6 +212,7 @@ def render_page(base: str, page: dict, objects: list[dict], queries: list[dict],
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(page["titulo"])}</title>
   <meta name="description" content="{esc(page["descripcion"])}">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo_sif_isotipo.svg">
   <link rel="canonical" href="{esc(url)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="article">

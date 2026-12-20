@@ -3,7 +3,7 @@
  "id": "comisiones-acumuladas-por-cierre-y-moneda-sin-me-805f8e",
  "titulo": "Comisiones acumuladas por cierre y moneda, sin mezclar contextos",
  "origen": "explorador",
- "data_release": "2026-12-19.509b003b29aa",
+ "data_release": "2026-12-19.9dfc43d5711a",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -12,7 +12,7 @@
   "fondos",
   "comision_miles_moneda"
  ],
- "filas": 51,
+ "filas": 54,
  "truncado": false,
  "datos": [
   [
@@ -320,6 +320,24 @@
    "USD",
    466,
    37379
+  ],
+  [
+   "2026-09",
+   "CLP",
+   409,
+   139595693
+  ],
+  [
+   "2026-09",
+   "EUR",
+   47,
+   1719
+  ],
+  [
+   "2026-09",
+   "USD",
+   468,
+   55840
   ]
  ],
  "sql": "SELECT periodo, moneda, count(DISTINCT run_fondo) AS fondos, -sum(valor_miles_mf) AS comision_miles_moneda FROM fi_resultados WHERE contexto = 'PeriodoActual' AND codigo_cuenta = 'ComisionDeAdministracion' GROUP BY periodo, moneda ORDER BY periodo DESC, moneda;",

@@ -1,9 +1,9 @@
 // GENERADO por scripts/build_estado_claves.py — no editar a mano.
 // Fuente: docs/api/claves.csv, medido sobre todas las filas publicadas.
-// data_release: 2026-12-19.509b003b29aa
+// data_release: 2026-12-19.9dfc43d5711a
 window.ESTADO_CLAVES = {
  "generado": "2026-12-19",
- "data_release": "2026-12-19.509b003b29aa",
+ "data_release": "2026-12-19.9dfc43d5711a",
  "como_se_genera": "python3 scripts/build_estado_claves.py",
  "resumen": {
   "objetos": 90,
@@ -397,8 +397,8 @@ window.ESTADO_CLAVES = {
   },
   "fi_balance": {
    "estado": "ok",
-   "filas": 1032990,
-   "distintas": 1032990,
+   "filas": 1101198,
+   "distintas": 1101198,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -409,7 +409,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: periodo + run_fondo + contexto + codigo_cuenta — única sobre 1.032.990 filas."
+   "texto": "Clave verificada: periodo + run_fondo + contexto + codigo_cuenta — única sobre 1.101.198 filas."
   },
   "fi_bienes_raices": {
    "estado": "sin_datos",
@@ -530,8 +530,8 @@ window.ESTADO_CLAVES = {
   },
   "fi_resultados": {
    "estado": "ok",
-   "filas": 1229970,
-   "distintas": 1229970,
+   "filas": 1329450,
+   "distintas": 1329450,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -542,7 +542,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: periodo + run_fondo + contexto + codigo_cuenta — única sobre 1.229.970 filas."
+   "texto": "Clave verificada: periodo + run_fondo + contexto + codigo_cuenta — única sobre 1.329.450 filas."
   },
   "fintech_rpsf_lista_entidades": {
    "estado": "ok",

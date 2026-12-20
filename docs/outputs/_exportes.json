@@ -2446,13 +2446,17 @@
     {
      "ruta": "outputs/fi/fi_balance/2026-06.parquet",
      "bytes": 164890
+    },
+    {
+     "ruta": "outputs/fi/fi_balance/2026-09.parquet",
+     "bytes": 157078
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 1032990,
+   "filas": 1101198,
    "firma": {
     "archivos": [
      {
@@ -2522,10 +2526,14 @@
      {
       "ruta": "outputs/fi/fi_balance/2026-06.parquet",
       "bytes": 164890
+     },
+     {
+      "ruta": "outputs/fi/fi_balance/2026-09.parquet",
+      "bytes": 157078
      }
     ],
     "where": "",
-    "filas": 1032990
+    "filas": 1101198
    }
   },
   "fi_resultados": {
@@ -2597,13 +2605,17 @@
     {
      "ruta": "outputs/fi/fi_resultados/2026-06.parquet",
      "bytes": 203777
+    },
+    {
+     "ruta": "outputs/fi/fi_resultados/2026-09.parquet",
+     "bytes": 196340
     }
    ],
    "where": "",
    "csv": null,
    "json": null,
    "nota": null,
-   "filas": 1229970,
+   "filas": 1329450,
    "firma": {
     "archivos": [
      {
@@ -2673,10 +2685,14 @@
      {
       "ruta": "outputs/fi/fi_resultados/2026-06.parquet",
       "bytes": 203777
+     },
+     {
+      "ruta": "outputs/fi/fi_resultados/2026-09.parquet",
+      "bytes": 196340
      }
     ],
     "where": "",
-    "filas": 1229970
+    "filas": 1329450
    }
   },
   "ffmm_lista_entidades": {
@@ -7061,7 +7077,7 @@
    }
   }
  },
- "generado": "2026-12-19T20:20:31+00:00",
+ "generado": "2026-12-19T23:12:35+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,

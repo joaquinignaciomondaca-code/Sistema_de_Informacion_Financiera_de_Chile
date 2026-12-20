@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fondos de inversión en Chile: datos CMF | SIF</title>
   <meta name="description" content="Explora carteras y estados financieros de fondos de inversión chilenos reportados a la CMF, con periodos, esquemas, SQL y descargas por conjunto.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo_sif_isotipo.svg">
   <link rel="canonical" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-inversion-datos-chile/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="article">
@@ -22,7 +23,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"></noscript>
   <link rel="stylesheet" href="../../css/seo-content.css?v=20261110-paletas">
-  <script src="../../js/theme_switcher.js?v=fl-202609-30876-23024" defer></script>
+  <script src="../../js/theme_switcher.js?v=fi-eeff-5631b4b621eb" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -126,7 +127,7 @@
           "@type": "Dataset",
           "name": "fi.balance",
           "description": "Estado de situación financiera de fondos de inversión FIRES/FINRE, cuenta por cuenta (42 líneas por contexto). TotalPasivo de la fuente incluye patrimonio: el pasivo exigible es TotalPasivoCorriente + TotalPasivoNoCorriente. Miles de la moneda de presentación, sin conversión. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.",
-          "temporalCoverage": "2022-03 a 2026-06",
+          "temporalCoverage": "2022-03 a 2026-09",
           "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_balance.json",
           "creator": {
             "@type": "Organization",
@@ -147,7 +148,7 @@
           "@type": "Dataset",
           "name": "fi.resultados",
           "description": "Estado de resultados integrales de fondos de inversión FIRES/FINRE, cuenta por cuenta (30 líneas por contexto). Se separan acumulado del ejercicio, trimestre y sus comparativos; no se suman entre sí. Miles de la moneda de presentación, gastos con signo original. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.",
-          "temporalCoverage": "2022-03 a 2026-06",
+          "temporalCoverage": "2022-03 a 2026-09",
           "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_resultados.json",
           "creator": {
             "@type": "Organization",
@@ -203,7 +204,7 @@
       <p class="seo-kicker">Datos públicos · Chile · CMF</p>
       <h1>Fondos de inversión en Chile: carteras y estados financieros</h1>
       <p class="seo-lead">Revisa carteras nacionales y extranjeras, instrumentos derivados, pactos, balances y resultados de fondos de inversión reportados a la CMF. Cada tabla conserva su frecuencia, periodo y unidad de origen.</p>
-      <p class="seo-meta">Coberturas declaradas: 2012-03 a 2026-09 · 2020-03 a 2026-09 · 2022-03 a 2026-06. Última actualización de estos conjuntos: 2026-12-14.</p>
+      <p class="seo-meta">Coberturas declaradas: 2012-03 a 2026-09 · 2020-03 a 2026-09 · 2022-03 a 2026-09. Última actualización de estos conjuntos: 2026-12-19.</p>
       <div class="seo-actions">
         <a class="seo-button seo-button-primary" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/#sql=SELECT%20tipo_instrumento%2C%20count%28%2A%29%20AS%20posiciones%2C%20count%28DISTINCT%20run_fondo%29%20AS%20fondos%2C%20SUM%28valorizacion_miles_mf%29%20AS%20valorizacion_miles_mf%20FROM%20fi_cartera_nacional%20WHERE%20periodo%20%3D%20%272026-06%27%20GROUP%20BY%20tipo_instrumento%20ORDER%20BY%20posiciones%20DESC%3B">Probar una consulta SQL</a>
         <a class="seo-button" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/">Abrir el explorador completo</a>
@@ -218,8 +219,8 @@
 <tr><td><strong>fi.cartera_extranjera</strong><span class="seo-description">Inversiones en instrumentos de emisores extranjeros al cierre de cada trimestre.</span></td><td>2020-03 a 2026-09</td><td>79.000</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_cartera_extranjera.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_cartera_extranjera.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
 <tr><td><strong>fi.futuros_forwards</strong><span class="seo-description">Contratos de futuro, forward y swap vigentes al cierre de cada trimestre.</span></td><td>2020-03 a 2026-09</td><td>14.044</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_futuros.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_futuros.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
 <tr><td><strong>fi.pactos</strong><span class="seo-description">Operaciones de venta con compromiso de retrocompra (VRC) y de compra con compromiso de retroventa (CRV) vigentes al cierre de cada trimestre.</span></td><td>2012-03 a 2026-09</td><td>1.757</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_pactos.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_pactos.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
-<tr><td><strong>fi.balance</strong><span class="seo-description">Estado de situación financiera de fondos de inversión FIRES/FINRE, cuenta por cuenta (42 líneas por contexto). TotalPasivo de la fuente incluye patrimonio: el pasivo exigible es TotalPasivoCorriente + TotalPasivoNoCorriente. Miles de la moneda de presentación, sin conversión. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.</span></td><td>2022-03 a 2026-06</td><td>1.032.990</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_balance.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_balance.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
-<tr><td><strong>fi.resultados</strong><span class="seo-description">Estado de resultados integrales de fondos de inversión FIRES/FINRE, cuenta por cuenta (30 líneas por contexto). Se separan acumulado del ejercicio, trimestre y sus comparativos; no se suman entre sí. Miles de la moneda de presentación, gastos con signo original. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.</span></td><td>2022-03 a 2026-06</td><td>1.229.970</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_resultados.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_resultados.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
+<tr><td><strong>fi.balance</strong><span class="seo-description">Estado de situación financiera de fondos de inversión FIRES/FINRE, cuenta por cuenta (42 líneas por contexto). TotalPasivo de la fuente incluye patrimonio: el pasivo exigible es TotalPasivoCorriente + TotalPasivoNoCorriente. Miles de la moneda de presentación, sin conversión. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.</span></td><td>2022-03 a 2026-09</td><td>1.101.198</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_balance.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_balance.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
+<tr><td><strong>fi.resultados</strong><span class="seo-description">Estado de resultados integrales de fondos de inversión FIRES/FINRE, cuenta por cuenta (30 líneas por contexto). Se separan acumulado del ejercicio, trimestre y sus comparativos; no se suman entre sí. Miles de la moneda de presentación, gastos con signo original. Solo se publican contextos completos y que cuadran. Los contextos adicionales rechazados/ausentes se declaran en el manifiesto, no se rellenan con ceros.</span></td><td>2022-03 a 2026-09</td><td>1.329.450</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_resultados.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_resultados.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr>
 <tr><td><strong>fi.lista_entidades</strong><span class="seo-description">Registro CMF de fondos de inversión (rescatables y no rescatables, vigentes y no vigentes) con administradora, moneda funcional y primer y último trimestre con cartera publicada.</span></td><td>2020-03 a 2026-09</td><td>1.709</td><td><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/fi_lista_entidades.json">Descargas</a> · <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/fi_lista_entidades.json">Esquema</a> · <a href="https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html" rel="external">Condiciones de uso</a></td></tr></tbody>
       </table></div>
     </section>
@@ -245,7 +246,7 @@
     <section class="seo-section" aria-labelledby="relacionados-title">
       <h2 id="relacionados-title">Más datos financieros de Chile</h2>
       <ul class="seo-related-list"><li><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/carteras-inversion-seguros-chile/">Carteras de seguros</a></li>
-<li><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">Fondos mutuos</a></li></ul>
+<li><a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">Carteras de fondos mutuos</a></li></ul>
     </section>
     <footer class="seo-footer">
       <p>Proyecto independiente de consulta y distribución de datos públicos. No representa a la CMF ni a los organismos fuente. Las cifras y definiciones originales se deben verificar en sus publicaciones.</p>

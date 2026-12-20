@@ -1,0 +1,46 @@
+name: Lighthouse · informe de páginas clave
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Preparar el mismo artefacto estático que usa Pages
+        run: |
+          python scripts/build_pages_site.py
+          mkdir -p .lhci-site/Sistema_de_Informacion_Financiera_de_Chile
+          cp -a .pages-site/. .lhci-site/Sistema_de_Informacion_Financiera_de_Chile/
+
+      - name: Medir portada y páginas de entrada
+        run: npx --yes @lhci/cli@0.16.1 autorun --collect.numberOfRuns=1
+
+      - name: Guardar informes Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-${{ github.run_id }}
+          path: lighthouse-reports/
+          if-no-files-found: ignore
+          retention-days: 14

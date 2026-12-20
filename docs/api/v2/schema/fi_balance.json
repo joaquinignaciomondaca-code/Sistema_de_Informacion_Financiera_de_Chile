@@ -13,8 +13,8 @@
   {
    "criterio_contable": "No aplica",
    "nombre": "run_fondo",
-   "rol": "FK · PK parcial",
-   "significado": "RUN del fondo, sin DV; une directamente con fi.lista_entidades. Forma parte de la clave: cada cierre trae una fila por fondo y cuenta.",
+   "rol": "PK parcial · FK",
+   "significado": "RUN del fondo, sin DV; une directamente con fi.lista_entidades.",
    "tipo": "VARCHAR",
    "tipo_ts": "string"
   },

@@ -1,0 +1,18 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": ".lhci-site",
+      "url": [
+        "http://localhost/Sistema_de_Informacion_Financiera_de_Chile/",
+        "http://localhost/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/",
+        "http://localhost/Sistema_de_Informacion_Financiera_de_Chile/temas/carteras-inversion-seguros-chile/",
+        "http://localhost/Sistema_de_Informacion_Financiera_de_Chile/guias/consulta-cartera-seguros-python/"
+      ],
+      "numberOfRuns": 1
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "lighthouse-reports"
+    }
+  }
+}

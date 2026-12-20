@@ -122,12 +122,19 @@
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-06.parquet",
    "periodo": "2026-06",
    "sha256": "dc0e3c89e5c5c73de6d694c1f78af9bd008dd27bb4de8ee2e2e52bdde5f97867"
+  },
+  {
+   "archivo": "outputs/fi/fi_resultados/2026-09.parquet",
+   "bytes": 196340,
+   "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/fi_resultados/2026-09.parquet",
+   "periodo": "2026-09",
+   "sha256": "a37ccc32f721585785bb303da7746fe3d3d20f1ad4e8026a9e895bf057b8f9b6"
   }
  ],
  "total": {
-  "archivos": 17,
-  "bytes": 2670392,
-  "filas": 1229970
+  "archivos": 18,
+  "bytes": 2866732,
+  "filas": 1329450
  },
  "version": "2.3.0"
 }

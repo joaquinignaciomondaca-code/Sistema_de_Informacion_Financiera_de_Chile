@@ -3,7 +3,7 @@
  "id": "mayores-resultados-acumulados-en-pesos-ultimo-ci-ec3f0d",
  "titulo": "Mayores resultados acumulados en pesos, último cierre (MM$)",
  "origen": "explorador",
- "data_release": "2026-12-19.509b003b29aa",
+ "data_release": "2026-12-19.9dfc43d5711a",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -15,104 +15,104 @@
  "truncado": false,
  "datos": [
   [
-   "10022",
-   "FONDO DE INVERSIÓN OUTDOORS",
-   9773.1
+   "10218",
+   "FONDO DE INVERSIÓN ETF SINGULAR S&P 500",
+   23515.5
   ],
   [
    "7002",
    "CFINCIMENT",
-   16962.4
+   24160.3
   ],
   [
    "7010",
    "Fondo Pionero",
-   65702.8
+   89241.5
   ],
   [
    "7014",
    "FONDO DE INVERSIÓN RENTAS INMOBILIARIAS",
-   32661.3
+   57731.6
   ],
   [
    "7099",
    "Fondo Moneda Renta CLP",
-   43433.7
-  ],
-  [
-   "7184",
-   "CFIBPDCCHA",
-   9791.1
+   61699.7
   ],
   [
    "7210",
    "FONDO DE INVERSION LARRAINVIAL DEUDA CHILE",
-   10859.1
+   14431.7
+  ],
+  [
+   "7219",
+   "LV - PATIO RENTA INMOBILIARIA I FONDO DE INVERSION",
+   15402.2
   ],
   [
    "7224",
    "CFIBTGRCA",
-   18581.0
+   33631.4
   ],
   [
    "9069",
    "FONDO DE INVERSIÓN ASSET RENTAS RESIDENCIALES",
-   11041.0
+   19519.3
   ],
   [
    "9082",
    "FONDO DE INVERSION ACTIVA DEUDA HIPOTECARIA CON SUBSIDIO HABITACIONAL II",
-   15054.0
+   19966.8
   ],
   [
    "9212",
    "FONDO MONEDA DEUDA CHILE FONDO DE INVERSION",
-   17885.5
+   18807.0
   ],
   [
    "9252",
    "FI BANCHILE DEUDA CHILENA",
-   30401.3
+   35008.9
   ],
   [
    "9289",
    "CFIFALCFIW",
-   17583.4
+   20753.2
   ],
   [
    "9332",
    "FI BANCHILE MARKETPLUS GLOBAL",
-   34834.1
+   53851.4
   ],
   [
    "9333",
    "FI BANCHILE MARKETPLUS ESTADOS UNIDOS",
-   12373.2
+   21342.2
   ],
   [
    "9368",
    "CFIBPBIM-E",
-   36661.3
+   108875.4
   ],
   [
    "9661",
    "FI BANCHILE MARKETPLUS EMERGENTE",
-   12734.7
+   14438.0
+  ],
+  [
+   "9705",
+   "FONDO DE INVERSIÓN ETF SINGULAR CHILE CORPORATIVO",
+   14191.8
   ],
   [
    "9706",
    "FONDO DE INVERSIÓN ETF SINGULAR GLOBAL EQUITIES",
-   25519.3
-  ],
-  [
-   "9735",
-   "TOESCA INFRAESTRUCTURA SC FONDO DE INVERSION",
-   9973.3
+   41898.0
   ],
   [
    "9969",
    "BICE ALTERNATIVOS FONDO DE INVERSION",
-   14326.5
+   24789.8
   ]
  ],
  "sql": "SELECT run_fondo, nombre_fondo, round(valor_miles_mf / 1e3, 1) AS resultado_mm FROM fi_resultados WHERE contexto = 'PeriodoActual' AND codigo_cuenta = 'ResultadoDelEjercicio' AND moneda = 'CLP' AND periodo = (SELECT max(periodo) FROM fi_resultados) ORDER BY valor_miles_mf DESC LIMIT 20;",

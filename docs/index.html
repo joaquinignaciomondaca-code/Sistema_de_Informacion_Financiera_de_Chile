@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/assets/og_sif_1200x630.png">
   <meta name="twitter:image:alt" content="SIF — Sistema de Información Financiera de Chile">
 
-  <meta name="sif:data-release" content="2026-12-19.509b003b29aa">
+  <meta name="sif:data-release" content="2026-12-19.9dfc43d5711a">
 
   <script type="application/ld+json">
 {
@@ -43,7 +43,7 @@
   "url": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/",
   "datePublished": "2026-12-19",
   "dateModified": "2026-12-19",
-  "version": "2026-12-19.509b003b29aa",
+  "version": "2026-12-19.9dfc43d5711a",
   "creator": {
     "@type": "Person",
     "name": "Joaquín Mondaca",
@@ -434,7 +434,7 @@
                 <article class="info-core-card" data-sector="fi">
                   <div class="info-core-head"><span class="info-card-icon">FI</span><div><h3>Fondos de inversión</h3><span class="info-core-source">CMF · Ley Única de Fondos · IFRS</span></div></div>
                   <p>Carteras trimestrales, inversiones valorizadas y estados financieros por fondo.</p>
-                  <p class="info-core-meta" data-alcance="sector.fi.resumen">9 elementos · más de 3,3 M filas · 2012–2026</p>
+                  <p class="info-core-meta" data-alcance="sector.fi.resumen">9 elementos · más de 3,5 M filas · 2012–2026</p>
                   <div class="info-core-actions"><button type="button" class="info-core-btn" data-portada="explorar" data-sector="fi">Ver conjuntos de fondos de inversión <span aria-hidden="true">→</span></button><button type="button" class="info-core-btn" data-portada="mapa" data-sector="fi">Ver relaciones</button></div>
                 </article>
               </div>
@@ -444,7 +444,7 @@
               <nav class="seo-topic-nav" aria-label="Guías de datos financieros por mercado">
                 <span class="seo-topic-nav-label">Guías de datos por mercado</span>
                   <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/carteras-inversion-seguros-chile/">Carteras de seguros</a>
-                  <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">Fondos mutuos</a>
+                  <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-mutuos-datos-chile/">Carteras de fondos mutuos</a>
                   <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/temas/fondos-inversion-datos-chile/">Fondos de inversión</a>
                   <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/guias/consulta-cartera-seguros-python/">Tutorial: carteras de seguros con Python y DuckDB</a>
               </nav>
@@ -840,11 +840,11 @@ sif-mcp                       # stdio
               <div class="uso-cols">
                 <div class="uso-card uso-card-wide">
                   <h3>Cómo sumar sin sobreestimar</h3>
-                  <p>Algunas tablas publican la misma fila más de una vez. Sumar una columna sin agrupar cuenta esas filas dos veces y sobreestima el total. El sitio mide la repetición objeto por objeto: <b data-calidad="repetidas">234.239</b> filas repetidas de <b data-alcance="visible.filas">más de 20 millones</b> (más de <b data-calidad="pct-repetidas">1,1 %</b>), en <b data-calidad="objetos">22 de 90</b> objetos; el caso más grave es <b data-calidad="peor-objeto">ffmm_cartera_nacional</b> con <b data-calidad="peor">163.541</b> (<b data-calidad="peor-pct">10,1 %</b>). En <span data-calidad="ejemplo-periodo">2026-10</span>, sumar sin agrupar sobreestima <b data-calidad="sobreestima">9,7 %</b>.</p>
+                  <p>Algunas tablas publican la misma fila más de una vez. Sumar una columna sin agrupar cuenta esas filas dos veces y sobreestima el total. El sitio mide la repetición objeto por objeto: <b data-calidad="repetidas">237.185</b> filas repetidas de <b data-alcance="visible.filas">más de 20 millones</b> (más de <b data-calidad="pct-repetidas">1,1 %</b>), en <b data-calidad="objetos">22 de 90</b> objetos; el caso más grave es <b data-calidad="peor-objeto">ffmm_cartera_nacional</b> con <b data-calidad="peor">166.404</b> (<b data-calidad="peor-pct">10,1 %</b>). En <span data-calidad="ejemplo-periodo">2026-11</span>, sumar sin agrupar sobreestima <b data-calidad="sobreestima">9,4 %</b>.</p>
                   <p>El criterio y las decisiones de publicación están en <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/archive/notas/claves_duplicados_2026-10-23.md" rel="noopener">la nota de claves duplicadas</a>.</p>
                   <p>La medición es reproducible: esta consulta se ejecuta sobre los datos publicados, sin ningún cálculo previo de la página.</p>
-                  <pre class="uso-code"><code data-calidad-sql>-- ffmm_cartera_nacional, 2026-10: filas publicadas frente a filas distintas
-WITH crudo AS (SELECT * FROM ffmm_cartera_nacional WHERE periodo = '2026-10'),
+                  <pre class="uso-code"><code data-calidad-sql>-- ffmm_cartera_nacional, 2026-11: filas publicadas frente a filas distintas
+WITH crudo AS (SELECT * FROM ffmm_cartera_nacional WHERE periodo = '2026-11'),
      mes   AS (SELECT DISTINCT * FROM crudo)
 SELECT (SELECT count(*) FROM crudo) AS filas,
        (SELECT count(*) FROM mes)   AS distintas;</code></pre>

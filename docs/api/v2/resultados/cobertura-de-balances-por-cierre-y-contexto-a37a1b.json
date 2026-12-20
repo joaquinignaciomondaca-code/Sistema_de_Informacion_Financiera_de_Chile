@@ -3,7 +3,7 @@
  "id": "cobertura-de-balances-por-cierre-y-contexto-a37a1b",
  "titulo": "Cobertura de balances por cierre y contexto",
  "origen": "explorador",
- "data_release": "2026-12-19.509b003b29aa",
+ "data_release": "2026-12-19.9dfc43d5711a",
  "generado": "2026-12-19",
  "max_filas": 500,
  "columnas": [
@@ -12,7 +12,7 @@
   "moneda",
   "fondos"
  ],
- "filas": 144,
+ "filas": 153,
  "truncado": false,
  "datos": [
   [
@@ -878,6 +878,60 @@
    "SaldoInicialTerceraColumna",
    "USD",
    13
+  ],
+  [
+   "2026-09",
+   "PeriodoActual",
+   "CLP",
+   409
+  ],
+  [
+   "2026-09",
+   "PeriodoActual",
+   "EUR",
+   47
+  ],
+  [
+   "2026-09",
+   "PeriodoActual",
+   "USD",
+   468
+  ],
+  [
+   "2026-09",
+   "PeriodoAnualAnterior",
+   "CLP",
+   309
+  ],
+  [
+   "2026-09",
+   "PeriodoAnualAnterior",
+   "EUR",
+   37
+  ],
+  [
+   "2026-09",
+   "PeriodoAnualAnterior",
+   "USD",
+   318
+  ],
+  [
+   "2026-09",
+   "SaldoInicialTerceraColumna",
+   "CLP",
+   25
+  ],
+  [
+   "2026-09",
+   "SaldoInicialTerceraColumna",
+   "EUR",
+   1
+  ],
+  [
+   "2026-09",
+   "SaldoInicialTerceraColumna",
+   "USD",
+   10
   ]
  ],
  "sql": "SELECT periodo, contexto, moneda, count(DISTINCT run_fondo) AS fondos FROM fi_balance GROUP BY periodo, contexto, moneda ORDER BY periodo DESC, contexto, moneda;",
