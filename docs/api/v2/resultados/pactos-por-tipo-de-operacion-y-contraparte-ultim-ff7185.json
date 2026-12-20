@@ -7,63 +7,86 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "tipo_operacion",
   "contraparte",
   "pactos",
   "tasa_prom_pct"
  ],
- "filas": 8,
+ "filas": 10,
  "truncado": false,
  "datos": [
   [
+   "2026-09",
    "CRV",
    "LARRAIN VIAL S.A. CORREDORA DE BOLSA",
-   16,
-   0.7016
+   20,
+   0.35017999999999994
   ],
   [
-   "VRC",
-   "CONSORCIO CORREDORES DE BOLSA S.A.",
-   8,
-   0.41250000000000003
-  ],
-  [
+   "2026-09",
    "CRV",
    "LARRAIN VIAL ACTIVOS S.A. ADM. GRAL. DE FONDOS",
-   5,
-   0.34
+   11,
+   0.3399999999999999
   ],
   [
+   "2026-09",
+   "VRC",
+   "CONSORCIO CORREDORES DE BOLSA S.A.",
+   10,
+   0.41200000000000003
+  ],
+  [
+   "2026-09",
    "CRV",
    "MBI CORREDORES DE BOLSA S.A.",
-   5,
-   0.39799999999999996
+   7,
+   0.39999999999999997
   ],
   [
+   "2026-09",
+   "VRC",
+   "Banco Bice",
+   4,
+   5.04
+  ],
+  [
+   "2026-09",
    "VRC",
    "EUROAMERICA CORREDORES DE BOLSA S.A.",
    3,
    0.47
   ],
   [
+   "2026-09",
    "VRC",
    "BANCO BICE",
+   1,
+   0.4
+  ],
+  [
+   "2026-09",
+   "VRC",
+   "BANCO SCOTIABANK",
    1,
    0.42
   ],
   [
+   "2026-09",
    "VRC",
    "MBI CORREDORES DE BOLSA S.A.",
    1,
    0.41
   ],
   [
+   "2026-09",
    "VRC",
    "SCOTIABANK CHILE",
    1,
    0.415
   ]
  ],
- "sql": "SELECT tipo_operacion, contraparte, count(*) AS pactos, AVG(tasa_pacto_pct) AS tasa_prom_pct FROM fi_pactos WHERE periodo = '2026-06' GROUP BY tipo_operacion, contraparte ORDER BY pactos DESC LIMIT 20;",
+ "sql": "SELECT periodo, tipo_operacion, contraparte, count(*) AS pactos, AVG(tasa_pacto_pct) AS tasa_prom_pct FROM fi_pactos WHERE periodo = (SELECT max(periodo) FROM fi_pactos) GROUP BY ALL ORDER BY pactos DESC LIMIT 20;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

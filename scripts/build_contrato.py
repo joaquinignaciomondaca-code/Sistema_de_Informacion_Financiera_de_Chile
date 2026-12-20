@@ -47,6 +47,7 @@ from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
 V2 = API / API_VERSION
 
 import audit_consultas_sugeridas as ac  # noqa: E402
+from compatibilidad_resultados import ALIAS_IDS_RESULTADOS  # noqa: E402
 from pipelines.api import fuentes as F  # noqa: E402
 from pipelines.api import vistas as V  # noqa: E402
 
@@ -98,6 +99,29 @@ def periodo_de(ruta: str) -> str:
 def slug(texto: str) -> str:
     sin = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", sin.lower()).strip("-")[:48] or "consulta"
+
+
+def ids_consultas_previas() -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], list[str]]]:
+    """Conserva el ID cuando se edita el SQL o el título de una consulta existente.
+
+    El JSON publicado sirve como registro de las identidades ya emitidas. Se
+    prefiere el SQL normalizado para conservar el ID al editar su título; si el
+    SQL cambió, se conserva por título cuando éste identifica una sola consulta.
+    Las consultas nuevas siguen recibiendo el ID derivado de título y SQL.
+    """
+    ruta = V2 / "queries.json"
+    if not ruta.exists():
+        return {}, {}
+    anteriores = json.loads(ruta.read_text(encoding="utf-8")).get("consultas", [])
+    por_sql: dict[tuple[str, str], str] = {}
+    por_titulo: dict[tuple[str, str], list[str]] = {}
+    for consulta in anteriores:
+        origen = consulta.get("origen", "")
+        sql = " ".join(consulta.get("sql", "").strip().rstrip(";").split()).casefold()
+        titulo = consulta.get("titulo", "")
+        por_sql[(origen, sql)] = consulta["id"]
+        por_titulo.setdefault((origen, titulo), []).append(consulta["id"])
+    return por_sql, por_titulo
 
 
 def cargar() -> dict:
@@ -242,10 +266,17 @@ def construir_consultas(catalogo: list[dict]) -> dict:
 
     fuentes = [("explorador", t, s) for t, s in ac.consultas_sugeridas()]
     fuentes += [("terminal", t, s) for t, s in ac.consultas_terminal()]
+    ids_por_sql, ids_por_titulo = ids_consultas_previas()
 
     for origen, titulo, sql in fuentes:
         base = f"{slug(titulo)}-{hashlib.sha1(sql.encode()).hexdigest()[:6]}"
-        ident = base
+        sql_normalizado = " ".join(sql.strip().rstrip(";").split()).casefold()
+        ident = ids_por_sql.get((origen, sql_normalizado))
+        if ident is None:
+            candidatos = ids_por_titulo.get((origen, titulo), [])
+            if len(candidatos) == 1:
+                ident = candidatos[0]
+        ident = ident or base
         n = 2
         while ident in vistos:
             ident, n = f"{base}-{n}", n + 1
@@ -443,7 +474,8 @@ def main() -> int:
     catalogo, esquemas, particiones, hashes = construir_objetos(datos, alias, args.base, args.data_base)
     consultas = construir_consultas(catalogo)
     openapi = construir_openapi(catalogo, consultas["total"], args.base,
-                                [c["id"] for c in consultas["consultas"]])
+                                sorted({c["id"] for c in consultas["consultas"]}
+                                       | set(ALIAS_IDS_RESULTADOS)))
     vistas_sql = construir_vistas(catalogo, alias, args.data_base)
 
     huella = hashlib.sha256("".join(sorted(hashes)).encode()).hexdigest()[:12]

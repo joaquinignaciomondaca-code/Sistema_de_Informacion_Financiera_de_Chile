@@ -36,6 +36,7 @@ DOCS = RAIZ / "docs"
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
+from compatibilidad_resultados import ALIAS_IDS_RESULTADOS  # noqa: E402
 
 V2 = DOCS / "api" / API_VERSION
 SALIDA = V2 / "resultados"
@@ -213,6 +214,17 @@ def construir() -> tuple[dict[str, str], dict]:
             "url": f"/api/v2/resultados/{c['id']}.json",
         })
 
+    # Los IDs anteriores siguen siendo rutas HTTP válidas. Cada archivo alias
+    # contiene el resultado vigente y explica cuál es su ID canónico.
+    for alias, canonico in ALIAS_IDS_RESULTADOS.items():
+        contenido = archivos.get(f"{canonico}.json")
+        if contenido is None:
+            raise ValueError(f"El ID histórico {alias} apunta a una consulta inexistente: {canonico}")
+        documento = json.loads(contenido)
+        documento["id"] = alias
+        documento["alias_de"] = canonico
+        archivos[f"{alias}.json"] = json.dumps(documento, ensure_ascii=False, indent=1) + "\n"
+
     resumen = {
         "contrato": "sif-api/resultados",
         "version": VERSION_CONTRATO,
@@ -224,6 +236,7 @@ def construir() -> tuple[dict[str, str], dict]:
         "bytes": sum(i["bytes"] for i in indice),
         "truncadas": sum(1 for i in indice if i["truncado"]),
         "max_filas": MAX_FILAS,
+        "aliases": ALIAS_IDS_RESULTADOS,
         "nota": ("Resultados calculados en el build sobre el mismo Parquet que publica el "
                  "sitio. No es SQL arbitrario: son las 159 consultas del catálogo, cada una "
                  "con su SQL a la vista para poder reproducirla o discutirla."),
@@ -269,7 +282,8 @@ def main() -> int:
                   "determinista: su ORDER BY tiene empates y el LIMIT elige filas distintas "
                   "en cada corrida. Añade un desempate al ORDER BY en docs/js/sidebar.js.")
             return 1
-        print(f"RESULTADOS: {resumen['total']} consultas, {resumen['filas']} filas y "
+        print(f"RESULTADOS: {resumen['total']} consultas, {len(ALIAS_IDS_RESULTADOS)} aliases, "
+              f"{resumen['filas']} filas y "
               f"{resumen['bytes']} B al día")
         return 0
 
@@ -279,7 +293,8 @@ def main() -> int:
     for nombre, contenido in archivos.items():
         _escribir_utf8(SALIDA / nombre, contenido)
     _escribir_utf8(SALIDA / "index.json", texto_indice)
-    print(f"Resultados: {resumen['total']} archivos · {resumen['filas']} filas · "
+    print(f"Resultados: {resumen['total']} consultas · {len(ALIAS_IDS_RESULTADOS)} aliases · "
+          f"{resumen['filas']} filas · "
           f"{resumen['bytes'] / 1024:.0f} KB · {resumen['truncadas']} truncada(s)")
     print(f"Índice: {(SALIDA / 'index.json').relative_to(RAIZ)}")
     return 0

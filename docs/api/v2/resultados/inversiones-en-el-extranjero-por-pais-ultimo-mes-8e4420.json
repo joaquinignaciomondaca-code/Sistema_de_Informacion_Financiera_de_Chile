@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "pais",
   "tipo_registro",
   "instrumentos",
@@ -16,66 +17,76 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "CL",
    "acciones_y_fondos",
-   1180,
-   4905542440
+   1201,
+   5145066199
   ],
   [
+   "2026-11",
    "US",
    "deuda",
-   2048,
-   3337577131
+   1981,
+   3518404286
   ],
   [
+   "2026-11",
    "MX",
    "deuda",
-   452,
-   1692826715
+   445,
+   1783959119
   ],
   [
+   "2026-11",
    "US",
    "acciones_y_fondos",
-   197,
-   962245189
+   208,
+   944356956
   ],
   [
+   "2026-11",
    "ES",
    "deuda",
-   95,
-   666058978
+   101,
+   742299155
   ],
   [
+   "2026-11",
    "BR",
    "deuda",
-   216,
-   665095992
+   209,
+   693961926
   ],
   [
+   "2026-11",
    "CO",
    "deuda",
-   147,
-   592521937
+   148,
+   624643563
   ],
   [
+   "2026-11",
    "GB",
    "deuda",
-   324,
-   570831017
+   325,
+   605672757
   ],
   [
+   "2026-11",
    "LU",
    "acciones_y_fondos",
-   311,
-   414728076
+   312,
+   408692125
   ],
   [
+   "2026-11",
    "FR",
    "deuda",
-   161,
-   351534446
+   166,
+   382117263
   ]
  ],
- "sql": "SELECT pais, tipo_registro, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_extranjeros WHERE periodo = '2026-09' GROUP BY pais, tipo_registro ORDER BY valor_final_m_clp DESC LIMIT 10;",
+ "sql": "SELECT periodo, pais, tipo_registro, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_extranjeros WHERE periodo = (SELECT max(periodo) FROM seguros_extranjeros) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

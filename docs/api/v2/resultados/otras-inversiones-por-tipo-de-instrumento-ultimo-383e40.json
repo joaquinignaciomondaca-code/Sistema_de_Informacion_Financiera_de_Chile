@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "tipo_instrumento",
   "inversiones",
   "valor_final_m_clp"
@@ -15,81 +16,96 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "OIND",
-   1128,
-   631544208
+   1125,
+   609877121
   ],
   [
-   "OIED",
-   104,
-   388663797
-  ],
-  [
-   "PPEN",
-   9,
-   370654877
-  ],
-  [
+   "2026-11",
    "CT",
    395,
-   293816717
+   402210373
   ],
   [
+   "2026-11",
+   "OIED",
+   104,
+   391943800
+  ],
+  [
+   "2026-11",
+   "PPEN",
+   10,
+   384103537
+  ],
+  [
+   "2026-11",
    "PCNP",
-   7,
-   227719099
+   8,
+   224726733
   ],
   [
+   "2026-11",
    "CTE",
-   64,
-   112444016
+   76,
+   130186665
   ],
   [
+   "2026-11",
    "PCOM",
    5,
-   64668272
+   62728532
   ],
   [
+   "2026-11",
    "ATP",
    8,
-   29151887
+   29363000
   ],
   [
+   "2026-11",
    "IMEQ",
    50,
-   17098075
+   16951978
   ],
   [
+   "2026-11",
    "IMMM",
-   50,
-   16441119
+   49,
+   15887676
   ],
   [
-   "PHIP",
-   4,
-   9605700
-  ],
-  [
+   "2026-11",
    "IMOT",
    23,
-   9127080
+   8520020
   ],
   [
+   "2026-11",
+   "PHIP",
+   4,
+   8187658
+  ],
+  [
+   "2026-11",
    "PSFI",
    2,
-   3965691
+   4205589
   ],
   [
+   "2026-11",
    "IMVH",
    18,
-   2906519
+   2780151
   ],
   [
+   "2026-11",
    "CJ",
-   47,
-   511204
+   48,
+   2254289
   ]
  ],
- "sql": "SELECT tipo_instrumento, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_otras_inversiones WHERE periodo = '2026-09' GROUP BY tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 15;",
+ "sql": "SELECT periodo, tipo_instrumento, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_otras_inversiones WHERE periodo = (SELECT max(periodo) FROM seguros_otras_inversiones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

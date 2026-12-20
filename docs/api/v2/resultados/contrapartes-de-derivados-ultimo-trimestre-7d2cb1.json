@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "contraparte",
   "contratos"
  ],
@@ -14,66 +15,81 @@
  "truncado": false,
  "datos": [
   [
+   "2026-09",
    "GOLDMAN SACHS",
-   82
+   80
   ],
   [
-   "BANCO SCOTIABANK",
-   55
-  ],
-  [
+   "2026-09",
    "BANK OF AMERICA ML",
-   52
+   59
   ],
   [
+   "2026-09",
+   "BANCO SCOTIABANK",
+   51
+  ],
+  [
+   "2026-09",
    "BANCO BICE",
-   30
+   38
   ],
   [
-   "BICE",
-   27
-  ],
-  [
-   "Banco Santander Chile",
-   23
-  ],
-  [
+   "2026-09",
    "SCOTIABANK",
-   20
+   25
   ],
   [
+   "2026-09",
    "BANCO DE CREDITO E INVERSIONES",
+   21
+  ],
+  [
+   "2026-09",
+   "Banco Santander Chile",
+   21
+  ],
+  [
+   "2026-09",
+   "JP MORGAN BANK",
+   19
+  ],
+  [
+   "2026-09",
+   "ITAU",
    18
   ],
   [
-   "Hsbc Bank (Chile)",
+   "2026-09",
+   "BICE",
    17
   ],
   [
-   "ITAU",
-   17
-  ],
-  [
-   "JP MORGAN BANK",
-   15
-  ],
-  [
-   "BANCO SANTANDER",
+   "2026-09",
+   "Banco Falabella",
    14
   ],
   [
-   "BTGPACTUAL",
+   "2026-09",
+   "Hsbc Bank (Chile)",
    13
   ],
   [
-   "BANCO CHILE",
+   "2026-09",
+   "BANCO SANTANDER",
    12
   ],
   [
+   "2026-09",
    "BNP PARIBAS",
+   12
+  ],
+  [
+   "2026-09",
+   "BTG",
    12
   ]
  ],
- "sql": "SELECT contraparte, count(*) AS contratos FROM fi_futuros WHERE periodo = '2026-06' GROUP BY contraparte ORDER BY contratos DESC, contraparte LIMIT 15;",
+ "sql": "SELECT periodo, contraparte, count(*) AS contratos FROM fi_futuros WHERE periodo = (SELECT max(periodo) FROM fi_futuros) GROUP BY ALL ORDER BY contratos DESC, contraparte LIMIT 15;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

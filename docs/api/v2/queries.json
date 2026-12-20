@@ -10,7 +10,7 @@
    },
    "id": "companias-que-reportan-en-el-ultimo-mes-7ece34",
    "origen": "explorador",
-   "sql": "SELECT sector, rut_aseguradora, nombre_aseguradora, primer_periodo, meses_reportados FROM seguros_lista_entidades WHERE reporta_ultimo_mes ORDER BY sector, nombre_aseguradora;",
+   "sql": "SELECT (SELECT max(ultimo_periodo) FROM seguros_lista_entidades WHERE reporta_ultimo_mes) AS periodo, sector, rut_aseguradora, nombre_aseguradora, primer_periodo, meses_reportados FROM seguros_lista_entidades WHERE reporta_ultimo_mes ORDER BY sector, nombre_aseguradora;",
    "titulo": "Compañías que reportan en el último mes"
   },
   {
@@ -46,7 +46,7 @@
    },
    "id": "renta-fija-por-tipo-de-instrumento-ultimo-mes-m-1373a7",
    "origen": "explorador",
-   "sql": "SELECT sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = '2026-09' GROUP BY sector, tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 15;",
+   "sql": "SELECT periodo, sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 15;",
    "titulo": "Renta fija por tipo de instrumento, último mes (M$)"
   },
   {
@@ -58,7 +58,7 @@
    },
    "id": "instrumentos-de-renta-fija-con-mas-inversion-ult-28a38b",
    "origen": "explorador",
-   "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = '2026-09' GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
+   "sql": "SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
    "titulo": "Instrumentos de renta fija con más inversión, último mes (M$)"
   },
   {
@@ -70,7 +70,7 @@
    },
    "id": "acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2",
    "origen": "explorador",
-   "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(unidades) AS unidades, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = '2026-09' GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
+   "sql": "SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(unidades) AS unidades, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
    "titulo": "Acciones y cuotas de fondos con mayor inversión, último mes (M$)"
   },
   {
@@ -94,7 +94,7 @@
    },
    "id": "fondos-mutuos-por-administradora-ultimo-mes-m-09cbea",
    "origen": "explorador",
-   "sql": "SELECT rut_administradora, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_fondos_mutuos WHERE periodo = '2026-09' GROUP BY rut_administradora ORDER BY valor_final_m_clp DESC LIMIT 10;",
+   "sql": "SELECT periodo, rut_administradora, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_fondos_mutuos WHERE periodo = (SELECT max(periodo) FROM seguros_fondos_mutuos) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
    "titulo": "Fondos mutuos por administradora, último mes (M$)"
   },
   {
@@ -106,7 +106,7 @@
    },
    "id": "bienes-raices-por-ciudad-ultimo-mes-m-f260c4",
    "origen": "explorador",
-   "sql": "SELECT ciudad, count(*) AS inmuebles, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_bienes_raices WHERE periodo = '2026-09' GROUP BY ciudad ORDER BY valor_final_m_clp DESC LIMIT 10;",
+   "sql": "SELECT periodo, ciudad, count(*) AS inmuebles, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_bienes_raices WHERE periodo = (SELECT max(periodo) FROM seguros_bienes_raices) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
    "titulo": "Bienes raíces por ciudad, último mes (M$)"
   },
   {
@@ -118,7 +118,7 @@
    },
    "id": "otras-inversiones-por-tipo-de-instrumento-ultimo-383e40",
    "origen": "explorador",
-   "sql": "SELECT tipo_instrumento, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_otras_inversiones WHERE periodo = '2026-09' GROUP BY tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 15;",
+   "sql": "SELECT periodo, tipo_instrumento, count(*) AS inversiones, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_otras_inversiones WHERE periodo = (SELECT max(periodo) FROM seguros_otras_inversiones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 15;",
    "titulo": "Otras inversiones por tipo de instrumento, último mes (M$)"
   },
   {
@@ -130,7 +130,7 @@
    },
    "id": "inversiones-en-el-extranjero-por-pais-ultimo-mes-8e4420",
    "origen": "explorador",
-   "sql": "SELECT pais, tipo_registro, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_extranjeros WHERE periodo = '2026-09' GROUP BY pais, tipo_registro ORDER BY valor_final_m_clp DESC LIMIT 10;",
+   "sql": "SELECT periodo, pais, tipo_registro, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_extranjeros WHERE periodo = (SELECT max(periodo) FROM seguros_extranjeros) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
    "titulo": "Inversiones en el extranjero por país, último mes (M$)"
   },
   {
@@ -142,7 +142,7 @@
    },
    "id": "derivados-por-tipo-y-sector-ultimo-mes-b29724",
    "origen": "explorador",
-   "sql": "SELECT sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados WHERE periodo = '2026-09' GROUP BY sector, tipo_registro ORDER BY sector, contratos DESC;",
+   "sql": "SELECT periodo, sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados WHERE periodo = (SELECT max(periodo) FROM seguros_derivados) GROUP BY ALL ORDER BY sector, contratos DESC;",
    "titulo": "Derivados por tipo y sector, último mes"
   },
   {
@@ -154,7 +154,7 @@
    },
    "id": "principales-contrapartes-de-derivados-ultimo-mes-78a3a3",
    "origen": "explorador",
-   "sql": "SELECT COALESCE(NULLIF(TRIM(nombre), ''), 'Sin nombre informado') AS contraparte, count(*) AS contratos, count(DISTINCT rut_aseguradora) AS aseguradoras FROM seguros_derivados WHERE periodo = '2026-09' GROUP BY 1 ORDER BY contratos DESC LIMIT 10;",
+   "sql": "SELECT periodo, COALESCE(NULLIF(TRIM(nombre), ''), 'Sin nombre informado') AS contraparte, count(*) AS contratos, count(DISTINCT rut_aseguradora) AS aseguradoras FROM seguros_derivados WHERE periodo = (SELECT max(periodo) FROM seguros_derivados) GROUP BY ALL ORDER BY contratos DESC LIMIT 10;",
    "titulo": "Principales contrapartes de derivados, último mes"
   },
   {
@@ -166,7 +166,7 @@
    },
    "id": "pactos-contrapartes-y-tasa-promedio-ultimo-mes-5e68eb",
    "origen": "explorador",
-   "sql": "SELECT COALESCE(NULLIF(TRIM(nombre), ''), 'Sin nombre informado') AS contraparte, count(*) AS pactos, AVG(tasa_pacto) AS tasa_pacto_promedio FROM seguros_pactos WHERE periodo = '2026-09' GROUP BY 1 ORDER BY pactos DESC LIMIT 10;",
+   "sql": "SELECT periodo, COALESCE(NULLIF(TRIM(nombre), ''), 'Sin nombre informado') AS contraparte, count(*) AS pactos, AVG(tasa_pacto) AS tasa_pacto_promedio FROM seguros_pactos WHERE periodo = (SELECT max(periodo) FROM seguros_pactos) GROUP BY ALL ORDER BY pactos DESC LIMIT 10;",
    "titulo": "Pactos: contrapartes y tasa promedio, último mes"
   },
   {
@@ -202,7 +202,7 @@
    },
    "id": "fondos-que-reportan-en-el-ultimo-mes-9f4a5f",
    "origen": "explorador",
-   "sql": "SELECT run_fondo, nombre_fondo, primer_periodo, meses_reportados FROM ffmm_lista_entidades WHERE reporta_ultimo_mes ORDER BY nombre_fondo;",
+   "sql": "SELECT (SELECT max(ultimo_periodo) FROM ffmm_lista_entidades WHERE reporta_ultimo_mes) AS periodo, run_fondo, nombre_fondo, primer_periodo, meses_reportados FROM ffmm_lista_entidades WHERE reporta_ultimo_mes ORDER BY nombre_fondo;",
    "titulo": "Fondos que reportan en el último mes"
   },
   {
@@ -238,7 +238,7 @@
    },
    "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--2f4342",
    "origen": "explorador",
-   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
+   "sql": "SELECT (SELECT max(periodo) FROM ffmm_cartera_nacional) AS periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
    "titulo": "Cartera nacional por tipo de instrumento, último mes"
   },
   {
@@ -250,7 +250,7 @@
    },
    "id": "mayores-emisores-nacionales-ultimo-mes-4fa894",
    "origen": "explorador",
-   "sql": "SELECT rut_emisor, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = '2026-09' GROUP BY rut_emisor ORDER BY valorizacion_miles_mf DESC LIMIT 10;",
+   "sql": "SELECT periodo, rut_emisor, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 10;",
    "titulo": "Mayores emisores nacionales, último mes"
   },
   {
@@ -262,7 +262,7 @@
    },
    "id": "instrumentos-con-compromiso-o-en-garantia-ultimo-be7bf7",
    "origen": "explorador",
-   "sql": "SELECT situacion_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = '2026-09' GROUP BY situacion_instrumento ORDER BY situacion_instrumento;",
+   "sql": "SELECT periodo, situacion_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY situacion_instrumento;",
    "titulo": "Instrumentos con compromiso o en garantía, último mes"
   },
   {
@@ -274,7 +274,7 @@
    },
    "id": "cartera-extranjera-por-pais-emisor-ultimo-mes-ae95ac",
    "origen": "explorador",
-   "sql": "SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera WHERE periodo = '2026-09' GROUP BY pais_emisor ORDER BY posiciones DESC LIMIT 15;",
+   "sql": "SELECT periodo, pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;",
    "titulo": "Cartera extranjera por país emisor, último mes"
   },
   {
@@ -298,7 +298,7 @@
    },
    "id": "forwards-y-futuros-por-activo-objeto-ultimo-mes-7cfde7",
    "origen": "explorador",
-   "sql": "SELECT activo_objeto, posicion, count(*) AS contratos, SUM(monto_comprometido_miles_mf) AS monto_comprometido_miles_mf FROM ffmm_futuros WHERE periodo = '2026-09' GROUP BY activo_objeto, posicion ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;",
+   "sql": "SELECT periodo, activo_objeto, posicion, count(*) AS contratos, SUM(monto_comprometido_miles_mf) AS monto_comprometido_miles_mf FROM ffmm_futuros WHERE periodo = (SELECT max(periodo) FROM ffmm_futuros) GROUP BY ALL ORDER BY contratos DESC, activo_objeto, posicion LIMIT 15;",
    "titulo": "Forwards y futuros por activo objeto, último mes"
   },
   {
@@ -322,7 +322,7 @@
    },
    "id": "opciones-del-ultimo-mes-845434",
    "origen": "explorador",
-   "sql": "SELECT run_fondo, nombre_fondo, activo_objeto, nemotecnico, tipo_opcion, fecha_expiracion, numero_contratos, precio_ejercicio, inversion_primas_miles_mf FROM ffmm_opciones WHERE periodo = '2026-09' ORDER BY run_fondo;",
+   "sql": "SELECT periodo, run_fondo, nombre_fondo, activo_objeto, nemotecnico, tipo_opcion, fecha_expiracion, numero_contratos, precio_ejercicio, inversion_primas_miles_mf FROM ffmm_opciones WHERE periodo = (SELECT max(periodo) FROM ffmm_opciones) ORDER BY run_fondo;",
    "titulo": "Opciones del último mes"
   },
   {
@@ -431,7 +431,7 @@
    },
    "id": "fondos-que-reportan-cartera-en-el-ultimo-trimest-43ddd6",
    "origen": "explorador",
-   "sql": "SELECT run_fondo, nombre_fondo, administradora, moneda_funcional, trimestres_con_cartera FROM fi_lista_entidades WHERE reporta_ultimo_periodo ORDER BY administradora, nombre_fondo;",
+   "sql": "SELECT (SELECT max(ultimo_periodo_cartera) FROM fi_lista_entidades WHERE reporta_ultimo_periodo) AS periodo, run_fondo, nombre_fondo, administradora, moneda_funcional, trimestres_con_cartera FROM fi_lista_entidades WHERE reporta_ultimo_periodo ORDER BY administradora, nombre_fondo;",
    "titulo": "Fondos que reportan cartera en el último trimestre"
   },
   {
@@ -467,7 +467,7 @@
    },
    "id": "cartera-nacional-por-tipo-de-instrumento-ultimo--9f57f6",
    "origen": "explorador",
-   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional WHERE periodo = '2026-06' GROUP BY tipo_instrumento ORDER BY posiciones DESC;",
+   "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional) GROUP BY ALL ORDER BY posiciones DESC;",
    "titulo": "Cartera nacional por tipo de instrumento, último trimestre"
   },
   {
@@ -479,7 +479,7 @@
    },
    "id": "mayores-emisores-nacionales-ultimo-trimestre-ed27b2",
    "origen": "explorador",
-   "sql": "SELECT rut_emisor, count(DISTINCT run_fondo) AS fondos, count(*) AS posiciones FROM fi_cartera_nacional WHERE periodo = '2026-06' GROUP BY rut_emisor ORDER BY fondos DESC LIMIT 20;",
+   "sql": "SELECT periodo, rut_emisor, count(DISTINCT run_fondo) AS fondos, count(*) AS posiciones FROM fi_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional) GROUP BY ALL ORDER BY fondos DESC LIMIT 20;",
    "titulo": "Mayores emisores nacionales, último trimestre"
   },
   {
@@ -491,7 +491,7 @@
    },
    "id": "cartera-extranjera-por-pais-emisor-ultimo-trimes-9c339d",
    "origen": "explorador",
-   "sql": "SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM fi_cartera_extranjera WHERE periodo = '2026-06' GROUP BY pais_emisor ORDER BY posiciones DESC;",
+   "sql": "SELECT periodo, pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM fi_cartera_extranjera WHERE periodo = (SELECT max(periodo) FROM fi_cartera_extranjera) GROUP BY ALL ORDER BY posiciones DESC;",
    "titulo": "Cartera extranjera por país emisor, último trimestre"
   },
   {
@@ -515,7 +515,7 @@
    },
    "id": "forwards-y-futuros-por-activo-objeto-ultimo-trim-23a13d",
    "origen": "explorador",
-   "sql": "SELECT activo_objeto, posicion, count(*) AS contratos, count(DISTINCT run_fondo) AS fondos FROM fi_futuros WHERE periodo = '2026-06' GROUP BY activo_objeto, posicion ORDER BY contratos DESC LIMIT 20;",
+   "sql": "SELECT periodo, activo_objeto, posicion, count(*) AS contratos, count(DISTINCT run_fondo) AS fondos FROM fi_futuros WHERE periodo = (SELECT max(periodo) FROM fi_futuros) GROUP BY ALL ORDER BY contratos DESC LIMIT 20;",
    "titulo": "Forwards y futuros por activo objeto, último trimestre"
   },
   {
@@ -527,7 +527,7 @@
    },
    "id": "contrapartes-de-derivados-ultimo-trimestre-7d2cb1",
    "origen": "explorador",
-   "sql": "SELECT contraparte, count(*) AS contratos FROM fi_futuros WHERE periodo = '2026-06' GROUP BY contraparte ORDER BY contratos DESC, contraparte LIMIT 15;",
+   "sql": "SELECT periodo, contraparte, count(*) AS contratos FROM fi_futuros WHERE periodo = (SELECT max(periodo) FROM fi_futuros) GROUP BY ALL ORDER BY contratos DESC, contraparte LIMIT 15;",
    "titulo": "Contrapartes de derivados, último trimestre"
   },
   {
@@ -551,7 +551,7 @@
    },
    "id": "pactos-por-tipo-de-operacion-y-contraparte-ultim-ff7185",
    "origen": "explorador",
-   "sql": "SELECT tipo_operacion, contraparte, count(*) AS pactos, AVG(tasa_pacto_pct) AS tasa_prom_pct FROM fi_pactos WHERE periodo = '2026-06' GROUP BY tipo_operacion, contraparte ORDER BY pactos DESC LIMIT 20;",
+   "sql": "SELECT periodo, tipo_operacion, contraparte, count(*) AS pactos, AVG(tasa_pacto_pct) AS tasa_prom_pct FROM fi_pactos WHERE periodo = (SELECT max(periodo) FROM fi_pactos) GROUP BY ALL ORDER BY pactos DESC LIMIT 20;",
    "titulo": "Pactos por tipo de operación y contraparte, último trimestre"
   },
   {
@@ -671,7 +671,7 @@
    },
    "id": "activos-pasivos-y-patrimonio-por-agf-ultimo-trim-116d13",
    "origen": "explorador",
-   "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM agf_balance WHERE periodo = '2026-06' AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
+   "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM agf_balance WHERE periodo = (SELECT max(periodo) FROM agf_balance) AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
    "titulo": "Activos, pasivos y patrimonio por AGF, último trimestre (MM$)"
   },
   {
@@ -803,7 +803,7 @@
    },
    "id": "total-de-activos-por-banco-ultimo-periodo-dd61ba",
    "origen": "explorador",
-   "sql": "SELECT codigo_institucion, razon_social, importe_clp FROM bancos_balance WHERE modelo_cmf = 'MB1' AND codigo_cuenta = '100000000' AND codigo_institucion <> '999' AND periodo = '2026-08' ORDER BY importe_clp DESC;",
+   "sql": "SELECT periodo, codigo_institucion, razon_social, importe_clp FROM bancos_balance WHERE modelo_cmf = 'MB1' AND codigo_cuenta = '100000000' AND codigo_institucion <> '999' AND periodo = (SELECT max(periodo) FROM bancos_balance) ORDER BY importe_clp DESC;",
    "titulo": "Total de activos por banco (último periodo)"
   },
   {
@@ -839,7 +839,7 @@
    },
    "id": "utilidad-del-ejercicio-por-banco-ultimo-periodo-c1244e",
    "origen": "explorador",
-   "sql": "SELECT codigo_institucion, razon_social, importe_clp FROM bancos_resultados WHERE codigo_cuenta = '590000000' AND codigo_institucion <> '999' AND periodo = '2026-08' ORDER BY importe_clp DESC;",
+   "sql": "SELECT periodo, codigo_institucion, razon_social, importe_clp FROM bancos_resultados WHERE codigo_cuenta = '590000000' AND codigo_institucion <> '999' AND periodo = (SELECT max(periodo) FROM bancos_resultados) ORDER BY importe_clp DESC;",
    "titulo": "Utilidad del ejercicio por banco (último periodo)"
   },
   {
@@ -1360,7 +1360,7 @@
    },
    "id": "activos-pasivos-y-patrimonio-por-intermediario-u-7d28ba",
    "origen": "explorador",
-   "sql": "SELECT periodo, razon_social, tipo_intermediario, round(max(valor_miles_clp) FILTER (WHERE codigo_fecu = '10.00.00') / 1e3, 1) AS activos_mm, round(max(valor_miles_clp) FILTER (WHERE codigo_fecu = '21.00.00') / 1e3, 1) AS pasivos_mm, round(max(valor_miles_clp) FILTER (WHERE codigo_fecu = '22.00.00') / 1e3, 1) AS patrimonio_mm FROM corredoras_bolsa_balance WHERE periodo = '2026-06' GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
+   "sql": "SELECT periodo, razon_social, tipo_intermediario, round(max(valor_miles_clp) FILTER (WHERE codigo_fecu = '10.00.00') / 1e3, 1) AS activos_mm, round(max(valor_miles_clp) FILTER (WHERE codigo_fecu = '21.00.00') / 1e3, 1) AS pasivos_mm, round(max(valor_miles_clp) FILTER (WHERE codigo_fecu = '22.00.00') / 1e3, 1) AS patrimonio_mm FROM corredoras_bolsa_balance WHERE periodo = (SELECT max(periodo) FROM corredoras_bolsa_balance) GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
    "titulo": "Activos, pasivos y patrimonio por intermediario, último trimestre (MM$)"
   },
   {
@@ -1384,7 +1384,7 @@
    },
    "id": "balance-completo-de-banchile-corredores-ultimo-t-31f63c",
    "origen": "explorador",
-   "sql": "SELECT periodo, seccion, codigo_fecu, nivel, cuenta, valor_miles_clp FROM corredoras_bolsa_balance WHERE rut = '96571220' AND periodo = '2026-06' ORDER BY codigo_fecu;",
+   "sql": "SELECT periodo, seccion, codigo_fecu, nivel, cuenta, valor_miles_clp FROM corredoras_bolsa_balance WHERE rut = '96571220' AND periodo = (SELECT max(periodo) FROM corredoras_bolsa_balance) ORDER BY codigo_fecu;",
    "titulo": "Balance completo de Banchile Corredores, último trimestre"
   },
   {
@@ -1456,7 +1456,7 @@
    },
    "id": "activos-pasivos-y-patrimonio-por-securitizadora--3cfaa0",
    "origen": "explorador",
-   "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM securitizadoras_balance WHERE periodo = '2026-06' AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
+   "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM securitizadoras_balance WHERE periodo = (SELECT max(periodo) FROM securitizadoras_balance) AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
    "titulo": "Activos, pasivos y patrimonio por securitizadora, último trimestre (MM$)"
   },
   {
@@ -1709,7 +1709,7 @@
    },
    "id": "activos-pasivos-y-patrimonio-por-ccaf-ultimo-tri-bca2ef",
    "origen": "explorador",
-   "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM ccaf_balance WHERE periodo = '2026-06' AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
+   "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM ccaf_balance WHERE periodo = (SELECT max(periodo) FROM ccaf_balance) AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
    "titulo": "Activos, pasivos y patrimonio por CCAF, último trimestre (MM$)"
   },
   {
@@ -1841,7 +1841,7 @@
    },
    "id": "acciones-y-cuotas-de-fondos-en-seguros-4057a4",
    "origen": "terminal",
-   "sql": "SELECT nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY nemotecnico ORDER BY valor_final_m_clp DESC LIMIT 10;",
+   "sql": "SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
    "titulo": "Acciones y cuotas de fondos en seguros"
   },
   {
@@ -1853,7 +1853,7 @@
    },
    "id": "fondos-mutuos-cartera-nacional-por-tipo-2f4342",
    "origen": "terminal",
-   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY tipo_instrumento ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
+   "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 15;",
    "titulo": "Fondos mutuos: cartera nacional por tipo"
   },
   {
@@ -1866,7 +1866,7 @@
    },
    "id": "renta-fija-de-seguros-ultimo-periodo-acf3bb",
    "origen": "terminal",
-   "sql": "SELECT sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija_ultimo_periodo) GROUP BY sector, tipo_instrumento ORDER BY valor_final_m_clp DESC LIMIT 10;",
+   "sql": "SELECT periodo, sector, tipo_instrumento, count(*) AS instrumentos, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_renta_fija_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM seguros_renta_fija_ultimo_periodo) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
    "titulo": "Renta fija de seguros (último período)"
   },
   {
@@ -1879,7 +1879,7 @@
    },
    "id": "derivados-de-seguros-por-tipo-ultimo-periodo-d13424",
    "origen": "terminal",
-   "sql": "SELECT sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados_ultima_particion WHERE periodo = (SELECT max(periodo) FROM seguros_derivados_ultima_particion) GROUP BY sector, tipo_registro ORDER BY sector, contratos DESC;",
+   "sql": "SELECT periodo, sector, tipo_registro, count(*) AS contratos, SUM(valor_razonable_m_clp) AS valor_razonable_m_clp FROM seguros_derivados_ultima_particion WHERE periodo = (SELECT max(periodo) FROM seguros_derivados_ultima_particion) GROUP BY ALL ORDER BY sector, contratos DESC;",
    "titulo": "Derivados de seguros por tipo (último período)"
   },
   {
@@ -1892,7 +1892,7 @@
    },
    "id": "cartera-extranjera-ffmm-por-pais-ultimo-periodo-038f43",
    "origen": "terminal",
-   "sql": "SELECT pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY pais_emisor ORDER BY posiciones DESC, pais_emisor ASC LIMIT 15;",
+   "sql": "SELECT periodo, pais_emisor, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos FROM ffmm_cartera_extranjera_ultima_particion WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_extranjera_ultima_particion) GROUP BY ALL ORDER BY posiciones DESC, pais_emisor ASC LIMIT 15;",
    "titulo": "Cartera extranjera FFMM por país (último período)"
   },
   {
@@ -1905,7 +1905,7 @@
    },
    "id": "fondos-de-inversion-cartera-nacional-por-tipo-ul-8e14eb",
    "origen": "terminal",
-   "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY tipo_instrumento ORDER BY posiciones DESC LIMIT 15;",
+   "sql": "SELECT periodo, tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional_ultimo_periodo WHERE periodo = (SELECT max(periodo) FROM fi_cartera_nacional_ultimo_periodo) GROUP BY ALL ORDER BY posiciones DESC LIMIT 15;",
    "titulo": "Fondos de inversión: cartera nacional por tipo (último período)"
   },
   {
@@ -1917,7 +1917,7 @@
    },
    "id": "aseguradoras-que-reportan-7ece34",
    "origen": "terminal",
-   "sql": "SELECT sector, rut_aseguradora, nombre_aseguradora, primer_periodo, meses_reportados FROM seguros_lista_entidades WHERE reporta_ultimo_mes ORDER BY sector, nombre_aseguradora;",
+   "sql": "SELECT (SELECT max(ultimo_periodo) FROM seguros_lista_entidades WHERE reporta_ultimo_mes) AS periodo, sector, rut_aseguradora, nombre_aseguradora, primer_periodo, meses_reportados FROM seguros_lista_entidades WHERE reporta_ultimo_mes ORDER BY sector, nombre_aseguradora;",
    "titulo": "Aseguradoras que reportan"
   }
  ],

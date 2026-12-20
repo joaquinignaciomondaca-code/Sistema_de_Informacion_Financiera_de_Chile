@@ -7,99 +7,123 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "codigo_institucion",
   "razon_social",
   "importe_clp"
  ],
- "filas": 17,
+ "filas": 18,
  "truncado": false,
  "datos": [
   [
+   "2026-10",
    "001",
    "Banco de Chile",
-   837847306494
+   1026995226329
   ],
   [
+   "2026-10",
    "037",
    "Banco Santander-Chile",
-   825693747056
+   1005679087391
   ],
   [
+   "2026-10",
    "016",
    "Banco de Credito e Inversiones",
-   790794354420
+   938774087962
   ],
   [
+   "2026-10",
    "012",
    "Banco del Estado de Chile",
-   372228622725
+   423881062121
   ],
   [
+   "2026-10",
    "014",
    "Scotiabank Chile",
-   330415583530
+   349783831596
   ],
   [
+   "2026-10",
    "051",
    "Banco Falabella",
-   262646059246
+   311280012370
   ],
   [
+   "2026-10",
    "028",
    "Banco BICE",
-   189713753510
+   234510411024
   ],
   [
+   "2026-10",
    "039",
    "Banco Itau Chile",
-   112844720862
+   157542212303
   ],
   [
+   "2026-10",
    "059",
    "Banco BTG Pactual Chile",
-   88736147050
+   104416110864
   ],
   [
+   "2026-10",
    "055",
    "Banco Consorcio",
-   68347252019
+   74408537688
   ],
   [
+   "2026-10",
    "009",
    "Banco Internacional",
-   50221149766
+   63362156677
   ],
   [
+   "2026-10",
    "041",
    "JP Morgan Chase Bank N.A.",
-   38380354454
+   43992982973
   ],
   [
+   "2026-10",
    "053",
    "Banco Ripley",
-   27835985661
+   33816102765
   ],
   [
+   "2026-10",
    "031",
    "HSBC Bank (Chile)",
-   21658312521
+   25418657926
   ],
   [
+   "2026-10",
    "060",
    "China Construction Bank",
-   3356086228
+   5145993563
   ],
   [
+   "2026-10",
    "061",
    "Bank of China, Agencia en Chile",
-   2807316786
+   3068063758
   ],
   [
+   "2026-10",
+   "063",
+   null,
+   -4520211217
+  ],
+  [
+   "2026-10",
    "062",
    "Tanner Banco Digital",
-   -13154396027
+   -13995569200
   ]
  ],
- "sql": "SELECT codigo_institucion, razon_social, importe_clp FROM bancos_resultados WHERE codigo_cuenta = '590000000' AND codigo_institucion <> '999' AND periodo = '2026-08' ORDER BY importe_clp DESC;",
+ "sql": "SELECT periodo, codigo_institucion, razon_social, importe_clp FROM bancos_resultados WHERE codigo_cuenta = '590000000' AND codigo_institucion <> '999' AND periodo = (SELECT max(periodo) FROM bancos_resultados) ORDER BY importe_clp DESC;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

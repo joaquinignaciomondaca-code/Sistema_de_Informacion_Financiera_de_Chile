@@ -7,6 +7,7 @@
  "generado": "2026-12-20",
  "max_filas": 500,
  "columnas": [
+  "periodo",
   "rut_emisor",
   "fondos",
   "valorizacion_miles_mf"
@@ -15,56 +16,66 @@
  "truncado": false,
  "datos": [
   [
+   "2026-11",
    "97029000",
-   152,
-   11835349085.0
+   131,
+   13017545393.0
   ],
   [
+   "2026-11",
    "97036000",
-   198,
-   5684161787.0
+   194,
+   5619779160.0
   ],
   [
-   "97080000",
-   158,
-   5211800374.0
-  ],
-  [
-   "60805000",
-   135,
-   5172227720.0
-  ],
-  [
+   "2026-11",
    "97006000",
-   200,
-   5008625780.0
+   195,
+   5526121510.0
   ],
   [
+   "2026-11",
+   "97080000",
+   160,
+   5051538609.0
+  ],
+  [
+   "2026-11",
    "97004000",
-   176,
-   4990678072.0
+   183,
+   5043684914.0
   ],
   [
-   "97023000",
-   176,
-   4899078810.0
+   "2026-11",
+   "60805000",
+   138,
+   4845314711.0
   ],
   [
+   "2026-11",
    "97018000",
-   164,
-   4804350284.0
+   157,
+   4774466966.0
   ],
   [
+   "2026-11",
+   "97023000",
+   170,
+   4525062023.0
+  ],
+  [
+   "2026-11",
    "99500410",
-   135,
-   2354877915.0
+   126,
+   2343506927.0
   ],
   [
-   "97030000",
-   151,
-   1282731485.0
+   "2026-11",
+   "76362099",
+   121,
+   1564868174.0
   ]
  ],
- "sql": "SELECT rut_emisor, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = '2026-09' GROUP BY rut_emisor ORDER BY valorizacion_miles_mf DESC LIMIT 10;",
+ "sql": "SELECT periodo, rut_emisor, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM ffmm_cartera_nacional WHERE periodo = (SELECT max(periodo) FROM ffmm_cartera_nacional) GROUP BY ALL ORDER BY valorizacion_miles_mf DESC LIMIT 10;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }

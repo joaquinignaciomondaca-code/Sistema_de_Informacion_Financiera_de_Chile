@@ -1,0 +1,93 @@
+{
+ "contrato": "sif-api/resultado",
+ "id": "acciones-con-mayor-inversion-ultimo-mes-m-3ccad2",
+ "titulo": "Acciones y cuotas de fondos con mayor inversión, último mes (M$)",
+ "origen": "explorador",
+ "data_release": "2026-12-20.24ec36ae702f",
+ "generado": "2026-12-20",
+ "max_filas": 500,
+ "columnas": [
+  "periodo",
+  "nemotecnico",
+  "aseguradoras",
+  "unidades",
+  "valor_final_m_clp"
+ ],
+ "filas": 10,
+ "truncado": false,
+ "datos": [
+  [
+   "2026-11",
+   "CFIARR",
+   14,
+   3331579.0,
+   237278783
+  ],
+  [
+   "2026-11",
+   "QUINENCO",
+   6,
+   28757849.0,
+   132611080
+  ],
+  [
+   "2026-11",
+   "CFIFTIAA-E",
+   5,
+   4695341.0,
+   128702343
+  ],
+  [
+   "2026-11",
+   "CFIPIONERO",
+   5,
+   7108151.0,
+   117991140
+  ],
+  [
+   "2026-11",
+   "CFIAINFA-E",
+   3,
+   63750000.0,
+   85157331
+  ],
+  [
+   "2026-11",
+   "CFINFGLB-E",
+   3,
+   1883056.0,
+   80028088
+  ],
+  [
+   "2026-11",
+   "CFIAMRCI-E",
+   5,
+   66336210.0,
+   74876499
+  ],
+  [
+   "2026-11",
+   "CFINRENTAS",
+   8,
+   34491174.0,
+   73593018
+  ],
+  [
+   "2026-11",
+   "CFICLI3A-E",
+   4,
+   2437259.0,
+   73203686
+  ],
+  [
+   "2026-11",
+   "CFIGRC4I-E",
+   3,
+   1764474.0,
+   70289770
+  ]
+ ],
+ "sql": "SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(unidades) AS unidades, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
+ "como_se_genera": "python3 scripts/build_resultados.py",
+ "alias_de": "acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2"
+}

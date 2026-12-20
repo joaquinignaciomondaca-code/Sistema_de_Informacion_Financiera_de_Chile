@@ -1,0 +1,82 @@
+{
+ "contrato": "sif-api/resultado",
+ "id": "acciones-en-seguros-4057a4",
+ "titulo": "Acciones y cuotas de fondos en seguros",
+ "origen": "terminal",
+ "data_release": "2026-12-20.24ec36ae702f",
+ "generado": "2026-12-20",
+ "max_filas": 500,
+ "columnas": [
+  "periodo",
+  "nemotecnico",
+  "aseguradoras",
+  "valor_final_m_clp"
+ ],
+ "filas": 10,
+ "truncado": false,
+ "datos": [
+  [
+   "2026-11",
+   "CFIARR",
+   14,
+   237278783
+  ],
+  [
+   "2026-11",
+   "QUINENCO",
+   6,
+   132611080
+  ],
+  [
+   "2026-11",
+   "CFIFTIAA-E",
+   5,
+   128702343
+  ],
+  [
+   "2026-11",
+   "CFIPIONERO",
+   5,
+   117991140
+  ],
+  [
+   "2026-11",
+   "CFIAINFA-E",
+   3,
+   85157331
+  ],
+  [
+   "2026-11",
+   "CFINFGLB-E",
+   3,
+   80028088
+  ],
+  [
+   "2026-11",
+   "CFIAMRCI-E",
+   5,
+   74876499
+  ],
+  [
+   "2026-11",
+   "CFINRENTAS",
+   8,
+   73593018
+  ],
+  [
+   "2026-11",
+   "CFICLI3A-E",
+   4,
+   73203686
+  ],
+  [
+   "2026-11",
+   "CFIGRC4I-E",
+   3,
+   70289770
+  ]
+ ],
+ "sql": "SELECT periodo, nemotecnico, count(DISTINCT rut_aseguradora) AS aseguradoras, SUM(valor_final_m_clp) AS valor_final_m_clp FROM seguros_acciones WHERE periodo = (SELECT max(periodo) FROM seguros_acciones) GROUP BY ALL ORDER BY valor_final_m_clp DESC LIMIT 10;",
+ "como_se_genera": "python3 scripts/build_resultados.py",
+ "alias_de": "acciones-y-cuotas-de-fondos-en-seguros-4057a4"
+}

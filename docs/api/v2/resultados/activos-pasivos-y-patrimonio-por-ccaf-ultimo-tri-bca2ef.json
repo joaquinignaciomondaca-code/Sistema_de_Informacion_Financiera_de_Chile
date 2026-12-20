@@ -19,42 +19,42 @@
  "truncado": false,
  "datos": [
   [
-   "2026-06",
+   "2026-09",
    "CAJA DE COMPENSACION DE ASIGNACION FAMILIAR DE LOS ANDES",
    "consolidado",
    "CLP",
-   3568488.0,
-   2484704.4,
-   1083783.7
+   3660308.9,
+   2527256.9,
+   1133052.0
   ],
   [
-   "2026-06",
+   "2026-09",
    "CAJA DE COMPENSACION DE ASIGNACION FAMILIAR LOS HEROES",
    "consolidado",
    "CLP",
-   780471.9,
-   474993.6,
-   305478.3
+   827118.8,
+   509277.4,
+   317841.4
   ],
   [
-   "2026-06",
+   "2026-09",
    "CAJA DE COMPENSACION DE ASIGNACION FAMILIAR LA ARAUCANA",
    "consolidado",
    "CLP",
-   729399.8,
-   460934.2,
-   268465.6
+   766993.3,
+   492703.3,
+   274290.0
   ],
   [
-   "2026-06",
+   "2026-09",
    "CAJA DE COMPENSACION DE ASIGNACION FAMILIAR 18 DE SEPTIEMBRE",
    "individual",
    "CLP",
-   325052.4,
-   209027.4,
-   116025.0
+   323898.7,
+   203101.4,
+   120797.3
   ]
  ],
- "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM ccaf_balance WHERE periodo = '2026-06' AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
+ "sql": "SELECT periodo, razon_social, tipo_balance, moneda, round(max(valor) FILTER (WHERE cuenta = 'Total de activos') / 1e6, 1) AS activos_mm, round(max(valor) FILTER (WHERE cuenta = 'Total de pasivos') / 1e6, 1) AS pasivos_mm, round(max(valor) FILTER (WHERE cuenta = 'Patrimonio total') / 1e6, 1) AS patrimonio_mm FROM ccaf_balance WHERE periodo = (SELECT max(periodo) FROM ccaf_balance) AND repeticion = 1 GROUP BY ALL ORDER BY activos_mm DESC NULLS LAST;",
  "como_se_genera": "python3 scripts/build_resultados.py"
 }
