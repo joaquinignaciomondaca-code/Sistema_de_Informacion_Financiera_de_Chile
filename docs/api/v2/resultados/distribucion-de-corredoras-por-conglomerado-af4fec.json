@@ -34,46 +34,16 @@
    "SANTANDER, SANTANDER INVESTMENT"
   ],
   [
-   "Scotiabank Chile",
-   2,
-   1,
-   "SCOTIA CHILE, SCOTIA CHILE"
-  ],
-  [
    "Itau Corpbanca / Itau Unibanco",
    2,
    1,
    "ITAU, ITAU BBA"
   ],
   [
-   "MBI Inversiones",
+   "Scotiabank Chile",
+   2,
    1,
-   1,
-   "MBI"
-  ],
-  [
-   "Grupo Security",
-   1,
-   1,
-   "VALORES SECURITY,"
-  ],
-  [
-   "Grupo BCI / Yarur",
-   1,
-   1,
-   "BCI"
-  ],
-  [
-   "Grupo Banco de Chile / Quinenco",
-   1,
-   1,
-   "BANCHILE"
-  ],
-  [
-   "Moneda Asset Management / Patria",
-   1,
-   1,
-   "MONEDA"
+   "SCOTIA CHILE, SCOTIA CHILE"
   ],
   [
    "BTG Pactual",
@@ -82,70 +52,10 @@
    "BTG PACTUAL CHILE"
   ],
   [
-   "Vector Capital",
-   1,
-   1,
-   "VECTOR CAPITAL"
-  ],
-  [
-   "Grupo BICE / Matte",
-   1,
-   1,
-   "BICE INVERSIONES"
-  ],
-  [
-   "Grupo Sura",
-   1,
-   1,
-   "CORREDORES DE BOLSA SURA"
-  ],
-  [
-   "Grupo Consorcio",
-   1,
-   1,
-   "CONSORCIO"
-  ],
-  [
-   "EuroAmerica",
-   1,
-   1,
-   "EUROAMERICA"
-  ],
-  [
-   "Tanner Servicios Financieros",
-   1,
-   1,
-   "TANNER"
-  ],
-  [
-   "Renta 4 Espana",
-   1,
-   1,
-   "RENTA 4"
-  ],
-  [
-   "Credicorp Capital",
-   1,
-   1,
-   "CREDICORP CAPITAL"
-  ],
-  [
    "BancoEstado",
    1,
    1,
    "BANCOESTADO"
-  ],
-  [
-   "Vantrust Capital",
-   1,
-   1,
-   "VANTRUST CAPITAL"
-  ],
-  [
-   "Santander / Ex-Santiago",
-   1,
-   0,
-   "SANTIAGO"
   ],
   [
    "Bank of America / Merrill Lynch",
@@ -154,16 +64,106 @@
    "MERRILL LYNCH"
   ],
   [
-   "Nevasa",
+   "Credicorp Capital",
    1,
    1,
-   "NEVASA,"
+   "CREDICORP CAPITAL"
+  ],
+  [
+   "EuroAmerica",
+   1,
+   1,
+   "EUROAMERICA"
+  ],
+  [
+   "Grupo BCI / Yarur",
+   1,
+   1,
+   "BCI"
+  ],
+  [
+   "Grupo BICE / Matte",
+   1,
+   1,
+   "BICE INVERSIONES"
+  ],
+  [
+   "Grupo Banco de Chile / Quinenco",
+   1,
+   1,
+   "BANCHILE"
+  ],
+  [
+   "Grupo Consorcio",
+   1,
+   1,
+   "CONSORCIO"
+  ],
+  [
+   "Grupo Security",
+   1,
+   1,
+   "VALORES SECURITY,"
+  ],
+  [
+   "Grupo Sura",
+   1,
+   1,
+   "CORREDORES DE BOLSA SURA"
   ],
   [
    "J.P. Morgan",
    1,
    1,
    "J.P. MORGAN"
+  ],
+  [
+   "MBI Inversiones",
+   1,
+   1,
+   "MBI"
+  ],
+  [
+   "Moneda Asset Management / Patria",
+   1,
+   1,
+   "MONEDA"
+  ],
+  [
+   "Nevasa",
+   1,
+   1,
+   "NEVASA,"
+  ],
+  [
+   "Renta 4 Espana",
+   1,
+   1,
+   "RENTA 4"
+  ],
+  [
+   "Santander / Ex-Santiago",
+   1,
+   0,
+   "SANTIAGO"
+  ],
+  [
+   "Tanner Servicios Financieros",
+   1,
+   1,
+   "TANNER"
+  ],
+  [
+   "Vantrust Capital",
+   1,
+   1,
+   "VANTRUST CAPITAL"
+  ],
+  [
+   "Vector Capital",
+   1,
+   1,
+   "VECTOR CAPITAL"
   ]
  ],
  "sql": "SELECT grupo_financiero, count(*) as total_corredoras, sum(CASE WHEN estado_vigencia = 'Vigente' THEN 1 ELSE 0 END) as vigentes, string_agg(nombre_fantasia, ', ') as instituciones FROM corredoras_bolsa_lista_entidades_registro GROUP BY grupo_financiero ORDER BY total_corredoras DESC;",

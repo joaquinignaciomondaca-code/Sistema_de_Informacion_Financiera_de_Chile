@@ -94,16 +94,16 @@
    "https://www.cmfchile.cl/institucional/mercados/entidad.php?mercado=V&rut=99543100&tipoentidad=RACRT&vig=VI&pestania=1"
   ],
   [
-   "FALCOM ADMINISTRADORA GENERAL DE FONDOS S.A.",
-   "Independiente / No Bancario",
-   26,
-   "https://www.cmfchile.cl/institucional/mercados/entidad.php?mercado=V&rut=76507811&tipoentidad=RACRT&vig=VI&pestania=1"
-  ],
-  [
    "BCI ASSET MANAGEMENT ADMINISTRADORA GENERAL DE FONDOS S.A.",
    null,
    26,
    "https://www.cmfchile.cl/institucional/mercados/entidad.php?mercado=V&rut=96530900&tipoentidad=RGAGF&vig=VI&control=svs&pestania=1"
+  ],
+  [
+   "FALCOM ADMINISTRADORA GENERAL DE FONDOS S.A.",
+   "Independiente / No Bancario",
+   26,
+   "https://www.cmfchile.cl/institucional/mercados/entidad.php?mercado=V&rut=76507811&tipoentidad=RACRT&vig=VI&pestania=1"
   ]
  ],
  "sql": "SELECT razon_social, grupo_controlador, fondos_inversion_administrados, cmf_url FROM agf_lista_entidades WHERE fondos_inversion_administrados > 0 ORDER BY fondos_inversion_administrados DESC LIMIT 15;",

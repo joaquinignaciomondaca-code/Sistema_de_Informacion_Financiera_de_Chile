@@ -184,16 +184,16 @@
    98921468.0
   ],
   [
-   "DPL",
-   3,
-   2,
-   4046730.0
-  ],
-  [
    "CFIN",
    3,
    1,
    3035637.0
+  ],
+  [
+   "DPL",
+   3,
+   2,
+   4046730.0
   ]
  ],
  "sql": "SELECT tipo_instrumento, count(*) AS posiciones, count(DISTINCT run_fondo) AS fondos, SUM(valorizacion_miles_mf) AS valorizacion_miles_mf FROM fi_cartera_nacional WHERE periodo = '2026-06' GROUP BY tipo_instrumento ORDER BY posiciones DESC;",
