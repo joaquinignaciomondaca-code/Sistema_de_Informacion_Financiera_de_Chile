@@ -51,17 +51,17 @@
     for (const t of terminos) {
       if (!t) continue;
       if (q === t) {
-        puntos += 24;
+        puntos += 100;
+        motivos.push(t);
+        break;
+      }
+      if (q.length > 3 && t.includes(q)) {
+        puntos += 10;
         motivos.push(t);
         break;
       }
       if (q.includes(t)) {
         puntos += 10;
-        motivos.push(t);
-        break;
-      }
-      if (q.length > 3 && t.includes(q)) {
-        puntos += 6;
         motivos.push(t);
         break;
       }
