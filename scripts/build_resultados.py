@@ -65,7 +65,7 @@ def _conectar():
 
 
 def _orden_superior(sql: str) -> tuple[int, int, int] | None:
-    """Encuentra el ORDER BY del nivel exterior y el final antes de LIMIT."""
+    """Encuentra el ORDER BY exterior hasta LIMIT, OFFSET o FETCH."""
     profundidad = 0
     comilla = None
     comentario_linea = False
@@ -124,7 +124,7 @@ def _orden_superior(sql: str) -> tuple[int, int, int] | None:
                     i += match.end()
                     continue
             elif limite is None:
-                match = re.match(r"limit\b", sql[i:], flags=re.IGNORECASE)
+                match = re.match(r"(?:limit|offset|fetch)\b", sql[i:], flags=re.IGNORECASE)
                 if match and (i == 0 or not (sql[i - 1].isalnum() or sql[i - 1] == "_")):
                     limite = i
                     break
@@ -171,6 +171,11 @@ def _consulta(con, c: dict) -> dict:
         "truncado": truncado,
         "datos": [[_json(v) for v in fila] for fila in filas],
     }
+
+
+def _escribir_utf8(ruta: Path, contenido: str) -> None:
+    """Escribe bytes UTF-8 idénticos en Windows y POSIX (incluido LF)."""
+    ruta.write_bytes(contenido.encode("utf-8"))
 
 
 def construir() -> tuple[dict[str, str], dict]:
@@ -272,8 +277,8 @@ def main() -> int:
     for viejo in SALIDA.glob("*.json"):
         viejo.unlink()
     for nombre, contenido in archivos.items():
-        (SALIDA / nombre).write_text(contenido, encoding="utf-8")
-    (SALIDA / "index.json").write_text(texto_indice, encoding="utf-8")
+        _escribir_utf8(SALIDA / nombre, contenido)
+    _escribir_utf8(SALIDA / "index.json", texto_indice)
     print(f"Resultados: {resumen['total']} archivos · {resumen['filas']} filas · "
           f"{resumen['bytes'] / 1024:.0f} KB · {resumen['truncadas']} truncada(s)")
     print(f"Índice: {(SALIDA / 'index.json').relative_to(RAIZ)}")

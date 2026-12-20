@@ -18,7 +18,7 @@ complementarios para inspeccionar archivos y cobertura.
 | `diccionario.json` | El mismo contenido estructurado en JSON, para cargarlo con pandas o DuckDB. |
 | `inventario_fuentes.csv` | Ruta, tamaño y SHA-256 de los archivos Parquet/JSON de datos y metadata bajo `docs/outputs`; se incluye el conteo de filas cuando está disponible. Excluye `indice_busqueda.json`, que es un artefacto de interfaz con su propio control. |
 | `cobertura_por_periodo.csv` | Registros por tabla y periodo, leídos de los manifiestos de publicación. |
-| `validacion_resumen.csv` | Fuente, norma, modalidad, fecha/rango, periodos, registros y ruta por objeto. Combina metadatos del manifiesto/diccionario con conteos de manifiestos; **no contiene resultados de pruebas, tolerancias ni una certificación de calidad**. |
+| `validacion_resumen.csv` | Fuente, norma, modalidad, primer y último periodo estructurados, rango editorial, periodos, registros y ruta por objeto. Combina metadatos del manifiesto/diccionario con conteos de manifiestos; **no contiene resultados de pruebas, tolerancias ni una certificación de calidad**. |
 
 ## Cómo se verifica un archivo
 

@@ -1,9 +1,9 @@
 // GENERADO por scripts/build_estado_claves.py — no editar a mano.
 // Fuente: docs/api/claves.csv, medido sobre todas las filas publicadas.
-// data_release: 2026-12-19.9dfc43d5711a
+// data_release: 2026-12-20.24ec36ae702f
 window.ESTADO_CLAVES = {
- "generado": "2026-12-19",
- "data_release": "2026-12-19.9dfc43d5711a",
+ "generado": "2026-12-20",
+ "data_release": "2026-12-20.24ec36ae702f",
  "como_se_genera": "python3 scripts/build_estado_claves.py",
  "resumen": {
   "objetos": 90,
@@ -845,8 +845,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_uf": {
    "estado": "ok",
-   "filas": 4736,
-   "distintas": 4736,
+   "filas": 4737,
+   "distintas": 4737,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -854,7 +854,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 4.736 filas."
+   "texto": "Clave verificada: fecha — única sobre 4.737 filas."
   },
   "macro_utm": {
    "estado": "ok",

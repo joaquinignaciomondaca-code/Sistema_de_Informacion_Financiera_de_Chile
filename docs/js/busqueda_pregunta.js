@@ -50,7 +50,17 @@
     // Coincidencia de frase: el concepto completo aparece en la consulta o al revés.
     for (const t of terminos) {
       if (!t) continue;
-      if (q.includes(t) || (q.length > 3 && t.includes(q))) {
+      if (q === t) {
+        puntos += 100;
+        motivos.push(t);
+        break;
+      }
+      if (q.length > 3 && t.includes(q)) {
+        puntos += 10;
+        motivos.push(t);
+        break;
+      }
+      if (q.includes(t)) {
         puntos += 10;
         motivos.push(t);
         break;

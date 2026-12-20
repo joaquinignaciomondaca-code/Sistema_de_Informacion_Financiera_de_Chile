@@ -6,7 +6,7 @@
  },
  "como_se_genera": "python3 scripts/build_esquemas.py",
  "contrato": "sif-api/esquemas",
- "generado": "2026-12-19",
+ "generado": "2026-12-20",
  "objetos": {
   "afp_lista_entidades": {
    "archivo": "outputs/pensiones/afp_maestro_administradoras.parquet",
@@ -5395,7 +5395,7 @@
      "tipo": "VARCHAR"
     }
    ],
-   "corte": "2014-01-01 a 2026-12-19",
+   "corte": "2014-01-01 a 2026-12-20",
    "estado": "publicado",
    "filas": 51,
    "manifest_id": "macro_series_catalogo",
@@ -5661,9 +5661,9 @@
      "tipo": "DOUBLE"
     }
    ],
-   "corte": "2014-01-01 a 2026-12-19",
+   "corte": "2014-01-01 a 2026-12-20",
    "estado": "publicado",
-   "filas": 4736,
+   "filas": 4737,
    "manifest_id": "macro_uf",
    "nivel": "contexto",
    "nombre_visible": "macro.uf",
@@ -12767,8 +12767,8 @@
   "columnas_sin_documentar": 3,
   "columnas_sin_valores": 1,
   "con_esquema": 90,
-  "filas_por_objeto": 21061402,
-  "filas_unicas": 21061402,
+  "filas_por_objeto": 21061403,
+  "filas_unicas": 21061403,
   "objetos": 90,
   "sin_esquema": 0,
   "tablas_manifiesto": 89,

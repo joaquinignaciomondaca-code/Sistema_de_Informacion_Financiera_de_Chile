@@ -11,8 +11,10 @@ descargas verifiquen el hash.
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import pyarrow.parquet
@@ -60,6 +62,18 @@ class Contrato(unittest.TestCase):
     def test_alias_heredado_resuelve_al_objeto(self):
         self.assertEqual(self.sif.tabla("seguros_maestro")["id"], "seguros_lista_entidades")
         self.assertIn("seguros_maestro", self.sif.tabla("seguros_lista_entidades")["aliases"])
+
+    def test_base_publicada_de_datos_no_apunta_a_pages(self):
+        remoto = sif_chile.Sif(conectar=False)
+        with patch.dict(os.environ, {}, clear=True):
+            ddl = remoto._reescribir_base("SET VARIABLE sif_base = 'vieja';")
+        self.assertIn(sif_chile.BASE_DATOS_CANONICA, ddl)
+        self.assertNotIn("github.io", ddl)
+
+    def test_base_local_sigue_apuntando_a_parquet_de_la_copia(self):
+        remoto = sif_chile.Sif(base=str(DOCS), conectar=False)
+        ddl = remoto._reescribir_base("SET VARIABLE sif_base = 'vieja';")
+        self.assertIn(DOCS.as_uri(), ddl)
 
     def test_objeto_desconocido_da_error_util(self):
         with self.assertRaises(KeyError) as ctx:

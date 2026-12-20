@@ -3,8 +3,8 @@
  "base": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile",
  "como_se_genera": "python3 scripts/build_contrato.py",
  "contrato": "sif-api/catalogo",
- "data_release": "2026-12-19.9dfc43d5711a",
- "generado": "2026-12-19",
+ "data_release": "2026-12-20.24ec36ae702f",
+ "generado": "2026-12-20",
  "objetos": [
   {
    "adaptacion": false,
@@ -1150,7 +1150,7 @@
    "sector": "macro",
    "sql_view": "macro_cobre",
    "titulo": "macro.cobre",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1178,7 +1178,7 @@
    "sector": "macro",
    "sql_view": "macro_curva_bonos_pesos",
    "titulo": "macro.curva_bonos_pesos",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1206,7 +1206,7 @@
    "sector": "macro",
    "sql_view": "macro_curva_bonos_uf",
    "titulo": "macro.curva_bonos_uf",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1234,7 +1234,7 @@
    "sector": "macro",
    "sql_view": "macro_deuda_publica_pct_pib",
    "titulo": "macro.deuda_publica_pct_pib",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1262,7 +1262,7 @@
    "sector": "macro",
    "sql_view": "macro_dolar_observado",
    "titulo": "macro.dolar_observado",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1290,7 +1290,7 @@
    "sector": "macro",
    "sql_view": "macro_euro_observado",
    "titulo": "macro.euro_observado",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1318,7 +1318,7 @@
    "sector": "macro",
    "sql_view": "macro_expectativas_inflacion",
    "titulo": "macro.expectativas_inflacion",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1346,7 +1346,7 @@
    "sector": "macro",
    "sql_view": "macro_expectativas_operadores",
    "titulo": "macro.expectativas_operadores",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1374,7 +1374,7 @@
    "sector": "macro",
    "sql_view": "macro_expectativas_tpm",
    "titulo": "macro.expectativas_tpm",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1402,7 +1402,7 @@
    "sector": "macro",
    "sql_view": "macro_imacec",
    "titulo": "macro.imacec",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1430,7 +1430,7 @@
    "sector": "macro",
    "sql_view": "macro_inflacion_implicita",
    "titulo": "macro.inflacion_implicita",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1458,7 +1458,7 @@
    "sector": "macro",
    "sql_view": "macro_inflacion_ipc",
    "titulo": "macro.inflacion_ipc",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1486,7 +1486,7 @@
    "sector": "macro",
    "sql_view": "macro_mercado_laboral",
    "titulo": "macro.mercado_laboral",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1514,7 +1514,7 @@
    "sector": "macro",
    "sql_view": "macro_metales_preciosos",
    "titulo": "macro.metales_preciosos",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1542,7 +1542,7 @@
    "sector": "macro",
    "sql_view": "macro_pib_trimestral",
    "titulo": "macro.pib_trimestral",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1570,15 +1570,15 @@
    "sector": "macro",
    "sql_view": "macro_reservas_internacionales",
    "titulo": "macro.reservas_internacionales",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
    "adaptacion": false,
    "aliases": [],
    "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
-   "bytes": 10973,
-   "corte": "2014-01-01 a 2026-12-19",
+   "bytes": 10975,
+   "corte": "2014-01-01 a 2026-12-20",
    "deriva_de": null,
    "descripcion": "Catálogo de las series del Banco Central que alimentan las tablas macro: código SIETE, nombre, grupo, frecuencia, unidad, título oficial, cobertura y estado.",
    "esquema": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/macro_series_catalogo.json",
@@ -1598,7 +1598,7 @@
    "sector": "macro",
    "sql_view": "macro_series_catalogo",
    "titulo": "macro.series_catalogo",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1626,7 +1626,7 @@
    "sector": "macro",
    "sql_view": "macro_swaps_camara",
    "titulo": "macro.swaps_camara",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1654,7 +1654,7 @@
    "sector": "macro",
    "sql_view": "macro_tasa_referencia_fed",
    "titulo": "macro.tasa_referencia_fed",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1682,7 +1682,7 @@
    "sector": "macro",
    "sql_view": "macro_tasas_corto_plazo",
    "titulo": "macro.tasas_corto_plazo",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1710,7 +1710,7 @@
    "sector": "macro",
    "sql_view": "macro_tipo_cambio_multilateral",
    "titulo": "macro.tipo_cambio_multilateral",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1738,20 +1738,20 @@
    "sector": "macro",
    "sql_view": "macro_tipo_cambio_real",
    "titulo": "macro.tipo_cambio_real",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
    "adaptacion": false,
    "aliases": [],
    "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
-   "bytes": 35795,
-   "corte": "2014-01-01 a 2026-12-19",
+   "bytes": 35810,
+   "corte": "2014-01-01 a 2026-12-20",
    "deriva_de": null,
    "descripcion": "Valor diario de la Unidad de Fomento (UF) en pesos chilenos, según el Banco Central.",
    "esquema": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/schema/macro_uf.json",
    "estado": "publicado",
-   "filas": 4736,
+   "filas": 4737,
    "frescura": "Se actualiza sola a diario",
    "fuente": "BCCh",
    "id": "macro_uf",
@@ -1766,7 +1766,7 @@
    "sector": "macro",
    "sql_view": "macro_uf",
    "titulo": "macro.uf",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -1794,7 +1794,7 @@
    "sector": "macro",
    "sql_view": "macro_utm",
    "titulo": "macro.utm",
-   "ultima_actualizacion": "2026-12-19",
+   "ultima_actualizacion": "2026-12-20",
    "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
   },
   {
@@ -2688,12 +2688,12 @@
  },
  "totales": {
   "alias": 19,
-  "bytes": 523180145,
+  "bytes": 523180162,
   "con_datos": 86,
   "con_filas": 85,
   "consultas": 159,
   "derivados": 7,
-  "filas": 21061402,
+  "filas": 21061403,
   "objetos": 90,
   "vacios": 4
  },

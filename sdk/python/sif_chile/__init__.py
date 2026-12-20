@@ -12,8 +12,8 @@ Para trabajar contra una copia local del repositorio, sin tocar el código:
     sif = sif_chile.connect(base="/ruta/al/repo/docs")
     # o bien:  export SIF_CHILE_BASE=/ruta/al/repo/docs
 """
-from .cliente import BASE_CANONICA, Sif, connect
+from .cliente import BASE_CANONICA, BASE_DATOS_CANONICA, Sif, connect
 from . import guardia
 
 __version__ = "0.1.0"
-__all__ = ["connect", "Sif", "guardia", "BASE_CANONICA", "__version__"]
+__all__ = ["connect", "Sif", "guardia", "BASE_CANONICA", "BASE_DATOS_CANONICA", "__version__"]

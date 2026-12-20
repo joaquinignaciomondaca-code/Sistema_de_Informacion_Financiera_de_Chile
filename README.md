@@ -26,7 +26,7 @@ Extrae, valida y publica archivos financieros y series que las entidades reporta
 | Sectores del catálogo | **15**; fuentes directas: CMF, Banco Central y SPensiones. El padrón CCAF conserva procedencia histórica de SUSESO |
 | Objetos publicados | **90** (86 con archivo, 85 con filas) · más de 20 millones de filas · **≈488 MB** en 728 archivos referenciados por el catálogo |
 | Consultas sugeridas listas para usar | **159** |
-| Actualización | **21 workflows** en GitHub Actions (18 con horario; 3 sin `schedule`) |
+| Actualización | **22 workflows** en GitHub Actions (18 con horario; 4 sin `schedule`) |
 | Verificación | Auditorías de datos, interfaz, privacidad, automatización y pruebas unitarias en CI |
 
 Las auditorías de CI comprueban reglas concretas; no constituyen una certificación
@@ -148,7 +148,7 @@ explícito. [Fuente, controles y ejecución](fi/README.md).
 | Fondos de Inversión | 9 | 3.516.961 | Carteras 2020-03 → 2026-06; pactos 2012-03 → 2026-06; EEFF 2022-03 → 2026-06 (16 cierres, backfill parcial) | CMF · LUF / Circular 1998 · XML FIEF |
 | Corredoras de Bolsa | 4 | 188.228 | 2010-12 → 2026-09 | CMF · FECU IFRS |
 | Administradoras Generales de Fondos | 3 | 131.983 | 2010-06 → 2026-09 | CMF · IFRS |
-| Macroeconomía y Tasas | 24 | 41.972 | diaria / mensual / trimestral | BCCh |
+| Macroeconomía y Tasas | 24 | 41.973 | diaria / mensual / trimestral | BCCh |
 | Factoring y Leasing | 3 | 53.933 | 2009-03 → 2026-09 | CMF · IFRS |
 | Sociedades Securitizadoras | 3 | 26.337 | 2009-12 → 2026-09 | CMF · IFRS |
 | Cajas de Compensación | 3 | 13.794 | 2010-06 → 2026-09 | CMF · TXT IFRS (XBRL) |
@@ -158,9 +158,9 @@ explícito. [Fuente, controles y ejecución](fi/README.md).
 | Sistemas de Pago | 1 | 19 | registro vigente | BCCh / CMF |
 | Fondos de Pensiones | 1 | 7 | registro vigente | SPensiones · D.L. 3.500 |
 | Cooperativas de Ahorro y Crédito | 1 | 7 | registro vigente | CMF |
-| **Total** | **89** | **21.061.402** | **2001 → 2026** | |
+| **Total** | **89** | **21.061.403** | **2001 → 2026** | |
 
-† En banca, *balance* y *resultados* son dos vistas y dos conjuntos de archivos **filtrados por separado**: B1/B2 (735.837 filas) y R1 (1.262.183), sin solape; sus filas suman las 1.998.020 de la tabla de origen `bancos_cmf_lineas`. El total sectorial de 1.998.061 incluye además las 41 filas de `bancos_lista_entidades`. Por eso el manifiesto ETL cuenta una tabla fuente y la API/Descargas exponen dos objetos lógicos filtrados más el padrón, sin duplicar filas ni compartir el Parquet combinado. El catálogo API suma 90 objetos y 21.061.402 filas. Esta tabla enumera 89 elementos de Descargas porque excluye `fi_bienes_raices`, retenido con su archivo de esquema de 0 filas pero oculto de la navegación. De esos 89 elementos, 74 están en niveles principales (20.959.051 filas; 99,5 %) y 15 en archivo/registro (102.351; 0,5 %); una variante de corredoras se cuenta como elemento y se muestra junto a su lista base. Las filas son una suma por objeto y no un conteo de registros globalmente únicos: algunas vistas pueden solaparse. El detalle de unidades y la reconciliación por IDs, filas, bytes, particiones y rutas está en [`metricas_publicadas.json`](docs/metricas_publicadas.json).
+† En banca, *balance* y *resultados* son dos vistas y dos conjuntos de archivos **filtrados por separado**: B1/B2 (735.837 filas) y R1 (1.262.183), sin solape; sus filas suman las 1.998.020 de la tabla de origen `bancos_cmf_lineas`. El total sectorial de 1.998.061 incluye además las 41 filas de `bancos_lista_entidades`. Por eso el manifiesto ETL cuenta una tabla fuente y la API/Descargas exponen dos objetos lógicos filtrados más el padrón, sin duplicar filas ni compartir el Parquet combinado. El catálogo API suma 90 objetos y 21.061.403 filas. Esta tabla enumera 89 elementos de Descargas porque excluye `fi_bienes_raices`, retenido con su archivo de esquema de 0 filas pero oculto de la navegación. De esos 89 elementos, 74 están en niveles principales (20.959.052 filas; 99,5 %) y 15 en archivo/registro (102.351; 0,5 %); una variante de corredoras se cuenta como elemento y se muestra junto a su lista base. Las filas son una suma por objeto y no un conteo de registros globalmente únicos: algunas vistas pueden solaparse. El detalle de unidades y la reconciliación por IDs, filas, bytes, particiones y rutas está en [`metricas_publicadas.json`](docs/metricas_publicadas.json).
 
 ### Operaciones REPO (pactos): cobertura vigente
 
@@ -286,6 +286,7 @@ La ausencia de un workflow no implica ausencia de procesamiento automático. El 
 | `pages.yml` | cada 6 h (03:15, 09:15, 15:15, 21:15) y push a `main` | Despliegue de `docs/` en GitHub Pages |
 | `seo-sitemap-github-action.yml` | diario 04:00 | nada: regenera metadatos y sitemap desde el catálogo fuente; excluye páginas noindex y verificación |
 | `seo_indexnow.yml` | tras publicar GitHub Pages, push manual o `workflow_dispatch` | nada: avisa IndexNow (Bing, Yandex, Naver) para descubrir el sitemap |
+| `sdk_publicado.yml` | tras publicar GitHub Pages | nada: instala el SDK y consulta un Parquet del sitio publicado |
 | `lighthouse.yml` | `pull_request` o `workflow_dispatch` | nada: mide SEO, accesibilidad y rendimiento de páginas clave y guarda los informes por 14 días |
 
 Cada publicador deja su rastro en la cabecera del archivo de datos y en `data_manifest.json`; los horarios

@@ -105,6 +105,11 @@ sif = sif_chile.connect(base="/ruta/al/repo/docs")
 o bien `export SIF_CHILE_BASE=/ruta/al/repo/docs`. Si `base` es una carpeta, el
 SDK no hace ninguna petición HTTP.
 
+Por defecto, el contrato se lee desde GitHub Pages y DuckDB descarga los Parquet
+desde GitHub Raw, donde están alojados los archivos que Pages no publica. Si
+usas otro origen para los datos, puedes indicarlo con `SIF_CHILE_DATA_BASE`
+(debe apuntar a la carpeta `docs` que contiene `outputs/`).
+
 ## Caché
 
 `connect(cache="~/.cache/sif-chile")` guarda los documentos del contrato y, si
