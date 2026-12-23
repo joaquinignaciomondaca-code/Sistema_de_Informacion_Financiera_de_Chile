@@ -678,7 +678,7 @@ const ERD_TABLES = [
     y: 110,
     w: 250,
     h: 116,
-    rows: "3.232 filas",
+    rows: "3.233 filas",
     file: "outputs/macro/macro_tasas_corto_plazo.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -696,7 +696,7 @@ const ERD_TABLES = [
     y: 110,
     w: 250,
     h: 170,
-    rows: "3.245 filas",
+    rows: "3.246 filas",
     file: "outputs/macro/macro_swaps_camara.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -717,7 +717,7 @@ const ERD_TABLES = [
     y: 256,
     w: 250,
     h: 134,
-    rows: "3.213 filas",
+    rows: "3.214 filas",
     file: "outputs/macro/macro_curva_bonos_pesos.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -736,7 +736,7 @@ const ERD_TABLES = [
     y: 310,
     w: 250,
     h: 188,
-    rows: "3.216 filas",
+    rows: "3.217 filas",
     file: "outputs/macro/macro_curva_bonos_uf.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -758,7 +758,7 @@ const ERD_TABLES = [
     y: 420,
     w: 250,
     h: 116,
-    rows: "3.117 filas",
+    rows: "3.118 filas",
     file: "outputs/macro/macro_inflacion_implicita.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -776,7 +776,7 @@ const ERD_TABLES = [
     y: 528,
     w: 250,
     h: 98,
-    rows: "3.231 filas",
+    rows: "3.232 filas",
     file: "outputs/macro/macro_dolar_observado.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -793,7 +793,7 @@ const ERD_TABLES = [
     y: 566,
     w: 250,
     h: 98,
-    rows: "3.231 filas",
+    rows: "3.232 filas",
     file: "outputs/macro/macro_euro_observado.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -810,7 +810,7 @@ const ERD_TABLES = [
     y: 656,
     w: 250,
     h: 134,
-    rows: "3.231 filas",
+    rows: "3.232 filas",
     file: "outputs/macro/macro_tipo_cambio_multilateral.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -829,7 +829,7 @@ const ERD_TABLES = [
     y: 694,
     w: 250,
     h: 116,
-    rows: "154 filas",
+    rows: "155 filas",
     file: "outputs/macro/macro_tipo_cambio_real.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -847,7 +847,7 @@ const ERD_TABLES = [
     y: 820,
     w: 250,
     h: 98,
-    rows: "4.739 filas",
+    rows: "4.740 filas",
     file: "outputs/macro/macro_uf.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -958,7 +958,7 @@ const ERD_TABLES = [
     y: 1240,
     w: 250,
     h: 116,
-    rows: "3.304 filas",
+    rows: "3.305 filas",
     file: "outputs/macro/macro_cobre.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -976,7 +976,7 @@ const ERD_TABLES = [
     y: 1350,
     w: 250,
     h: 116,
-    rows: "3.231 filas",
+    rows: "3.232 filas",
     file: "outputs/macro/macro_metales_preciosos.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },
@@ -1011,7 +1011,7 @@ const ERD_TABLES = [
     y: 1496,
     w: 250,
     h: 98,
-    rows: "3.368 filas",
+    rows: "3.373 filas",
     file: "outputs/macro/macro_tasa_referencia_fed.parquet",
     cols: [
       { name: "fecha", pk: true, type: "VARCHAR" },

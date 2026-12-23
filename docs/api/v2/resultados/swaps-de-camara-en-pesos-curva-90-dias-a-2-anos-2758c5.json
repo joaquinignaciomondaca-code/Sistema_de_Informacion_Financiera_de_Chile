@@ -3,7 +3,7 @@
  "id": "swaps-de-camara-en-pesos-curva-90-dias-a-2-anos-2758c5",
  "titulo": "Swaps de cámara en pesos: curva 90 días a 2 años",
  "origen": "explorador",
- "data_release": "2026-12-23.d90e37b354af",
+ "data_release": "2026-12-23.da3ab3371da2",
  "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -18,6 +18,14 @@
  "filas": 30,
  "truncado": false,
  "datos": [
+  [
+   "2026-12-22",
+   4.89,
+   4.9388612697383,
+   5.0886806457715,
+   5.35018995427032,
+   1.4094409753924
+  ],
   [
    "2026-12-21",
    4.88,
@@ -44,7 +52,7 @@
   ],
   [
    "2026-12-16",
-   null,
+   4.87,
    4.92910359706045,
    4.99834019011924,
    5.2182913915505,
@@ -249,14 +257,6 @@
    4.82694531481886,
    5.12697832861446,
    1.35873698423743
-  ],
-  [
-   "2026-11-09",
-   4.61,
-   4.65569640367924,
-   4.77451618172786,
-   5.04073921122477,
-   1.33845548505309
   ]
  ],
  "sql": "SELECT fecha, swap_camara_pesos_90_dias_pct, swap_camara_pesos_180_dias_pct, swap_camara_pesos_360_dias_pct, swap_camara_pesos_2_anos_pct, swap_camara_uf_1_ano_pct FROM macro_swaps_camara ORDER BY fecha DESC LIMIT 30;",

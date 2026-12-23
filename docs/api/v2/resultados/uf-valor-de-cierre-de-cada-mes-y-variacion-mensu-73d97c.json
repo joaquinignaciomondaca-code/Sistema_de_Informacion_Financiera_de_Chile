@@ -3,7 +3,7 @@
  "id": "uf-valor-de-cierre-de-cada-mes-y-variacion-mensu-73d97c",
  "titulo": "UF: valor de cierre de cada mes y variación mensual",
  "origen": "explorador",
- "data_release": "2026-12-23.d90e37b354af",
+ "data_release": "2026-12-23.da3ab3371da2",
  "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -17,8 +17,8 @@
  "datos": [
   [
    "2026-12",
-   41606.18,
-   0.4
+   41614.21,
+   0.42
   ],
   [
    "2026-11",
