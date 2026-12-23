@@ -7,7 +7,7 @@ on:
     # meses de 30 el salto final era de 2 días. La lista de días no tiene ese hueco.
     # Día fijo de la secuencia 1,4,7,…,28, escalonado entre flujos (14:00 UTC). Los fondos informan el mes M dentro de 5 días hábiles; el
     # publicador espera 12 días desde el cierre y exige que la cartera nacional traiga al menos el
-    # 90 % de los fondos del mes anterior. Los meses ya publicados no se vuelven a descargar.
+    # 90 % de los fondos del mes anterior. De los ya publicados se releen los tres últimos.
     - cron: '0 14 7 * *'
   # Primera carga: al subir cambios del publicador se ejecuta y completa los meses pendientes.
   push:
@@ -18,6 +18,7 @@ on:
       - ffmm/scripts/actualizar_carteras.py
       # Módulos compartidos que importan el extractor: un cambio ahí debe volver a probar
       # y a publicar (en las corridas programadas no corre el job `pruebas` de web_audit).
+      - pipelines/auto/control_monto.py
       - pipelines/auto/estable.py
       - pipelines/auto/rut.py
       - scripts/build_sql_compact_parquets.py
@@ -34,6 +35,14 @@ on:
       minutos:
         description: 'Tiempo máximo en minutos; el progreso se conserva'
         default: '270'
+        type: string
+      releer_ultimos:
+        description: 'Volver a leer los últimos N cierres publicados (0 = no; la corrida programada relee 3)'
+        default: '0'
+        type: string
+      aceptar_caida:
+        description: 'Cierres AAAA-MM revisados a mano que se publican aunque pierdan monto (separados por espacio)'
+        default: ''
         type: string
       max_periodos:
         description: 'Máximo de cierres a revisar por corrida (0 = sin tope)'
@@ -84,7 +93,7 @@ jobs:
       # La guardería contra pérdida de filas y la normalización de RUT son las que deciden si un
       # mes se publica: se prueban acá, antes de tocar la rama, porque el schedule no corre pruebas.
       - name: Probar la escritura estable y las guardas de filas
-        run: python -m unittest -v pipelines.auto.tests.test_estable
+        run: python -m unittest -v pipelines.auto.tests.test_estable pipelines.auto.tests.test_control_monto ffmm.tests.test_relectura
 
       # Si todavía existen las descargas antiguas de FUTU/OPCI se reutilizan (mismo formato CMF).
       - name: Preparar caché de descargas
@@ -103,10 +112,16 @@ jobs:
           HASTA: ${{ inputs.hasta }}
           MINUTOS: ${{ inputs.minutos }}
           PERIODOS: ${{ inputs.max_periodos }}
+          # Solo la corrida programada relee por su cuenta: un `push` que toca el publicador no
+          # debe cambiar datos ya publicados.
+          RELEER_ULTIMOS: ${{ inputs.releer_ultimos || (github.event_name == 'schedule' && '3' || '0') }}
+          ACEPTAR_CAIDA: ${{ inputs.aceptar_caida }}
         run: |
           args=()
           if [ -n "${DESDE}" ]; then args+=(--desde "${DESDE}"); fi
           if [ -n "${HASTA}" ]; then args+=(--hasta "${HASTA}"); fi
+          args+=(--releer-ultimos "${RELEER_ULTIMOS:-0}")
+          if [ -n "${ACEPTAR_CAIDA}" ]; then read -r -a aceptados <<< "${ACEPTAR_CAIDA}"; args+=(--aceptar-caida "${aceptados[@]}"); fi
           python -m ffmm.scripts.actualizar_carteras --cache /tmp/cmf1333 \
             --minutos "${MINUTOS:-270}" --max-periodos "${PERIODOS:-0}" "${args[@]}"
 

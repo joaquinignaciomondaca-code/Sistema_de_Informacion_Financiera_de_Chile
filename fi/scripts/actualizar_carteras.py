@@ -58,6 +58,7 @@ import pyarrow.parquet as pq
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
+from pipelines.auto import control_monto  # noqa: E402
 from pipelines.auto import estable  # noqa: E402
 from pipelines.auto import privacidad  # noqa: E402
 from pipelines.auto.rut import dv as dv_rut  # noqa: E402
@@ -158,6 +159,11 @@ DESDE = "2020-03"
 POR_PERIODO = {"cartera_nacional"}
 DIAS_ESPERA = {3: 75, 6: 75, 9: 75, 12: 100}  # EEFF trimestrales: 60 días; anuales: 90 días
 COBERTURA_MINIMA = 0.90
+MONTO = "valorizacion_miles_mf"
+# {tabla: (caída máxima del total, participación de un fondo ausente que se investiga)}. La cartera
+# nacional nunca cayó más de 6,1 % en un trimestre; la extranjera oscila más y solo se vigila la
+# desaparición de un fondo grande. Bajo 2 % la regla rechazaría liquidaciones reales.
+UMBRALES = {"cartera_nacional": (0.08, 0.02), "cartera_extranjera": (None, 0.05)}
 MAX_DESCUADRE = 0.02
 TRABAJADORES = 12
 
@@ -707,6 +713,39 @@ def guardar_control(control: dict) -> None:
     estable.escribir_json((SALIDA / "manifest.json"), control)
 
 
+def revisar_montos(periodo: str, datos: dict, control: dict) -> tuple[list[str], bool]:
+    """(problemas, reemplaza). Un cierre ya publicado se compara consigo mismo; uno nuevo, con el anterior."""
+    reemplaza = periodo in control["periodos"]
+    anteriores = [p for p in control["periodos"] if p < periodo]
+    referencia = periodo if reemplaza else (max(anteriores) if anteriores else None)
+    problemas = []
+    for tabla, (caida, participacion) in UMBRALES.items():
+        if referencia is None or tabla not in datos:
+            continue
+        antes = control_monto.sumar(control_monto.publicado(ruta_particion(tabla, referencia), referencia,
+                                                            "run_fondo", MONTO), "run_fondo", MONTO)
+        ahora = control_monto.sumar(datos[tabla], "run_fondo", MONTO)
+        problemas += [f"{tabla}: {x}" for x in control_monto.evaluar(antes, ahora, caida, participacion)]
+    return problemas, reemplaza
+
+
+def contar_cierres(control: dict, runs) -> None:
+    """Primer cierre, último y cantidad de cierres con cartera de cada fondo, desde el propio control.
+
+    Antes se sumaba uno por cada lectura, así que releer un cierre ya contado inflaba
+    `trimestres_con_cartera`. Contado desde `fondos_con_cartera` da lo mismo las veces que se relea.
+    """
+    presentes: dict[str, list[str]] = {}
+    for p, meta in control["periodos"].items():
+        for run in meta.get("fondos_con_cartera", []):
+            presentes.setdefault(str(run), []).append(p)
+    for run in runs:
+        i = control["fondos"].setdefault(run, {"primer": None, "ultimo": None, "trimestres": 0})
+        cierres = presentes.get(run, [])
+        i["primer"], i["ultimo"] = (min(cierres), max(cierres)) if cierres else (None, None)
+        i["trimestres"] = len(cierres)
+
+
 def ruta_particion(tabla: str, periodo: str) -> Path:
     return SALIDA / tabla / (f"{periodo}.parquet" if tabla in POR_PERIODO else f"{periodo[:4]}.parquet")
 
@@ -1008,6 +1047,11 @@ def main(argv=None) -> int:
     ap.add_argument("--releer", action="store_true",
                     help="relee también los trimestres ya publicados cuyos seudónimos EMI- se "
                          "calcularon sin sal; exige SIF_PRIV_SALT (rotación de la sal de privacidad)")
+    ap.add_argument("--releer-ultimos", type=int, default=0, metavar="N",
+                    help="volver a leer los últimos N cierres publicados y reemplazarlos si la CMF los "
+                         "corrigió o completó (nunca por una versión que pierda monto)")
+    ap.add_argument("--aceptar-caida", nargs="*", default=[], metavar="AAAA-MM",
+                    help="cierres revisados a mano que se publican aunque la compuerta por monto los rechace")
     a = ap.parse_args(argv)
     if a.solo_data_manifest:
         actualizar_data_manifest(cargar_control())
@@ -1060,8 +1104,20 @@ def main(argv=None) -> int:
     recientes = set(trimestres(desde, hasta)[-2:])
     print(f"Trimestres publicados: {len(control['periodos'])}. "
           f"Pendientes: {len(pendientes)} ({len(reintentables)} reintentables).")
-    hechos = []
+    hechos, rechazados = [], []
     limite = pendientes if a.max_periodos <= 0 else pendientes[:a.max_periodos]
+    if not a.fondos:
+        # Solo los cierres cuyos seudónimos ya llevan la sal: uno suelto con otra sal no enlazaría
+        # con el resto. Los demás esperan la rotación conjunta (--releer). Van al final porque
+        # cada cierre son unas 7.200 páginas y lo pendiente tiene prioridad.
+        ultimos = set(control_monto.cierres_a_releer(control["periodos"], a.releer_ultimos)) - set(limite)
+        con_sal = [p for p in control_monto.cierres_a_releer(control["periodos"], a.releer_ultimos, exige_sal=True)
+                   if p in ultimos]
+        if len(con_sal) < len(ultimos):
+            control_monto.aviso("notice", "FI: relectura",
+                                f"{len(ultimos) - len(con_sal)} cierre(s) no se releen: sus seudónimos son "
+                                "anteriores a la sal y esperan la rotación conjunta")
+        limite = limite + con_sal
     for periodo in limite:
         if time.monotonic() - inicio > a.minutos * 60:
             print(f"Tiempo agotado ({a.minutos:.0f} min); el resto sigue en la próxima corrida.")
@@ -1071,7 +1127,13 @@ def main(argv=None) -> int:
         t0 = time.monotonic()
         try:
             datos, avisos, con_cartera, monedas, n, origen = procesar_trimestre(periodo, fondos, control, reciente and not a.fondos, a.hilos)
-        except NoPublicado as e:
+        except (NoPublicado, ErrorValidacion) as e:
+            if periodo in control["periodos"] and not a.fondos:
+                # Relectura: lo publicado sigue siendo válido y no se marca como «sin datos».
+                rechazados.append(str(e))
+                continue
+            if isinstance(e, ErrorValidacion):
+                raise
             print(f"{e}. Se marca como sondeado sin datos y continúa con el siguiente.")
             # Marcar como sondeado sin datos (puede ser data que la CMF aún no subió)
             control.setdefault("sondeados_sin_datos", [])
@@ -1086,6 +1148,19 @@ def main(argv=None) -> int:
             print(f"   aviso: {x}")
         if a.fondos:
             continue
+        previa = control["periodos"].get(periodo, {})
+        if (previa.get("seudonimos_con_sal") and (previa.get("sha256_origen") or {}).get("sha256_resumen")
+                == origen["sha256_resumen"]):
+            print(f"{periodo}: releído, la CMF entrega las mismas páginas.")
+            continue
+        problemas, reemplaza = revisar_montos(periodo, datos, control)
+        if problemas and periodo not in a.aceptar_caida:
+            detalle = (f"{periodo}: " + "; ".join(problemas)
+                       + f". Si la caída es real, repetir con --aceptar-caida {periodo}")
+            if not reemplaza:
+                raise ErrorValidacion(detalle)
+            rechazados.append(detalle)
+            continue
         conteo = {t: escribir(t, periodo, v) for t, v in datos.items()}
         control["periodos"][periodo] = {"registros": conteo, "n_fondos_con_cartera": len(con_cartera),
                                         "fondos_con_cartera": sorted(con_cartera, key=int),
@@ -1095,12 +1170,7 @@ def main(argv=None) -> int:
                                         # calcularon con SIF_PRIV_SALT? Sin la marca (o en falsa) el
                                         # cierre entra en --releer hasta que se relee con sal.
                                         "seudonimos_con_sal": bool(privacidad.sal_privada())}
-        for run in con_cartera:
-            i = control["fondos"].setdefault(run, {"primer": None, "ultimo": None, "trimestres": 0})
-            i["primer"] = min(i["primer"] or periodo, periodo)
-            i["trimestres"] += 1
-            if periodo >= (i["ultimo"] or ""):
-                i["ultimo"] = periodo
+        contar_cierres(control, set(con_cartera) | set(previa.get("fondos_con_cartera", [])))
         for run, moneda in monedas.items():
             i = control["fondos"].setdefault(run, {"primer": None, "ultimo": None, "trimestres": 0})
             if periodo >= (i.get("moneda_periodo") or ""):
@@ -1118,11 +1188,13 @@ def main(argv=None) -> int:
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"publicados={len(hechos)}\n")
-    msg = f"{len(hechos)} trimestres nuevos" + (f" ({hechos[0]} a {hechos[-1]})" if hechos else "")
+    msg = f"{len(hechos)} trimestres publicados" + (f" ({hechos[0]} a {hechos[-1]})" if hechos else "")
     print("Listo: " + msg)
     if gha:
         print(f"::notice title=FI carteras::{msg}")
-    return 0
+    for r in rechazados:
+        control_monto.aviso("error", "FI: se conserva la versión publicada", r)
+    return 2 if rechazados else 0
 
 
 if __name__ == "__main__":

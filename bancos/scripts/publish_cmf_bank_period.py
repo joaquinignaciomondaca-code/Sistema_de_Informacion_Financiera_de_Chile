@@ -1,7 +1,8 @@
 """Valida y publica una sola partición mensual CMF B1/B2/R1.
 
-El script es idempotente: un período presente en el manifiesto nunca se vuelve a
-extraer ni se sobrescribe. Los importes se conservan al grano de cuenta, en sus
+El script es idempotente: un período presente en el manifiesto no se vuelve a extraer salvo
+con `--releer-ultimos N`, que relee los últimos N y reemplaza uno solo si la CMF cambió sus
+archivos, la versión nueva valida y no pierde activos (`pipelines/auto/control_monto.py`). Los importes se conservan al grano de cuenta, en sus
 campos fuente originales; no se derivan métricas financieras.
 
 `--solo-data-manifest` regenera la entrada de bancos en `data_manifest.json` desde las
@@ -37,6 +38,7 @@ from bancos.scripts.inspect_cmf_bank_sample import (
     find_source,
     period_label,
 )
+from pipelines.auto import control_monto
 from pipelines.esquema_publicado import proyectar
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -313,14 +315,45 @@ def cargar_entidades() -> dict[str, dict[str, str]]:
     }
 
 
-def publish_period(period: str, dry_run: bool = False) -> dict:
+# Ningún mes de la serie 2022-01 a 2026-10 cayó más de 4,1 % en activos totales.
+CAIDA_MAXIMA = 0.06
+PARTICIPACION_MIN = 0.02
+TOTAL_ACTIVOS = "100000000"
+
+
+def activos_por_banco(rows: list[dict[str, Any]]) -> dict[str, float]:
+    return control_monto.sumar((r for r in rows if r["codigo_cuenta"] == TOTAL_ACTIVOS),
+                               "codigo_institucion", "importe_clp")
+
+
+def activos_publicados(period: str) -> dict[str, float]:
+    path = OUTPUT_ROOT / period / "lineas.parquet"
+    return activos_por_banco(control_monto.publicado(path, period, "codigo_institucion", "importe_clp",
+                                                     ["codigo_cuenta"]))
+
+
+def revisar_montos(period: str, rows: list[dict[str, Any]], manifest: dict, reemplaza: bool) -> list[str]:
+    """Compara activos totales con la versión publicada del mes (relectura) o con el mes anterior."""
+    anteriores = [item["period"] for item in manifest.get("periods", []) if item["period"] < period]
+    referencia = period if reemplaza else (max(anteriores) if anteriores else None)
+    if referencia is None:
+        return []
+    return control_monto.evaluar(activos_publicados(referencia), activos_por_banco(rows),
+                                 CAIDA_MAXIMA, PARTICIPACION_MIN)
+
+
+def publish_period(period: str, dry_run: bool = False, releer: bool = False, aceptar: bool = False) -> dict:
+    """Publica un período; con `releer`, reemplaza el ya publicado si la CMF cambió los archivos."""
     period_label(period)
     if period > previous_month(date.today()):
         raise ValueError(f"No se publica un período futuro o aún abierto: {period}")
     manifest = json.loads(PARTITION_MANIFEST.read_text(encoding="utf-8")) if PARTITION_MANIFEST.exists() else {
         "dataset": DATASET_ID, "periods": [], "files": [], "total_records": 0,
     }
-    if is_period_published(period, manifest):
+    anterior = None
+    if is_period_published(period, manifest, OUTPUT_ROOT):
+        anterior = next(item for item in manifest["periods"] if item["period"] == period) if releer else None
+    if anterior is None and is_period_published(period, manifest, OUTPUT_ROOT):
         print(f"Período {period} ya publicado; no se descarga ni se repite.")
         return {"status": "already_published", "period": period, "published_changed": False}
 
@@ -330,9 +363,16 @@ def publish_period(period: str, dry_run: bool = False) -> dict:
     xlsx_data = fetch(xlsx_url, MAX_FILE)
     zip_hash = hashlib.sha256(zip_data).hexdigest()
     xlsx_hash = hashlib.sha256(xlsx_data).hexdigest()
+    if anterior and (anterior.get("sha256_zip"), anterior.get("sha256_xlsx")) == (zip_hash, xlsx_hash):
+        print(f"Período {period} releído: la CMF entrega los mismos archivos.")
+        return {"status": "unchanged", "period": period, "published_changed": False}
     rows, extraction = extract_archive(zip_data, period, zip_url, entidades=cargar_entidades())
     workbook_rows = read_workbook_rows_from_bytes(xlsx_data)
     validation = validate_release(rows, extraction, workbook_rows)
+    problemas = revisar_montos(period, rows, manifest, reemplaza=anterior is not None)
+    if problemas and not aceptar:
+        raise ValueError(f"{period}: " + "; ".join(problemas)
+                         + f". Si la caída es real, repetir con --aceptar-caida {period}")
 
     for row in rows:
         row["fecha_corte"] = date.fromisoformat(row["fecha_corte"])
@@ -343,7 +383,7 @@ def publish_period(period: str, dry_run: bool = False) -> dict:
     period_dir = OUTPUT_ROOT / period
     parquet_path = period_dir / "lineas.parquet"
     report_path = period_dir / "validacion.json"
-    if period_dir.exists():
+    if period_dir.exists() and anterior is None:
         raise RuntimeError(f"La carpeta {period_dir} ya existe sin registro de período; no se sobrescribe")
 
     if dry_run:
@@ -363,7 +403,9 @@ def publish_period(period: str, dry_run: bool = False) -> dict:
     # ocurrencia de cuentas) y para reproducir la partición; se publica sólo el
     # esquema declarado en pipelines/esquema_publicado.py.
     table = pa.Table.from_pylist(proyectar(rows, DATASET_ID))
-    period_dir.mkdir(parents=True, exist_ok=False)
+    period_dir.mkdir(parents=True, exist_ok=anterior is not None)
+    # Al releer, la versión vigente se guarda para reponerla si falla cualquier escritura.
+    respaldo = {p: p.read_bytes() for p in (parquet_path, report_path) if p.exists()}
     temp_parquet = period_dir / "lineas.parquet.tmp"
     old_partition_manifest = PARTITION_MANIFEST.read_bytes() if PARTITION_MANIFEST.exists() else None
     old_data_manifest = DATA_MANIFEST.read_bytes()
@@ -385,7 +427,8 @@ def publish_period(period: str, dry_run: bool = False) -> dict:
             "xlsx_url": xlsx_url,
             "validated_at": date.today().isoformat(),
         }
-        new_periods = sorted([*manifest.get("periods", []), source_record], key=lambda item: item["period"])
+        vigentes = [item for item in manifest.get("periods", []) if anterior is None or item["period"] != period]
+        new_periods = sorted([*vigentes, source_record], key=lambda item: item["period"])
         if len({item["period"] for item in new_periods}) != len(new_periods):
             raise RuntimeError(f"El manifiesto ya contiene el período {period}")
         new_manifest = {
@@ -416,6 +459,8 @@ def publish_period(period: str, dry_run: bool = False) -> dict:
         DATA_MANIFEST.write_bytes(old_data_manifest)
         for path in (temp_parquet, parquet_path, report_path):
             path.unlink(missing_ok=True)
+        for path, contenido in respaldo.items():
+            path.write_bytes(contenido)
         try:
             period_dir.rmdir()
         except OSError:
@@ -499,6 +544,12 @@ def rebuild_data_manifest() -> str:
                            f"(p. ej. {faltantes[0]})")
     update_data_manifest(manifest, periods[-1])
     return str(periods[-1]["period"])
+
+
+def write_output(nombre: str, valor: str) -> None:
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+            handle.write(f"{nombre}={valor}\n")
 
 
 def write_github_output(result: dict) -> None:
@@ -588,6 +639,23 @@ def catch_up(dry_run: bool, max_periods: int, today: date | None = None, publish
     }
 
 
+def releer_ultimos(n: int, dry_run: bool = False, aceptar: tuple[str, ...] = (), publisher=None) -> dict:
+    """Relee los últimos `n` períodos publicados. Un rechazo conserva lo publicado y no detiene al resto."""
+    publisher = publisher or publish_period
+    publicados = {item["period"]: item for item in load_manifest().get("periods", [])}
+    cambiados, rechazados = [], []
+    for period in control_monto.cierres_a_releer(publicados, n):
+        try:
+            result = publisher(period, dry_run=dry_run, releer=True, aceptar=period in aceptar)
+        except Exception as exc:  # noqa: BLE001 - lo publicado sigue vigente
+            rechazados.append(f"{period}: {type(exc).__name__}: {exc}")
+            control_monto.aviso("error", "Bancos: se conserva la versión publicada", rechazados[-1])
+            continue
+        if result.get("published_changed"):
+            cambiados.append(period)
+    return {"periods": cambiados, "rechazados": rechazados}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--period", default="", help="Período YYYY-MM opcional; por defecto siguiente mes pendiente desde 2026-07")
@@ -601,6 +669,10 @@ def main() -> int:
                         help="tope de tiempo de la puesta al día con --catch-up (se corta antes de empezar un mes nuevo)")
     parser.add_argument("--solo-data-manifest", action="store_true",
                         help="Regenerar la entrada de bancos en data_manifest.json desde las particiones ya publicadas")
+    parser.add_argument("--releer-ultimos", type=int, default=0, metavar="N",
+                        help="Con --catch-up: volver a leer los últimos N períodos publicados")
+    parser.add_argument("--aceptar-caida", nargs="*", default=[], metavar="YYYY-MM",
+                        help="Períodos revisados a mano que se publican aunque la compuerta por monto los rechace")
     args = parser.parse_args()
     try:
         if args.solo_data_manifest:
@@ -612,8 +684,25 @@ def main() -> int:
                 period_label(args.desde)
             if args.hasta:
                 period_label(args.hasta)
-            result = catch_up(args.dry_run, args.max_periods, start=args.desde or None,
-                              hasta=args.hasta or None, minutos=args.minutos)
+            # Primero las relecturas: el mes nuevo se compara con el anterior ya completado.
+            aceptar = tuple(args.aceptar_caida)
+            releidos = releer_ultimos(args.releer_ultimos, args.dry_run, aceptar)
+            if releidos["rechazados"]:
+                write_output("relectura_rechazada", "true")
+            try:
+                result = catch_up(args.dry_run, args.max_periods, start=args.desde or None,
+                                  hasta=args.hasta or None, minutos=args.minutos,
+                                  publisher=lambda p, dry_run=False: publish_period(p, dry_run, aceptar=p in aceptar))
+            except Exception as exc:  # noqa: BLE001
+                if not releidos["periods"]:
+                    raise
+                # Lo releído ya es válido: se confirma, y el paso final deja la corrida en rojo.
+                control_monto.aviso("error", "Gate CMF B1/B2/R1", f"{type(exc).__name__}: {exc}")
+                write_output("relectura_rechazada", "true")
+                result = {"periods": [], "period": "", "published_changed": False}
+            result["periods"] = releidos["periods"] + result["periods"]
+            result["published_changed"] = bool(result["periods"])
+            result["period"] = result["period"] or (result["periods"][-1] if result["periods"] else "")
             if not result["periods"]:
                 if result.get("waiting_for"):
                     print(f"Nada nuevo: {result['waiting_for']} aún no está en la CMF; no se modifica la web.")

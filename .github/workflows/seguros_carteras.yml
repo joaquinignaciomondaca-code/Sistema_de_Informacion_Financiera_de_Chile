@@ -6,8 +6,8 @@ on:
     # no «cada 3 días». Ese último solo existe hasta el 28: con 31 nunca corría, y en los
     # meses de 30 el salto final era de 2 días. La lista de días no tiene ese hueco.
     # Día fijo de la secuencia 1,4,7,…,28, escalonado entre flujos (14:00 UTC). Las compañías informan el mes M hasta mediados de M+1 y la CMF
-    # lo publica después; cualquiera de los tres intentos lo recoge. Es incremental: los meses ya
-    # publicados no se descargan, y si el mes pendiente aún no está la corrida termina sin cambios.
+    # lo publica después; cualquiera de los tres intentos lo recoge. Es incremental: de los
+    # ya publicados solo se releen los tres últimos, y si el mes pendiente aún no está la corrida termina sin cambios.
     - cron: '0 14 22 * *'
   # Primera carga: al subir cambios del publicador se ejecuta y completa los meses pendientes.
   push:
@@ -34,6 +34,7 @@ on:
       - seguros/fuentes/fichas_tecnicas_1835/
       # Módulos compartidos que importan el extractor: un cambio ahí debe volver a probar
       # y a publicar (en las corridas programadas no corre el job `pruebas` de web_audit).
+      - pipelines/auto/control_monto.py
       - pipelines/auto/estable.py
       - pipelines/auto/privacidad.py
       - pipelines/auto/rut.py
@@ -51,6 +52,14 @@ on:
       minutos:
         description: 'Tiempo máximo en minutos; el progreso se conserva'
         default: '270'
+        type: string
+      releer_ultimos:
+        description: 'Volver a leer los últimos N cierres publicados (0 = no; la corrida programada relee 3)'
+        default: '0'
+        type: string
+      aceptar_caida:
+        description: 'Cierres AAAA-MM revisados a mano que se publican aunque pierdan monto (separados por espacio)'
+        default: ''
         type: string
       max_periodos:
         description: 'Máximo de cierres a revisar por corrida (0 = sin tope)'
@@ -100,7 +109,7 @@ jobs:
           python -m seguros.tests.test_formato_1835
           python -m seguros.tests.test_inventario_1835
           python -m seguros.tests.test_registros_2024
-          python -m unittest -v seguros.tests.test_vistas_1835 seguros.tests.test_diagnostico_1835 pipelines.auto.tests.test_estable pipelines.auto.tests.test_privacidad
+          python -m unittest -v seguros.tests.test_vistas_1835 seguros.tests.test_diagnostico_1835 pipelines.auto.tests.test_estable pipelines.auto.tests.test_control_monto seguros.tests.test_relectura pipelines.auto.tests.test_privacidad
           python -m seguros.scripts.diccionario_1835 --check
 
       # Revisa los meses pendientes sin escribir; informa conteos B.11–B.14 y separa errores fatales
@@ -125,11 +134,17 @@ jobs:
           HASTA: ${{ inputs.hasta }}
           MINUTOS: ${{ inputs.minutos }}
           PERIODOS: ${{ inputs.max_periodos }}
+          # Solo la corrida programada relee por su cuenta: un `push` que toca el publicador no
+          # debe cambiar datos ya publicados.
+          RELEER_ULTIMOS: ${{ inputs.releer_ultimos || (github.event_name == 'schedule' && '3' || '0') }}
+          ACEPTAR_CAIDA: ${{ inputs.aceptar_caida }}
           FORZAR: ${{ inputs.forzar }}
         run: |
           args=()
           if [ -n "${DESDE}" ]; then args+=(--desde "${DESDE}"); fi
           if [ -n "${HASTA}" ]; then args+=(--hasta "${HASTA}"); fi
+          args+=(--releer-ultimos "${RELEER_ULTIMOS:-0}")
+          if [ -n "${ACEPTAR_CAIDA}" ]; then read -r -a aceptados <<< "${ACEPTAR_CAIDA}"; args+=(--aceptar-caida "${aceptados[@]}"); fi
           if [ "${FORZAR}" = "true" ]; then args+=(--forzar); fi
           python -m seguros.scripts.actualizar_carteras --cache /tmp/cmf1835 \
             --minutos "${MINUTOS:-270}" --max-periodos "${PERIODOS:-0}" "${args[@]}"
