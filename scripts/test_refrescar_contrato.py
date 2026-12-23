@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
 from scripts import refrescar_contrato as r  # noqa: E402
@@ -78,6 +78,58 @@ class RefrescoTest(unittest.TestCase):
         with mock.patch.object(r, "intento", lambda verificar: True), \
              mock.patch("builtins.print"):
             self.assertEqual(r.main([]), 0)
+
+    def test_un_generador_que_falla_no_se_reintenta_con_los_mismos_datos(self):
+        """Nueve corridas de 30 min se gastaron repitiendo un error que no podía cambiar."""
+        llamadas = []
+
+        def intento(verificar):
+            llamadas.append(verificar)
+            raise r.PasoFallido("build_metadatos.py --check (código 1)")
+
+        with mock.patch.object(r, "intento", intento), \
+             mock.patch.object(r, "cpu", return_value="abc"), mock.patch("builtins.print"):
+            self.assertEqual(r.main(["--intentos", "5"]), r.RC_DETERMINISTA)
+        self.assertEqual(len(llamadas), 1)
+
+    def test_si_la_rama_se_movio_el_fallo_si_se_reintenta(self):
+        """Un generador puede leer datos a medio publicar: con cabeza nueva se vuelve a medir."""
+        cabezas = iter(["aaa", "bbb", "bbb"])
+        resultados = iter([r.PasoFallido("build_api.py (código 1)"), True])
+
+        def intento(verificar):
+            del verificar
+            v = next(resultados)
+            if isinstance(v, Exception):
+                raise v
+            return v
+
+        with mock.patch.object(r, "intento", intento), \
+             mock.patch.object(r, "cpu", lambda: next(cabezas)), \
+             mock.patch.object(r.time, "sleep", lambda s: None), mock.patch("builtins.print"):
+            self.assertEqual(r.main(["--intentos", "3"]), 0)
+
+    def test_el_workflow_corta_ante_el_codigo_determinista(self):
+        flujo = (RAIZ / ".github" / "workflows" / "contrato_publicado.yml").read_text(encoding="utf-8")
+        self.assertRegex(flujo, rf'"\$rc" -eq {r.RC_DETERMINISTA} \]; then exit 1')
+
+
+class SitemapTest(unittest.TestCase):
+    def test_el_mapa_usa_la_portada_que_se_va_a_escribir(self):
+        """Leer la portada del disco dejaba el mapa una pasada atrás y al `--check` en rojo."""
+        from scripts import build_metadatos as m
+
+        nueva = m.INDICE.read_text(encoding="utf-8").replace('"dateModified"', '"viejo"') \
+            + '<script>{"dateModified": "2031-02-03"}</script>'
+        self.assertIn("<lastmod>2031-02-03</lastmod>", m.sitemap({m.INDICE: nueva}))
+        self.assertNotIn("2031-02-03", m.sitemap())
+
+    def test_las_fechas_son_del_dato_y_no_de_la_regeneracion(self):
+        from scripts import build_metadatos as m
+
+        cat = {"generado": "2026-12-23", "objetos": [{"ultima_actualizacion": "2026-12-18"},
+                                                     {"ultima_actualizacion": None}]}
+        self.assertEqual(m.ultimo_dato(cat), "2026-12-18")
 
     def test_sin_verificar_omite_la_pasada_de_check(self):
         vistos = []

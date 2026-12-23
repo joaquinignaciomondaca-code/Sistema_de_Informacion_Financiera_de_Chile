@@ -67,6 +67,12 @@ def datos() -> dict:
     }
 
 
+def ultimo_dato(cat: dict) -> str:
+    """Fecha de la última actualización entre los objetos del catálogo."""
+    return max((o.get("ultima_actualizacion") or "" for o in cat.get("objetos", [])),
+               default="") or cat.get("generado", "")
+
+
 def descripcion(d: dict) -> str:
     """La frase que se lee en un resultado de búsqueda (≤ 160 caracteres)."""
     # Los totales agregados cambian con cada publicación y mezclan unidades
@@ -109,8 +115,10 @@ def json_ld_dataset(cat: dict, d: dict) -> str:
         "name": TITULO,
         "description": descripcion(d),
         "url": f"{BASE}/",
-        "datePublished": cat.get("generado", ""),
-        "dateModified": cat.get("generado", ""),
+        # La portada resume datos: su fecha es la del último dato publicado, no la del día en
+        # que se regeneró el catálogo.
+        "datePublished": ultimo_dato(cat),
+        "dateModified": ultimo_dato(cat),
         "version": cat.get("data_release", ""),
         "creator": CREATOR,
         "publisher": {
@@ -234,7 +242,15 @@ def _pagina_prioridad(ruta_relativa: Path) -> tuple[str, str, str]:
     return f"{BASE}/{ruta_relativa.as_posix()}", "0.5", "monthly"
 
 
-def sitemap() -> str:
+def sitemap(pendientes: dict[Path, str] | None = None) -> str:
+    """Mapa del sitio. `pendientes` trae el HTML que esta misma pasada va a escribir.
+
+    El `lastmod` sale del `dateModified` de cada página. Si se leyera la portada del disco,
+    el mapa declararía la fecha de la pasada **anterior** y el `--check` siguiente fallaría
+    siempre que cambia la fecha del catálogo: el 2026-12-21 eso dejó `contrato_publicado.yml`
+    reintentando un error que no podía resolverse solo hasta agotar sus 30 minutos.
+    """
+    pendientes = pendientes or {}
     paginas: list[tuple[str, str, str, str | None]] = []
     for html in sorted(DOCS.rglob("*.html")):
         ruta_relativa = html.relative_to(DOCS)
@@ -242,7 +258,7 @@ def sitemap() -> str:
         nombre = html.name.lower()
         if nombre.startswith("_") or nombre.endswith("_fragment.html"):
             continue
-        contenido = html.read_text(encoding="utf-8", errors="replace")
+        contenido = pendientes.get(html) or html.read_text(encoding="utf-8", errors="replace")
         if 'name="robots" content="noindex' in contenido.lower():
             continue
         # El archivo de propiedad de Search Console verifica el sitio; no es una
@@ -298,11 +314,14 @@ def main() -> int:
     actual = INDICE.read_text(encoding="utf-8")
     nuevo_html = con_bloque(actual, bloque(d, sha, json_ld))
     privacidad = PRIVACIDAD.read_text(encoding="utf-8")
-    nuevos = {
+    paginas = {
         INDICE: nuevo_html,
         PRIVACIDAD: con_bloque(privacidad, canonical_privacidad()),
+    }
+    nuevos = {
+        **paginas,
         DOCS / "robots.txt": robots(),
-        DOCS / "sitemap.xml": sitemap(),
+        DOCS / "sitemap.xml": sitemap(paginas),
         DOCS / "opensearch.xml": opensearch(),
     }
 

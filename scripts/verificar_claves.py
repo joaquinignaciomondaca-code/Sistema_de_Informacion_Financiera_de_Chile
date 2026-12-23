@@ -308,7 +308,7 @@ def main() -> int:
                         "no es única; no hay clave corta y sólo la fila completa es única"
                         if completa
                         else f"no es única; clave mínima única: {' + '.join(clave)}" if unica
-                        else f"no es única y la fila completa tampoco: {filas - distintas(con, vista, columnas)} filas idénticas"
+                        else f"no es única y la fila completa tampoco: {filas - distintos(con, vista, columnas)} filas idénticas"
                     ),
                 })
         else:

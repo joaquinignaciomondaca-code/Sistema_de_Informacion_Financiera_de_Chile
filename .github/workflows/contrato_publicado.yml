@@ -111,7 +111,12 @@ jobs:
           for i in 1 2 3 4 5 6 7 8; do
             git fetch origin main
             git reset --hard FETCH_HEAD
-            if ! python scripts/refrescar_contrato.py; then
+            rc=0
+            python scripts/refrescar_contrato.py || rc=$?
+            # 2 = un generador falla con estos mismos datos: reintentar solo gasta los 30 minutos
+            # y termina en «cancelled», que no avisa a nadie. Se corta en rojo de inmediato.
+            if [ "$rc" -eq 2 ]; then exit 1; fi
+            if [ "$rc" -ne 0 ]; then
               echo "La cadena no convergió con la cabeza vigente (intento ${i}/8)."
               sleep $(( 15 + RANDOM % 20 ))
               continue
