@@ -56,6 +56,7 @@ Uso típico:
 from __future__ import annotations
 
 import hashlib
+import hmac
 import os
 from pathlib import Path
 
@@ -273,6 +274,21 @@ def normalizar_rol(valor) -> str:
     return " ".join(str(valor).split()).strip().upper()
 
 
+def salar(seudonimo: str | None, sal: str) -> str | None:
+    """Seudónimo definitivo: HMAC-SHA256 del determinista, con la sal como clave.
+
+    La sal se aplica sobre el seudónimo sin sal y no sobre el RUT o el rol. Protege lo mismo
+    (sin la clave no se puede probar candidatos) y permite rotar lo ya publicado, donde el RUT y
+    el rol no están, sin volver a descargar años de archivos de la CMF: ver
+    `scripts/rotar_seudonimos.py`. Un mes rotado y uno releído dan el mismo id.
+    """
+    if not seudonimo or not sal:
+        return seudonimo
+    prefijo, _, _ = seudonimo.partition("-")
+    return f"{prefijo}-" + hmac.new(sal.encode("utf-8"), seudonimo.encode("utf-8"),
+                                    hashlib.sha256).hexdigest()[:12]
+
+
 def property_id(rut_aseguradora, rol, sal: str = "") -> str | None:
     """Seudónimo estable de un bien raíz, derivado de su rol.
 
@@ -289,8 +305,8 @@ def property_id(rut_aseguradora, rol, sal: str = "") -> str | None:
     cuerpo = cuerpo_rut(rut_aseguradora) or str(rut_aseguradora or "").strip()
     if not cuerpo:
         return None
-    base = f"{sal}|{cuerpo}|{rol_normal}".encode("utf-8")
-    return "BIEN-" + hashlib.sha256(base).hexdigest()[:12]
+    base = f"|{cuerpo}|{rol_normal}".encode("utf-8")
+    return salar("BIEN-" + hashlib.sha256(base).hexdigest()[:12], sal)
 
 
 def sal_privada() -> str:
@@ -328,8 +344,8 @@ def seudonimo_emisor(valor, sal: str = "") -> str | None:
     cuerpo = cuerpo_rut(valor)
     if cuerpo is None:
         return None
-    base = f"{sal}|{cuerpo}".encode("utf-8")
-    return "EMI-" + hashlib.sha256(base).hexdigest()[:12]
+    base = f"|{cuerpo}".encode("utf-8")
+    return salar("EMI-" + hashlib.sha256(base).hexdigest()[:12], sal)
 
 
 def es_seudonimo(valor) -> bool:

@@ -72,14 +72,15 @@ reserva la palabra «anonimización» para el procedimiento irreversible. Por es
 bandera se llama `rut_omitido_por_ley` y no `anonimizado_por_ley`.
 
 **Sal de seudonimización.** Los seudónimos `EMI-` y `BIEN-` se calculan con
-SHA-256 sobre el identificador y una **sal secreta** (`SIF_PRIV_SALT`), guardada
+HMAC-SHA256 a partir del identificador y una **sal secreta** (`SIF_PRIV_SALT`), guardada
 como secreto del repositorio y nunca publicada: sin sal, el seudónimo se puede
 reproducir con una tabla de hashes sobre un espacio acotado de RUT y roles. Los
-seudónimos generados **antes del 2026-12-20** se calcularon sin sal; desde esa
-fecha los flujos de publicación exigen la sal (una corrida sin ella no publica)
-y la historia se relee desde la fuente para rotarlos. Hasta completar esa
-relectura, los identificadores antiguos siguen siendo reproducibles: se tratan
-como dato público, no como garantía de opacidad.
+flujos de publicación exigen la sal: una corrida sin ella no publica. Toda la serie
+publicada antes se rotó el **2026-12-23** (`scripts/rotar_seudonimos.py`), así que
+los identificadores descargados antes de esa fecha no coinciden con los vigentes.
+Los archivos anteriores que alguien conserve, incluidos los del historial de git,
+siguen siendo reproducibles y se tratan como dato público, no como garantía de
+opacidad.
 
 **El criterio cubre las 90 tablas, la columna sólo existe donde hay algo que
 omitir.** La compuerta aplica `es_probable_persona_natural` a las 94 columnas de

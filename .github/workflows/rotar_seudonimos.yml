@@ -1,0 +1,55 @@
+name: Rotación de seudónimos EMI-/BIEN- con la sal secreta (manual)
+
+# La sal solo existe como secreto del repositorio, así que la rotación tiene que correr aquí. Es
+# idempotente: un cierre ya marcado con `seudonimos_con_sal` no se vuelve a tocar.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rotar-seudonimos
+  cancel-in-progress: false
+
+jobs:
+  rotar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SIF_PRIV_SALT: ${{ secrets.SIF_PRIV_SALT }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: python -m pip install --disable-pip-version-check pandas==2.2.3 pyarrow==21.0.0
+
+      - name: Probar la rotación y las reglas de privacidad
+        run: python -m unittest -v scripts.test_rotar_seudonimos pipelines.auto.tests.test_privacidad
+
+      # Se rota siempre sobre la cabeza vigente: si otro flujo publica entremedio, el push se
+      # rechaza y se vuelve a calcular desde cero en vez de mezclar archivos.
+      - name: Rotar y publicar
+        run: |
+          git config user.name "joaquinignaciomondaca-code"
+          git config user.email "234955610+joaquinignaciomondaca-code@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard FETCH_HEAD
+            python scripts/rotar_seudonimos.py --apply
+            git add docs/outputs/fi docs/outputs/seguros
+            if git diff --cached --quiet; then echo 'Nada por rotar.'; exit 0; fi
+            git commit -m "Privacidad: rota los seudónimos EMI- y BIEN- con la sal secreta"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            echo "Push rechazado (intento ${i}/5): otra corrida publicó primero."
+            sleep $(( 15 + RANDOM % 20 ))
+          done
+          echo "::error title=Rotación::No se pudo publicar tras 5 intentos"
+          exit 1

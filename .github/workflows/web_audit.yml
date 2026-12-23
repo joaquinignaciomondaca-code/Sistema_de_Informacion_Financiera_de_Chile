@@ -784,6 +784,7 @@ jobs:
           ffmm.tests.test_relectura
           seguros.tests.test_relectura
           pipelines.auto.tests.test_control_monto
+          scripts.test_rotar_seudonimos
           bancos.tests.test_bank_master_identity
           bancos.tests.test_importes_normalizados
           macro.tests.test_series_bcch
