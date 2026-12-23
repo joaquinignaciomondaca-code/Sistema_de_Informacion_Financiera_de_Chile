@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Una entrada por tabla de data_manifest.json y por vista del sitio (SEMANTIC_VIEWS): {\"workflow\": archivo en .github/workflows}, {\"hibrido\": motivo, \"scripts\": [rutas]}, o {\"manual\": motivo}. 'marca' reemplaza al nombre del archivo cuando el script lo arma por partes. Lo revisa scripts/audit_automatizacion.py en cada push y, con --frescura, cada semana contra las corridas reales.",
+  "_ayuda": "Una entrada por tabla de data_manifest.json y por vista del sitio (SEMANTIC_VIEWS): {\"workflow\": archivo en .github/workflows}, {\"hibrido\": motivo, \"scripts\": [rutas]}, o {\"manual\": motivo}. 'marca' reemplaza al nombre del archivo cuando el script lo arma por partes. Lo revisa scripts/audit_automatizacion.py en cada push y, con --frescura, cada día contra las corridas reales.",
   "tablas": {
     "afp_lista_entidades": {
       "workflow": "entidades.yml"

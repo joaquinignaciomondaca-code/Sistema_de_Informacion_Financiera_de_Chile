@@ -17,7 +17,7 @@ Un flujo híbrido no se trata como una tabla automática: exige declarar los scr
 que validan/compilan el resultado, pero no exige un workflow programado. Así se distingue la
 automatización del procesamiento de la automatización de su orquestación.
 
-Revisión de frescura (--frescura, semanal en Actions, requiere GH_TOKEN y la rama por defecto):
+Revisión de frescura (--frescura, diaria en Actions, requiere GH_TOKEN y la rama por defecto):
   5. cada workflow del inventario tuvo una corrida exitosa en los últimos `max_dias` días.
      Si no, falla (y el workflow abre un issue).
   6. los publicadores que escriben en la rama sin producir tablas del manifiesto
@@ -38,6 +38,11 @@ Revisión de frescura (--frescura, semanal en Actions, requiere GH_TOKEN y la ra
      que el inventario le asocia. A partir de ahí se vuelve a medir; si el flujo falla otra vez
      después del arreglo, se reporta igual. Un arreglo no compra un perdón: compra que se juzgue
      lo que vino después.
+  9. una corrida que agota su `timeout-minutes` es una falla. GitHub la rotula «cancelled»,
+     igual que a la que otra más nueva reemplazó en la cola, y descartarlas juntas escondió
+     nueve corridas seguidas de `contrato_publicado.yml` muertas a los 30 minutos entre el
+     21 y el 22 de diciembre de 2026. Se distinguen por sus jobs: la reemplazada no llegó a
+     tener ninguno; la agotada tiene uno que duró lo que el flujo declara como tope.
 
 Uso:  python scripts/audit_automatizacion.py [--frescura --repo dueño/repo --rama main]
 """
@@ -375,10 +380,14 @@ def workflows_del_commit(sha: str) -> int | None:
 FLUJOS_DE_ESCRITURA = {
     "contrato_publicado.yml": 1,   # contrato derivado, cada 2 h
     "fi_eeff.yml": 16,             # balance y resultados FI, días 1,4,7,…,28
+    # No escribe, pero es la única prueba contra lo que ve el usuario: catálogo servido por
+    # Pages contra Parquet servidos por Raw. Estuvo en rojo sin aviso con el contrato atrasado.
+    "sdk_publicado.yml": 3,
 }
 FLUJO_TITULO = {
     "contrato_publicado.yml": "Contrato derivado (web, esquemas, catálogo y resultados)",
     "fi_eeff.yml": "Fondos de inversión - balance y resultados XML IFRS CMF",
+    "sdk_publicado.yml": "SDK de Python contra GitHub Pages y Raw",
 }
 
 
@@ -398,7 +407,11 @@ def frescura(repo: str, rama: str) -> list[str]:
     recortados: dict[str, str] = {}
     for nombre, wf in workflows_inventariables():
         def api(ruta: str) -> dict:
-            req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/{nombre}{ruta}",
+            base = f"https://api.github.com/repos/{repo}/actions"
+            # `/jobs/<id>` cuelga del repositorio y no del flujo.
+            url = (f"{base}/runs/{ruta.removeprefix('/jobs/')}/jobs" if ruta.startswith("/jobs/")
+                   else f"{base}/workflows/{nombre}{ruta}")
+            req = urllib.request.Request(url,
                                          headers={"Accept": "application/vnd.github+json",
                                                   **({"Authorization": f"Bearer {token}"} if token else {})})
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -445,6 +458,33 @@ def frescura(repo: str, rama: str) -> list[str]:
 # solo miraba la última exitosa. Un publicador que falla más de la mitad de las veces es una
 # automatización rota aunque la foto del momento esté al día.
 CORRIDAS_PARA_INESTABILIDAD = 10
+# Se piden más de las que se juzgan: las reemplazadas en la cola llegan en ráfagas de ocho o
+# más y llenarían la ventana sin decir nada del flujo.
+CORRIDAS_CONSULTADAS = 40
+
+
+def topes_minutos(nombre: str) -> set[int]:
+    """Los `timeout-minutes` que declara el flujo (360 es el tope de GitHub si no declara)."""
+    ruta = RAIZ / ".github" / "workflows" / nombre
+    texto = ruta.read_text(encoding="utf-8") if ruta.is_file() else ""
+    return {int(m) for m in re.findall(r"^\s*timeout-minutes:\s*(\d+)", texto, re.M)} | {360}
+
+
+def agoto_su_tiempo(jobs: list[dict], topes: set[int]) -> bool:
+    """¿Alguno de los jobs cancelados duró justo un tope declarado?
+
+    Sin jobs, la corrida fue reemplazada en la cola. Con jobs de otra duración, alguien la
+    canceló a mano o la reemplazó una más nueva. Ninguna de las dos es una falla.
+    """
+    for job in jobs:
+        if job.get("conclusion") != "cancelled" or not job.get("started_at") or not job.get("completed_at"):
+            continue
+        inicio, fin = (datetime.fromisoformat(job[c].replace("Z", "+00:00"))
+                       for c in ("started_at", "completed_at"))
+        minutos = (fin - inicio).total_seconds() / 60
+        if any(tope - 0.5 <= minutos <= tope + 3 for tope in topes):
+            return True
+    return False
 
 
 def _fecha_corrida(run: dict) -> datetime | None:
@@ -470,12 +510,25 @@ def inestabilidad(nombre: str, api, rama: str,
     """
     try:
         historial = api(
-            f"/runs?branch={rama}&per_page={CORRIDAS_PARA_INESTABILIDAD}"
+            f"/runs?branch={rama}&per_page={CORRIDAS_CONSULTADAS}"
         ).get("workflow_runs", [])
     except Exception as e:  # la consulta principal ya informó el problema si era de red
         return [f"{nombre}: no se pudo revisar la estabilidad de sus corridas ({e})"], 0
-    # `cancelled` y `skipped` no dicen nada del flujo; se descartan antes de dividir.
-    terminadas = [r for r in historial if r.get("conclusion") in {"success", "failure"}]
+    # `skipped` y las reemplazadas en la cola no dicen nada del flujo; se descartan antes de
+    # dividir. Las que murieron por tiempo sí cuentan, y como falla.
+    terminadas, topes = [], topes_minutos(nombre)
+    for r in historial:
+        if len(terminadas) == CORRIDAS_PARA_INESTABILIDAD:
+            break
+        if r.get("conclusion") == "cancelled" and r.get("id"):
+            try:
+                jobs = api(f"/jobs/{r['id']}").get("jobs", [])
+            except Exception as e:
+                return [f"{nombre}: no se pudo revisar la corrida cancelada {r['id']} ({e})"], 0
+            if agoto_su_tiempo(jobs, topes):
+                terminadas.append({**r, "conclusion": "failure"})
+        elif r.get("conclusion") in {"success", "failure", "timed_out"}:
+            terminadas.append(r if r["conclusion"] == "success" else {**r, "conclusion": "failure"})
     posteriores, descartadas = terminadas, 0
     if desde is not None:
         con_fecha = [(r, _fecha_corrida(r)) for r in terminadas]
