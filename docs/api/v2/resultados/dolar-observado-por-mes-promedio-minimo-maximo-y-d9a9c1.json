@@ -3,8 +3,8 @@
  "id": "dolar-observado-por-mes-promedio-minimo-maximo-y-d9a9c1",
  "titulo": "Dólar observado por mes: promedio, mínimo, máximo y cierre",
  "origen": "explorador",
- "data_release": "2026-12-20.24ec36ae702f",
- "generado": "2026-12-20",
+ "data_release": "2026-12-22.684c1418f8bd",
+ "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
  "columnas": [
@@ -19,10 +19,10 @@
  "datos": [
   [
    "2026-12",
-   1026.42,
-   1009.79,
+   1024.2,
+   1005.62,
    1035.9,
-   1012.7
+   1005.62
   ],
   [
    "2026-11",
