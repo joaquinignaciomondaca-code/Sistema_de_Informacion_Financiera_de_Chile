@@ -7337,10 +7337,10 @@
    "title": "fi.cartera_extranjera"
   },
   {
-   "bytes": 22427104,
+   "bytes": 21154069,
    "description": "Inversiones en instrumentos de emisores nacionales, instrumento por instrumento, al cierre de cada trimestre. Montos en miles de la moneda funcional del fondo.",
    "format": "parquet",
-   "hash": "938618b8c943e78d0c6f1693254af904007cf234771e8616939e96b245beeac4",
+   "hash": "3ac10894cc2d61f610de26e977a81a605f44e5f3492e27eb916789f37598dc7a",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -7552,166 +7552,166 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 306842,
+      "bytes": 285782,
       "filas": 11630,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2020-03.parquet",
-      "sha256": "d4de99ebd6f2b3cbcc87564ebb3e872048fc38cf4c477e7df4bb4c5f81985e27"
+      "sha256": "d22c2b4bf832f086bf351985c8b0b36a709a1029810e6c07fc12b840918852a4"
      },
      {
-      "bytes": 298496,
+      "bytes": 277319,
       "filas": 11205,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2020-06.parquet",
-      "sha256": "7c9ec9a2396a732529379ebbe5ef4762ca6fbfedbeb42456969f6a423e7dd06e"
+      "sha256": "f99f88ce67cc059cd5d9c91c5d0aec2c0e8034415a7ad1709e5c0e90e420b097"
      },
      {
-      "bytes": 316315,
+      "bytes": 294045,
       "filas": 11856,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2020-09.parquet",
-      "sha256": "fbd9c90d27005c3471d9360e3f39c0f0a9826d56fdce33a478bcd6f9b6c1287a"
+      "sha256": "ac5245ffea8e06fee9d23c11416bca2c4c10ab95e50d1df1248c2dd47aa6f54d"
      },
      {
-      "bytes": 401586,
+      "bytes": 372205,
       "filas": 16328,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2020-12.parquet",
-      "sha256": "8185e92a2112e3db5cfa87f28e493371e5d2ddcb85f3ac2305fe6a271cddc1b5"
+      "sha256": "5d8fcb9d01b4f8556131dc0dfe91d74f236e5e4b59deb36b82400e5dfdc960df"
      },
      {
-      "bytes": 484670,
+      "bytes": 452654,
       "filas": 20471,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2021-03.parquet",
-      "sha256": "aad4d3d6783f97279daff11034a44075e5739014a55df9a2b15247c5806ce843"
+      "sha256": "85001b0978c6f50e7d24eaa89ac627470cfc1070db20791784b2f0804f4fb20c"
      },
      {
-      "bytes": 619277,
+      "bytes": 588043,
       "filas": 27746,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2021-06.parquet",
-      "sha256": "3acfac088f47c61ca8900fd35c2d5662df063e28f78985d419c9330afe19952d"
+      "sha256": "6b1e81e58822f3aae5a4be63f127d53f796266cc769b732ca2489ff59c231824"
      },
      {
-      "bytes": 705569,
+      "bytes": 671990,
       "filas": 31734,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2021-09.parquet",
-      "sha256": "13275cf09ff9c1718dfb3ee90b9cd9e414f6e3c7be461271262ae6dfdda33a2b"
+      "sha256": "2e2f17a57149dbdece1216efda85edf1b9370d114b94fe667c7863e5083b68fa"
      },
      {
-      "bytes": 790449,
+      "bytes": 754669,
       "filas": 36111,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2021-12.parquet",
-      "sha256": "0a9098ecd47d5dd8945b4f4f41ca7c54e79b6e038a04bacb1fe47b31b2370713"
+      "sha256": "4e38de9c57b50508ec38ababa50472250182bd59d9cfc880fe5230603c86c650"
      },
      {
-      "bytes": 883145,
+      "bytes": 845349,
       "filas": 41004,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2022-03.parquet",
-      "sha256": "05418441e66cf1fec016b83f836d2dc4812ecac5b4821286d355d778cfd1315b"
+      "sha256": "6b2ea8dbb1e817acbdc2fec379c8db4c90005d653c22768db48144c0af64ab60"
      },
      {
-      "bytes": 914345,
+      "bytes": 872996,
       "filas": 41774,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2022-06.parquet",
-      "sha256": "2054be286330bb827912c6e5e9a4a54dee6a2a20c6f559664d8968e88bc471d7"
+      "sha256": "e1c54201ad8336d8ce4200178a34de2f5debb40a96c8788a41c89cd7b1e7779c"
      },
      {
-      "bytes": 863133,
+      "bytes": 825130,
       "filas": 38228,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2022-09.parquet",
-      "sha256": "12116dab0afee7709d83bdbfdaa6db14826d720c55caa7566a798e2b66f89cd8"
+      "sha256": "873c78d283e3e53cfc09fd38dad175c8859ca7d7227ad16a34f1e0612ce7897c"
      },
      {
-      "bytes": 871386,
+      "bytes": 835058,
       "filas": 38203,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2022-12.parquet",
-      "sha256": "30a6b82e335802581ec199ef7771e3e506e78f113f20af7c5025b671c6921a94"
+      "sha256": "441aabe1eb8ff2c8f5848701ceb8e82c691d86f7d1f30d33c02ce41aa0e4164a"
      },
      {
-      "bytes": 968549,
+      "bytes": 921143,
       "filas": 42157,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2023-03.parquet",
-      "sha256": "546bc05d5a952b2259d0914dd164ac7892857820f961a4e4b7fa18b826a00ce6"
+      "sha256": "e82443b27d2847279afacc81e1d6326222c6ee2c0552738659d10f338daba099"
      },
      {
-      "bytes": 966680,
+      "bytes": 914540,
       "filas": 41773,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2023-06.parquet",
-      "sha256": "13d698b0022a671cd454aacdf4fa22590837d15ad17bf27b7d0329bc49cbbcda"
+      "sha256": "456de227e6ed4adf0dc6dbec541b210cbd609330325c7ead11a6f0a9bca0077e"
      },
      {
-      "bytes": 951433,
+      "bytes": 903555,
       "filas": 39976,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2023-09.parquet",
-      "sha256": "697bd55b481df2f17e9eb752685b17836be66e07b6817bca4bad2f422a4fa69c"
+      "sha256": "50674cb7b46380b5784460948fc64cd5fe1214b3639a8148882d15015ae6c488"
      },
      {
-      "bytes": 1000752,
+      "bytes": 934785,
       "filas": 42895,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2023-12.parquet",
-      "sha256": "3ed8c7be2e4ad737fe01a70808c67eb39873c0022a0bda772300d7ad5bdc62b8"
+      "sha256": "c85f02cd0d1cfeab688d1f36991be5624bc7bde2283bb6e44feb726a37086a6d"
      },
      {
-      "bytes": 945833,
+      "bytes": 891033,
       "filas": 40431,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2024-03.parquet",
-      "sha256": "7578ccb779a289ff05ba3bd4e56eae3f9e6123d3d345598e8485d470e3d550c0"
+      "sha256": "afc510f9e58cf30d0755184bed5a593b48e02145c3e0ec233b0292969a110f22"
      },
      {
-      "bytes": 996666,
+      "bytes": 929238,
       "filas": 42155,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2024-06.parquet",
-      "sha256": "8d333c80bc75b9de5d20f14eb6b00817f84d6f343ee4f6edccb81da5ff69de84"
+      "sha256": "30adb39ab5311607325d687953ad7b47326efa45ca33385b45fad8578b71cf70"
      },
      {
-      "bytes": 927637,
+      "bytes": 872760,
       "filas": 39477,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2024-09.parquet",
-      "sha256": "9e15eb75fac7a5566975aac725fd5024565c530778022ce1642f97e43a84e0c6"
+      "sha256": "aeab1f803cc5176ce13e46d5043c99f4ac2aeb6ee83062c575edaf149dd5f75c"
      },
      {
-      "bytes": 944522,
+      "bytes": 889223,
       "filas": 40890,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2024-12.parquet",
-      "sha256": "7707409cca255c6cd2da67afa3d1b2830271a87eaf8d4f4b077b4e5de97ca06f"
+      "sha256": "893dead6e70075bc79f93887a00cbbdf028d6df6046a9f63566e311859025486"
      },
      {
-      "bytes": 1013082,
+      "bytes": 948734,
       "filas": 43098,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2025-03.parquet",
-      "sha256": "fea31e3424ec634d238fe450c4eeb830501cf758b6538c462949513a9a1e3e10"
+      "sha256": "7ad5b69648eff1288f08e26f74f5039e512c82ba603b29baccc4b0d1a139f048"
      },
      {
-      "bytes": 1023748,
+      "bytes": 956114,
       "filas": 43525,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2025-06.parquet",
-      "sha256": "177f8755d7847d3c169fab3317fcb0da95e5cf20d8c3270d410ad567cacb1fea"
+      "sha256": "e3da6e52136aeffae40e368762d5406479f2054f2b9ba58064d70afa665a2d52"
      },
      {
-      "bytes": 1126763,
+      "bytes": 1054441,
       "filas": 51124,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2025-09.parquet",
-      "sha256": "23631e3fca9fba12c813a7aa5233e427a547a3f62afa38c6ddd2110b631eb544"
+      "sha256": "e4cfce9e6665ec4db01e21e10faa2d07d64e5b0abc167562df45079772ef3d80"
      },
      {
-      "bytes": 1125528,
+      "bytes": 1046159,
       "filas": 51527,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2025-12.parquet",
-      "sha256": "013c0f57e7cb0c5c167f9c02a9803bb36bc00d575a0e1584eced92e974f71c0b"
+      "sha256": "36525c34f2ebc27352d71e28043245c7c5ebbc41e9e911c349506e4d1385619e"
      },
      {
-      "bytes": 1019272,
+      "bytes": 940984,
       "filas": 43596,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2026-03.parquet",
-      "sha256": "83e0fd0c8d4c1ae53a501940f06a7ca1afc817196c8c32de7e07d22c4d76c077"
+      "sha256": "b7682f420eeceb43bd9ff169411e4c44bc91c5a14cc00defd72858f4144074d7"
      },
      {
-      "bytes": 1020180,
+      "bytes": 934881,
       "filas": 44618,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2026-06.parquet",
-      "sha256": "ea031e674adeb05dcd50615728ad55c86ef6026c7888f2a0ce18589008f5df6e"
+      "sha256": "796eb01125a319b388146601f5a24e6f8729d383f4586ab428882bc6d6c8749b"
      },
      {
-      "bytes": 941246,
+      "bytes": 941239,
       "filas": 45463,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/fi/cartera_nacional/2026-09.parquet",
-      "sha256": "75e6c19ac6007df95d24c2cd367f85e695233c8391000424c393034daa8dd6a0"
+      "sha256": "ba99a62e92748033726c734e94c9baec4904837a3430df8470f0d8c8797da504"
      }
     ],
     "puente": "directo",
@@ -13182,10 +13182,10 @@
    "title": "B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN"
   },
   {
-   "bytes": 36267004,
+   "bytes": 36565127,
    "description": "Bienes raíces por inmueble: arriendo, costo, depreciación, tasaciones y valor final. El rol y la dirección exacta se suprimen por privacidad y se reemplazan por property_id.",
    "format": "parquet",
-   "hash": "7bd4d65c70b74dd0912a5d2c94b7a34b18c59efababba2e7f3dc2b8d6f2f0365",
+   "hash": "ef7d20732b04e0e51ef0170b95d473b36b107b9f5ee6a28001d3d2d4bb64985a",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -13586,148 +13586,148 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 1361045,
+      "bytes": 1371610,
       "filas": 31986,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2024-12.parquet",
-      "sha256": "27fa9611a3ca71f9b88f81d0f6cdb1b0536fcefa7a5ed631f9eef43794e8633e"
+      "sha256": "daed7c6b0fe0411de80107754df0e3356ebc29b5fee7d0f402f18ab61213885b"
      },
      {
-      "bytes": 1444758,
+      "bytes": 1456694,
       "filas": 33657,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-01.parquet",
-      "sha256": "6fcbe6025ba76a7f251f5e892ff4a2f43e87395c9b3199d3a2c22d72f116fc24"
+      "sha256": "6ffd86ef08824d8bcfd58fe4f6de037c17185a81bebbf5a550633ed66ba3e8c8"
      },
      {
-      "bytes": 1464705,
+      "bytes": 1476148,
       "filas": 33742,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-02.parquet",
-      "sha256": "e5ef2ce819007591d246559c40cb43345a0c748aad4213a95d739706790dcee9"
+      "sha256": "7cd4d0d8400122b3ff36477418f42f2aa410e7ccfefdf7a141cdbf34b8ec09df"
      },
      {
-      "bytes": 1489671,
+      "bytes": 1501397,
       "filas": 33710,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-03.parquet",
-      "sha256": "9c754189f3ef49dcaf7079a39e1cd365c5e63add5d34b3f329f5c804afe6fe52"
+      "sha256": "e269d238ab02ab886426fba4d0b536deea54893cb43c3429c8fab3273f3775b3"
      },
      {
-      "bytes": 1497634,
+      "bytes": 1509428,
       "filas": 33808,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-04.parquet",
-      "sha256": "83f99fc3caf8d7c1429ba648c508b3971e084c3a6d6089d02799499845de3728"
+      "sha256": "6734932bd7136c58b56f7609c5ec904171d28bfe3199d2f0c4b080885d76a205"
      },
      {
-      "bytes": 1540935,
+      "bytes": 1553181,
       "filas": 34209,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-05.parquet",
-      "sha256": "489a75ec48d134afbb03595fa2ef98e9c2c1423aae95e0881c41d1483eb555d4"
+      "sha256": "564e8e09c7571940951a73812fd77258e47ffcec57fe967c1339cd52e487f77a"
      },
      {
-      "bytes": 1516505,
+      "bytes": 1528502,
       "filas": 34191,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-06.parquet",
-      "sha256": "2571a7cc677f082ebd42f9101623b6e0872523be7999273a633bf31e8b778b66"
+      "sha256": "bd5618fa59d97b7bcde75e3b03201c6a9d5bf5f26439f25b35d61ebf3fd67a00"
      },
      {
-      "bytes": 1518410,
+      "bytes": 1530426,
       "filas": 34361,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-07.parquet",
-      "sha256": "ab4d0d9192084c5fb5b4d965912d480a6aba8a9f58d689e4be88614be16951ce"
+      "sha256": "7b6dd05ea3b7535cd2e5b2064fe57bc6906f9963e48c9908874e11430f39867a"
      },
      {
-      "bytes": 1557725,
+      "bytes": 1569679,
       "filas": 34741,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-08.parquet",
-      "sha256": "d220fc29d4ec36967d047a3363ff49024590e298a2a487e3e998c7fbbf7c39d7"
+      "sha256": "893355c20a8320e69a99386be874e0ec0bcccdc5e4d997d07c2480eef396b94c"
      },
      {
-      "bytes": 1527494,
+      "bytes": 1539791,
       "filas": 34925,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-09.parquet",
-      "sha256": "33eeeea213ca37b1f5a6b9e7607a99737a028b1cae4a5772669fd05ca1cff363"
+      "sha256": "b7b4686a1bc7c6901dd79809016330799352411a0204f0305e1bf036758b6d99"
      },
      {
-      "bytes": 1519005,
+      "bytes": 1530933,
       "filas": 34628,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-10.parquet",
-      "sha256": "f373b68058b326084a738bbe04f4a2cd151962119cc15494546e05973f78d0e0"
+      "sha256": "b4ed6d98cdbec19b5bb9622c2f5d16db3edb8282c4898d6a6c0928f1646f8ec5"
      },
      {
-      "bytes": 1514695,
+      "bytes": 1526837,
       "filas": 34577,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-11.parquet",
-      "sha256": "dc39b544a824c9fc6cb533b02d4d19c359bf0332ec10602093dfb6ea37227e41"
+      "sha256": "a9514c27bad9288478372f8286a124e042a0c598532ca36451ee6bd37f040982"
      },
      {
-      "bytes": 1514873,
+      "bytes": 1527307,
       "filas": 34600,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2025-12.parquet",
-      "sha256": "4e0e72712aca26de098e481f7920d00fc698409abeb13feaebb965c83ac99ee2"
+      "sha256": "93d395244e09ca42f6021ab3aeae2df5185a0c844791ac42d54e3268bda07071"
      },
      {
-      "bytes": 1535469,
+      "bytes": 1548374,
       "filas": 34642,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-01.parquet",
-      "sha256": "6b14a56cccae976ea57dbd9be72e8b11f39d73043b735f3bf5f83a40cdb23c84"
+      "sha256": "163af8e18f479a54e101c591322fae6375b7051ffeb39a1d6e4adb642b826f41"
      },
      {
-      "bytes": 1538990,
+      "bytes": 1552421,
       "filas": 34654,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-02.parquet",
-      "sha256": "06e47fd35b081dadd069f4af8303c47841b7f21b753cc07c42c914587a3e5ce8"
+      "sha256": "18c5bcc38d201b8d6fe1fb24bb347cde80d1d6e441f36f2995a779dafc67ed46"
      },
      {
-      "bytes": 1564171,
+      "bytes": 1577658,
       "filas": 35048,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-03.parquet",
-      "sha256": "df75b9918c93fab3ea687a82efc5a1a340a4a0b296d5f07f6ff6813a68a37291"
+      "sha256": "dbda0577d6e3c892f848bb014409a4bebff15e36c1c129553fa4f71d08e788ce"
      },
      {
-      "bytes": 1562349,
+      "bytes": 1575847,
       "filas": 34999,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-04.parquet",
-      "sha256": "a4d936450726dc96df8a8e164e81c9ab541170032934f75ebc907c42cc5a2d05"
+      "sha256": "c9c98afc24a5f38c6bf020b8616c78585715c40b46b27eda349496d405853be2"
      },
      {
-      "bytes": 1564289,
+      "bytes": 1577529,
       "filas": 34992,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-05.parquet",
-      "sha256": "017daa3f32ae716fdd534efcba5972c927c498a74beb5998080f88c3916c7bba"
+      "sha256": "531ed8bdef386d8611a06772e4c668d39c84880ffa77a98bf9ac5c9b8cf71e67"
      },
      {
-      "bytes": 1561556,
+      "bytes": 1574754,
       "filas": 34984,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-06.parquet",
-      "sha256": "53e35a38b5c14f40975ee05ff5715742e6f80587c8ec46d229ae26aa20ea509f"
+      "sha256": "8e05c0e484d0154c79881777256c9586268045e64dfcae49d03a3f50e438c368"
      },
      {
-      "bytes": 1597640,
+      "bytes": 1611446,
       "filas": 35987,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-07.parquet",
-      "sha256": "b07763270bdb900d7feaea8074e2f2bbeb0fcd003a72a2ab5b912ff8a3a50984"
+      "sha256": "97e8a8e03ac53612e76beaa1d555d7553a56ef03e49b14228c2d360163945003"
      },
      {
-      "bytes": 1591774,
+      "bytes": 1605578,
       "filas": 35878,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-08.parquet",
-      "sha256": "92224182c2fbf0766cdb5efe320d24d09e5f7651efd64d669a5cc450560a1263"
+      "sha256": "8650c6afcf8f2b32f20cd34fabc432492dd793f182b3fd8ab0c43d8451a48122"
      },
      {
-      "bytes": 1588246,
+      "bytes": 1601764,
       "filas": 35833,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-09.parquet",
-      "sha256": "0622029c36bbffaaba25802d33893e8a8da66e03c9bca0397b9139acbc18c066"
+      "sha256": "2ccd5a3c6c353f05e4e16a2b05f47578ffc1ea2f75eadda1d61fc2392a9634c8"
      },
      {
-      "bytes": 1098186,
+      "bytes": 1107651,
       "filas": 26190,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-10.parquet",
-      "sha256": "52d52fe357d2bcddbb87a3a7334b48b58daf50938f3d2bae6d32aa2c9a51ee4d"
+      "sha256": "027f6aa26d08817a0e99ccec5e02fae6a1fbeac5fcafcc98a7855f85a9d48c3f"
      },
      {
-      "bytes": 1596879,
+      "bytes": 1610172,
       "filas": 35851,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-11.parquet",
-      "sha256": "e819f5890226a825d94239eb06deb2a9616eb70fe486f0a0d3fd3d23b92b1338"
+      "sha256": "a12bb4c42c84b88940282b0d973ab1b88809902e70e637ab73abd013f26c830f"
      }
     ],
     "puente": "directo",
@@ -13749,10 +13749,10 @@
    "title": "B.4 BIENES RAICES"
   },
   {
-   "bytes": 10667940,
+   "bytes": 10705034,
    "description": "Vista analítica de B.4 con ubicación geográfica general, superficie y valorización; no incluye rol ni dirección exacta.",
    "format": "parquet",
-   "hash": "b52312cd41fbd5a8f54e99737d66f6194504e20ef19a6e909be492fa11079e0b",
+   "hash": "7b7bfe4f92cba709604bcdfa61787e1033ee940fd3f6926c239d463a439bf137",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -13916,22 +13916,22 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 882060,
+      "bytes": 892625,
       "filas": 31986,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices_relevantes/2024.parquet",
-      "sha256": "30c45e1dcf36adb6179b0fe797a0b43f79e4d75acf9a71fad75c8c1f55117e9f"
+      "sha256": "6b35bb174a433b04b683935baac53aacec5d50ad52dca7d27c8998aebb456423"
      },
      {
-      "bytes": 4998006,
+      "bytes": 5010711,
       "filas": 411149,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices_relevantes/2025.parquet",
-      "sha256": "f000a9e2011f7e82c54dd7d8a5524f8fc474b44b97ddc8df95aa6eb8dad9bd09"
+      "sha256": "a99d6508e4e40d5f682f4f18dab04435497e669113de23e610f51093aecc85e0"
      },
      {
-      "bytes": 4787874,
+      "bytes": 4801698,
       "filas": 379058,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices_relevantes/2026.parquet",
-      "sha256": "47b58dd638443f0be2b12826ca6082097b346a13a7cd813a8657449744e01f22"
+      "sha256": "1a6642d6474533d871903c9d8b6a74f31e4d54b110fa78ac6cc2461654414797"
      }
     ],
     "puente": "directo",
@@ -19292,7 +19292,7 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-22.684c1418f8bd",
+  "data_release": "2026-12-22.9e00760166c4",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
   "filas_unicas": 21061421,
   "identificador": {
