@@ -3,8 +3,8 @@
  "id": "dolar-y-euro-observados-en-la-misma-fecha-4b24d1",
  "titulo": "Dólar y euro observados en la misma fecha",
  "origen": "explorador",
- "data_release": "2026-12-20.24ec36ae702f",
- "generado": "2026-12-20",
+ "data_release": "2026-12-22.684c1418f8bd",
+ "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
  "columnas": [
@@ -16,6 +16,18 @@
  "filas": 30,
  "truncado": false,
  "datos": [
+  [
+   "2026-12-22",
+   1005.62,
+   1075.64,
+   1.0696
+  ],
+  [
+   "2026-12-21",
+   1013.92,
+   1083.48,
+   1.0686
+  ],
   [
    "2026-12-18",
    1012.7,
@@ -183,18 +195,6 @@
    969.8,
    1086.61,
    1.1204
-  ],
-  [
-   "2026-11-09",
-   979.88,
-   1092.4,
-   1.1148
-  ],
-  [
-   "2026-11-06",
-   970.94,
-   1090.94,
-   1.1236
   ]
  ],
  "sql": "SELECT d.fecha, d.dolar_observado_clp_por_usd, e.euro_observado_clp_por_eur, round(e.euro_observado_clp_por_eur / d.dolar_observado_clp_por_usd, 4) AS euro_por_dolar FROM macro_dolar_observado d JOIN macro_euro_observado e USING (fecha) ORDER BY d.fecha DESC LIMIT 30;",

@@ -3,8 +3,8 @@
  "id": "curva-de-bonos-en-uf-ultimo-dato-disponible-por--bce2e5",
  "titulo": "Curva de bonos en UF: último dato disponible por plazo",
  "origen": "explorador",
- "data_release": "2026-12-20.24ec36ae702f",
- "generado": "2026-12-20",
+ "data_release": "2026-12-22.684c1418f8bd",
+ "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
  "columnas": [
@@ -19,6 +19,15 @@
  "filas": 20,
  "truncado": false,
  "datos": [
+  [
+   "2026-12-18",
+   null,
+   2.0,
+   2.51,
+   2.73,
+   null,
+   null
+  ],
   [
    "2026-12-17",
    null,
@@ -189,15 +198,6 @@
    2.8,
    null,
    2.85
-  ],
-  [
-   "2026-11-19",
-   null,
-   1.76,
-   2.49,
-   2.8,
-   null,
-   null
   ]
  ],
  "sql": "SELECT fecha, rendimiento_bono_uf_1_ano_pct, rendimiento_bono_uf_2_anos_pct, rendimiento_bono_uf_5_anos_pct, rendimiento_bono_uf_10_anos_pct, rendimiento_bono_uf_20_anos_pct, rendimiento_bono_uf_30_anos_pct FROM macro_curva_bonos_uf ORDER BY fecha DESC LIMIT 20;",

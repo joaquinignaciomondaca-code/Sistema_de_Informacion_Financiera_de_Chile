@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/macro/macro_inflacion_implicita.parquet",
-   "bytes": 37040,
+   "bytes": 37052,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_inflacion_implicita.parquet",
    "periodo": "macro_inflacion_implicita",
-   "sha256": "29c292e67b86e70f16af3082c376480dc5bbf3fe0f4ea5c77bae3bea55b864ee"
+   "sha256": "bb69106f71cc0e172c09f42b0c384762115f61fc62237dbd6a748dce99eab0d4"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 37040,
-  "filas": 3116
+  "bytes": 37052,
+  "filas": 3117
  },
  "version": "2.3.0"
 }

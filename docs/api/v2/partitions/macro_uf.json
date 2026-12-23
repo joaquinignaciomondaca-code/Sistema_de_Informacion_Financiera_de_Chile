@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/macro/macro_uf.parquet",
-   "bytes": 35810,
+   "bytes": 35820,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_uf.parquet",
    "periodo": "macro_uf",
-   "sha256": "1dbefd32a04db80fddd4732a70f61689ba5f049f4698920ce61402e167c63ec8"
+   "sha256": "c303f4651f1526c5cb17ad131629e1ecefd9e0ea5b60f295d89e23ec812cc6a2"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 35810,
-  "filas": 4737
+  "bytes": 35820,
+  "filas": 4739
  },
  "version": "2.3.0"
 }

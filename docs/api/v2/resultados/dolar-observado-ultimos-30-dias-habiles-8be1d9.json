@@ -3,8 +3,8 @@
  "id": "dolar-observado-ultimos-30-dias-habiles-8be1d9",
  "titulo": "Dólar observado: últimos 30 días hábiles",
  "origen": "explorador",
- "data_release": "2026-12-20.24ec36ae702f",
- "generado": "2026-12-20",
+ "data_release": "2026-12-22.684c1418f8bd",
+ "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
  "columnas": [
@@ -14,6 +14,14 @@
  "filas": 30,
  "truncado": false,
  "datos": [
+  [
+   "2026-12-22",
+   1005.62
+  ],
+  [
+   "2026-12-21",
+   1013.92
+  ],
   [
    "2026-12-18",
    1012.7
@@ -125,14 +133,6 @@
   [
    "2026-11-10",
    969.8
-  ],
-  [
-   "2026-11-09",
-   979.88
-  ],
-  [
-   "2026-11-06",
-   970.94
   ]
  ],
  "sql": "SELECT fecha, dolar_observado_clp_por_usd FROM macro_dolar_observado ORDER BY fecha DESC LIMIT 30;",
