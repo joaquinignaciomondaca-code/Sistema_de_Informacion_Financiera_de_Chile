@@ -3,7 +3,7 @@
  "id": "registros-tipo-6-por-periodo-y-archivo-143fa9",
  "titulo": "Registros tipo 6 por periodo y archivo",
  "origen": "explorador",
- "data_release": "2026-12-22.684c1418f8bd",
+ "data_release": "2026-12-23.d90e37b354af",
  "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -15,7 +15,7 @@
   "largo_minimo",
   "largo_maximo"
  ],
- "filas": 47,
+ "filas": 48,
  "truncado": false,
  "datos": [
   [
@@ -36,9 +36,17 @@
   ],
   [
    "2026-10",
-   "B.14",
+   "B.11",
    "generales",
    1,
+   178,
+   178
+  ],
+  [
+   "2026-10",
+   "B.14",
+   "generales",
+   2,
    300,
    300
   ],

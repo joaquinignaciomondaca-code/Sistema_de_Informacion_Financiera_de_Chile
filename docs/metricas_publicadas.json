@@ -8,7 +8,7 @@
     "particiones_rutas_y_conteos_iguales_por_objeto": true
   },
   "contrato": "sif/metricas-publicadas",
-  "data_release": "2026-12-22.684c1418f8bd",
+  "data_release": "2026-12-23.d90e37b354af",
   "definiciones": {
     "alcance_principal": "Elementos en niveles visibles (núcleo, instituciones y contexto), según el alcance editorial de docs/vocabulario.json.",
     "auxiliares_sql": "Parquet compactos que DuckDB usa para algunas consultas; son copias de lectura, no objetos adicionales ni filas únicas de cobertura.",
@@ -29,13 +29,13 @@
     "api_v2": {
       "archivos_unicos": 743,
       "artefacto": "api/v2/catalog.json",
-      "bytes": 523180282,
+      "bytes": 524978966,
       "con_archivo": 86,
       "con_archivo_sin_filas": 1,
       "con_filas": 85,
       "consultas": 159,
-      "data_release": "2026-12-22.684c1418f8bd",
-      "filas": 21061421,
+      "data_release": "2026-12-23.d90e37b354af",
+      "filas": 21133975,
       "objetos": 90,
       "particiones": 743,
       "por_estado": {
@@ -48,16 +48,16 @@
     "auxiliares_sql": {
       "archivos": 4,
       "artefactos": "outputs/sql_query/*.manifest.json",
-      "bytes": 45437727,
+      "bytes": 45440370,
       "excluidos_de_totales_api_y_descargas": true,
-      "filas_materializadas": 3794485
+      "filas_materializadas": 3794651
     },
     "descargas": {
       "archivos_unicos": 743,
       "artefacto": "js/download_catalog.js",
-      "bytes_total": 523180282,
+      "bytes_total": 524978966,
       "elementos": 90,
-      "filas_total": 21061421,
+      "filas_total": 21133975,
       "fuera_de_foco": {
         "bytes": 1921789,
         "elementos": 15,
@@ -168,7 +168,7 @@
           }
         },
         "fi": {
-          "bytes": 31521166,
+          "bytes": 30248131,
           "elementos": 9,
           "etiqueta": "Fondos de Inversión",
           "filas": 3516961,
@@ -246,10 +246,10 @@
           }
         },
         "seguros": {
-          "bytes": 411778953,
+          "bytes": 414850672,
           "elementos": 24,
           "etiqueta": "Seguros de Vida y Generales",
-          "filas": 11361979,
+          "filas": 11434533,
           "fuentes": [
             "CMF"
           ],
@@ -272,22 +272,22 @@
         }
       },
       "principal": {
-        "bytes": 521255904,
+        "bytes": 523054588,
         "elementos": 74,
-        "filas": 20959070
+        "filas": 21031624
       },
       "variantes": 1
     },
     "inventario_etl": {
       "artefacto": "data_manifest.json",
-      "filas": 21061421,
+      "filas": 21133975,
       "tablas": 89
     }
   },
   "lecturas_duckdb": {
     "archivos_unicos": 747,
-    "bytes": 568618009,
-    "filas_almacenadas": 24855906,
+    "bytes": 570419336,
+    "filas_almacenadas": 24928626,
     "nota": "Suma archivos del contrato y copias compactas de consulta; contiene filas repetidas entre recursos y no representa cobertura única."
   },
   "puentes_reconciliacion": {

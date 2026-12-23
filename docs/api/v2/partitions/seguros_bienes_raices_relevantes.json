@@ -6,30 +6,30 @@
  "particiones": [
   {
    "archivo": "outputs/seguros/bienes_raices_relevantes/2024.parquet",
-   "bytes": 882060,
+   "bytes": 892625,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices_relevantes/2024.parquet",
    "periodo": "2024",
-   "sha256": "30c45e1dcf36adb6179b0fe797a0b43f79e4d75acf9a71fad75c8c1f55117e9f"
+   "sha256": "6b35bb174a433b04b683935baac53aacec5d50ad52dca7d27c8998aebb456423"
   },
   {
    "archivo": "outputs/seguros/bienes_raices_relevantes/2025.parquet",
-   "bytes": 4998006,
+   "bytes": 5010711,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices_relevantes/2025.parquet",
    "periodo": "2025",
-   "sha256": "f000a9e2011f7e82c54dd7d8a5524f8fc474b44b97ddc8df95aa6eb8dad9bd09"
+   "sha256": "a99d6508e4e40d5f682f4f18dab04435497e669113de23e610f51093aecc85e0"
   },
   {
    "archivo": "outputs/seguros/bienes_raices_relevantes/2026.parquet",
-   "bytes": 4787874,
+   "bytes": 4881500,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices_relevantes/2026.parquet",
    "periodo": "2026",
-   "sha256": "47b58dd638443f0be2b12826ca6082097b346a13a7cd813a8657449744e01f22"
+   "sha256": "63fd79e2b6883e670af99baf4db784db1da6e8d2a91d4e7419827f288460aaaa"
   }
  ],
  "total": {
   "archivos": 3,
-  "bytes": 10667940,
-  "filas": 822193
+  "bytes": 10784836,
+  "filas": 831876
  },
  "version": "2.3.0"
 }

@@ -91,43 +91,43 @@ securitizadoras_balance,fk,rut,securitizadoras_lista_entidades,13873,,0,1.0000,s
 securitizadoras_lista_entidades,pk,rut,,16,16,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 securitizadoras_resultados,pk,valor + valor_no_numerico + cuenta + periodo + orden + razon_social + rut + rut_dv + estado_financiero + repeticion + tipo_balance,,12448,12448,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
 securitizadoras_resultados,fk,rut,securitizadoras_lista_entidades,12448,,0,1.0000,si,invariante,ok,
-seguros_acciones,pk,,,110762,110758,4,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_acciones,fk,rut_aseguradora,seguros_lista_entidades,110762,,0,1.0000,si,invariante,ok,
-seguros_acciones_relevantes,pk,,,110762,110758,4,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_acciones_relevantes,fk,rut_aseguradora,seguros_lista_entidades,110762,,0,1.0000,si,invariante,ok,
-seguros_bienes_raices,pk,,,822193,822028,165,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_bienes_raices,fk,rut_aseguradora,seguros_lista_entidades,822193,,0,1.0000,si,invariante,ok,
-seguros_bienes_raices_relevantes,pk,,,822193,822026,167,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_bienes_raices_relevantes,fk,rut_aseguradora,seguros_lista_entidades,822193,,0,1.0000,si,invariante,ok,
-seguros_control_inversiones,pk,,,113132,113108,24,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_control_inversiones,fk,rut_aseguradora,seguros_lista_entidades,113132,,0,1.0000,si,invariante,ok,
-seguros_derivados,pk,,,382502,381731,771,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_derivados,fk,rut_aseguradora,seguros_lista_entidades,382502,,0,1.0000,si,invariante,ok,
-seguros_derivados_relevantes,pk,,,382502,370573,11929,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_derivados_relevantes,fk,rut_aseguradora,seguros_lista_entidades,382502,,0,1.0000,si,invariante,ok,
-seguros_extranjeros,pk,,,481487,480872,615,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_extranjeros,fk,rut_aseguradora,seguros_lista_entidades,481487,,0,1.0000,si,invariante,ok,
-seguros_extranjeros_relevantes,pk,,,481215,473573,7642,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_extranjeros_relevantes,fk,rut_aseguradora,seguros_lista_entidades,481215,,0,1.0000,si,invariante,ok,
-seguros_flujos_activos_elegibles,pk,tramo_1_uf + tramo_2_uf + tramo_3_uf + tramo_4_uf + tramo_5_uf + tramo_6_uf + tramo_7_uf + tramo_8_uf + tramo_9_uf + tramo_10_uf + tipo_instrumento + periodo,,4691,4691,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-seguros_flujos_activos_elegibles,fk,rut_aseguradora,seguros_lista_entidades,4691,,0,1.0000,si,invariante,ok,
-seguros_fondos_mutuos,pk,,,101715,101709,6,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_fondos_mutuos,fk,rut_aseguradora,seguros_lista_entidades,101715,,0,1.0000,si,invariante,ok,
-seguros_garantias_derivados,pk,,,7032,7029,3,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_garantias_derivados,fk,rut_aseguradora,seguros_lista_entidades,7032,,0,1.0000,si,invariante,ok,
-seguros_lista_entidades,pk,sector + rut_aseguradora,,86,86,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-seguros_otras_inversiones,pk,,,46223,45947,276,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_otras_inversiones,fk,rut_aseguradora,seguros_lista_entidades,46223,,65,0.9986,si,invariante,ok,
-seguros_pactos,pk,,,11795,11703,92,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_pactos,fk,rut_aseguradora,seguros_lista_entidades,11795,,0,1.0000,si,invariante,ok,
-seguros_registros_tipo6,pk,archivo_origen,,70,70,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-seguros_registros_tipo6,fk,rut_aseguradora,seguros_lista_entidades,70,,0,1.0000,si,invariante,ok,
-seguros_renta_fija,pk,costo_amortizado_clp + costo_amortizado_um + valor_razonable_clp + saldo_insoluto_deuda_um + valor_nominal_vigente + deterioro_clp + deuda_garantia_informacion + valor_final_m_clp + valor_comercial_m_clp + saldo_insoluto_deuda_m_clp + valor_compra_clp + porcentaje_valor_par + item_operacion + folio_operacion + periodo,,2517407,2517407,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-seguros_renta_fija,fk,rut_aseguradora,seguros_lista_entidades,2517407,,0,1.0000,si,invariante,ok,
-seguros_renta_fija_relevante,pk,costo_amortizado_clp + valor_razonable_clp + valor_nominal_vigente + deterioro_clp + valor_final_m_clp + nemotecnico + folio_operacion + serie + fecha_compra + fecha_vencimiento + item_operacion + nombre_aseguradora + periodo,,2517407,2517407,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-seguros_renta_fija_relevante,fk,rut_aseguradora,seguros_lista_entidades,2517407,,0,1.0000,si,invariante,ok,
-seguros_tablas_desarrollo,pk,,,2438111,2431067,7044,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
-seguros_tablas_desarrollo,fk,rut_aseguradora,seguros_lista_entidades,2438111,,0,1.0000,si,invariante,ok,
-seguros_tablas_descriptores,pk,codigo_nemotecnico + fecha_emision + tasa_descto + tasa_emision + fecha_opcion + nro_flujos + rut_del_emisor + periodo + nombre_aseguradora,,10694,10694,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
-seguros_tablas_descriptores,fk,rut_aseguradora,seguros_lista_entidades,10694,,0,1.0000,si,invariante,ok,
+seguros_acciones,pk,,,110928,110924,4,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_acciones,fk,rut_aseguradora,seguros_lista_entidades,110928,,0,1.0000,si,invariante,ok,
+seguros_acciones_relevantes,pk,,,110928,110924,4,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_acciones_relevantes,fk,rut_aseguradora,seguros_lista_entidades,110928,,0,1.0000,si,invariante,ok,
+seguros_bienes_raices,pk,,,831876,831711,165,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_bienes_raices,fk,rut_aseguradora,seguros_lista_entidades,831876,,0,1.0000,si,invariante,ok,
+seguros_bienes_raices_relevantes,pk,,,831876,831709,167,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_bienes_raices_relevantes,fk,rut_aseguradora,seguros_lista_entidades,831876,,0,1.0000,si,invariante,ok,
+seguros_control_inversiones,pk,,,113216,113192,24,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_control_inversiones,fk,rut_aseguradora,seguros_lista_entidades,113216,,0,1.0000,si,invariante,ok,
+seguros_derivados,pk,,,385911,385140,771,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_derivados,fk,rut_aseguradora,seguros_lista_entidades,385911,,0,1.0000,si,invariante,ok,
+seguros_derivados_relevantes,pk,,,385911,373982,11929,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_derivados_relevantes,fk,rut_aseguradora,seguros_lista_entidades,385911,,0,1.0000,si,invariante,ok,
+seguros_extranjeros,pk,,,484288,483673,615,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_extranjeros,fk,rut_aseguradora,seguros_lista_entidades,484288,,0,1.0000,si,invariante,ok,
+seguros_extranjeros_relevantes,pk,,,484016,476369,7647,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_extranjeros_relevantes,fk,rut_aseguradora,seguros_lista_entidades,484016,,0,1.0000,si,invariante,ok,
+seguros_flujos_activos_elegibles,pk,tramo_1_uf + tramo_2_uf + tramo_3_uf + tramo_4_uf + tramo_5_uf + tramo_6_uf + tramo_7_uf + tramo_8_uf + tramo_9_uf + tramo_10_uf + tipo_instrumento + periodo,,4729,4729,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+seguros_flujos_activos_elegibles,fk,rut_aseguradora,seguros_lista_entidades,4729,,0,1.0000,si,invariante,ok,
+seguros_fondos_mutuos,pk,,,101736,101730,6,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_fondos_mutuos,fk,rut_aseguradora,seguros_lista_entidades,101736,,0,1.0000,si,invariante,ok,
+seguros_garantias_derivados,pk,,,7058,7055,3,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_garantias_derivados,fk,rut_aseguradora,seguros_lista_entidades,7058,,0,1.0000,si,invariante,ok,
+seguros_lista_entidades,pk,sector + rut_aseguradora,,85,85,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+seguros_otras_inversiones,pk,,,46322,46046,276,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_otras_inversiones,fk,rut_aseguradora,seguros_lista_entidades,46322,,65,0.9986,si,invariante,ok,
+seguros_pactos,pk,,,11820,11728,92,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_pactos,fk,rut_aseguradora,seguros_lista_entidades,11820,,0,1.0000,si,invariante,ok,
+seguros_registros_tipo6,pk,archivo_origen,,72,72,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+seguros_registros_tipo6,fk,rut_aseguradora,seguros_lista_entidades,72,,0,1.0000,si,invariante,ok,
+seguros_renta_fija,pk,costo_amortizado_clp + costo_amortizado_um + valor_razonable_clp + saldo_insoluto_deuda_um + valor_nominal_vigente + deterioro_clp + deuda_garantia_informacion + valor_final_m_clp + valor_comercial_m_clp + saldo_insoluto_deuda_m_clp + valor_compra_clp + porcentaje_valor_par + item_operacion + folio_operacion + periodo,,2533557,2533557,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+seguros_renta_fija,fk,rut_aseguradora,seguros_lista_entidades,2533557,,0,1.0000,si,invariante,ok,
+seguros_renta_fija_relevante,pk,costo_amortizado_clp + valor_razonable_clp + valor_nominal_vigente + deterioro_clp + valor_final_m_clp + nemotecnico + folio_operacion + serie + fecha_compra + fecha_vencimiento + item_operacion + nombre_aseguradora + periodo,,2533557,2533557,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+seguros_renta_fija_relevante,fk,rut_aseguradora,seguros_lista_entidades,2533557,,0,1.0000,si,invariante,ok,
+seguros_tablas_desarrollo,pk,,,2445913,2438869,7044,,no,expectativa,sin_clave,ninguna combinación es única: hay filas idénticas publicadas
+seguros_tablas_desarrollo,fk,rut_aseguradora,seguros_lista_entidades,2445913,,0,1.0000,si,invariante,ok,
+seguros_tablas_descriptores,pk,codigo_nemotecnico + fecha_emision + tasa_descto + tasa_emision + fecha_opcion + nro_flujos + rut_del_emisor + periodo + nombre_aseguradora,,10734,10734,0,,no,informativo,propuesta,clave mínima encontrada; el diccionario no la declaraba
+seguros_tablas_descriptores,fk,rut_aseguradora,seguros_lista_entidades,10734,,0,1.0000,si,invariante,ok,
 sistemas_pago_lista_entidades,pk,rut,,19,19,0,,si,invariante,ok,la clave declarada es única sobre todas las filas

@@ -3,7 +3,7 @@
  "id": "otras-inversiones-por-tipo-de-instrumento-ultimo-383e40",
  "titulo": "Otras inversiones por tipo de instrumento, último mes (M$)",
  "origen": "explorador",
- "data_release": "2026-12-22.684c1418f8bd",
+ "data_release": "2026-12-23.d90e37b354af",
  "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -24,12 +24,6 @@
   ],
   [
    "2026-11",
-   "CT",
-   395,
-   402210373
-  ],
-  [
-   "2026-11",
    "OIED",
    104,
    391943800
@@ -39,6 +33,12 @@
    "PPEN",
    10,
    384103537
+  ],
+  [
+   "2026-11",
+   "CT",
+   395,
+   339851408
   ],
   [
    "2026-11",

@@ -3,7 +3,7 @@
  "id": "companias-que-empezaron-a-reportar-mas-recientem-28d7e4",
  "titulo": "Compañías que empezaron a reportar más recientemente",
  "origen": "explorador",
- "data_release": "2026-12-22.684c1418f8bd",
+ "data_release": "2026-12-23.d90e37b354af",
  "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -20,12 +20,6 @@
    "generales",
    "76652487",
    "AVLA SEGUROS GENERALES S.A.",
-   "2026-11"
-  ],
-  [
-   "generales",
-   null,
-   "IBERTY MUTUAL SURETY SEGUROS CHILE S.A.                    2",
    "2026-10"
   ],
   [
@@ -55,13 +49,13 @@
   [
    "vida",
    "76632553",
-   "UCCHRISTUS SEGUROS DE VIDA Y SALUD S.A",
+   "SEGUROS DE VIDA Y SALUD UC CHRISTUS S.A.",
    "2024-09"
   ],
   [
    "generales",
    "77591207",
-   "EVEREST",
+   "EVEREST COMPAÑIA DE SEGUROS GENERALES CHILE S.A.",
    "2022-06"
   ],
   [
@@ -75,6 +69,12 @@
    "77096952",
    "FID CHILE SEGUROS GENERALES S.A.",
    "2019-12"
+  ],
+  [
+   "generales",
+   "76981875",
+   "CONTEMPORA COMPANIA DE SEGUROS GENERALES S.A.",
+   "2019-03"
   ]
  ],
  "sql": "SELECT sector, rut_aseguradora, nombre_aseguradora, primer_periodo FROM seguros_lista_entidades ORDER BY primer_periodo DESC, nombre_aseguradora LIMIT 10;",
