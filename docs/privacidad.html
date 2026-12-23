@@ -142,11 +142,13 @@
     <p>Las reglas viven en <code>pipelines/auto/privacidad.py</code> y se aplican antes de publicar;
     <code>scripts/enmascarar_identificadores.py</code> las aplica a lo ya publicado.</p>
     <p><strong>Sal de seudonimización.</strong> Los seudónimos <code>EMI-</code> y <code>BIEN-</code>
-    se calculan con SHA-256 sobre el identificador y una <strong>sal secreta</strong>
+    se calculan con HMAC-SHA256 a partir del identificador y una <strong>sal secreta</strong>
     (<code>SIF_PRIV_SALT</code>), guardada como secreto del repositorio y nunca publicada: sin sal,
     el seudónimo se puede reproducir con una tabla de hashes sobre un espacio acotado. Los
-    seudónimos generados antes del 2026-12-20 se calcularon sin sal; desde esa fecha los flujos de
-    publicación exigen la sal y la historia se relee desde la fuente para rotarlos. El modo
+    flujos de publicación exigen la sal. Cada cierre que ya la lleva figura con
+    <code>seudonimos_con_sal: true</code> en el <code>manifest.json</code> de su sector; los demás
+    siguen siendo reproducibles. Al rotar un cierre cambian sus identificadores, y los descargados
+    antes no coinciden con los vigentes. El modo
     <code>publicar</code> de <code>SIF_PUBLICAR_RUT_EMISOR</code> exige además
     <code>SIF_RUT_LEGAL_REVISION=aprobada</code>: sin revisión jurídica previa, el interruptor
     no sirve.</p>
