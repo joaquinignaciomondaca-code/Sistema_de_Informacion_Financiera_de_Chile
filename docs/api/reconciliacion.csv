@@ -27,7 +27,7 @@ ffmm_resultados,ffmm.resultados,ffmm_resultados,directo,nucleo,publicado,,,16,14
 fi_balance,fi.balance,fi_balance,directo,nucleo,publicado,,,18,1101198,2668971,2022-03 a 2026-09,2026-12-19
 fi_bienes_raices,fi.bienes_raices,fi_bienes_raices,directo,nucleo,publicado,,,1,0,2589,2020-03 a 2026-09,2026-12-14
 fi_cartera_extranjera,fi.cartera_extranjera,fi_cartera_extranjera,directo,nucleo,publicado,,,7,79000,2483760,2020-03 a 2026-09,2026-12-14
-fi_cartera_nacional,fi.cartera_nacional,fi_cartera_nacional,directo,nucleo,publicado,,,27,978995,22427104,2020-03 a 2026-09,2026-12-14
+fi_cartera_nacional,fi.cartera_nacional,fi_cartera_nacional,directo,nucleo,publicado,,,27,978995,21154069,2020-03 a 2026-09,2026-12-14
 fi_futuros,fi.futuros_forwards,fi_futuros,directo,nucleo,publicado,,,7,14044,368302,2020-03 a 2026-09,2026-12-14
 fi_lista_entidades,fi.lista_entidades,fi_maestro,alias,nucleo,publicado,,,1,1709,45495,2020-03 a 2026-09,2026-12-14
 fi_metodo_participacion,fi.metodo_participacion,fi_metodo_participacion,directo,nucleo,publicado,,,7,10496,338263,2020-03 a 2026-09,2026-12-14
@@ -64,28 +64,28 @@ patrimonios_separados_lista_entidades,patrimonios.emisiones_lineas,patrimonios_s
 securitizadoras_balance,securitizadoras.balance,securitizadoras_balance,directo,archivo,publicado,,,18,13873,241681,2009-12 a 2026-09,2026-12-20
 securitizadoras_lista_entidades,securitizadoras.maestro,securitizadoras_maestro,alias,archivo,publicado,,,1,16,4346,2026-06,2026-09-23
 securitizadoras_resultados,securitizadoras.resultados,securitizadoras_resultados,directo,archivo,publicado,,,18,12448,226477,2009-12 a 2026-09,2026-12-20
-seguros_acciones,"B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN",seguros_acciones,directo,nucleo,publicado,,,11,110762,2923394,2016-11 a 2026-11,2026-12-18
-seguros_acciones_relevantes,"B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN",seguros_acciones_relevantes,directo,nucleo,derivado,proyección de seguros_acciones,seguros_acciones,11,110762,2095005,2016-11 a 2026-11,2026-12-18
-seguros_bienes_raices,B.4 BIENES RAICES,seguros_bienes_raices,directo,nucleo,publicado,,,24,822193,36267004,2024-12 a 2026-11,2026-12-18
-seguros_bienes_raices_arriendo_morosidad,B.13 BIENES RAICES EN ARRIENDO Y MOROSIDAD DE MUTUOS HIPOTECARIOS ENDOSABLES Y CONTRATOS DE LEASING,seguros_bienes_raices_arriendo_morosidad,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),,0,0,0,2024-12 a 2026-11,2026-12-18
-seguros_bienes_raices_arriendo_morosidad_relevantes,B.13 BIENES RAICES EN ARRIENDO Y MOROSIDAD DE MUTUOS HIPOTECARIOS ENDOSABLES Y CONTRATOS DE LEASING,seguros_bienes_raices_arriendo_morosidad_relevantes,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),seguros_bienes_raices_arriendo_morosidad,0,0,0,2024-12 a 2026-11,2026-12-18
-seguros_bienes_raices_relevantes,B.4 BIENES RAICES,seguros_bienes_raices_relevantes,directo,nucleo,derivado,proyección de seguros_bienes_raices,seguros_bienes_raices,3,822193,10667940,2024-12 a 2026-11,2026-12-18
-seguros_control_inversiones,B.8 INFORMACION DE CONTROL,seguros_control_inversiones,directo,nucleo,publicado,,,11,113132,1924337,2016-11 a 2026-11,2026-12-18
-seguros_derivados,B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS,seguros_derivados,directo,nucleo,publicado,,,11,382502,14267089,2016-11 a 2026-11,2026-12-18
-seguros_derivados_relevantes,B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS,seguros_derivados_relevantes,directo,nucleo,derivado,proyección de seguros_derivados,seguros_derivados,11,382502,3308872,2016-11 a 2026-11,2026-12-18
-seguros_extranjeros,B.5 INVERSIONES EN EL EXTRANJERO,seguros_extranjeros,directo,nucleo,publicado,,,11,481487,12697260,2016-11 a 2026-11,2026-12-18
-seguros_extranjeros_relevantes,B.5 INVERSIONES EN EL EXTRANJERO,seguros_extranjeros_relevantes,directo,nucleo,derivado,proyección de seguros_extranjeros,seguros_extranjeros,11,481215,3978906,2016-11 a 2026-11,2026-12-18
-seguros_flujos_activos_elegibles,B.11 FLUJOS DE ACTIVOS ELEGIBLES,seguros_flujos_activos_elegibles,directo,nucleo,publicado,,,3,4691,186128,2024-12 a 2026-11,2026-12-18
-seguros_fondos_mutuos,B.3 CUOTAS DE FONDOS MUTUOS,seguros_fondos_mutuos,directo,nucleo,publicado,,,11,101715,3089921,2016-11 a 2026-11,2026-12-18
-seguros_garantias_derivados,B.14 GARANTÍAS EN INSTRUMENTOS DERIVADOS,seguros_garantias_derivados,directo,nucleo,publicado,,,3,7032,192505,2024-12 a 2026-11,2026-12-18
-seguros_lista_entidades,seguros.lista_entidades,seguros_maestro,alias,nucleo,publicado,,,1,86,6786,2016-11 a 2026-11,2026-12-18
-seguros_otras_inversiones,B.6 OTRAS INVERSIONES,seguros_otras_inversiones,directo,nucleo,publicado,,,3,46223,758804,2024-12 a 2026-11,2026-12-18
-seguros_pactos,B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS,seguros_pactos,directo,nucleo,publicado,,,11,11795,645946,2016-11 a 2026-11,2026-12-18
-seguros_prestamos,B.12 PRÉSTAMOS,seguros_prestamos,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),,0,0,0,2024-12 a 2026-11,2026-12-18
-seguros_prestamos_relevantes,B.12 PRÉSTAMOS,seguros_prestamos_relevantes,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),seguros_prestamos,0,0,0,2024-12 a 2026-11,2026-12-18
-seguros_registros_tipo6,Registros tipo 6 de B.11 y B.14,seguros_registros_tipo6,directo,nucleo,publicado,,,3,70,21431,2024-12 a 2026-11,2026-12-18
-seguros_renta_fija,B.1 INSTRUMENTOS DE RENTA FIJA,seguros_renta_fija,directo,nucleo,publicado,,,24,2517407,252182723,2024-12 a 2026-11,2026-12-18
-seguros_renta_fija_relevante,B.1 INSTRUMENTOS DE RENTA FIJA,seguros_renta_fija_relevante,directo,nucleo,derivado,proyección de seguros_renta_fija,seguros_renta_fija,3,2517407,47447632,2024-12 a 2026-11,2026-12-18
-seguros_tablas_desarrollo,B.10 TABLAS DE DESARROLLO,seguros_tablas_desarrollo,directo,nucleo,publicado,,,3,2438111,18963770,2024-12 a 2026-11,2026-12-18
-seguros_tablas_descriptores,B.9 TABLAS DE DESCRIPTORES,seguros_tablas_descriptores,directo,nucleo,publicado,,,3,10694,153500,2024-12 a 2026-11,2026-12-18
+seguros_acciones,"B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN",seguros_acciones,directo,nucleo,publicado,,,11,110928,2925573,2016-11 a 2026-11,2026-12-23
+seguros_acciones_relevantes,"B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN",seguros_acciones_relevantes,directo,nucleo,derivado,proyección de seguros_acciones,seguros_acciones,11,110928,2097013,2016-11 a 2026-11,2026-12-23
+seguros_bienes_raices,B.4 BIENES RAICES,seguros_bienes_raices,directo,nucleo,publicado,,,24,831876,37026822,2024-12 a 2026-11,2026-12-23
+seguros_bienes_raices_arriendo_morosidad,B.13 BIENES RAICES EN ARRIENDO Y MOROSIDAD DE MUTUOS HIPOTECARIOS ENDOSABLES Y CONTRATOS DE LEASING,seguros_bienes_raices_arriendo_morosidad,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),,0,0,0,2024-12 a 2026-11,2026-12-23
+seguros_bienes_raices_arriendo_morosidad_relevantes,B.13 BIENES RAICES EN ARRIENDO Y MOROSIDAD DE MUTUOS HIPOTECARIOS ENDOSABLES Y CONTRATOS DE LEASING,seguros_bienes_raices_arriendo_morosidad_relevantes,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),seguros_bienes_raices_arriendo_morosidad,0,0,0,2024-12 a 2026-11,2026-12-23
+seguros_bienes_raices_relevantes,B.4 BIENES RAICES,seguros_bienes_raices_relevantes,directo,nucleo,derivado,proyección de seguros_bienes_raices,seguros_bienes_raices,3,831876,10784836,2024-12 a 2026-11,2026-12-23
+seguros_control_inversiones,B.8 INFORMACION DE CONTROL,seguros_control_inversiones,directo,nucleo,publicado,,,11,113216,1925791,2016-11 a 2026-11,2026-12-23
+seguros_derivados,B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS,seguros_derivados,directo,nucleo,publicado,,,11,385911,14387793,2016-11 a 2026-11,2026-12-23
+seguros_derivados_relevantes,B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS,seguros_derivados_relevantes,directo,nucleo,derivado,proyección de seguros_derivados,seguros_derivados,11,385911,3346373,2016-11 a 2026-11,2026-12-23
+seguros_extranjeros,B.5 INVERSIONES EN EL EXTRANJERO,seguros_extranjeros,directo,nucleo,publicado,,,11,484288,12742307,2016-11 a 2026-11,2026-12-23
+seguros_extranjeros_relevantes,B.5 INVERSIONES EN EL EXTRANJERO,seguros_extranjeros_relevantes,directo,nucleo,derivado,proyección de seguros_extranjeros,seguros_extranjeros,11,484016,4005824,2016-11 a 2026-11,2026-12-23
+seguros_flujos_activos_elegibles,B.11 FLUJOS DE ACTIVOS ELEGIBLES,seguros_flujos_activos_elegibles,directo,nucleo,publicado,,,3,4729,186829,2024-12 a 2026-11,2026-12-23
+seguros_fondos_mutuos,B.3 CUOTAS DE FONDOS MUTUOS,seguros_fondos_mutuos,directo,nucleo,publicado,,,11,101736,3090472,2016-11 a 2026-11,2026-12-23
+seguros_garantias_derivados,B.14 GARANTÍAS EN INSTRUMENTOS DERIVADOS,seguros_garantias_derivados,directo,nucleo,publicado,,,3,7058,193102,2024-12 a 2026-11,2026-12-23
+seguros_lista_entidades,seguros.lista_entidades,seguros_maestro,alias,nucleo,publicado,,,1,85,6763,2016-11 a 2026-11,2026-12-23
+seguros_otras_inversiones,B.6 OTRAS INVERSIONES,seguros_otras_inversiones,directo,nucleo,publicado,,,3,46322,759741,2024-12 a 2026-11,2026-12-23
+seguros_pactos,B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS,seguros_pactos,directo,nucleo,publicado,,,11,11820,647045,2016-11 a 2026-11,2026-12-23
+seguros_prestamos,B.12 PRÉSTAMOS,seguros_prestamos,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),,0,0,0,2024-12 a 2026-11,2026-12-23
+seguros_prestamos_relevantes,B.12 PRÉSTAMOS,seguros_prestamos_relevantes,directo,nucleo,vacio,sin particiones publicadas (la CMF aún no entrega la tabla),seguros_prestamos,0,0,0,2024-12 a 2026-11,2026-12-23
+seguros_registros_tipo6,Registros tipo 6 de B.11 y B.14,seguros_registros_tipo6,directo,nucleo,publicado,,,3,72,21449,2024-12 a 2026-11,2026-12-23
+seguros_renta_fija,B.1 INSTRUMENTOS DE RENTA FIJA,seguros_renta_fija,directo,nucleo,publicado,,,24,2533557,253769359,2024-12 a 2026-11,2026-12-23
+seguros_renta_fija_relevante,B.1 INSTRUMENTOS DE RENTA FIJA,seguros_renta_fija_relevante,directo,nucleo,derivado,proyección de seguros_renta_fija,seguros_renta_fija,3,2533557,47780933,2024-12 a 2026-11,2026-12-23
+seguros_tablas_desarrollo,B.10 TABLAS DE DESARROLLO,seguros_tablas_desarrollo,directo,nucleo,publicado,,,3,2445913,18998673,2024-12 a 2026-11,2026-12-23
+seguros_tablas_descriptores,B.9 TABLAS DE DESCRIPTORES,seguros_tablas_descriptores,directo,nucleo,publicado,,,3,10734,153974,2024-12 a 2026-11,2026-12-23
 sistemas_pago_lista_entidades,pagos.maestro_infraestructuras,sistemas_pago_maestro,alias,registro,publicado,,,1,19,12781,Lista vigente,2026-09-28

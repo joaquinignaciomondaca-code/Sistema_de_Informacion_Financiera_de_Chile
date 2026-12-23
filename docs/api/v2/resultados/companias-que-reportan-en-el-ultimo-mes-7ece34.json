@@ -3,7 +3,7 @@
  "id": "companias-que-reportan-en-el-ultimo-mes-7ece34",
  "titulo": "Compañías que reportan en el último mes",
  "origen": "explorador",
- "data_release": "2026-12-22.9e00760166c4",
+ "data_release": "2026-12-23.d90e37b354af",
  "generado": "2026-12-23",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -15,7 +15,7 @@
   "primer_periodo",
   "meses_reportados"
  ],
- "filas": 67,
+ "filas": 66,
  "truncado": false,
  "datos": [
   [
@@ -24,13 +24,13 @@
    "76598625",
    "ASEGURADORA PORVENIR   S.A.",
    "2016-11",
-   120
+   121
   ],
   [
    "2026-11",
    "generales",
    "76212519",
-   "ASSURANT CHILE COMPANIA DE SEGUROS GENERALES S.A.",
+   "ASSURANT CHILE COMPAÑIA DE SEGUROS GENERALES S.A.",
    "2016-11",
    121
   ],
@@ -47,8 +47,8 @@
    "generales",
    "76652487",
    "AVLA SEGUROS GENERALES S.A.",
-   "2026-11",
-   1
+   "2026-10",
+   2
   ],
   [
    "2026-11",
@@ -62,7 +62,7 @@
    "2026-11",
    "generales",
    "96837640",
-   "BNP PARIBAS CARDIF SEGUROS GENERALES S.A",
+   "BNP PARIBAS CARDIF SEGUROS GENERALES S.A.",
    "2016-11",
    121
   ],
@@ -85,6 +85,14 @@
   [
    "2026-11",
    "generales",
+   "99225000",
+   "CHUBB SEGUROS CHILE S.A.",
+   "2016-11",
+   121
+  ],
+  [
+   "2026-11",
+   "generales",
    "96654180",
    "CIA DE SEGUROS GENERALES CONSORCIO NACIONAL DE SEGUROS SA.",
    "2016-11",
@@ -94,7 +102,15 @@
    "2026-11",
    "generales",
    "96831690",
-   "COMPANIA DE SEGUROS DE CREDITO COFACE CHILE S.A.",
+   "COMPAÑIA DE SEGUROS DE CREDITOS COFACE CHILE S.A.",
+   "2016-11",
+   121
+  ],
+  [
+   "2026-11",
+   "generales",
+   "76039758",
+   "COMPAÑIA DE SEGUROS GENERALES CONTINENTAL S.A.",
    "2016-11",
    121
   ],
@@ -109,14 +125,6 @@
   [
    "2026-11",
    "generales",
-   "99225000",
-   "Chubb Seguros Chile S.A.",
-   "2016-11",
-   121
-  ],
-  [
-   "2026-11",
-   "generales",
    "96573590",
    "Compa#ia de Seguros de Credito Continental S.A.",
    "2016-11",
@@ -125,16 +133,8 @@
   [
    "2026-11",
    "generales",
-   "76039758",
-   "Compañia de Seguros Generales Continental S.A.",
-   "2016-11",
-   121
-  ],
-  [
-   "2026-11",
-   "generales",
    "77591207",
-   "EVEREST",
+   "EVEREST COMPAÑIA DE SEGUROS GENERALES CHILE S.A.",
    "2022-06",
    54
   ],
@@ -157,14 +157,6 @@
   [
    "2026-11",
    "generales",
-   null,
-   "IBERTY MUTUAL SURETY SEGUROS CHILE S.A.                    2",
-   "2026-10",
-   2
-  ],
-  [
-   "2026-11",
-   "generales",
    "78027718",
    "LIBERTY MUTUAL SURETY SEGUROS CHILE S.A.",
    "2024-12",
@@ -174,7 +166,7 @@
    "2026-11",
    "generales",
    "96508210",
-   "MAPFRE COMPANIA DE SEGUROS GENERALES DE CHILE SA",
+   "MAPFRE COMPAÑIA DE SEGUROS GENERALES DE CHILE S.A.",
    "2016-11",
    121
   ],
@@ -190,7 +182,7 @@
    "2026-11",
    "generales",
    "99024000",
-   "MUTUALIDAD DE CARABINEROS SEGUROS GENERALES",
+   "MUTUALIDAD DE CARABINEROS",
    "2016-11",
    121
   ],
@@ -222,7 +214,7 @@
    "2026-11",
    "generales",
    "94510000",
-   "RENTA NACIONAL COMPA#IA DE SEGUROS GENERALES S.A.",
+   "RENTA NACIONAL COMPAÑIA DE SEGUROS GENERALES S.A.",
    "2016-11",
    121
   ],
@@ -334,15 +326,15 @@
    "2026-11",
    "vida",
    "96837630",
-   "BNP PARIBAS CARDIF SEGUROS DE VIDA S.A",
+   "BNP PARIBAS CARDIF SEGUROS DE VIDA S.A.",
    "2016-11",
-   120
+   121
   ],
   [
    "2026-11",
    "vida",
    "76282191",
-   "BUPA COMPA#IA DE SEGUROS DE VIDA S.A.",
+   "BUPA COMPAÑIA DE SEGUROS DE VIDA S.A.",
    "2016-11",
    121
   ],
@@ -365,6 +357,14 @@
   [
    "2026-11",
    "vida",
+   "99588060",
+   "CHUBB SEGUROS DE VIDA CHILE S.A.",
+   "2016-11",
+   121
+  ],
+  [
+   "2026-11",
+   "vida",
    "96579280",
    "CN LIFE COMPAÑIA DE SEGUROS DE VIDA S.A.",
    "2016-11",
@@ -374,15 +374,7 @@
    "2026-11",
    "vida",
    "76408757",
-   "COLMENA COMPANIA DE SEGUROS DE VIDA S.A.",
-   "2016-11",
-   121
-  ],
-  [
-   "2026-11",
-   "vida",
-   "99003000",
-   "COMPANIA DE SEGUROS DE VIDA CAMARA S.A.",
+   "COLMENA COMPAÑIA DE SEGUROS DE VIDA S.A.",
    "2016-11",
    121
   ],
@@ -391,6 +383,14 @@
    "vida",
    "96571890",
    "COMPANIA SEGUROS CONFUTURO S.A.",
+   "2016-11",
+   121
+  ],
+  [
+   "2026-11",
+   "vida",
+   "99003000",
+   "COMPAÑIA DE SEGUROS DE VIDA CAMARA S.A.",
    "2016-11",
    121
   ],
@@ -413,14 +413,6 @@
   [
    "2026-11",
    "vida",
-   "99588060",
-   "Chubb Seguros de Vida Chile S.A.",
-   "2016-11",
-   121
-  ],
-  [
-   "2026-11",
-   "vida",
    "77205281",
    "DIVINA PASTORA SEGUROS DE VIDA S.A.",
    "2020-06",
@@ -430,9 +422,9 @@
    "2026-11",
    "vida",
    "99279000",
-   "EUROAMERICA SEGUROS DE VIDA S.A",
+   "EUROAMERICA COMPANIA SEGUROS DE VIDA S.A.",
    "2016-11",
-   120
+   121
   ],
   [
    "2026-11",
@@ -446,7 +438,7 @@
    "2026-11",
    "vida",
    "96933030",
-   "MAPFRE COMPANIA DE SEGUROS DE VIDA DE CHILE SA",
+   "MAPFRE COMPAÑIA DE SEGUROS DE VIDA DE CHILE S.A.",
    "2016-11",
    121
   ],
@@ -462,7 +454,7 @@
    "2026-11",
    "vida",
    "99024000",
-   "MUTUALIDAD DE CARABINEROS SEGUROS DE VIDA",
+   "MUTUALIDAD DE CARABINEROS",
    "2016-11",
    121
   ],
@@ -478,9 +470,17 @@
    "2026-11",
    "vida",
    "96812960",
-   "PENTA VIDA",
+   "PENTA SEGUROS DE VIDA S.A.",
    "2016-11",
-   120
+   121
+  ],
+  [
+   "2026-11",
+   "vida",
+   "96588080",
+   "PRINCIPAL CIA DE SEG DE VIDA CHILE S.A.",
+   "2016-11",
+   121
   ],
   [
    "2026-11",
@@ -501,16 +501,8 @@
   [
    "2026-11",
    "vida",
-   "96588080",
-   "SANTANDER SEGUROS DE RENTAS VITALICIAS S.A.",
-   "2016-11",
-   121
-  ],
-  [
-   "2026-11",
-   "vida",
    "76034737",
-   "SAVE BCJ SEGUROS DE VIDA S.A",
+   "SAVE COMPAÑÍA DE SEGUROS DE VIDA S.A.",
    "2016-11",
    121
   ],
@@ -542,7 +534,7 @@
    "2026-11",
    "vida",
    "76632553",
-   "UCCHRISTUS SEGUROS DE VIDA Y SALUD S.A",
+   "SEGUROS DE VIDA Y SALUD UC CHRISTUS S.A.",
    "2024-09",
    26
   ],

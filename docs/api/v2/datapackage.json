@@ -1,5 +1,5 @@
 {
- "created": "2026-12-22T00:00:00",
+ "created": "2026-12-23T00:00:00",
  "description": "Datos financieros chilenos normalizados a Parquet desde fuentes públicas (CMF y Banco Central de Chile, entre otras), con esquema verificado y claves comprobadas sobre todas las filas publicadas.",
  "homepage": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile",
  "licenses": [
@@ -12476,10 +12476,10 @@
    "title": "securitizadoras.resultados"
   },
   {
-   "bytes": 2923394,
+   "bytes": 2925573,
    "description": "Acciones de sociedades anónimas y cuotas de fondos de inversión nacionales.",
    "format": "parquet",
-   "hash": "01225b573a73aa59b02edb5eb716e81c984635dee2bc3540457f878fafd5c59b",
+   "hash": "a911b225ae91490f07127b50e770a01ee8dedb01b94fb23b836b28f93a58a946",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -12853,7 +12853,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 110762,
+    "filas": 110928,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_acciones",
@@ -12921,17 +12921,17 @@
       "sha256": "34ee8cba1a51554605fc22a976a2330490a117f572b190542b8aebf56f12c71d"
      },
      {
-      "bytes": 270753,
-      "filas": 10051,
+      "bytes": 272932,
+      "filas": 10217,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/acciones/2026.parquet",
-      "sha256": "7fba49aadacf53b83b920a25c43dea66c8676c7b29d70ac09624626c4088b93e"
+      "sha256": "d793fba009e985527c0a91543e9411feaafa75aab6a50b3e793cf817d1e402ca"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_acciones",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -12946,10 +12946,10 @@
    "title": "B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN"
   },
   {
-   "bytes": 2095005,
+   "bytes": 2097013,
    "description": "Vista analítica de B.2 con identificación del instrumento, unidades, valorización, deterioro y riesgo. La tabla completa conserva todos los campos.",
    "format": "parquet",
-   "hash": "4f43c1e7a0d0705c11cc93eb026df85437605eed98cf69a97c7fbaf9a9dc9ed5",
+   "hash": "86a022d644bd98e8b629d25ed56702011f4c9afa359a2bd832ef77a4743f8b28",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -13089,7 +13089,7 @@
     "deriva_de": "seguros_acciones",
     "estado": "derivado",
     "extracted_at": null,
-    "filas": 110762,
+    "filas": 110928,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_acciones_relevantes",
@@ -13157,17 +13157,17 @@
       "sha256": "151974cc308cbe143c67edc42df63e3cf62573e87e640c006037ba406b1da6bb"
      },
      {
-      "bytes": 207935,
-      "filas": 10051,
+      "bytes": 209943,
+      "filas": 10217,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/acciones_relevantes/2026.parquet",
-      "sha256": "6f49682decfc2ec4a525a0d2f8a8f005dc70e91458afb82454db9ba7740b07be"
+      "sha256": "a9bfdeb57ea3bc41c9cb94272a62d99cc52ffb9622b483d0c0d5e065cf72f9ae"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_acciones_relevantes",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -13182,10 +13182,10 @@
    "title": "B.2 ACCIONES DE SOCIEDADES ANÓNIMAS ABIERTAS, ACCIONES DE SOCIEDADES ANÓNIMAS CERRADAS Y CUOTAS DE FONDOS DE INVERSIÓN"
   },
   {
-   "bytes": 36565127,
+   "bytes": 37026822,
    "description": "Bienes raíces por inmueble: arriendo, costo, depreciación, tasaciones y valor final. El rol y la dirección exacta se suprimen por privacidad y se reemplazan por property_id.",
    "format": "parquet",
-   "hash": "ef7d20732b04e0e51ef0170b95d473b36b107b9f5ee6a28001d3d2d4bb64985a",
+   "hash": "641a15f962260dbc5383bec0eb6c07e31268ecec4d6c1e525d3ff897a749d143",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -13578,7 +13578,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 822193,
+    "filas": 831876,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_bienes_raices",
@@ -13712,29 +13712,29 @@
       "sha256": "8650c6afcf8f2b32f20cd34fabc432492dd793f182b3fd8ab0c43d8451a48122"
      },
      {
-      "bytes": 1601764,
+      "bytes": 1588570,
       "filas": 35833,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-09.parquet",
-      "sha256": "2ccd5a3c6c353f05e4e16a2b05f47578ffc1ea2f75eadda1d61fc2392a9634c8"
+      "sha256": "a68d121f11a9a6c94a2a12067abc735f1c24e53c1bffb9485b45e2c325d03b69"
      },
      {
-      "bytes": 1107651,
-      "filas": 26190,
+      "bytes": 1596452,
+      "filas": 35873,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-10.parquet",
-      "sha256": "027f6aa26d08817a0e99ccec5e02fae6a1fbeac5fcafcc98a7855f85a9d48c3f"
+      "sha256": "e049b3823034542227e260837384322efa5e06efe404070bebcbb887da938850"
      },
      {
-      "bytes": 1610172,
+      "bytes": 1596260,
       "filas": 35851,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices/2026-11.parquet",
-      "sha256": "a12bb4c42c84b88940282b0d973ab1b88809902e70e637ab73abd013f26c830f"
+      "sha256": "1c136eb539762fdce36be9e8174ccfe6192e4966135bafebc2c13141ad25a08b"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_bienes_raices",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -13749,10 +13749,10 @@
    "title": "B.4 BIENES RAICES"
   },
   {
-   "bytes": 10705034,
+   "bytes": 10784836,
    "description": "Vista analítica de B.4 con ubicación geográfica general, superficie y valorización; no incluye rol ni dirección exacta.",
    "format": "parquet",
-   "hash": "7b7bfe4f92cba709604bcdfa61787e1033ee940fd3f6926c239d463a439bf137",
+   "hash": "a8d2fc0f355e131ba6019828d4707f632175db7aa44c231170a36ade651a941e",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -13908,7 +13908,7 @@
     "deriva_de": "seguros_bienes_raices",
     "estado": "derivado",
     "extracted_at": null,
-    "filas": 822193,
+    "filas": 831876,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_bienes_raices_relevantes",
@@ -13928,17 +13928,17 @@
       "sha256": "a99d6508e4e40d5f682f4f18dab04435497e669113de23e610f51093aecc85e0"
      },
      {
-      "bytes": 4801698,
-      "filas": 379058,
+      "bytes": 4881500,
+      "filas": 388741,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/bienes_raices_relevantes/2026.parquet",
-      "sha256": "1a6642d6474533d871903c9d8b6a74f31e4d54b110fa78ac6cc2461654414797"
+      "sha256": "63fd79e2b6883e670af99baf4db784db1da6e8d2a91d4e7419827f288460aaaa"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_bienes_raices_relevantes",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -13953,10 +13953,10 @@
    "title": "B.4 BIENES RAICES"
   },
   {
-   "bytes": 1924337,
+   "bytes": 1925791,
    "description": "Información de control que cada compañía envía con su cartera: totales por tipo de inversión (valor final, representativas y no representativas de reservas, etc.).",
    "format": "parquet",
-   "hash": "fffabd92a5c1c6a5aa4c94b90fd1a497d1a2c4a428d09fdf5b5dc1e4f93f2402",
+   "hash": "b608976198b7d5db4df87a6951404bd7525f03162152992cda76b0fa9d0b3501",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -14084,7 +14084,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 113132,
+    "filas": 113216,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_control_inversiones",
@@ -14152,17 +14152,17 @@
       "sha256": "c950b16127effa4083a4f26d804514fee3e42cc29374232f0decb005200c9fce"
      },
      {
-      "bytes": 168269,
-      "filas": 9649,
+      "bytes": 169723,
+      "filas": 9733,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/control_inversiones/2026.parquet",
-      "sha256": "21d4c43a5377968b9118c825019d050ab6a68ee0449cf55fe95bf2ef64b02d1c"
+      "sha256": "8d9d56d3dd8f70ce0fffe78b8f22f8de6255b8b1e4764fc8f58d0cbd16652e50"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_control_inversiones",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -14177,10 +14177,10 @@
    "title": "B.8 INFORMACION DE CONTROL"
   },
   {
-   "bytes": 14267089,
+   "bytes": 14387793,
    "description": "Contratos de opciones, forwards, futuros y swaps (tipo_registro), con contraparte, nocional, valor razonable y efecto en resultados.",
    "format": "parquet",
-   "hash": "dd8e13e3e00ee98e12ea499251dd4478ca01730985d3124ac08ec955c9d8f101",
+   "hash": "d3ad2250b5d573f1cab7135843cec53d288e5418034b689b6d2257d492175412",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -14655,7 +14655,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 382502,
+    "filas": 385911,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_derivados",
@@ -14723,17 +14723,17 @@
       "sha256": "791e5b791bd2afe7b9a9e7b2392805d5e8456b214b9f1fb668dd96907b2f748d"
      },
      {
-      "bytes": 2453184,
-      "filas": 57880,
+      "bytes": 2573888,
+      "filas": 61289,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/derivados/2026.parquet",
-      "sha256": "57f111da1249f84e63e3f28a0beecf3a92ab13352308f3ef962340e1affddb3b"
+      "sha256": "9ee69a5a94f0010bc1a78696387f65f42ebd784f69e0023bd3d06ea35b25f0f2"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_derivados",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -14748,10 +14748,10 @@
    "title": "B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS"
   },
   {
-   "bytes": 3308872,
+   "bytes": 3346373,
    "description": "Vista analítica de derivados con tipo, vencimiento, nocionales y valores razonables.",
    "format": "parquet",
-   "hash": "58845223147a4d15176ffe1eef3113d55c7ed1323faa7cb1ced05b2e9bf045ec",
+   "hash": "2c5f3be1b1a3c290edc00256fab09cf305f23e9ce06e96c3e107fb78dbf060ad",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -14926,7 +14926,7 @@
     "deriva_de": "seguros_derivados",
     "estado": "derivado",
     "extracted_at": null,
-    "filas": 382502,
+    "filas": 385911,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_derivados_relevantes",
@@ -14994,17 +14994,17 @@
       "sha256": "aee1e160cab92d033c6ff6af2fe60f7abf47b98b97d102f5ce2d2575c607a66f"
      },
      {
-      "bytes": 882199,
-      "filas": 57880,
+      "bytes": 919700,
+      "filas": 61289,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/derivados_relevantes/2026.parquet",
-      "sha256": "32b0a7bd6a08c08556a3551a27cc7dd23b7de598fc408ba2ce30f5d9a8d712d8"
+      "sha256": "ee2c2402c1542cae8b3053ae3491eb6fac6731b150fd8e6f58f56b76b19cd36f"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_derivados_relevantes",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -15019,10 +15019,10 @@
    "title": "B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS"
   },
   {
-   "bytes": 12697260,
+   "bytes": 12742307,
    "description": "Inversiones en el extranjero: deuda (tipo_registro = 'deuda'), acciones y fondos (tipo_registro = 'acciones_y_fondos'), bienes raíces (tipo_registro = 'bienes_raices') y filiales (tipo_registro = 'filiales').",
    "format": "parquet",
-   "hash": "6b69ca446e962c402d44fefa8523e2f7c6c47898487090347270590bef3e25fd",
+   "hash": "d9a0ea0352488b5f5c686f0981365fa85a014245ed367ec3d9d5f60443efd3ac",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -15732,7 +15732,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 481487,
+    "filas": 484288,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_extranjeros",
@@ -15800,17 +15800,17 @@
       "sha256": "7a10cbe0721344978d03bfc936576b3e5f08fdb734185420da6bc3cd0258fa0e"
      },
      {
-      "bytes": 1771753,
-      "filas": 61669,
+      "bytes": 1816800,
+      "filas": 64470,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/extranjeros/2026.parquet",
-      "sha256": "6bd423c17bb80cad9b39f150ebbc1462b5552a795859451eb0c087b6587afd3c"
+      "sha256": "c85eb1098d32d7cbb8575c8ca3d639fb1a3261606f5b808baba5e5d001ff7fa8"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_extranjeros",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -15825,10 +15825,10 @@
    "title": "B.5 INVERSIONES EN EL EXTRANJERO"
   },
   {
-   "bytes": 3978906,
+   "bytes": 4005824,
    "description": "Vista analítica de B.5 con país, instrumento, moneda, vencimiento y valorización.",
    "format": "parquet",
-   "hash": "02cc35d2b69912429b24cd807341984fb6bfc47dc8d70649915e362f6c103922",
+   "hash": "fe69131809eb0e6508ac468e216d42295542d79964d51961e4925199ca4f20f8",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -15986,7 +15986,7 @@
     "deriva_de": "seguros_extranjeros",
     "estado": "derivado",
     "extracted_at": null,
-    "filas": 481215,
+    "filas": 484016,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_extranjeros_relevantes",
@@ -16054,17 +16054,17 @@
       "sha256": "0eaf04078a91b918dbe984b393c117f529616c77e1d0fa43e35d494d49f6c3a6"
      },
      {
-      "bytes": 875003,
-      "filas": 61669,
+      "bytes": 901921,
+      "filas": 64470,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/extranjeros_relevantes/2026.parquet",
-      "sha256": "2dd155055a765c6168056aa98faf38055783d0638e994707a472e1069b236fec"
+      "sha256": "05486ffc70a58807f71a4b7149f8171cff0f4cde2c33dab7fc20514622a16d92"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_extranjeros_relevantes",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -16079,10 +16079,10 @@
    "title": "B.5 INVERSIONES EN EL EXTRANJERO"
   },
   {
-   "bytes": 186128,
+   "bytes": 186829,
    "description": "Flujos de activos elegibles por tramo, para el cálculo del test de suficiencia de activos (circular aplicada y tipo de información).",
    "format": "parquet",
-   "hash": "7a6cda310a0572684285373a0d03c0ce4419fd35cef5fa6b4ad261a9a62809fe",
+   "hash": "bebf8291c275ebc8408f71ca500beac2b8655392c20174f5fd54a7db73d15ce8",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -16228,7 +16228,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 4691,
+    "filas": 4729,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_flujos_activos_elegibles",
@@ -16248,16 +16248,16 @@
       "sha256": "db5795df90ac295722b7b0471b5892b856755b626f28972310b165547a7a419b"
      },
      {
-      "bytes": 73448,
-      "filas": 1980,
+      "bytes": 74149,
+      "filas": 2018,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/flujos_activos_elegibles/2026.parquet",
-      "sha256": "04e7906e9f43eb36547b77a12aee2885b36c7541090855fa54a8c06edcae7c78"
+      "sha256": "5637b4f4a59a6091c21f08e4324fff40c66e40c2c232fca7f7ff72f42e8d016b"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sql_view": "seguros_flujos_activos_elegibles",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -16272,10 +16272,10 @@
    "title": "B.11 FLUJOS DE ACTIVOS ELEGIBLES"
   },
   {
-   "bytes": 3089921,
+   "bytes": 3090472,
    "description": "Cuotas de fondos mutuos nacionales.",
    "format": "parquet",
-   "hash": "4c7bc8a0bdfd5da7829d567e859a10844fa91ff32bb07d4203cffca63187d342",
+   "hash": "89a85572859aed463c42c1854b436dec21aa248c0a9f5243e17f5d12be949b1e",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -16523,7 +16523,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 101715,
+    "filas": 101736,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_fondos_mutuos",
@@ -16591,17 +16591,17 @@
       "sha256": "1edbb3a62bd94df97e0ec2652647e4e00eaef8ca5741b2086cc55eb6678c452e"
      },
      {
-      "bytes": 210779,
-      "filas": 6823,
+      "bytes": 211330,
+      "filas": 6844,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/fondos_mutuos/2026.parquet",
-      "sha256": "6671c22f5c26aff1054511ba0a1845b05349f3b4212bd20c3f9e8af4e6d0d723"
+      "sha256": "ef53d118a7af8bca747c974cf00fb1eeed4dde05a81b3c223653cd0cf5db481b"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_fondos_mutuos",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -16616,10 +16616,10 @@
    "title": "B.3 CUOTAS DE FONDOS MUTUOS"
   },
   {
-   "bytes": 192505,
+   "bytes": 193102,
    "description": "Garantías en efectivo o instrumentos, recibidas u otorgadas, asociadas a derivados.",
    "format": "parquet",
-   "hash": "4742d505af93fb8c5b50a2471beed54532d8b7ee5de28ca2406a335db96bd04d",
+   "hash": "dff6ddd4a32c08f3937740d3287af8a6131232917d422047e878b9323cb0c84d",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -16798,7 +16798,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 7032,
+    "filas": 7058,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_garantias_derivados",
@@ -16818,17 +16818,17 @@
       "sha256": "b253816eca046616801d815b6d02fe57d568337c8da5184423d74c5796fbe83c"
      },
      {
-      "bytes": 76223,
-      "filas": 2655,
+      "bytes": 76820,
+      "filas": 2681,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/garantias_derivados/2026.parquet",
-      "sha256": "9f92386b4bd91644467ef2e23f4071bc21a4712bd1b028d1ca58a8dcf1d7890c"
+      "sha256": "ed2f2797305b05f28455e61cc3bc95043bd4fb3cd5876b2305f25e5e3b2f89a0"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_garantias_derivados",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -16843,10 +16843,10 @@
    "title": "B.14 GARANTÍAS EN INSTRUMENTOS DERIVADOS"
   },
   {
-   "bytes": 6786,
+   "bytes": 6763,
    "description": "Compañías de seguros de vida y generales que envían su cartera a la CMF, con el primer y el último mes informado. Sirve para detectar compañías nuevas y las que dejan de reportar.",
    "format": "parquet",
-   "hash": "3b7610d5b6e213a7259d3b77107d73288deb0190099d7dd035c945edfccdfae1",
+   "hash": "81b6b7894b4c8e0536cb7c44bfe58b466961b7c714fc9e5f10db8e94c1f13b1c",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -16922,7 +16922,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 86,
+    "filas": 85,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_maestro",
@@ -16930,16 +16930,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 6786,
-      "filas": 86,
+      "bytes": 6763,
+      "filas": 85,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/aseguradoras.parquet",
-      "sha256": "54ff80c0c3816450b58aa188b0478576dadbd12a6d162fd008430e090e318b95"
+      "sha256": "f0e83d792e42dc6ef72b0bfc4d21e5f9035ab7830254194be5737a77001cdbfa"
      }
     ],
     "puente": "alias",
     "sector": "seguros",
     "sql_view": "seguros_lista_entidades",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -16954,10 +16954,10 @@
    "title": "seguros.lista_entidades"
   },
   {
-   "bytes": 758804,
+   "bytes": 759741,
    "description": "Otras inversiones de la cartera: saldos en cuenta corriente y caja, inversiones mobiliarias, avances a tenedores de pólizas, préstamos y otras inversiones financieras que no caben en los archivos anteriores.",
    "format": "parquet",
-   "hash": "5a9be27fd8159bce9694a82740fcee451f2b5f1b2f4c63a568ee8603ed5d811a",
+   "hash": "6aa04c2b4b7b6a33a36a48644845f067bff8c208c57da596504f07ca1a8bcc6a",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -17191,7 +17191,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 46223,
+    "filas": 46322,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_otras_inversiones",
@@ -17211,17 +17211,17 @@
       "sha256": "8584f0a18ca65241269aeba97da13b8a4adf986d6aec4f922a3674209b520d3c"
      },
      {
-      "bytes": 332872,
-      "filas": 20869,
+      "bytes": 333809,
+      "filas": 20968,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/otras_inversiones/2026.parquet",
-      "sha256": "dc4a82310dff80246fdd9efd28d7676deeb47d5109172c1173b4d32d5988fa79"
+      "sha256": "3d4adeb120d65b057c6a40478d6e649f939c652142edc313e4be037d2676827f"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_otras_inversiones",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -17236,10 +17236,10 @@
    "title": "B.6 OTRAS INVERSIONES"
   },
   {
-   "bytes": 645946,
+   "bytes": 647045,
    "description": "Compras y ventas con pacto (repos), con contraparte, tasa y activo objeto.",
    "format": "parquet",
-   "hash": "6c61a0b3a7c9d50c73642a8702191130ccf1be61b7617607d0ed5a7ead578d0c",
+   "hash": "f34e6b6e5a8985a1da7a036486d9f2147028b5b76f9023154171ed3ecb3c2c1b",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -17457,7 +17457,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 11795,
+    "filas": 11820,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_pactos",
@@ -17525,17 +17525,17 @@
       "sha256": "1755d72509fcb11443c16a5adfdb424bf31b23c96507315afe4086b67539e79d"
      },
      {
-      "bytes": 96574,
-      "filas": 1887,
+      "bytes": 97673,
+      "filas": 1912,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/pactos/2026.parquet",
-      "sha256": "7f5bbba32fa8f1c20b2eb41633d0c928a4912f86f55c56d0783f8916e6f7b272"
+      "sha256": "0d3bca2005282acd7be8640742108555dea5275a957eb7b6c18adf65a300384d"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_pactos",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -17550,10 +17550,10 @@
    "title": "B.7 INVERSIONES EN INSTRUMENTOS DERIVADOS Y PACTOS"
   },
   {
-   "bytes": 21431,
+   "bytes": 21449,
    "description": "Líneas tipo 6 reportadas por la CMF en archivos B.11 (E) y B.14 (G). Se conserva íntegra cada línea, junto con período, sector, aseguradora y archivo de origen; los campos internos no se interpretan porque no están descritos en el anexo consultado.",
    "format": "parquet",
-   "hash": "fc5866d30deb8ffa229f7be56527359cfeea53d6e1734ade8acb5b8b75127251",
+   "hash": "457f2e7fa31707f083be6cb59ccca16b03b018e2fc4250ac43dba1eed8a76a91",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -17640,7 +17640,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 70,
+    "filas": 72,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_registros_tipo6",
@@ -17660,16 +17660,16 @@
       "sha256": "ac10eaf50935328af47764cab84dfe80c4f704488b276adbc5fc622782223c25"
      },
      {
-      "bytes": 7187,
-      "filas": 31,
+      "bytes": 7205,
+      "filas": 33,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/registros_tipo6/2026.parquet",
-      "sha256": "fa954a56179cc3b9858a06b8adf93a6e648c0f97204b36b5a35026d81a2e0190"
+      "sha256": "32c123984b591897aa0fc0ed6ab8a4d9b6bcc9906dde9732506d361721eaf2bd"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sql_view": "seguros_registros_tipo6",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -17684,10 +17684,10 @@
    "title": "Registros tipo 6 de B.11 y B.14"
   },
   {
-   "bytes": 252182723,
+   "bytes": 253769359,
    "description": "Bonos, letras, depósitos y demás instrumentos de renta fija nacionales, uno por fila, con sus tasas, costo amortizado, valor razonable y valor final.",
    "format": "parquet",
-   "hash": "f64f89206a12a7c043b19c4b304329ce4bfb3e8f7f26e35afc2c68e6b34a669b",
+   "hash": "f4e72dfacd21d18d036911c6bf69e562f63e1a69ed266046dbeda8cad00f606a",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -18389,7 +18389,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 2517407,
+    "filas": 2533557,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_renta_fija",
@@ -18523,16 +18523,16 @@
       "sha256": "e2db53241a0da4368c3208a3965489d70e8c9435a8df8db0e367bc812e8300a0"
      },
      {
-      "bytes": 10621493,
+      "bytes": 10768570,
       "filas": 105569,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/renta_fija/2026-09.parquet",
-      "sha256": "d0aea4fa655894069f2251e334883b049d7588268af4d1f3bf7ff6f868de36bd"
+      "sha256": "712ee966654d4407033377da54eba0e21da0951d529ca5bdb5cd64d6c380db33"
      },
      {
-      "bytes": 9314495,
-      "filas": 89166,
+      "bytes": 10754054,
+      "filas": 105316,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/renta_fija/2026-10.parquet",
-      "sha256": "6bd6c1cdba2f84524a463ab11cae8ecf5f97712e1496aafdb6d31a79b798d654"
+      "sha256": "7cbf80269d3be5da207a889da68d70118e7de486c8c63808a784138f1be5f924"
      },
      {
       "bytes": 10904346,
@@ -18544,7 +18544,7 @@
     "puente": "directo",
     "sector": "seguros",
     "sql_view": "seguros_renta_fija",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -18559,10 +18559,10 @@
    "title": "B.1 INSTRUMENTOS DE RENTA FIJA"
   },
   {
-   "bytes": 47447632,
+   "bytes": 47780933,
    "description": "Vista analítica de B.1 con identificación, vencimiento, magnitudes de costo y valor, riesgo y representatividad. La tabla completa conserva todos los campos.",
    "format": "parquet",
-   "hash": "d7967605158e8d8ec9e24a24b45f84809f80ce41e06bb6f7a1a126170dacca31",
+   "hash": "fd596f71cea6dfee5d66634341d3c7ca577945df26a040224516f2329d2ca15d",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -18733,7 +18733,7 @@
     "deriva_de": "seguros_renta_fija",
     "estado": "derivado",
     "extracted_at": null,
-    "filas": 2517407,
+    "filas": 2533557,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_renta_fija_relevante",
@@ -18753,16 +18753,16 @@
       "sha256": "59d7e84800fc88bd8f4349699dfb0232f27a3a96bbb8a8d196b46fa7d5aa6455"
      },
      {
-      "bytes": 20970080,
-      "filas": 1150505,
+      "bytes": 21303381,
+      "filas": 1166655,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/renta_fija_relevante/2026.parquet",
-      "sha256": "09d813d81b5f3de932cd6a70a7bb0b9554618be3025318d307894ab8ce04b209"
+      "sha256": "026567428abf6dd6bbc79a56a3f0b71553f3c962710bfba4ec28229792d96110"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sql_view": "seguros_renta_fija_relevante",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -18777,10 +18777,10 @@
    "title": "B.1 INSTRUMENTOS DE RENTA FIJA"
   },
   {
-   "bytes": 18963770,
+   "bytes": 18998673,
    "description": "Desarrollo de los flujos de cada instrumento: cupón, fecha de vencimiento, interés, amortización y saldo insoluto.",
    "format": "parquet",
-   "hash": "b8b2b9f53cad368e3f9bc5655f00955788b95688d3fab0eca17302024193348d",
+   "hash": "824a43a8d4a1508560e1ee5d0a541ba6d23e152c1b1945d25369a01460a6c311",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -18876,7 +18876,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 2438111,
+    "filas": 2445913,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_tablas_desarrollo",
@@ -18896,17 +18896,17 @@
       "sha256": "5f02d1cf98058ba756553c567c07fda05db371ffa7ec1b1efefef35839a4fb47"
      },
      {
-      "bytes": 6200777,
-      "filas": 1194687,
+      "bytes": 6235680,
+      "filas": 1202489,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/tablas_desarrollo/2026.parquet",
-      "sha256": "87694b557966e0d16aedf1fe1193dab9e60040bf176d686190ab5763947ea797"
+      "sha256": "065ef72043ad5f6fa2766752e2753c40f758b365f44accef5da54b861f5479e8"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sin_clave": "sin_clave",
     "sql_view": "seguros_tablas_desarrollo",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -18921,10 +18921,10 @@
    "title": "B.10 TABLAS DE DESARROLLO"
   },
   {
-   "bytes": 153500,
+   "bytes": 153974,
    "description": "Descriptores de los instrumentos de la cartera: emisor, tipo de instrumento, fechas y tasas de emisión y descuento, número de flujos y opciones de prepago.",
    "format": "parquet",
-   "hash": "3f8cc37f87140fdca5216c53634a6b3de3a21b66167cdfbed59d6b36216c4ba7",
+   "hash": "f2f3e65e8b6c6d58b57580667cba0542bf98d1f593a263bd9f59660aff9ca0d1",
    "licenses": [
     {
      "name": "Datos de CMF: citar la fuente",
@@ -19085,7 +19085,7 @@
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 10694,
+    "filas": 10734,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "seguros_tablas_descriptores",
@@ -19105,16 +19105,16 @@
       "sha256": "0d7c0c48383843aacc50b6dd455a09964977d6b8bbdf1d168e9884d044e70056"
      },
      {
-      "bytes": 71278,
-      "filas": 5561,
+      "bytes": 71752,
+      "filas": 5601,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/seguros/tablas_descriptores/2026.parquet",
-      "sha256": "5f2397ebfdd18687d7aa20ecd24b73202d482e8f772e19c79bc2122062846d78"
+      "sha256": "83653596e35a2f32b22dd252036172c9e5d0958f0b62b18578655131b1d5479b"
      }
     ],
     "puente": "directo",
     "sector": "seguros",
     "sql_view": "seguros_tablas_descriptores",
-    "ultima_actualizacion": "2026-12-18",
+    "ultima_actualizacion": "2026-12-23",
     "url_terminos": "https://www.cmfchile.cl/portal/principal/623/w4-article-1833.html"
    },
    "sources": [
@@ -19292,9 +19292,9 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-22.9e00760166c4",
+  "data_release": "2026-12-23.d90e37b354af",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
-  "filas_unicas": 21061421,
+  "filas_unicas": 21133975,
   "identificador": {
    "aliases": "los nombres heredados se publican por recurso en sif.aliases y no son identificadores",
    "regla": "el name del recurso es el nombre del objeto del contrato y el de su vista SQL (D2)",
