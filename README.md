@@ -26,7 +26,7 @@ Extrae, valida y publica archivos financieros y series que las entidades reporta
 | Sectores del catálogo | **15**; fuentes directas: CMF, Banco Central y SPensiones. El padrón CCAF conserva procedencia histórica de SUSESO |
 | Objetos publicados | **90** (86 con archivo, 85 con filas) · más de 20 millones de filas · **≈488 MB** en 728 archivos referenciados por el catálogo |
 | Consultas sugeridas listas para usar | **159** |
-| Actualización | **22 workflows** en GitHub Actions (18 con horario; 4 sin `schedule`) |
+| Actualización | **23 workflows** en GitHub Actions (18 con horario; 5 sin `schedule`) |
 | Verificación | Auditorías de datos, interfaz, privacidad, automatización y pruebas unitarias en CI |
 
 Las auditorías de CI comprueban reglas concretas; no constituyen una certificación
@@ -261,7 +261,7 @@ Para agentes, el SDK expone un servidor MCP de dos herramientas (`sif_buscar`, `
 
 ## 6. Se mantiene solo
 
-Hay **22 workflows** en GitHub Actions: **18 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml`, `sdk_publicado.yml` y `lighthouse.yml` son los cuatro sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
+Hay **23 workflows** en GitHub Actions: **18 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml`, `sdk_publicado.yml`, `lighthouse.yml` y `rotar_seudonimos.yml` son los cinco sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
 
 La ausencia de un workflow no implica ausencia de procesamiento automático. El catálogo distingue tres modalidades: **Automático** (extracción, validación y publicación programadas), **Híbrido** (extracción o curación inicial local desde fuentes no estructuradas, seguida de validación y compilación reproducibles) y **Manual** (intervención todavía no respaldada por un compilador reproducible). El balance de patrimonios separados es actualmente híbrido: la CMF publica los estados como PDF, la consolidación inicial se hace fuera de Actions y `05_publicar_balance_patrimonios.py` ejecuta las validaciones y genera el Parquet.
 
@@ -292,6 +292,7 @@ La ausencia de un workflow no implica ausencia de procesamiento automático. El 
 | `seo_indexnow.yml` | tras publicar GitHub Pages, push manual o `workflow_dispatch` | nada: avisa IndexNow (Bing, Yandex, Naver) para descubrir el sitemap |
 | `sdk_publicado.yml` | tras publicar GitHub Pages | nada: instala el SDK y consulta un Parquet del sitio publicado |
 | `lighthouse.yml` | `pull_request` o `workflow_dispatch` | nada: mide SEO, accesibilidad y rendimiento de páginas clave y guarda los informes por 14 días |
+| `rotar_seudonimos.yml` | sin horario (`workflow_dispatch`) | Aplica la sal secreta a los seudónimos `EMI-`/`BIEN-` publicados sin ella; una sola vez por cierre |
 
 Cada publicador deja su rastro en la cabecera del archivo de datos y en `data_manifest.json`; los horarios
 son los `cron` reales de `.github/workflows/*.yml`. Los nueve flujos de extracción que antes decían
@@ -330,7 +331,7 @@ flowchart LR
     end
 
     subgraph Repo["Repositorio · pipelines"]
-        WF[".github/workflows · 22 flujos (18 con horario)"]
+        WF[".github/workflows · 23 flujos (18 con horario)"]
         PL["pipelines/ y scripts por sector · extrae, valida, publica"]
         AUD["scripts/audit_*.py · auditorías en CI"]
     end
