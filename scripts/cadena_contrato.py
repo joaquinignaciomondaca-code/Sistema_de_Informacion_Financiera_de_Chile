@@ -42,6 +42,9 @@ CADENA = (
     # (2026-11-09: 267 → 268 prestadores).
     "build_privacidad_cifras.py",
     "build_estado_claves.py",
+    # Los respaldos sin JavaScript de la portada salen del catálogo y de `estado_claves.js`.
+    # Eran a mano: al pasar de 21 millones de filas (2026-12-23) dejaron `main` en rojo.
+    "build_cifras_portada.py",
     "build_landing_pages.py",
     "build_metadatos.py",
     "construir_reproducibilidad.py",

@@ -6,7 +6,11 @@ mitad de camino descarta el intento en vez de publicar una mezcla.
 """
 from __future__ import annotations
 
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -39,6 +43,37 @@ class RefrescoTest(unittest.TestCase):
         self.assertIn("build_privacidad_cifras.py", CADENA)
         self.assertLess(CADENA.index("build_privacidad_cifras.py"),
                         CADENA.index("build_metadatos.py"))
+
+    def test_las_cifras_de_la_portada_se_escriben_entre_los_datos_y_el_sello(self):
+        """El 2026-12-23 el catálogo pasó de 21 millones de filas y la portada seguía en 20."""
+        for antes in ("build_download_catalog.py", "build_estado_claves.py"):
+            self.assertLess(CADENA.index(antes), CADENA.index("build_cifras_portada.py"))
+        self.assertLess(CADENA.index("build_cifras_portada.py"), CADENA.index("build_metadatos.py"))
+
+    @unittest.skipUnless(shutil.which("node"), "requiere node")
+    def test_una_cifra_vieja_de_la_portada_se_detecta_y_se_corrige(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copia = Path(tmp)
+            (copia / "scripts").mkdir()
+            for f in ("scripts/audit_cifras.js", "scripts/build_cifras_portada.py", "README.md", "docs/index.html",
+                      *(f"docs/js/{n}.js" for n in ("download_catalog", "estado_claves", "alcance", "portada"))):
+                (copia / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(RAIZ / f, copia / f)
+
+            def correr(*args):
+                return subprocess.run([sys.executable, str(copia / "scripts/build_cifras_portada.py"), *args],
+                                      capture_output=True).returncode
+            html = copia / "docs/index.html"
+            self.assertEqual(correr(), 0)
+            bueno = html.read_text(encoding="utf-8")
+            viejo = re.sub(r'(data-alcance="visible\.filas">)[^<]*', r"\1más de 3 millones", bueno)
+            viejo = re.sub(r'(data-calidad="repetidas">)[^<]*', r"\g<1>7", viejo)
+            self.assertNotEqual(viejo, bueno)
+            html.write_text(viejo, encoding="utf-8")
+            self.assertEqual(correr("--check"), 1)
+            self.assertEqual(correr(), 0)
+            self.assertEqual(html.read_text(encoding="utf-8"), bueno)
+            self.assertEqual(correr("--check"), 0)
 
     def test_corre_todos_los_generadores_y_verifica_cada_uno(self):
         llamadas = []

@@ -58,6 +58,7 @@ python3 scripts/build_api_anything.py     # spec api-anything del contrato
 python3 scripts/probar_api_anything.py    # prueba real de la spec contra espejo local
 python3 scripts/probar_api_anything_etl.py # experimento ETL HTML (fixtures)
 python3 scripts/build_estado_claves.py    # docs/js/estado_claves.js (Diccionario y visor)
+python3 scripts/build_cifras_portada.py   # cifras de respaldo de docs/index.html (usa node)
 python3 scripts/build_og_image.py         # assets/og_sif_1200x630.png   (tarjeta social)
 python3 scripts/build_landing_pages.py    # páginas temáticas SEO y enlaces desde la portada
 python3 scripts/build_metadatos.py        # <head> social, robots.txt y sitemap.xml canónico
