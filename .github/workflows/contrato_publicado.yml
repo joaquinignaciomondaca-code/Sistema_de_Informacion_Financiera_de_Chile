@@ -25,6 +25,8 @@ on:
       - 'scripts/build_ficha_piloto.py'
       - 'scripts/build_download_exports.py'
       - 'scripts/build_landing_pages.py'
+      - 'scripts/build_cifras_portada.py'
+      - 'scripts/audit_cifras.js'
       - 'scripts/construir_reproducibilidad.py'
       - 'scripts/refrescar_contrato.py'
       - 'docs/seo_landing_pages.json'

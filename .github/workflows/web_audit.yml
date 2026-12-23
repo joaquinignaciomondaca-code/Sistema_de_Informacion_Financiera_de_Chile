@@ -759,7 +759,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Dependencias
-        run: python -m pip install --disable-pip-version-check pandas==2.2.3 pyarrow==21.0.0 openpyxl==3.1.5 beautifulsoup4==4.13.5
+        run: python -m pip install --disable-pip-version-check pandas==2.2.3 pyarrow==21.0.0 openpyxl==3.1.5 beautifulsoup4==4.13.5 git-filter-repo==2.47.0
       # Las de macro y seguros solo se probaban dentro de su propio publicador (o nunca): en un PR
       # no corrían, que es cuando todavía se puede corregir el cambio. Este comentario va aquí y no
       # dentro del `run: >`: ahí el bloque se pliega en una línea y el `#` anulaba todo lo que seguía.
@@ -785,6 +785,7 @@ jobs:
           seguros.tests.test_relectura
           pipelines.auto.tests.test_control_monto
           scripts.test_rotar_seudonimos
+          scripts.test_purgar_historial
           bancos.tests.test_bank_master_identity
           bancos.tests.test_importes_normalizados
           macro.tests.test_series_bcch

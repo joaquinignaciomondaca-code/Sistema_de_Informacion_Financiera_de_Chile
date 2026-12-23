@@ -15,7 +15,10 @@
  *   2. que ninguna cifra redondee hacia arriba (nunca «más filas» de las que hay);
  *   3. que los dos formateadores usen la misma regla.
  *
- * Uso: node scripts/audit_cifras.js        (exit 1 si algo falla)
+ * Uso: node scripts/audit_cifras.js              (exit 1 si algo falla)
+ *      node scripts/audit_cifras.js --escribir   (pone al día los respaldos del HTML)
+ *      node scripts/audit_cifras.js --respaldo   (exit 1 solo si un respaldo quedó atrás)
+ * Los dos últimos los llama `scripts/build_cifras_portada.py`, dentro del contrato derivado.
  */
 "use strict";
 
@@ -68,6 +71,7 @@ function main() {
   const marcas = [...html.matchAll(/data-alcance="([^"]+)"[^>]*>([^<]*)</g)];
   console.log(`Cifras en el HTML con respaldo: ${marcas.length}`);
   let desfasadas = 0;
+  const corregir = [];
   for (const [, ruta, textoHtml] of marcas) {
     const esperado = Portada.valor(ruta);
     if (esperado == null) {
@@ -77,6 +81,7 @@ function main() {
     }
     if (textoHtml.trim() !== esperado) {
       fallos.push(`data-alcance="${ruta}": el HTML dice «${textoHtml.trim()}» y la página pinta «${esperado}»`);
+      corregir.push(["data-alcance", ruta, esperado]);
       desfasadas += 1;
     }
   }
@@ -201,10 +206,23 @@ function main() {
       }
       if (textoHtml.trim() !== valor) {
         fallos.push(`data-calidad="${clave}": el HTML dice «${textoHtml.trim()}» y el dato es «${valor}»`);
+        corregir.push(["data-calidad", clave, valor]);
         desfasadasCalidad += 1;
       }
     }
     console.log(`  desfasadas: ${desfasadasCalidad}`);
+  }
+
+  if (process.argv.includes("--escribir") || process.argv.includes("--respaldo")) {
+    corregir.forEach(([atributo, clave, valor]) => console.log(`  ${atributo}="${clave}" → ${valor}`));
+    if (!process.argv.includes("--escribir")) return corregir.length ? 1 : 0;
+    let nuevo = html;
+    for (const [atributo, clave, valor] of corregir) {
+      const marca = new RegExp(`(${atributo}="${clave.replace(/[.]/g, "\\.")}"[^>]*>)[^<]*(?=<)`, "g");
+      nuevo = nuevo.replace(marca, (_, apertura) => apertura + valor);
+    }
+    if (nuevo !== html) fs.writeFileSync(HTML, nuevo);
+    return 0;
   }
 
   if (fallos.length) {
