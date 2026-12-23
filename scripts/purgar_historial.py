@@ -20,7 +20,7 @@ En la misma pasada deja al dueño como autor y committer, y quita los `Co-author
     git clone --mirror <url> respaldo.git        # copia de seguridad: guardarla, es privada
     git clone --mirror respaldo.git purga.git
     git -C purga.git remote set-url origin <url>
-    pip install git-filter-repo pyarrow==21.0.0 pandas==2.2.3
+    pip install git-filter-repo==2.47.0 pyarrow==21.0.0 pandas==2.2.3
     python scripts/purgar_historial.py purga.git              # informa
     python scripts/purgar_historial.py purga.git --apply      # reescribe esa copia
 """
@@ -35,7 +35,6 @@ import re
 import shlex
 import subprocess
 import sys
-import tempfile
 import zipfile
 from pathlib import Path
 
@@ -56,8 +55,11 @@ MANIFIESTOS = ("docs/outputs/fi/manifest.json", "docs/outputs/seguros/manifest.j
 
 
 def git(repo, *args, entrada=None) -> str:
-    return subprocess.run(["git", "-C", str(repo), *args], input=entrada, check=True,
-                          text=True, capture_output=True).stdout
+    # En bytes y con UTF-8 explícito: en Windows, el modo texto cambia los finales de línea que
+    # recibe git y lee su salida como cp1252.
+    datos = entrada.encode("utf-8") if entrada is not None else None
+    return subprocess.run(["git", "-C", str(repo), *args], input=datos, check=True,
+                          capture_output=True).stdout.decode("utf-8", "replace")
 
 
 def motivos(ruta: str, datos: bytes, entidades) -> set[str]:
@@ -188,21 +190,20 @@ def main(argv=None) -> int:
     url = git(repo, "remote", "get-url", "origin").strip()  # filter-repo borra el remoto
     antes = {r: git(repo, "rev-parse", f"{r}^{{tree}}").strip() for r in ramas}
     commits = git(repo, "rev-list", "--count", "main").strip()
-    with tempfile.NamedTemporaryFile("w", suffix=".txt") as lista:
-        lista.write("\n".join(retirar) + "\n")
-        lista.flush()
-        nombre, correo = (repr(x.encode()) for x in DUENO)
-        p = subprocess.run(
-            ["git", "filter-repo", "--force", "--strip-blobs-with-ids", lista.name,
-             "--prune-empty", "never", "--prune-degenerate", "never",
-             "--name-callback", f"return {nombre}", "--email-callback", f"return {correo}",
-             "--message-callback",
-             r"return re.sub(rb'(?im)^co-authored-by:.*(?:\n|\Z)', b'', message).rstrip() + b'\n'"],
-            cwd=repo, text=True, capture_output=True)
-        (repo / "filter-repo.log").write_text(p.stdout + p.stderr, encoding="utf-8")
-        if p.returncode:
-            print(p.stderr[-2000:])
-            return 1
+    lista = repo / "retirar.txt"
+    lista.write_bytes(("\n".join(retirar) + "\n").encode())
+    nombre, correo = (repr(x.encode()) for x in DUENO)
+    p = subprocess.run(
+        ["git", "filter-repo", "--force", "--strip-blobs-with-ids", str(lista),
+         "--prune-empty", "never", "--prune-degenerate", "never",
+         "--name-callback", f"return {nombre}", "--email-callback", f"return {correo}",
+         "--message-callback",
+         r"return re.sub(rb'(?im)^co-authored-by:.*(?:\n|\Z)', b'', message).rstrip() + b'\n'"],
+        cwd=repo, capture_output=True)
+    (repo / "filter-repo.log").write_bytes(p.stdout + p.stderr)
+    if p.returncode:
+        print(p.stderr.decode("utf-8", "replace")[-2000:])
+        return 1
 
     fallos = []
     if git(repo, "rev-parse", "main^{tree}").strip() != antes["refs/heads/main"]:
@@ -225,11 +226,10 @@ def main(argv=None) -> int:
     orden = ["git", "push", "--atomic", *(f"--force-with-lease={r}:{s}" for r, s in sorted(ramas.items())),
              url, *(f"{r}:{r}" for r in sorted(ramas))]
     guion = repo / "publicar.sh"
-    guion.write_text('#!/bin/sh\nset -e\ncd "$(dirname "$0")"\n' + " \\\n  ".join(map(shlex.quote, orden)) + "\n",
-                     encoding="utf-8")
+    guion.write_bytes(('#!/bin/sh\nset -e\ncd "$(dirname "$0")"\n' + " \\\n  ".join(map(shlex.quote, orden)) + "\n").encode("utf-8"))
     print(f"\nCopia lista: {commits} commits en `main`, con el mismo contenido final. {len(otras)} de "
           f"{len(ramas) - 1} ramas pierden archivos retirados.\n"
-          f"Con los workflows en pausa, publicar con: sh {guion}")
+          f"Con los workflows en pausa, publicar desde Git Bash con: sh '{guion.as_posix()}'")
     print("\nQuedan fuera del alcance de git: las copias `refs/pull/*` y la caché de GitHub. Hay que "
           "pedir a GitHub Support que las borre.")
     return 0
