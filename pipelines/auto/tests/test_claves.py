@@ -31,6 +31,26 @@ vc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(vc)
 
 
+class LlamadasTests(unittest.TestCase):
+    def test_no_llama_a_funciones_que_no_existen(self):
+        """`distintas(` no existía y solo se ejecutaba si una clave dejaba de ser única.
+
+        La rama que anuncia el hallazgo caía con NameError justo cuando hacía falta.
+        """
+        import builtins
+        import dis
+
+        codigo = compile((RAIZ / "scripts" / "verificar_claves.py").read_text(encoding="utf-8"),
+                         "verificar_claves.py", "exec")
+        pendientes, globales = [codigo], set()
+        while pendientes:
+            c = pendientes.pop()
+            pendientes += [k for k in c.co_consts if hasattr(k, "co_code")]
+            if c is not codigo:
+                globales |= {i.argval for i in dis.get_instructions(c) if i.opname == "LOAD_GLOBAL"}
+        self.assertEqual({n for n in globales if not hasattr(vc, n) and not hasattr(builtins, n)}, set())
+
+
 class BuscarClaveTests(unittest.TestCase):
     def setUp(self):
         import duckdb

@@ -43,14 +43,21 @@ def cpu() -> str:
     ).stdout.strip()
 
 
+class PasoFallido(Exception):
+    """Un eslabón de la cadena terminó con error."""
+
+
+# Código de salida cuando el error se repetiría igual en cualquier reintento. El workflow lo
+# distingue de «la rama se movió» (1), que sí se arregla volviendo a empezar.
+RC_DETERMINISTA = 2
+
+
 def correr(script: str, *args: str) -> None:
     print(f"::group::{script} {' '.join(args)}".rstrip(), flush=True)
     try:
-        subprocess.run(
-            [sys.executable, str(RAIZ / "scripts" / script), *args],
-            cwd=RAIZ,
-            check=True,
-        )
+        r = subprocess.run([sys.executable, str(RAIZ / "scripts" / script), *args], cwd=RAIZ)
+        if r.returncode:
+            raise PasoFallido(f"{script} {' '.join(args)}".rstrip() + f" (código {r.returncode})")
     finally:
         print("::endgroup::", flush=True)
 
@@ -81,7 +88,20 @@ def main(argv=None) -> int:
     ap.add_argument("--sin-verificar", action="store_true", help="omite la pasada final de --check")
     a = ap.parse_args(argv)
     for n in range(1, a.intentos + 1):
-        if intento(not a.sin_verificar):
+        inicial = cpu()
+        try:
+            completo = intento(not a.sin_verificar)
+        except PasoFallido as e:
+            if cpu() == inicial:
+                # Mismos datos y mismo código: repetir da el mismo error. Entre el 21 y el 22 de
+                # diciembre de 2026 nueve corridas seguidas gastaron 30 minutos cada una así, y
+                # al morir por tiempo quedaron como «cancelled», que nadie miraba.
+                print(f"::error title=Contrato derivado::falló {e}; no se reintenta porque ni los "
+                      "datos ni el código cambiaron")
+                return RC_DETERMINISTA
+            print(f"Falló {e}, pero la rama se movió mientras corría: se rehace sobre la cabeza nueva.")
+            completo = False
+        if completo:
             print(f"Contrato derivado regenerado y verificado (intento {n}/{a.intentos}).")
             return 0
         if n < a.intentos:

@@ -21,6 +21,7 @@ on:
       - fi/tests/test_actualizar_carteras.py
       # Módulos compartidos que importan el extractor: un cambio ahí debe volver a probar
       # y a publicar (en las corridas programadas no corre el job `pruebas` de web_audit).
+      - pipelines/auto/control_monto.py
       - pipelines/auto/estable.py
       - pipelines/auto/privacidad.py
       - pipelines/auto/rut.py
@@ -37,6 +38,14 @@ on:
       minutos:
         description: 'Tiempo máximo en minutos; el progreso se conserva'
         default: '270'
+        type: string
+      releer_ultimos:
+        description: 'Volver a leer los últimos N cierres publicados (0 = no; la corrida programada relee 2)'
+        default: '0'
+        type: string
+      aceptar_caida:
+        description: 'Cierres AAAA-MM revisados a mano que se publican aunque pierdan monto (separados por espacio)'
+        default: ''
         type: string
       max_periodos:
         description: 'Máximo de cierres a revisar por corrida (0 = sin tope)'
@@ -108,7 +117,7 @@ jobs:
 
       # El trimestre solo se publica si la guardería de filas y la escritura atómica están sanas.
       - name: Probar la escritura estable y el parser de pactos
-        run: python -m unittest -v pipelines.auto.tests.test_estable fi.tests.test_actualizar_carteras
+        run: python -m unittest -v pipelines.auto.tests.test_estable pipelines.auto.tests.test_control_monto fi.tests.test_relectura fi.tests.test_actualizar_carteras
 
       # Compuerta de privacidad: sin sal, los seudónimos EMI- se reproducen con una tabla de
       # hashes sobre cuerpos de RUT de ~8 dígitos. No se publica nada en ese estado.
@@ -126,6 +135,10 @@ jobs:
           HASTA: ${{ inputs.hasta }}
           MINUTOS: ${{ inputs.minutos }}
           PERIODOS: ${{ inputs.max_periodos }}
+          # Solo la corrida programada relee por su cuenta: un `push` que toca el publicador no
+          # debe cambiar datos ya publicados.
+          RELEER_ULTIMOS: ${{ inputs.releer_ultimos || (github.event_name == 'schedule' && '2' || '0') }}
+          ACEPTAR_CAIDA: ${{ inputs.aceptar_caida }}
           HILOS: ${{ inputs.hilos }}
           RELEER: ${{ inputs.releer == true }}
           HISTORICO_PACTOS: ${{ inputs.historico_pactos == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[fi-pactos-backfill]')) }}
@@ -138,6 +151,8 @@ jobs:
             args=()
             if [ -n "${DESDE}" ]; then args+=(--desde "${DESDE}"); fi
             if [ -n "${HASTA}" ]; then args+=(--hasta "${HASTA}"); fi
+            args+=(--releer-ultimos "${RELEER_ULTIMOS:-0}")
+            if [ -n "${ACEPTAR_CAIDA}" ]; then read -r -a aceptados <<< "${ACEPTAR_CAIDA}"; args+=(--aceptar-caida "${aceptados[@]}"); fi
             if [ "${RELEER:-false}" = "true" ]; then args+=(--releer); fi
             python -m fi.scripts.actualizar_carteras --minutos "${MINUTOS:-270}" \
               --max-periodos "${PERIODOS:-0}" --hilos "${HILOS:-16}" "${args[@]}"

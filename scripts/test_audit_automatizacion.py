@@ -26,18 +26,23 @@ class FrescuraTest(unittest.TestCase):
     """La compuerta que debía haber avisado de los 33 días de `fi_eeff`."""
 
     def frescura_con(self, nombre: str, historial: list[dict],
-                     arreglo: datetime | None = None) -> tuple[list[str], list[str]]:
+                     arreglo: datetime | None = None,
+                     jobs: dict[str, list[dict]] | None = None) -> tuple[list[str], list[str]]:
         """Corre `frescura()` completa con un doble de la API de GitHub.
 
         `arreglo` fija el corte de estabilidad: por defecto es muy antiguo, para que el
         historial de cada caso cuente entero (las pruebas son anteriores al corte real).
         """
         vistos = []
+        jobs = jobs or {}
 
         def api(ruta: str) -> dict:
             vistos.append(ruta)
             if ruta == "":
                 return {"created_at": "2020-01-01T00:00:00Z"}
+            if "/jobs" in ruta:
+                identificador = ruta.split("/runs/")[1].split("/")[0]
+                return {"jobs": jobs.get(identificador, [])}
             if ruta.startswith("/runs"):
                 return {"workflow_runs": historial[:10]}
             if "status=success" in ruta:
@@ -88,6 +93,32 @@ class FrescuraTest(unittest.TestCase):
             corrida("success", 0.3), corrida("failure", 0.4),
         ]
         self.assertEqual(self.frescura_con("pages.yml", historial)[0], [])
+
+    @staticmethod
+    def job(minutos: float, conclusion: str = "cancelled") -> dict:
+        inicio = datetime(2026, 12, 22, 6, 51, 19, tzinfo=timezone.utc)
+        return {"conclusion": conclusion, "started_at": inicio.isoformat(),
+                "completed_at": (inicio + timedelta(minutes=minutos)).isoformat()}
+
+    def test_agotar_el_tiempo_cuenta_como_falla(self):
+        """El caso real: nueve corridas de 30 min rotuladas «cancelled» y ningún aviso."""
+        historial = [{**corrida("cancelled", 0.1 * n), "id": n} for n in range(1, 10)]
+        historial.append(corrida("success", 1.0))
+        errores, _ = self.frescura_con("contrato_publicado.yml", historial,
+                                       jobs={str(n): [self.job(30.25)] for n in range(1, 10)})
+        self.assertEqual(len(errores), 1, errores)
+        self.assertIn("9 de sus últimas 10 corridas fallaron", errores[0])
+
+    def test_reemplazar_en_la_cola_o_cancelar_a_mano_no_es_falla(self):
+        historial = [{**corrida("cancelled", 0.1 * n), "id": n} for n in range(1, 9)]
+        historial.append(corrida("success", 1.0))
+        a_mano = {str(n): [self.job(4)] for n in range(1, 5)}  # 5 a 8: sin jobs, en cola
+        self.assertEqual(self.frescura_con("contrato_publicado.yml", historial, jobs=a_mano)[0], [])
+
+    def test_la_revision_es_diaria_y_cubre_el_sdk(self):
+        flujo = (RAIZ / ".github" / "workflows" / "web_audit.yml").read_text(encoding="utf-8")
+        self.assertIn("cron: '0 14 * * *'", flujo)
+        self.assertIn("sdk_publicado.yml", dict(g.workflows_inventariables()))
 
     def test_la_frescura_cubre_los_escritores_que_no_estan_en_el_inventario(self):
         """`fi_eeff.yml` escribe la rama aunque sus tablas ya estén inventariadas."""

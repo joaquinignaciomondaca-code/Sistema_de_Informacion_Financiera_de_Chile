@@ -176,7 +176,9 @@ def render_page(base: str, page: dict, objects: list[dict], queries: list[dict],
         "description": page["descripcion"],
         "url": url,
         "inLanguage": "es-CL",
-        "dateModified": generated,
+        # Fecha del último cambio de estos conjuntos, no la de regeneración del catálogo: un
+        # `lastmod` que se mueve sin que cambie la página deja de ser una señal creíble.
+        "dateModified": newest or generated,
         "mainEntity": {
             "@type": "ItemList",
             "numberOfItems": len(objects),

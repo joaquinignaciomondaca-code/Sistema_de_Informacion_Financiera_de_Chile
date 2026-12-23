@@ -45,6 +45,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from pipelines.auto import control_monto
 from pipelines.auto import rut as rutmod
 from pipelines.auto.rut import normalizar_dataframe
 from pipelines.auto import privacidad
@@ -518,6 +519,31 @@ def backfill_vistas_existentes(control: dict, escribir: bool = True) -> set[tupl
     return derivables
 
 
+# Caída máxima del total de inversiones de un sector de un mes a otro. Entre 2016-11 y 2026-11 el
+# peor mes completo cayó 3,3 %; los que la superan son 2016-12, 2025-05 (falta MetLife) y 2026-10.
+CAIDA_MAXIMA = 0.05
+
+
+def _montos(filas: list[dict]) -> dict[str, dict[str, float]]:
+    """{sector: {rut: valor final}} de la tabla de control, con el RUT en su forma publicada."""
+    salida: dict[str, dict[str, float]] = {s: {} for s in SECTORES}
+    for sector in SECTORES:
+        propias = [{**f, "rut_aseguradora": rutmod.cuerpo(f["rut_aseguradora"]) or f["rut_aseguradora"]}
+                   for f in filas if f["sector"] == sector and f["rut_aseguradora"]]
+        salida[sector] = control_monto.sumar(propias, "rut_aseguradora", "valor_final_m_clp")
+    return salida
+
+
+def montos_publicados(periodo: str) -> dict[str, dict[str, float]]:
+    return _montos(control_monto.publicado(ruta_particion("control_inversiones", periodo), periodo,
+                                           "rut_aseguradora", "valor_final_m_clp", ["sector"]))
+
+
+def revisar_montos(referencia: dict, nuevo: dict) -> list[str]:
+    return [f"{s}: {x}" for s in SECTORES
+            for x in control_monto.evaluar(referencia.get(s, {}), nuevo.get(s, {}), CAIDA_MAXIMA)]
+
+
 def escribir_periodo(periodo: str, filas: dict, tablas: list[str]) -> dict:
     """Escribe el mes en el archivo de cada tabla (si el mes ya estaba en ese archivo, lo reemplaza)."""
     conteo = {}
@@ -853,6 +879,11 @@ def main(argv=None) -> int:
     ap.add_argument("--forzar", action="store_true",
                     help="volver a descargar y publicar todos los meses del rango, aunque ya "
                          "estén publicados (para reconstruir la historia tras cambiar el esquema)")
+    ap.add_argument("--releer-ultimos", type=int, default=0, metavar="N",
+                    help="volver a leer los últimos N cierres publicados y reemplazarlos si la CMF los "
+                         "corrigió o completó (nunca por una versión que pierda monto)")
+    ap.add_argument("--aceptar-caida", nargs="*", default=[], metavar="AAAA-MM",
+                    help="cierres revisados a mano que se publican aunque la compuerta por monto los rechace")
     a = ap.parse_args(argv)
     if a.solo_data_manifest:
         actualizar_data_manifest(cargar_control())
@@ -892,10 +923,21 @@ def main(argv=None) -> int:
           + (f" ({pendientes[0][0]} .. {pendientes[-1][0]})" if pendientes else ""))
     if a.diagnostico:
         return diagnostico([p for p, _ in pendientes[:a.max_periodos if a.max_periodos > 0 else len(pendientes)]], a)
-    hechos = []
+    hechos, rechazados, maestro_obsoleto = [], [], False
     inicio = time.monotonic()
-    for periodo, faltan in pendientes:
-        if a.max_periodos > 0 and len(hechos) >= a.max_periodos:
+    # Las relecturas van primero: el mes nuevo se compara con el anterior ya completado.
+    en_cola = {p for p, _ in pendientes}
+    ultimos = control_monto.cierres_a_releer(control["periodos"], a.releer_ultimos)
+    relecturas = [p for p in control_monto.cierres_a_releer(control["periodos"], a.releer_ultimos, exige_sal=True)
+                  if p not in en_cola]
+    if len(relecturas) < len(set(ultimos) - en_cola):
+        control_monto.aviso("notice", "Seguros: relectura",
+                            f"{len(set(ultimos) - en_cola) - len(relecturas)} mes(es) no se releen: sus "
+                            "seudónimos son anteriores a la sal y esperan la rotación conjunta")
+    cola = [(p, tablas_de(p), True) for p in relecturas] + [(p, f, False) for p, f in pendientes]
+    nuevos = 0
+    for periodo, faltan, relectura in cola:
+        if not relectura and a.max_periodos > 0 and nuevos >= a.max_periodos:
             break
         if time.monotonic() - inicio > a.minutos * 60:
             print("Tiempo agotado; el resto sigue en la próxima corrida.")
@@ -904,6 +946,9 @@ def main(argv=None) -> int:
         try:
             datos = {s: descargar(s, periodo, a.zip_dir, a.cache) for s in SECTORES}
         except NoPublicado as e:
+            if relectura:
+                control_monto.aviso("warning", f"Seguros {periodo}: relectura", f"no se pudo descargar ({e})")
+                continue
             if periodo >= meses_atras(hasta, 3):
                 print(f"{periodo}: sin publicar todavía ({e}). Se retoma en la próxima corrida.")
                 break
@@ -911,12 +956,25 @@ def main(argv=None) -> int:
             # corrida) y se sigue con los demás, para que un hueco no frene toda la carga.
             print(f"::warning::{periodo}: no se pudo descargar ({e}); queda pendiente")
             continue
+        huellas = {s: hashlib.sha256(d).hexdigest() for s, d in datos.items()}
+        if relectura and huellas == control["periodos"][periodo].get("sha256_origen"):
+            print(f"{periodo}: releído, la CMF entrega los mismos archivos.")
+            incompleto = revisar_montos(montos_publicados(meses_atras(periodo, 1)), montos_publicados(periodo))
+            if incompleto and periodo not in a.aceptar_caida:
+                control_monto.aviso("warning", f"Seguros {periodo}: sigue incompleto en la CMF", "; ".join(incompleto))
+            continue
         filas = {t: [] for t in TABLAS}
         companias = {}
         avisos = []
         excluidos = []
-        for sector, data in datos.items():
-            f, comp, av, exc = leer_zip(data, periodo, sector)  # ErrorValidacion corta la corrida
+        try:
+            leidos = {s: leer_zip(d, periodo, s) for s, d in datos.items()}
+        except ErrorValidacion as e:
+            if not relectura:
+                raise  # un mes nuevo que no valida corta la corrida
+            rechazados.append(f"{periodo}: {e}")
+            continue
+        for sector, (f, comp, av, exc) in leidos.items():
             avisos += av
             excluidos += [f"{sector} {x}" for x in exc]
             for x in exc:
@@ -924,6 +982,19 @@ def main(argv=None) -> int:
             for t in TABLAS:
                 filas[t].extend(f[t])
             companias[sector] = comp
+        # Compuerta por monto. Un mes ya publicado se compara consigo mismo; uno nuevo, con el
+        # anterior. Contar compañías no basta: 2026-10 traía el 92 % de ellas y el 86 % del monto.
+        ya_publicado = montos_publicados(periodo)
+        reemplaza = any(ya_publicado.values())
+        problemas = revisar_montos(ya_publicado if reemplaza else montos_publicados(meses_atras(periodo, 1)),
+                                   _montos(filas["control_inversiones"]))
+        if problemas and periodo not in a.aceptar_caida:
+            detalle = (f"{periodo}: " + "; ".join(problemas)
+                       + f". Si la caída es real, repetir con --aceptar-caida {periodo}")
+            if not reemplaza:
+                raise ErrorValidacion(detalle)
+            rechazados.append(detalle)
+            continue
         conteo = escribir_periodo(periodo, filas, faltan)
         # Se avisan las filas completas idénticas observadas tras la lectura. Este conteo
         # no coteja el ZIP crudo y no atribuye causa ni validez semántica; no deduplica.
@@ -948,7 +1019,14 @@ def main(argv=None) -> int:
                       "registros": {}, "avisos": len(avisos), "detalle_avisos": avisos[:40]}
             if excluidos:
                 previo["archivos_excluidos"] = excluidos
+        elif relectura or a.forzar:
+            previo["companias"] = {s: len(c) for s, c in companias.items()}
+            maestro_obsoleto = True
         previo["registros"].update(conteo)
+        if "bienes_raices" in conteo:
+            # ¿Los `property_id` de este mes se calcularon con la sal? Solo esos se pueden releer
+            # sueltos sin que dejen de enlazar con los demás meses.
+            previo["seudonimos_con_sal"] = bool(privacidad.sal_privada())
         # Las exclusiones de un archivo de compañía se registran también al reconstruir un
         # período ya existente (p. ej. al incorporar una tabla nueva), no sólo al primer proceso.
         # Se vuelve a leer el ZIP completo al reconstruir un período; por tanto, la lista vigente
@@ -961,23 +1039,30 @@ def main(argv=None) -> int:
         previo["avisos"] = len(avisos)
         previo["detalle_avisos"] = avisos[:40]
         # SHA-256 del ZIP que entregó la CMF por cada sector (vida / generales).
-        previo.setdefault("sha256_origen", {}).update({s: hashlib.sha256(d).hexdigest() for s, d in datos.items()})
+        previo.setdefault("sha256_origen", {}).update(huellas)
         control["periodos"][periodo] = previo
         guardar_control(control)
         hechos.append(periodo)
+        nuevos += not relectura
         print(f"{periodo} ({formato_de(periodo)}): " + ", ".join(f"{t} {n}" for t, n in conteo.items())
               + f" [{time.time() - t0:.0f}s]" + (f" · {len(avisos)} avisos de las compañías" if avisos else ""))
     dm = RAIZ / "data_manifest.json"
     falta_en_web = dm.exists() and '"seguros_renta_fija"' not in dm.read_text()
     if control["periodos"] and (hechos or falta_en_web):
         escribir_manifiestos(control)
+        if maestro_obsoleto:
+            # Una relectura puede agregar compañías a un mes ya contado: se cuenta de nuevo todo.
+            recalcular_maestro()
+            control = cargar_control()
         actualizar_data_manifest(control)
     if a.salida_github:
         with open(a.salida_github, "a") as fh:
             fh.write(f"publicados={len(hechos)}\n")
             fh.write(f"ultimo={hechos[-1] if hechos else ''}\n")
-    print(f"Listo: {len(hechos)} meses nuevos.")
-    return 0
+    print(f"Listo: {len(hechos)} meses publicados ({len(hechos) - nuevos} releídos).")
+    for r in rechazados:
+        control_monto.aviso("error", "Seguros: se conserva la versión publicada", r)
+    return 2 if rechazados else 0
 
 
 if __name__ == "__main__":

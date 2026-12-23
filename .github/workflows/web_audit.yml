@@ -15,11 +15,11 @@ name: Auditoría de la web (catálogo vs Parquet) y de la automatización
 # pipelines/auto/inventario.json):
 #   * en cada push: toda tabla de data_manifest.json debe tener un workflow con horario que
 #     la escriba, o un motivo explícito de por qué es manual. Una tabla nueva sin eso falla.
-#   * cada lunes: cada workflow del inventario debe haber corrido con éxito en la rama por
+#   * cada día: cada workflow del inventario debe haber corrido con éxito en la rama por
 #     defecto dentro de su plazo; si no, se abre (o comenta) un issue.
 on:
   schedule:
-    - cron: '0 14 * * 1'
+    - cron: '0 14 * * *'
 
   push:
     branches: [main]
@@ -106,7 +106,7 @@ permissions:
 #
 # `ubuntu-latest` deja de ser Ubuntu 24.04 y pasa a 26.04 entre el 19 de octubre y el
 # 19 de noviembre de 2026 (actions/runner-images#14748). Durante esas semanas la misma
-# etiqueta da una imagen u otra sin aviso, así que la compuerta puede fallar un lunes y
+# etiqueta da una imagen u otra sin aviso, así que la compuerta puede fallar un día y
 # pasar el siguiente sin que cambie una línea del repositorio: un `fail` espurio en
 # `audit` es peor que un dato atrasado, porque tapa los fallos reales del resto del job.
 #
@@ -760,6 +760,9 @@ jobs:
           python-version: '3.11'
       - name: Dependencias
         run: python -m pip install --disable-pip-version-check pandas==2.2.3 pyarrow==21.0.0 openpyxl==3.1.5 beautifulsoup4==4.13.5
+      # Las de macro y seguros solo se probaban dentro de su propio publicador (o nunca): en un PR
+      # no corrían, que es cuando todavía se puede corregir el cambio. Este comentario va aquí y no
+      # dentro del `run: >`: ahí el bloque se pliega en una línea y el `#` anulaba todo lo que seguía.
       - name: AGF, securitizadoras y CCAF · parseo y compuertas compartidas · corredoras · fondos mutuos · banca · macro · seguros
         run: >
           python -m unittest -v
@@ -777,10 +780,12 @@ jobs:
           bancos.tests.test_inspect_cmf_bank_sample
           bancos.tests.test_extract_cmf_bank_lines
           bancos.tests.test_publish_cmf_bank_period
+          bancos.tests.test_relectura
+          ffmm.tests.test_relectura
+          seguros.tests.test_relectura
+          pipelines.auto.tests.test_control_monto
           bancos.tests.test_bank_master_identity
           bancos.tests.test_importes_normalizados
-          # Solo se probaban dentro de su propio publicador (o nunca, en el caso de macro): en un
-          # PR no corrían, que es cuando todavía se puede corregir el cambio.
           macro.tests.test_series_bcch
           macro.tests.test_build_tablas_tematicas
           seguros.tests.test_formato_1835
@@ -874,12 +879,12 @@ jobs:
           titulo="Automatización: hay tablas que no se están actualizando"
           num=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number')
           if [ $n -ne 0 ]; then
-            cuerpo=$(printf 'Revisión semanal (%s) de scripts/audit_automatizacion.py --frescura:\n\n```\n%s\n```\n\nCorrida: %s/%s/actions/runs/%s' \
+            cuerpo=$(printf 'Revisión diaria (%s) de scripts/audit_automatizacion.py --frescura:\n\n```\n%s\n```\n\nCorrida: %s/%s/actions/runs/%s' \
               "$(date -u +%F)" "$(cat frescura.log)" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
             if [ -n "$num" ]; then gh issue comment "$num" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo"; fi
           elif [ -n "$num" ]; then
             # Sin esto el issue quedaba abierto para siempre: el del 2026-11-02 seguía
             # abierto aunque su único error ya no existía, y tapaba los fallos reales.
-            gh issue close "$num" --comment "La revisión semanal ($(date -u +%F)) ya no encuentra workflows atrasados; se cierra.\n\nCorrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            gh issue close "$num" --comment "La revisión diaria ($(date -u +%F)) ya no encuentra workflows atrasados; se cierra.\n\nCorrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
           exit $n
