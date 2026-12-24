@@ -84,10 +84,21 @@ conserva la conversación; sólo cambian los SHA.
   dueño; la compuerta `--workflows` verifica esa firma. Son seis actions, casi todas
   oficiales de GitHub, y los publicadores corren una vez al mes: el trabajo es pequeño
   y espaciado.
-* **Alertas de seguridad.** Siguen activas en Settings → Code security: avisan de
-  vulnerabilidades en las actions sin crear commits ni PRs, así que no tocan el panel.
-  Si alguna vez llega un PR de Dependabot, es de una configuración anterior: se cierra
-  sin fusionar y el cambio se aplica a mano.
+* **Alertas de seguridad: sí; actualizaciones automáticas por seguridad: no.**
+  Conviene distinguir las dos cosas de GitHub, porque sólo la primera es gratis para el
+  panel:
+  * *Dependabot alerts* — avisan de una vulnerabilidad y **no** crean commits ni PRs.
+    Se dejan activas en Settings → Code security.
+  * *Dependabot security updates* — abren un PR de arreglo cuando hay aviso. **No** las
+    frena `open-pull-requests-limit` (GitHub les da un límite propio de 10 y no se
+    configura ahí), así que si están activadas el bot igual puede firmar PRs. Para no
+    tener ninguno, desactívalas también (Settings → Code security → *Dependabot security
+    updates*) y aplica esos parches a mano cuando llegue el aviso.
+  * Los PRs de versión, en cambio, quedan desactivados con la configuración actual:
+    `open-pull-requests-limit: 0` desactiva las *actualizaciones de versión* del
+    ecosistema y conserva el resto del archivo.
+  * Si aun así aparece un PR de Dependabot (configuración anterior, o seguridad), se
+    cierra sin fusionar y el cambio se aplica en un commit del dueño.
 * **Fusión de PRs.** `gh pr merge --merge` o desde la web producen un commit cuyo autor
   es la cuenta que fusiona (la dueña, si se usa su sesión). Evitar fusionar con una
   cuenta ajena o con `--rebase` sobre commits de otros: el autor original se conserva.

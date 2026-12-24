@@ -19,8 +19,11 @@ updates:
       day: monday
       time: '13:00'
       timezone: America/Santiago
-    # 0 = sin PRs automáticos. Las alertas de seguridad (Settings → Code security)
-    # siguen avisando de vulnerabilidades y no crean commits.
+    # 0 = sin PRs de actualizaciones de versión. Ojo: este límite no cubre las
+    # *actualizaciones de seguridad* (GitHub les da su propio tope de 10), así que para
+    # no tener ningún PR del bot hay que desactivarlas aparte en Settings → Code
+    # security → Dependabot security updates. Las alertas ("Dependabot alerts") no crean
+    # commits y conviene dejarlas activas.
     open-pull-requests-limit: 0
     # Se conserva la agrupación y el prefijo para el caso de reactivar los PRs.
     commit-message:
