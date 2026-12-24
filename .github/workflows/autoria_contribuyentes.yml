@@ -1,0 +1,67 @@
+name: Autoría de los commits (panel Contributors)
+
+# Comprueba, en cada PR y en cada push a `main`, que los commits llegan firmados sólo
+# por la cuenta dueña y sin trailers de coautoría ajenos: eso es exactamente lo que
+# GitHub suma en el panel y el gráfico «Contributors». Un commit de un bot (Actions,
+# Dependabot, un agente) o con `Co-authored-by:` de otra persona reabre esa lista
+# aunque el historial esté purgado, porque el `.mailmap` no interviene en el panel.
+#
+# Falla el PR (no avisa) si encuentra:
+#   * un autor distinto de la cuenta dueña;
+#   * un `Co-authored-by:` de alguien distinto del dueño;
+#   * un workflow que hace `git commit` sin fijar esa identidad, o con `--author` ajeno.
+# El committer ajeno sólo se informa como aviso: no alimenta el panel.
+#
+# Criterios, hook local y qué hacer con un PR de bot: docs/AUTORIA.md
+# Compuerta: scripts/auditar_autoria.py (autoprueba en scripts/test_auditar_autoria.py)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autoria-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  autoria:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Historia completa: el rango del PR se calcula contra la base y el push
+          # contra el commit anterior (`before`).
+          fetch-depth: 0
+          # En `pull_request` no se usa el commit de fusión que arma GitHub (su autor es
+          # `GitHub <noreply@github.com>` y la compuerta lo leería como identidad ajena):
+          # se auditan los commits reales de la rama del PR.
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+
+      - name: Fijar el rango de commits a revisar
+        id: rango
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          ANTES: ${{ github.event.before }}
+          DESPUES: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "pull_request" ]; then
+            git fetch --no-tags origin "$BASE"
+            echo "rango=$(git merge-base "origin/$BASE" HEAD)..HEAD" >> "$GITHUB_OUTPUT"
+          elif [ -z "$ANTES" ] || [ -z "${ANTES//0/}" ]; then
+            # Rama nueva: el `before` viene en ceros y no sirve como rango.
+            echo "rango=HEAD" >> "$GITHUB_OUTPUT"
+          else
+            echo "rango=$ANTES..$DESPUES" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Autoprueba de la compuerta
+        run: python -m unittest scripts.test_auditar_autoria -v
+
+      - name: Auditar autoría de los commits
+        run: python scripts/auditar_autoria.py --rango "${{ steps.rango.outputs.rango }}" --workflows

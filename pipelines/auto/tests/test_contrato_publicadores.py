@@ -298,6 +298,10 @@ def input_consumido(texto: str, nombre: str) -> bool:
 
 
 
+def sin_comentarios(texto: str) -> str:
+    """El workflow sin sus líneas de comentario (las que empiezan por `#`)."""
+    return re.sub(r"^\s*#.*$", "", texto, flags=re.M)
+
 class GuardiaDeFlujosTest(unittest.TestCase):
     """Reglas que se leen del texto de los workflows; no requieren red ni dependencias."""
 
@@ -305,7 +309,10 @@ class GuardiaDeFlujosTest(unittest.TestCase):
         """Un workflow que hace `git commit` debe invocar pruebas: en el schedule no hay otro job que las corra."""
         problemas = []
         for wf in WORKFLOWS:
-            texto = wf.read_text(encoding="utf-8")
+            # Un `git commit` nombrado en un comentario no escribe nada: se ignoran las líneas
+            # de comentario antes de decidir si el flujo es un publicador. Sin esto, un flujo
+            # que sólo explica la convención en cabecera se auditaba como si publicara.
+            texto = sin_comentarios(wf.read_text(encoding="utf-8"))
             if "git commit" not in texto:
                 continue
             prueba = re.search(r"python -m unittest\b|python -m pytest\b|python -m [\w.]+\.tests\.", texto)
@@ -313,6 +320,10 @@ class GuardiaDeFlujosTest(unittest.TestCase):
                 problemas.append(f"{wf.name}: publica con `git commit` pero no ejecuta ninguna prueba "
                                  "(web_audit sólo las corre en push/pull_request; la corrida programada no)")
         self.assertEqual(problemas, [], "\n".join(problemas))
+
+    def test_un_git_commit_nombrado_en_un_comentario_no_cuenta(self):
+        texto = "# Publica con `git commit` en el paso siguiente\nrun: python -m unittest x\n"
+        self.assertNotIn("git commit", sin_comentarios(texto))
 
     def test_el_tope_del_job_no_corta_el_presupuesto_de_minutos(self):
         """`--minutos N` promete N minutos de corrida: el `timeout-minutes` del job debe cubrirlo."""
