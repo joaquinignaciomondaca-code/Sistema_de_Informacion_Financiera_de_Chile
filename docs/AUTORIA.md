@@ -68,21 +68,26 @@ conserva la conversación; sólo cambian los SHA.
 * **GitHub Actions.** Todos los workflows que publican datos ya fijan `git config
   user.email` al del dueño, así que sus commits no suman identidades. La compuerta
   `--workflows` impide que uno nuevo lo olvide.
-* **Dependabot.** Actualiza las versiones de las *actions* (`uses: actions/checkout@v7`)
-  abriendo PRs semanales, y sus commits vienen firmados por `dependabot[bot]`: si se
-  fusionan tal cual, esa cuenta aparece en «Contributors». Para conservar la
-  actualización sin el registro:
+* **Dependabot.** Sus commits se firman como `dependabot[bot]`, así que al fusionar
+  cualquiera de sus PRs esa cuenta volvería al panel. Por eso `.github/dependabot.yml`
+  queda con `open-pull-requests-limit: 0`: **deja de abrir PRs**, pero se conserva el
+  archivo (ecosistema, horario, agrupación) para reactivarlo si algún día se acepta la
+  identidad del bot.
+* **Cómo se mantienen las actions entonces.** Revisión manual, una vez por trimestre:
 
   ```bash
-  gh pr checkout <n>            # o revisar el diff del PR
-  # aplicar el mismo cambio en una rama propia y firmarlo como dueño
-  git commit -am "ci: actualizar actions"
-  gh pr close <n> --comment "Aplicado a mano para no sumar identidades al panel"
+  grep -rho "uses: [^ ]*@" .github/workflows | sed 's/uses: //' | sort | uniq -c
   ```
 
-  Si se prefiere no gestionar nada a mano, se puede desactivar Dependabot
-  (`open-pull-requests-limit: 0` en `.github/dependabot.yml`) y revisar las versiones
-  en cada cambio de workflow.
+  Se compara con la última versión publicada de cada action (la pestaña *Releases* del
+  repositorio de la action), se sube la etiqueta en los workflows y se commitea como
+  dueño; la compuerta `--workflows` verifica esa firma. Son seis actions, casi todas
+  oficiales de GitHub, y los publicadores corren una vez al mes: el trabajo es pequeño
+  y espaciado.
+* **Alertas de seguridad.** Siguen activas en Settings → Code security: avisan de
+  vulnerabilidades en las actions sin crear commits ni PRs, así que no tocan el panel.
+  Si alguna vez llega un PR de Dependabot, es de una configuración anterior: se cierra
+  sin fusionar y el cambio se aplica a mano.
 * **Fusión de PRs.** `gh pr merge --merge` o desde la web producen un commit cuyo autor
   es la cuenta que fusiona (la dueña, si se usa su sesión). Evitar fusionar con una
   cuenta ajena o con `--rebase` sobre commits de otros: el autor original se conserva.

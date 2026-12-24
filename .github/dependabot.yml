@@ -1,4 +1,16 @@
 version: 2
+# Dependabot queda en modo «sólo avisos»: no abre pull requests.
+#
+# Motivo: los commits de Dependabot se firman como `dependabot[bot]` y, al fusionar su PR,
+# llegan a la rama predeterminada con ese autor, devolviendo una cuenta al panel
+# «Contributors» de GitHub (el `.mailmap` no lo corrige). Ver docs/AUTORIA.md.
+#
+# Cómo se mantienen las actions entonces: revisión manual trimestral —
+#   grep -rho "uses: [^ ]*@" .github/workflows | sed 's/uses: //' | sort | uniq -c
+# — y la subida se hace en un commit del dueño; la compuerta
+# `.github/workflows/autoria_contribuyentes.yml` verifica esa firma en cada PR.
+# Para reactivar los PRs automáticos, basta subir `open-pull-requests-limit` (1-5) y
+# asumir que cada PR deberá re-firmarse antes de fusionar.
 updates:
   - package-ecosystem: github-actions
     directory: /
@@ -7,7 +19,10 @@ updates:
       day: monday
       time: '13:00'
       timezone: America/Santiago
-    open-pull-requests-limit: 5
+    # 0 = sin PRs automáticos. Las alertas de seguridad (Settings → Code security)
+    # siguen avisando de vulnerabilidades y no crean commits.
+    open-pull-requests-limit: 0
+    # Se conserva la agrupación y el prefijo para el caso de reactivar los PRs.
     commit-message:
       prefix: ci
       include: scope
