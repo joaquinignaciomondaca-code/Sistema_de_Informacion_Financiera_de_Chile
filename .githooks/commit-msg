@@ -1,0 +1,60 @@
+#!/bin/sh
+# Hook versionado del repositorio. Instalación (una vez por clon):
+#     git config core.hooksPath .githooks
+#
+# Qué evita: que un commit nuevo devuelva identidades al panel «Contributors» de GitHub.
+#   1. Aborta si el commit quedaría firmado por alguien distinto del dueño, porque el
+#      panel cuenta al **autor** de los commits de la rama predeterminada.
+#   2. Quita los trailers `Co-authored-by:` ajenos, que GitHub también suma como
+#      contribuyentes.
+#   3. Avisa si el committer no es el dueño (no alimenta el panel, pero conviene saberlo).
+#
+# Contexto y criterios: docs/AUTORIA.md
+
+DUENO="234955610+joaquinignaciomondaca-code@users.noreply.github.com"
+mensaje="$1"
+
+email_de() {
+  git var "$1" | sed -n 's/.*<\([^>]*\)>.*/\1/p'
+}
+
+autor=$(email_de GIT_AUTHOR_IDENT)
+if [ "$autor" != "$DUENO" ]; then
+  cat >&2 <<EOF
+El commit quedaría firmado por «$autor», no por la cuenta dueña del repositorio.
+
+El panel «Contributors» de GitHub cuenta al autor de cada commit de la rama
+predeterminada, y el .mailmap no lo corrige. Antes de repetir el commit:
+
+    git config user.name  "joaquinignaciomondaca-code"
+    git config user.email "$DUENO"
+
+Si la identidad venía de una variable de entorno, quítala:
+
+    unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
+EOF
+  exit 1
+fi
+
+committer=$(email_de GIT_COMMITTER_IDENT)
+if [ "$committer" != "$DUENO" ]; then
+  printf 'aviso: el committer queda como «%s»; el panel Contributors cuenta al autor, no al committer.\n' "$committer" >&2
+fi
+
+# Quita sólo las coautorías ajenas; deja intacto el resto del mensaje.
+temporal=$(mktemp) || exit 1
+awk -v dueno="$DUENO" '
+  {
+    if (tolower($0) ~ /^[ \t]*co-authored-by:/) {
+      email = $0
+      sub(/^[^<]*</, "", email)
+      sub(/>.*$/, "", email)
+      if (tolower(email) != tolower(dueno)) {
+        printf "aviso: se quitó la coautoría de <%s>; GitHub la contaría como contribuyente.\n", email > "/dev/stderr"
+        next
+      }
+    }
+    print
+  }
+' "$mensaje" > "$temporal" && cat "$temporal" > "$mensaje"
+rm -f "$temporal"
