@@ -3,7 +3,7 @@
  "id": "cobre-precio-diario-bml-ultimos-30-dias-e5c8d9",
  "titulo": "Cobre: precio diario BML, últimos 30 días",
  "origen": "explorador",
- "data_release": "2026-12-23.da3ab3371da2",
+ "data_release": "2026-12-24.d59c47859ae4",
  "generado": "2026-12-24",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -14,6 +14,10 @@
  "filas": 30,
  "truncado": false,
  "datos": [
+  [
+   "2026-12-24",
+   5.3932
+  ],
   [
    "2026-12-23",
    5.4189
@@ -129,10 +133,6 @@
   [
    "2026-11-12",
    6.255
-  ],
-  [
-   "2026-11-11",
-   6.383
   ]
  ],
  "sql": "SELECT fecha, cobre_refinado_usd_por_libra FROM macro_cobre WHERE cobre_refinado_usd_por_libra IS NOT NULL ORDER BY fecha DESC LIMIT 30;",

@@ -58,29 +58,29 @@ fi_resultados,pk,periodo + run_fondo + contexto + codigo_cuenta,,1329450,1329450
 fi_resultados,fk,run_fondo,fi_lista_entidades,1329450,,0,1.0000,si,invariante,ok,
 fi_resultados,fk,rut_agf,,1329450,,,,si,informativo,sin_destino,ningún objeto lista_entidades publica esa columna
 fintech_rpsf_lista_entidades,pk,rut,,272,272,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_cobre,pk,fecha,,3305,3305,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_curva_bonos_pesos,pk,fecha,,3214,3214,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_curva_bonos_uf,pk,fecha,,3217,3217,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_cobre,pk,fecha,,3306,3306,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_curva_bonos_pesos,pk,fecha,,3215,3215,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_curva_bonos_uf,pk,fecha,,3218,3218,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_deuda_publica_pct_pib,pk,fecha,,51,51,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_dolar_observado,pk,fecha,,3232,3232,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_euro_observado,pk,fecha,,3232,3232,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_dolar_observado,pk,fecha,,3233,3233,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_euro_observado,pk,fecha,,3233,3233,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_expectativas_inflacion,pk,fecha,,156,156,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_expectativas_operadores,pk,fecha,,240,240,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_expectativas_tpm,pk,fecha,,156,156,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_imacec,pk,fecha,,154,154,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_inflacion_implicita,pk,fecha,,3118,3118,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_inflacion_implicita,pk,fecha,,3119,3119,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_inflacion_ipc,pk,fecha,,155,155,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_mercado_laboral,pk,fecha,,154,154,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_metales_preciosos,pk,fecha,,3232,3232,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_metales_preciosos,pk,fecha,,3233,3233,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_pib_trimestral,pk,fecha,,51,51,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_reservas_internacionales,pk,fecha,,155,155,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_series_catalogo,pk,clave,,51,51,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_swaps_camara,pk,fecha,,3246,3246,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_swaps_camara,pk,fecha,,3247,3247,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_tasa_referencia_fed,pk,fecha,,3373,3373,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_tasas_corto_plazo,pk,fecha,,3233,3233,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_tipo_cambio_multilateral,pk,fecha,,3232,3232,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_tasas_corto_plazo,pk,fecha,,3234,3234,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_tipo_cambio_multilateral,pk,fecha,,3233,3233,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_tipo_cambio_real,pk,fecha,,155,155,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
-macro_uf,pk,fecha,,4740,4740,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
+macro_uf,pk,fecha,,4741,4741,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 macro_utm,pk,fecha,,156,156,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 patrimonios_separados_balance,pk,archivo + codigo_patrimonio + periodo + orden_en_balance + cuenta,,7962,7962,0,,si,invariante,ok,la clave declarada es única sobre todas las filas
 patrimonios_separados_balance,fk,rut_administradora,patrimonios_separados_lista_entidades,7962,,3604,0.5473,si,expectativa,huerfanas,3604 valores sin pareja en el destino
