@@ -3,7 +3,7 @@
  "version": "2.3.0",
  "base": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile",
  "data_release": "2026-12-24.d59c47859ae4",
- "generado": "2026-12-24",
+ "generado": "2026-12-25",
  "total": 159,
  "filas": 6336,
  "bytes": 880079,
@@ -38,7 +38,7 @@
    ],
    "truncado": false,
    "bytes": 8481,
-   "sha256": "e275892dd50ec1bb9b14a12b5850bd9d52c27d6e06318c9cd2ccf6bf9740fd95",
+   "sha256": "2e271015cca6a4acb6fcefe705234bf2818f3a6952ca29f974cb7069dc1700be",
    "url": "/api/v2/resultados/companias-que-reportan-en-el-ultimo-mes-7ece34.json"
   },
   {
@@ -55,7 +55,7 @@
    ],
    "truncado": false,
    "bytes": 2792,
-   "sha256": "9988b190090894bd12eb85d13265b735b4a0822e3e51e4f33cdf4e133a483eb4",
+   "sha256": "9464a522f9ef6e48194b56ce78a66a10662377e5a3441234720aac2f67c61a66",
    "url": "/api/v2/resultados/companias-que-dejaron-de-reportar-7577ed.json"
   },
   {
@@ -71,7 +71,7 @@
    ],
    "truncado": false,
    "bytes": 1752,
-   "sha256": "4ed2fa565903a1fdaa261b16d75f861bccc260a7d8627adea56a96e46c62dfe5",
+   "sha256": "52885b28c939e241301626f88fe87de052ad15653369f16b0e1bb38cadb958fc",
    "url": "/api/v2/resultados/companias-que-empezaron-a-reportar-mas-recientem-28d7e4.json"
   },
   {
@@ -88,7 +88,7 @@
    ],
    "truncado": false,
    "bytes": 1932,
-   "sha256": "2547a3043b500db9228502993f1774105a5c2efa836c1078355ea6a7f9593c59",
+   "sha256": "28f469bb9231b24cd33d449227d8221d6aa5b4bf455e873b04d5ed9f60310b57",
    "url": "/api/v2/resultados/renta-fija-por-tipo-de-instrumento-ultimo-mes-m-1373a7.json"
   },
   {
@@ -104,7 +104,7 @@
    ],
    "truncado": false,
    "bytes": 1537,
-   "sha256": "a282c1d4815c80245a564397ae6d9d95faad5b94a7e49b1a805f63ccba02d3c4",
+   "sha256": "eb73964d6ae2c4cf0b07e8898bfe82ddfdb8a775c1b7f7d56f26ebc167f25cf7",
    "url": "/api/v2/resultados/instrumentos-de-renta-fija-con-mas-inversion-ult-28a38b.json"
   },
   {
@@ -121,7 +121,7 @@
    ],
    "truncado": false,
    "bytes": 1699,
-   "sha256": "5f4720cc6622d5ec88351055b159462a905ce6cdc16b18e64947c8a1a27a48c7",
+   "sha256": "03015e9ddbbeafd3c4cbad8595b00263936f004f79b539ff0913ed08c3ca0964",
    "url": "/api/v2/resultados/acciones-y-cuotas-de-fondos-con-mayor-inversion--3ccad2.json"
   },
   {
@@ -136,7 +136,7 @@
    ],
    "truncado": false,
    "bytes": 1999,
-   "sha256": "39f077e5f6e0f062c084aa0ff06524637675a14f8819f65f6805230c6364c67f",
+   "sha256": "31ea9d28b8a991783aa9f08eea8f83ddf18620dec69b53fcd82820cf2e0b0a96",
    "url": "/api/v2/resultados/evolucion-de-acciones-y-cuotas-de-fondos-por-sec-e3ef3e.json"
   },
   {
@@ -152,7 +152,7 @@
    ],
    "truncado": false,
    "bytes": 1496,
-   "sha256": "d9d496aa38ce57003652970122a744ec9f8ced3600cf1db2942bac7b26674ae9",
+   "sha256": "fbe96bce994a64bd739f173d8d0eaaa19dec0df70c71a6d141e3105ba496ade3",
    "url": "/api/v2/resultados/fondos-mutuos-por-administradora-ultimo-mes-m-09cbea.json"
   },
   {
@@ -168,7 +168,7 @@
    ],
    "truncado": false,
    "bytes": 1476,
-   "sha256": "d8424e809642a2021e33dc439b802422d7bef17ad742ce86670cb885e13e239e",
+   "sha256": "a6bc692a9835f8f1c440659cd1a1c396ea1cae4cea364a2ad2ec6518e58663bd",
    "url": "/api/v2/resultados/bienes-raices-por-ciudad-ultimo-mes-m-f260c4.json"
   },
   {
@@ -184,7 +184,7 @@
    ],
    "truncado": false,
    "bytes": 1720,
-   "sha256": "048b04837ed0ac11f568225a94921b1828144ce3a9af30fba0c1c048511aa3ae",
+   "sha256": "3f4a0e32532d7dc59e76fb7bb297ed5da4c982bd3008e86d420783be7c02ddf2",
    "url": "/api/v2/resultados/otras-inversiones-por-tipo-de-instrumento-ultimo-383e40.json"
   },
   {
@@ -201,7 +201,7 @@
    ],
    "truncado": false,
    "bytes": 1619,
-   "sha256": "33ec4633cd8d21a6fa9efa3a52d97f3d6bf6617cd24dcbe9b3f46b8bcb844a97",
+   "sha256": "e3fcb99332acc1249193b005b9c778ba8b557a83956ccf0abe05c85d6ffb3539",
    "url": "/api/v2/resultados/inversiones-en-el-extranjero-por-pais-ultimo-mes-8e4420.json"
   },
   {
@@ -218,7 +218,7 @@
    ],
    "truncado": false,
    "bytes": 1223,
-   "sha256": "28a8bc06c09f41b38a6cdd055d85750487d9df09880d8de26088e7ed87946dca",
+   "sha256": "0ea8ce8229b88fa7a6cfe4778f1be32995e23cb33d0aec2ac33142dd8eec3d40",
    "url": "/api/v2/resultados/derivados-por-tipo-y-sector-ultimo-mes-b29724.json"
   },
   {
@@ -234,7 +234,7 @@
    ],
    "truncado": false,
    "bytes": 1541,
-   "sha256": "3ac88929d16ece06496cce6d62932d8445bd1c3fa58100f2ffc5b81950b39361",
+   "sha256": "bc176b652d37b0150865687ec01b4f9ea1c6efc8c16bc55271c905cb05ab0a42",
    "url": "/api/v2/resultados/principales-contrapartes-de-derivados-ultimo-mes-78a3a3.json"
   },
   {
@@ -250,7 +250,7 @@
    ],
    "truncado": false,
    "bytes": 1658,
-   "sha256": "dc36724953c8e2f83f919f94b95f3e2da2e8f06761a809c4c90348e7ae52f215",
+   "sha256": "aa8b075c7f274f3bd232f133b7d1d53c8a45d09ac6652585b7762448a771469e",
    "url": "/api/v2/resultados/pactos-contrapartes-y-tasa-promedio-ultimo-mes-5e68eb.json"
   },
   {
@@ -267,7 +267,7 @@
    ],
    "truncado": false,
    "bytes": 4206,
-   "sha256": "4d01cc848737e0dcfe4ffd696dc488f698dc35bbb989081ddfe9b23a57adc07c",
+   "sha256": "35f15810043351312567e83b63fa575d8f77d10c2b3dc72ae129dbc235abbaa1",
    "url": "/api/v2/resultados/b-14-garantias-por-posicion-y-tipo-m-d330f4.json"
   },
   {
@@ -285,7 +285,7 @@
    ],
    "truncado": false,
    "bytes": 4325,
-   "sha256": "0c5fcf8c1dbed0bb7803ee122c678187952c5db9231265950ec92666c5025544",
+   "sha256": "fced2c70fcf46e68a6d49268737c047afc9a300efcb89fe4e893d92dac006d27",
    "url": "/api/v2/resultados/registros-tipo-6-por-periodo-y-archivo-143fa9.json"
   },
   {
@@ -302,7 +302,7 @@
    ],
    "truncado": false,
    "bytes": 34291,
-   "sha256": "882663409aec3f48fb1d6860bb22249675311002460c5f0c031854bacd355beb",
+   "sha256": "f16ca4df393569425ee5b04368f339411115cd8f827589b4fd5e1542bd73ac45",
    "url": "/api/v2/resultados/fondos-que-reportan-en-el-ultimo-mes-9f4a5f.json"
   },
   {
@@ -317,7 +317,7 @@
    ],
    "truncado": false,
    "bytes": 1869,
-   "sha256": "8b52bf2ec29cac7f3cc9bb78730eac0deb1cc7e1c4f22844764f26ec32da963f",
+   "sha256": "d224cf28e1df69846af807e94434d22bb4ddd654cdf37dcdfebd2355b03f02e3",
    "url": "/api/v2/resultados/fondos-nuevos-primer-reporte-mas-reciente-402efd.json"
   },
   {
@@ -333,7 +333,7 @@
    ],
    "truncado": false,
    "bytes": 2132,
-   "sha256": "a869ff75c4123792ec792a0df42a5da94453191218e97e0dccc3213f95c7a6d5",
+   "sha256": "95958316c881096fb28e1bc57ad812fb0ac0c38e40fbc6202c4a52ef8473baab",
    "url": "/api/v2/resultados/fondos-que-dejaron-de-reportar-289026.json"
   },
   {
@@ -349,7 +349,7 @@
    ],
    "truncado": false,
    "bytes": 1656,
-   "sha256": "615cf1958eec347aac5ab5208817dd29d980d1e61ba4eeb485a1f2ee9cab5e6a",
+   "sha256": "5ded8c54e4fa3e0b1f0353e77423a7f47f347f5db7e1767f012de47d72fdb88e",
    "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-ultimo--7f6daf.json"
   },
   {
@@ -365,7 +365,7 @@
    ],
    "truncado": false,
    "bytes": 1445,
-   "sha256": "8c52d20cb6544f76995e4e74e58a16ddcf596a1566ba00e9a8f566fcd1863ab3",
+   "sha256": "54c6fe633dab97235a37bb587d9f4c04706722ebda8c4d536080b2084b840bb0",
    "url": "/api/v2/resultados/emisores-presentes-en-mas-fondos-nacionales-ulti-7e7cfd.json"
   },
   {
@@ -381,7 +381,7 @@
    ],
    "truncado": false,
    "bytes": 1077,
-   "sha256": "cdc1576cbebd73bef7412bff3532a906cffbdcada302189269516c2e23e00f85",
+   "sha256": "65096d1e539de5d40c15a13207f546bf9931fc6b4a9816c91eb1c218fe6f90d8",
    "url": "/api/v2/resultados/instrumentos-con-compromiso-o-en-garantia-ultimo-be7bf7.json"
   },
   {
@@ -397,7 +397,7 @@
    ],
    "truncado": false,
    "bytes": 1540,
-   "sha256": "9b3ad0652b963e8edce508809e028666a7d5069d71ef9a1523b6dd711bcb3831",
+   "sha256": "f5fe9de5630a21a245718145fd7d00b735d698f3beec53d6390d4f6f115b8b49",
    "url": "/api/v2/resultados/cartera-extranjera-por-pais-emisor-ultimo-mes-ae95ac.json"
   },
   {
@@ -412,7 +412,7 @@
    ],
    "truncado": false,
    "bytes": 1701,
-   "sha256": "2743a2a16e0c33e15306ab58839e267483a3f608464aa618fca5921f49cc9a33",
+   "sha256": "7f2623245fcf3df4ed8b72a9de101a34e2bbef9ea91eb90d8a74cbebd0ddfa2e",
    "url": "/api/v2/resultados/fondos-con-inversion-extranjera-por-mes-db54f6.json"
   },
   {
@@ -429,7 +429,7 @@
    ],
    "truncado": false,
    "bytes": 1717,
-   "sha256": "a8390bb94f653016c5d61a3f212a46050de344f2c65bedbc730d7c49c772504a",
+   "sha256": "fd633cf3c5cbc08514f73508958feb391a5093831a3ed5e2b8cc19177afd5393",
    "url": "/api/v2/resultados/forwards-y-futuros-por-activo-objeto-ultimo-mes-7cfde7.json"
   },
   {
@@ -444,7 +444,7 @@
    ],
    "truncado": false,
    "bytes": 1661,
-   "sha256": "ab131d921517da47c401ab8026d384cbb545af072e139d7577e4fd6a4a6cd2af",
+   "sha256": "b1dc1b730b8c5e64b2603491a116526e4c550c38734f093837557bd40f2a0007",
    "url": "/api/v2/resultados/contratos-vigentes-por-mes-9057ae.json"
   },
   {
@@ -466,7 +466,7 @@
    ],
    "truncado": false,
    "bytes": 1762,
-   "sha256": "97735f83a4cffd9448b5530ddbb43bd9d2a715e7ce086b58923dea8f99fd1553",
+   "sha256": "896d753d5b5b8d55fce950a3e2c21359e317d3303bfcd5666a5cc0721fad77d1",
    "url": "/api/v2/resultados/opciones-del-ultimo-mes-845434.json"
   },
   {
@@ -482,7 +482,7 @@
    ],
    "truncado": false,
    "bytes": 2694,
-   "sha256": "20a3027f1e827b71eb6c5260e1760724aa9fb3fa4a7ef65235b58b6e4c328afb",
+   "sha256": "38e2b6d756e3b01f8485a36754845c38ed95e2bcfb1a5930a81a6af6c9a70cb6",
    "url": "/api/v2/resultados/mayores-fondos-en-pesos-por-activo-neto-ultimo-c-ffcbd6.json"
   },
   {
@@ -497,7 +497,7 @@
    ],
    "truncado": false,
    "bytes": 1596,
-   "sha256": "aafab41b2b1519cb02488c9520c548580d8a745d7f0c9bfd3b76b57aa0f4242d",
+   "sha256": "a16b88a96bf26318cacc2270829810b65e1e9abfcbe6f276603587910ac06bba",
    "url": "/api/v2/resultados/activo-neto-de-la-industria-en-pesos-por-cierre--985084.json"
   },
   {
@@ -512,7 +512,7 @@
    ],
    "truncado": false,
    "bytes": 1545,
-   "sha256": "f2246955ffcb926b6f5b2e24ac97f5fefbd67ae85c2491bc550b964183220fd1",
+   "sha256": "b8e2cd4dbdc01d82e386bb09a91f3e605ed4a6499172f9f6c54936a8d6dea4c8",
    "url": "/api/v2/resultados/fondos-que-informan-en-dolares-por-cierre-miles--588076.json"
   },
   {
@@ -531,7 +531,7 @@
    ],
    "truncado": false,
    "bytes": 3409,
-   "sha256": "ef9688d64cc0c81db6d05ab6ef723fb259e2934e30becc02c92d38bb3e4b9855",
+   "sha256": "45365b4361c01fd2e754364082b79fd69a78e5a1b3ce7cf691029b527511837e",
    "url": "/api/v2/resultados/balance-completo-del-mayor-fondo-en-pesos-ultimo-147ae5.json"
   },
   {
@@ -546,7 +546,7 @@
    ],
    "truncado": false,
    "bytes": 2367,
-   "sha256": "25d51dec0b94f2975a7287ef7dbd0a9b25b587fed8da9ab5f7e1ef590ce349b0",
+   "sha256": "15fd3b5f889e1d5db656b9e36fa5d42e1cd2184e21442e91561097391aa1575f",
    "url": "/api/v2/resultados/mayores-utilidades-del-ultimo-ejercicio-fondos-e-fde1b8.json"
   },
   {
@@ -561,7 +561,7 @@
    ],
    "truncado": false,
    "bytes": 1576,
-   "sha256": "04bf637729973400911eee0f2da2529e56126146c08c49a57485dfbbee3b758a",
+   "sha256": "cd9bdcdf451302bbcfc998845f7fd4d646a4ab7ffedd503033cde0fb27542bf7",
    "url": "/api/v2/resultados/comision-de-administracion-cobrada-por-ejercicio-2c5670.json"
   },
   {
@@ -577,7 +577,7 @@
    ],
    "truncado": false,
    "bytes": 1678,
-   "sha256": "6d7e1d0903e3778f2ed96e71a6a1c4ca0cd6f1a7a29509454e737746dc90f714",
+   "sha256": "c7b0caa1f4e3ec53a9dc26528ca23ab5bdfa6bf6d91e0b97d8a0620eeabc4c0e",
    "url": "/api/v2/resultados/fondos-con-perdida-en-cada-ejercicio-46d5f2.json"
   },
   {
@@ -596,7 +596,7 @@
    ],
    "truncado": false,
    "bytes": 4440,
-   "sha256": "39dd78495addf61c01d79721ffbc73676d914eab5f5b890c0ad3e95f23dc5e0f",
+   "sha256": "731f364a696fbaa201ff937d0b6780189b823ab24a6bf0a7335df28572ddfdee",
    "url": "/api/v2/resultados/estado-de-resultados-del-mayor-fondo-en-pesos-ul-11c66c.json"
   },
   {
@@ -614,7 +614,7 @@
    ],
    "truncado": true,
    "bytes": 83555,
-   "sha256": "e5b02e04d4fd37ae8e983ad053c45590627c62cc38272ca3922f95fc589f6aa5",
+   "sha256": "cdf011d297dcedccd5b016cf65ab7548846a5d994e6eeb5e09b1ab0dc4617053",
    "url": "/api/v2/resultados/fondos-que-reportan-cartera-en-el-ultimo-trimest-43ddd6.json"
   },
   {
@@ -628,7 +628,7 @@
    ],
    "truncado": false,
    "bytes": 2232,
-   "sha256": "1352396da1bdc112e496a7ecac3b9e1cc747d0a529b3762ce14bc88a113773c2",
+   "sha256": "3f5667e975feaa944e8e39fade43a974edebdef5ab543cb09854f4d42645650e",
    "url": "/api/v2/resultados/fondos-por-administradora-vigentes-5c1235.json"
   },
   {
@@ -642,7 +642,7 @@
    ],
    "truncado": false,
    "bytes": 824,
-   "sha256": "e54f7765d32d90945b3a2c676a785dc4e24e9af448345ae2a9b546255d930af7",
+   "sha256": "0eb8c189bea3183d747290de333a6b8519ceeb9c6e941e99265602c2d38a3bc8",
    "url": "/api/v2/resultados/fondos-por-moneda-funcional-0e965e.json"
   },
   {
@@ -660,7 +660,7 @@
    ],
    "truncado": false,
    "bytes": 4634,
-   "sha256": "d2aa1382a36b0327c524332a96ea9117a29af1d6e7413863a5352ece5fafd8c9",
+   "sha256": "5b7875b01647dc7487dfb6c84af9bdfab90f01e741fe9152ee14424bde87bfa1",
    "url": "/api/v2/resultados/cartera-nacional-por-tipo-de-instrumento-y-moned-af06e3.json"
   },
   {
@@ -676,7 +676,7 @@
    ],
    "truncado": false,
    "bytes": 1884,
-   "sha256": "840e0a1cf555742c452e16f391f921ecd40367f3287c7d0cd6bf32f458ff6d72",
+   "sha256": "be81ed654c27226e7ccc0c0541b1ff3b90cedab5cb153ed8177bcd6261311001",
    "url": "/api/v2/resultados/mayores-emisores-nacionales-ultimo-trimestre-ed27b2.json"
   },
   {
@@ -692,7 +692,7 @@
    ],
    "truncado": false,
    "bytes": 2882,
-   "sha256": "ee607cfcf74c6ed0005f0e840e44a193172986e9c9d2bb65fc30399535915a47",
+   "sha256": "b9808d30fb2bcc55e11c8203ea0707378eb2b496d7ffe00bc69c6dae53027eb9",
    "url": "/api/v2/resultados/cartera-extranjera-por-pais-emisor-ultimo-trimes-9c339d.json"
   },
   {
@@ -707,7 +707,7 @@
    ],
    "truncado": false,
    "bytes": 1242,
-   "sha256": "e0bff237b52c4e0afda6ae1485570275b9e570f609e34ed598d677ff2c586a38",
+   "sha256": "4fceac9e516de230f91ef03783169864967414d17218ad5c0c8cbde61d935dee",
    "url": "/api/v2/resultados/filiales-y-coligadas-metodo-de-la-participacion-24e071.json"
   },
   {
@@ -724,7 +724,7 @@
    ],
    "truncado": false,
    "bytes": 1951,
-   "sha256": "4a2d15697bfda22d1ee95ec68be04ecae1b2213a2a777a080f7270bedab62920",
+   "sha256": "9c30dba808bd7456e0ba6f30dbca744344bc7232dca543db2d78f8fa8fd4f7c3",
    "url": "/api/v2/resultados/forwards-y-futuros-por-activo-objeto-ultimo-trim-23a13d.json"
   },
   {
@@ -739,7 +739,7 @@
    ],
    "truncado": false,
    "bytes": 1544,
-   "sha256": "889289731ccd2bca7cca158061e2ee8db5a9cd124b20a6c3e9f55d703516fd3d",
+   "sha256": "37040551a154478555dec470430461c665fb3d49d690aa873da0e5216273587d",
    "url": "/api/v2/resultados/contrapartes-de-derivados-ultimo-trimestre-7d2cb1.json"
   },
   {
@@ -754,7 +754,7 @@
    ],
    "truncado": false,
    "bytes": 1124,
-   "sha256": "0a089ab0904773ed856e8fdb88cac2da4990299402c2d08612ef8433ad6214ef",
+   "sha256": "a55047d03b30e37254980ad9ec76df56fb92c894187fe8cff4d96863c8d95d6f",
    "url": "/api/v2/resultados/opciones-por-trimestre-bfae94.json"
   },
   {
@@ -771,7 +771,7 @@
    ],
    "truncado": false,
    "bytes": 1758,
-   "sha256": "7be7d9311cae3b89bf0afd5ea9f2278c8c98f2daff052ef1c277f7259854c053",
+   "sha256": "48abcbcd0919b203f4c20e4caa001a3ff8e87a4f2dda8c25c1737e829415591d",
    "url": "/api/v2/resultados/pactos-por-tipo-de-operacion-y-contraparte-ultim-ff7185.json"
   },
   {
@@ -786,7 +786,7 @@
    ],
    "truncado": false,
    "bytes": 2241,
-   "sha256": "2ab1cd6ae3bbf7c2feffbb9366db5bc76e7ea4d59e35c9d5781e40874bd764a2",
+   "sha256": "66101c07c007c20a805c0cf785b12eddfd969a20094419baa0f67a7c25881503",
    "url": "/api/v2/resultados/mayores-patrimonios-en-pesos-ultimo-cierre-mm-4df30e.json"
   },
   {
@@ -804,7 +804,7 @@
    ],
    "truncado": false,
    "bytes": 6720,
-   "sha256": "3efab103ff0ea1da0afcfdaa77b1f2094245208c1574180115106b3ecb4549a8",
+   "sha256": "7a9f2d9382c01b087a5f562c303bf9a7187004ac9464c0e62e6181c2dbe11d34",
    "url": "/api/v2/resultados/balance-actual-del-mayor-fondo-en-pesos-ultimo-c-2ee7e1.json"
   },
   {
@@ -820,7 +820,7 @@
    ],
    "truncado": false,
    "bytes": 10844,
-   "sha256": "4cc281e830c72c32c250554b529d976c11af5d030922c3784f74d10cf36cebfe",
+   "sha256": "d730609876ee1e8c52ca864201c36e9f4375801b9bb1b4975c133819c05389ae",
    "url": "/api/v2/resultados/cobertura-de-balances-por-cierre-y-contexto-a37a1b.json"
   },
   {
@@ -835,7 +835,7 @@
    ],
    "truncado": false,
    "bytes": 2364,
-   "sha256": "f65851b65b88dbc0cf05be42f241e212c53bf80c75287c33afca73bda44c8a86",
+   "sha256": "ef9ebdfa3a31627db61ee3c28d7139994e1c2811b8e73638cbc25a76b493c4fc",
    "url": "/api/v2/resultados/mayores-resultados-acumulados-en-pesos-ultimo-ci-ec3f0d.json"
   },
   {
@@ -852,7 +852,7 @@
    ],
    "truncado": false,
    "bytes": 2951,
-   "sha256": "55d78db2b7a921e8079260dac903ba2fa3da58487660f35357590d3e18d345f2",
+   "sha256": "71365fab26acfd6135ff757b120676340eb2f3e85525c67f78cb0831bfdc9b62",
    "url": "/api/v2/resultados/resultado-solo-del-trimestre-en-pesos-segun-xml--c46755.json"
   },
   {
@@ -868,7 +868,7 @@
    ],
    "truncado": false,
    "bytes": 3649,
-   "sha256": "1828222c1fa36a9eaff23370ee27c080e511e967128f38a13c2d2cdbfaa76c5f",
+   "sha256": "1c226b0d95364c4ad39d078d411067f0d754865e70c8be6b1494e4cf72fca9ce",
    "url": "/api/v2/resultados/comisiones-acumuladas-por-cierre-y-moneda-sin-me-805f8e.json"
   },
   {
@@ -885,7 +885,7 @@
    ],
    "truncado": false,
    "bytes": 10793,
-   "sha256": "494c62bd38a9adecc9e86b06630dc7b465737e4471844236c03734a198b857f0",
+   "sha256": "3766e05431587827be7bd6b3a4e3d4a8699c91eeaab7002393aa51dc04c26f32",
    "url": "/api/v2/resultados/catalogo-de-agf-vigentes-vs-canceladas-40705b.json"
   },
   {
@@ -901,7 +901,7 @@
    ],
    "truncado": false,
    "bytes": 4283,
-   "sha256": "ee3bbf7d2592f487e5e33178fa8d337a3797de7df10b4a8a1d3b408868f05d4b",
+   "sha256": "66e65554b81089961e586cc0cb00627f135dac0a012f8b515bbfed6e993e6716",
    "url": "/api/v2/resultados/ranking-de-agf-por-fondos-de-inversion-administr-502179.json"
   },
   {
@@ -916,7 +916,7 @@
    ],
    "truncado": false,
    "bytes": 1666,
-   "sha256": "e3ff81539d1f3f7595ef49b86a3bfb3e301d831f7783235e0d8a18393a35b9d7",
+   "sha256": "12fb19dc45d7c000539630481f5c980bfd13344f4308c37ac50e8564829ccb94",
    "url": "/api/v2/resultados/agf-por-grupo-financiero-controlador-229478.json"
   },
   {
@@ -935,7 +935,7 @@
    ],
    "truncado": false,
    "bytes": 8270,
-   "sha256": "8e67482a9bb87fe7da4929af3c602c8c77581fa004293a684057258fb9d42065",
+   "sha256": "3f6c9ec6086db30df92790ed0368b28da749b232c0bcc333555ef5eea802493e",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-agf-ultimo-trim-116d13.json"
   },
   {
@@ -950,7 +950,7 @@
    ],
    "truncado": false,
    "bytes": 3638,
-   "sha256": "564d481b7310bf266ea40020367851548c0ce6d858b4726b888d25c307a2e890",
+   "sha256": "dfa9e09ada4d1ab8117d3fc14291e30fe33fe5bf76b9b5cd0e846b5d29112d05",
    "url": "/api/v2/resultados/evolucion-del-sector-activos-totales-por-trimest-266f13.json"
   },
   {
@@ -968,7 +968,7 @@
    ],
    "truncado": false,
    "bytes": 3357,
-   "sha256": "f1ec2a66239aacafcfacaa7a9708aba7ec0f9c0726ccd706ffad0ace0cea6e17",
+   "sha256": "145b14e1dbdfd6a73adf4be53f56cd711ae3eff94655f0756b1b37109f9d96fa",
    "url": "/api/v2/resultados/balance-completo-de-banchile-agf-ultimo-trimestr-22cbe4.json"
   },
   {
@@ -985,7 +985,7 @@
    ],
    "truncado": false,
    "bytes": 7110,
-   "sha256": "1fce300398f5b3968412560878cded40c02b673a39edafd6d5cdccbdb9fe88e7",
+   "sha256": "dc6cba90a9053fe2048e59eb62972dc09b701df79dad19a9ea3844277bb83b1b",
    "url": "/api/v2/resultados/ingresos-y-utilidad-por-agf-ejercicio-2025-mm-22d477.json"
   },
   {
@@ -1001,7 +1001,7 @@
    ],
    "truncado": false,
    "bytes": 1087,
-   "sha256": "4ec2dd64d0b1df7d0419a08bb8ccfa1dbb66492fd184b333c786de2da557c6df",
+   "sha256": "2c7d1a36af46c3abd8676677c412f3450545994d9936a1c3354101f2d661e6ea",
    "url": "/api/v2/resultados/por-que-hay-que-filtrar-ganancia-perdida-aparece-8db310.json"
   },
   {
@@ -1016,7 +1016,7 @@
    ],
    "truncado": false,
    "bytes": 1563,
-   "sha256": "28c2a09f5965e130e00f356bd5a7d80a6aae7d24004b7110833024573b5da277",
+   "sha256": "88caa92719d6a53a714b3ff0a3aea4ee86d36e9893df7fbfc4df6e0761ed4f8c",
    "url": "/api/v2/resultados/utilidad-del-sector-por-ano-cierres-de-diciembre-d9fd92.json"
   },
   {
@@ -1033,7 +1033,7 @@
    ],
    "truncado": false,
    "bytes": 3397,
-   "sha256": "dbee86a18f784d528ceb276c4aff7e245bf7901806a8b536c486597237826619",
+   "sha256": "b992dc91d3292b76ff051b2d49e666f8cf583f6e956529582ff2e022738e62ae",
    "url": "/api/v2/resultados/estado-de-resultados-completo-de-banchile-agf-ej-ef9a3d.json"
   },
   {
@@ -1048,7 +1048,7 @@
    ],
    "truncado": false,
    "bytes": 1424,
-   "sha256": "38c87c796e59c010a98bf7e9717025d8b123cf4ced9981ad91baa1426e491da2",
+   "sha256": "5c3d67cc3e2f3c6101f57bf92d3aa51f0de2354b4eb8e2ca750b8aadbc19b2b5",
    "url": "/api/v2/resultados/identificacion-de-administradoras-f2fee2.json"
   },
   {
@@ -1066,7 +1066,7 @@
    ],
    "truncado": false,
    "bytes": 3275,
-   "sha256": "4fb8d6d0f7e87370b1711959e3a1de5f4b3a9f38b3fdf02227485802413c8cb8",
+   "sha256": "40a6327152b92fa48e731bca2393add463a5d0ec83f969b88c700ebe3a3460ee",
    "url": "/api/v2/resultados/bancos-vigentes-con-rut-4da2ff.json"
   },
   {
@@ -1083,7 +1083,7 @@
    ],
    "truncado": false,
    "bytes": 2228,
-   "sha256": "747ecc78c448ff24a36a7cb4ced6fc2072eee0564336400d072cf6501af38970",
+   "sha256": "842787461329dd7a2d46d122278dde9b042516bc6936d1879d3fe056f035a93f",
    "url": "/api/v2/resultados/historial-de-bancos-fusionados-o-cerrados-17a709.json"
   },
   {
@@ -1099,7 +1099,7 @@
    ],
    "truncado": false,
    "bytes": 1425,
-   "sha256": "976b5c26e168abc3f1fca6c2bfc6b9262e5f7b4f90aa1aec5842d81de8d1c7ff",
+   "sha256": "25167bf1370b008c0c39d1666014dedc967ad3dacb630773441cebb9fbb26b3e",
    "url": "/api/v2/resultados/agregados-sectoriales-de-la-cmf-65e87f.json"
   },
   {
@@ -1115,7 +1115,7 @@
    ],
    "truncado": false,
    "bytes": 2266,
-   "sha256": "c61de1245e48f58fd7d243538e8f8c118bb4fe5c7020ba98a3f7cc2f629bb694",
+   "sha256": "4911bcce84438245a94ffb1546b9ccce9c8fba93cdd112bc7c5c781efcac53ae",
    "url": "/api/v2/resultados/total-de-activos-por-banco-ultimo-periodo-dd61ba.json"
   },
   {
@@ -1137,7 +1137,7 @@
    ],
    "truncado": false,
    "bytes": 27140,
-   "sha256": "d9d099a7d73f889ddaecfd7d2f7346cc4e5a47e1b86fe1f3b3cf1ed5580088ba",
+   "sha256": "d229fea590c548710ddee5229c13d24997593f90c050b978d4519ed9aeff1cf2",
    "url": "/api/v2/resultados/muestra-de-lineas-de-balance-b1-b2-142f86.json"
   },
   {
@@ -1154,7 +1154,7 @@
    ],
    "truncado": false,
    "bytes": 7516,
-   "sha256": "0101e15ec6c21b1436c79e39a6826f7d8be4c138c61057b2d938875533de6ea8",
+   "sha256": "2f101baebec87268f1d1185a7e1f272a4b7522875e11a445ab9d8fd53ef9feae",
    "url": "/api/v2/resultados/cobertura-de-balance-por-periodo-y-modelo-764c5a.json"
   },
   {
@@ -1170,7 +1170,7 @@
    ],
    "truncado": false,
    "bytes": 2231,
-   "sha256": "cc202656ef3e85284c8a0be024a09f23c80988ff9f944477912cea5c84f60a37",
+   "sha256": "7a5e90aeefd21ca725deac51009d484a1d3d36afd4d38ddedca4e806ad49b9f3",
    "url": "/api/v2/resultados/utilidad-del-ejercicio-por-banco-ultimo-periodo-c1244e.json"
   },
   {
@@ -1191,7 +1191,7 @@
    ],
    "truncado": false,
    "bytes": 19441,
-   "sha256": "853553e6a1e967dd90e5a4d241199ed9ded5a94572d64af13238edc29fd2273d",
+   "sha256": "c5f5f96c51c30888f13c18633770562ec7e771e1a27f438b63ba091f0a4d088c",
    "url": "/api/v2/resultados/muestra-de-lineas-de-resultados-r1-2a300a.json"
   },
   {
@@ -1207,7 +1207,7 @@
    ],
    "truncado": false,
    "bytes": 3636,
-   "sha256": "358504c54b9f43ef369e4f66d052ad23897d985987aa35a36d4cbaadeef51589",
+   "sha256": "7d5ce4364a51513c164b8979be010993128158709982ce90df44a2bf56aef213",
    "url": "/api/v2/resultados/cobertura-de-resultados-por-periodo-c6e2de.json"
   },
   {
@@ -1223,7 +1223,7 @@
    ],
    "truncado": false,
    "bytes": 3762,
-   "sha256": "570b5e39304fc557f114860135cb1bc402ef66f763d4f088c85d01a63d83e142",
+   "sha256": "c64567e81e616a726e479b3bc58794cd479e38a9b3683fb08261f3ea2353b911",
    "url": "/api/v2/resultados/tpm-y-tasa-interbancaria-ultimos-60-dias-9bc7ba.json"
   },
   {
@@ -1239,7 +1239,7 @@
    ],
    "truncado": false,
    "bytes": 2214,
-   "sha256": "355d2ae8126712473bc93b7ae688eee1df982780c6c8ec7a1a261f51d278b575",
+   "sha256": "ef20787ed2bde94eadf85a23eb45232824ae4ab8428329f6cb5eb5b715974c5c",
    "url": "/api/v2/resultados/curva-de-bonos-en-pesos-promedio-mensual-ultimos-5c9393.json"
   },
   {
@@ -1258,7 +1258,7 @@
    ],
    "truncado": false,
    "bytes": 2654,
-   "sha256": "f03e73ff311689a0a330f9f1de5692a4e5ebd09ad680d514f760531c78eef177",
+   "sha256": "2cdb4199f9e4abfeb5cd0ce6bfc17abadbfb08dd11350ff1c41a6365458593ce",
    "url": "/api/v2/resultados/curva-de-bonos-en-uf-ultimo-dato-disponible-por--bce2e5.json"
   },
   {
@@ -1273,7 +1273,7 @@
    ],
    "truncado": false,
    "bytes": 1900,
-   "sha256": "4aada377b00fcf0301b75fed7ebc9bca93bd2fa289c47fc4cfe95d8471303caf",
+   "sha256": "c2c07b86b8cb6f9e037422221aa0ea40b182402e002a4b359bf652fd9b1a0bc0",
    "url": "/api/v2/resultados/inflacion-implicita-a-5-y-10-anos-promedio-mensu-f209af.json"
   },
   {
@@ -1291,7 +1291,7 @@
    ],
    "truncado": false,
    "bytes": 4510,
-   "sha256": "cda3d844708ddfbc6369cb3b55d05da76fcfa1a7186ab21dfe297de96252610d",
+   "sha256": "c6fa8444d989e0d945bdc516298f432818adb7ae3f4fc301e007efb97add0855",
    "url": "/api/v2/resultados/swaps-de-camara-en-pesos-curva-90-dias-a-2-anos-2758c5.json"
   },
   {
@@ -1306,7 +1306,7 @@
    ],
    "truncado": false,
    "bytes": 1825,
-   "sha256": "c0062a36c6ffdb573a9d6c912a5f2cd9b3a173951dfd308d3f4bd5c19e095780",
+   "sha256": "c45658232b7418c9baea4226ba7e8acd1b2269c04305fe5fadf8fc6ffb163d26",
    "url": "/api/v2/resultados/tasa-de-la-fed-frente-a-la-tpm-de-chile-promedio-2698e8.json"
   },
   {
@@ -1320,7 +1320,7 @@
    ],
    "truncado": false,
    "bytes": 1817,
-   "sha256": "2b4fab9c91c2f246afb2c986694684fc1b2059b7333aaf73ffde9a7e693562a8",
+   "sha256": "1d497a68b1a2483afd1d5478f6185a4d5ed232067cb855455a235edc29eba74f",
    "url": "/api/v2/resultados/dolar-observado-ultimos-30-dias-habiles-8be1d9.json"
   },
   {
@@ -1337,7 +1337,7 @@
    ],
    "truncado": false,
    "bytes": 2570,
-   "sha256": "eeebb2e03d4b19dd354dbb14c01ac51acd9b5fd9c4f67f20e1205725684e4a09",
+   "sha256": "ddc7a0ed2f441a2cdf263bc0b060a2d73a2f8b8d774c98a95f7d7c0703f01414",
    "url": "/api/v2/resultados/dolar-observado-por-mes-promedio-minimo-maximo-y-d9a9c1.json"
   },
   {
@@ -1353,7 +1353,7 @@
    ],
    "truncado": false,
    "bytes": 2722,
-   "sha256": "87eecf268bbedfc6c67a516c1dda8ce67b28ead37374a085672aa1c7f1ec2536",
+   "sha256": "4d833bd4f510412ccde69e9a01cc138578b0f65811da88cf214d0afa96939ced",
    "url": "/api/v2/resultados/dolar-y-euro-observados-en-la-misma-fecha-4b24d1.json"
   },
   {
@@ -1368,7 +1368,7 @@
    ],
    "truncado": false,
    "bytes": 2333,
-   "sha256": "5f36c38270f3a983ec41ca97030a7b56409db1b8ffbeffcbfd099fe718b33994",
+   "sha256": "081f28574591adcb61e9d03c0ce376d2427ef1d53a4c1952e7d198ce629c4386",
    "url": "/api/v2/resultados/tipo-de-cambio-real-tcr-general-y-tcr-5-8698f8.json"
   },
   {
@@ -1383,7 +1383,7 @@
    ],
    "truncado": false,
    "bytes": 1968,
-   "sha256": "90d261ffc27da4b1a536c8d2469255de025d644865e7ad4daa6ff1601e9d7643",
+   "sha256": "f6dc80cf7150c93b4eb8e5b48304acee0eb9aa295a9e5a5c744b73c07bfef3f4",
    "url": "/api/v2/resultados/uf-valor-de-cierre-de-cada-mes-y-variacion-mensu-73d97c.json"
   },
   {
@@ -1398,7 +1398,7 @@
    ],
    "truncado": false,
    "bytes": 1968,
-   "sha256": "70980a95f312867cca3f4d75ce35fb9341314803b7f37aaa88eeb7d71d410a8c",
+   "sha256": "319e4225b72d2a976a9461d39d5f218635ec76e7a8b2b84c20fe42080c7542ee",
    "url": "/api/v2/resultados/uf-y-utm-vigentes-ultimo-valor-de-cada-mes-249a2e.json"
   },
   {
@@ -1414,7 +1414,7 @@
    ],
    "truncado": false,
    "bytes": 2726,
-   "sha256": "b6c7fd07c3eeaffe8b9564e81582917ff49bd59480bc4b78a6f7ab01e3d5ff5e",
+   "sha256": "83640003fa682299611e7aeb45caf093ab06418bef46cfef1522adaa1fc51885",
    "url": "/api/v2/resultados/inflacion-ipc-indice-y-variaciones-mensual-y-anu-0eb407.json"
   },
   {
@@ -1431,7 +1431,7 @@
    ],
    "truncado": false,
    "bytes": 3182,
-   "sha256": "900b973394c6c9a6fb13ba4d70c737a2c6174a2bac6d881a7ca41ac1cfcf0608",
+   "sha256": "44a464e4efc0e2ac17b16892827d3539badc396995656ec6b98cbb6c013aeab1",
    "url": "/api/v2/resultados/imacec-total-y-no-minero-con-variacion-anual-021cf9.json"
   },
   {
@@ -1447,7 +1447,7 @@
    ],
    "truncado": false,
    "bytes": 2794,
-   "sha256": "ca22e80320a2d88c9784a727c264fe48accdbd439780eab76f32492a09d53ba9",
+   "sha256": "214f23eb7d1e74852028c6c639fcf6ca537c9fb72f5d9b7d2a50d76cd84f701f",
    "url": "/api/v2/resultados/imacec-por-sector-comercio-y-servicios-93197c.json"
   },
   {
@@ -1462,7 +1462,7 @@
    ],
    "truncado": false,
    "bytes": 1940,
-   "sha256": "b1f734649d7a316d37d7251c654cdc61e8dc6c60996c3e4615593236c9bd898b",
+   "sha256": "daadcbedf332d2fef1a9ff530ce3379805aa4077bd5c05e03bddda1bd79f3b54",
    "url": "/api/v2/resultados/pib-trimestral-con-variacion-respecto-al-mismo-t-50c220.json"
   },
   {
@@ -1479,7 +1479,7 @@
    ],
    "truncado": false,
    "bytes": 3369,
-   "sha256": "28518451ab3519d071cb5c1dfcdec64e19dbb700b5bf63103c90c32e52931b57",
+   "sha256": "738f2650b10f1384a3e37371083bc6485ad5ddcff0a743cb1fa0ee9bd002f8d3",
    "url": "/api/v2/resultados/desocupacion-ocupados-y-fuerza-de-trabajo-ultimo-14474f.json"
   },
   {
@@ -1494,7 +1494,7 @@
    ],
    "truncado": false,
    "bytes": 2091,
-   "sha256": "cbbf771df487c528ee36e88f166c899f361103b5bc0905be0f19fa4ce6cdbcc2",
+   "sha256": "0a2d172ea289526bc18d15699717ceda8cc231b729f318e5da0d1125a72c1522",
    "url": "/api/v2/resultados/participacion-de-asalariados-sobre-ocupados-46b8e7.json"
   },
   {
@@ -1508,7 +1508,7 @@
    ],
    "truncado": false,
    "bytes": 1829,
-   "sha256": "511919e1b3109dbaa47cfe0904ed9a9febcf41e29597090cfd5c1d1e3c97a860",
+   "sha256": "d08f4d2620dcbf510db367bf5e9df583fb1725258faef19646d4a85fae4d898c",
    "url": "/api/v2/resultados/cobre-precio-diario-bml-ultimos-30-dias-e5c8d9.json"
   },
   {
@@ -1524,7 +1524,7 @@
    ],
    "truncado": false,
    "bytes": 2650,
-   "sha256": "3a30c06d56a90d4a640ee450e8722e93b4cd582af89e4d98fa221116ce6e9576",
+   "sha256": "72834b635b282b8b64e687d6786d0e2e788e74b0281bf722fba0bf30ed261ec2",
    "url": "/api/v2/resultados/cobre-promedio-mensual-y-referencia-bcch-con-var-3d0bbf.json"
   },
   {
@@ -1540,7 +1540,7 @@
    ],
    "truncado": false,
    "bytes": 2650,
-   "sha256": "650018bacfc63edc735cc37c169e67ade5a52d05bd135296e325a2e23661d61d",
+   "sha256": "a602f9c25eee34895556ae3dc39694d08f90ea5f2afe7be8cd57b45b5a9f5cee",
    "url": "/api/v2/resultados/oro-y-plata-ultimos-30-dias-7e379f.json"
   },
   {
@@ -1554,7 +1554,7 @@
    ],
    "truncado": false,
    "bytes": 1687,
-   "sha256": "f1db0d79b43df62e74a65f605ce72abf163824c6d83576c671d1311a8733ccd9",
+   "sha256": "5b057e1b3ddbb8285ab6f0829af41de36e8d191c03ef5cee01ebcf9269b40300",
    "url": "/api/v2/resultados/reservas-internacionales-ultimos-24-meses-d34a70.json"
   },
   {
@@ -1568,7 +1568,7 @@
    ],
    "truncado": false,
    "bytes": 1580,
-   "sha256": "2b200b9ebb199b7931980b54fe968ae97431649f54658121f38e4767eae3785f",
+   "sha256": "06e0a200b100ea6e5b5970defb959a3e0d3f8c5d9ac62148e2fb7884767f036c",
    "url": "/api/v2/resultados/deuda-publica-sobre-pib-serie-trimestral-7454d5.json"
   },
   {
@@ -1585,7 +1585,7 @@
    ],
    "truncado": false,
    "bytes": 2722,
-   "sha256": "d8d743a88c87f04c2c98659638f05b8e7d95c24a59a64e10b3f7e7d38a1b3225",
+   "sha256": "b1dd8bb37e399c8fed79c07561fbd82b149995957289e57a467ee22fe3f276b6",
    "url": "/api/v2/resultados/inflacion-anual-efectiva-frente-a-la-esperada-ee-c07925.json"
   },
   {
@@ -1601,7 +1601,7 @@
    ],
    "truncado": false,
    "bytes": 2139,
-   "sha256": "ee8a537bc4b1cde56ed48ba34cb11e8ad4631b78dcb00bca849666a8b207676e",
+   "sha256": "97a35f96df2ecce2626882cf8b6b53d090aec94b01a73d4dc236694f7c4ecd73",
    "url": "/api/v2/resultados/tpm-efectiva-frente-a-la-esperada-por-la-eee-f1cccc.json"
   },
   {
@@ -1616,7 +1616,7 @@
    ],
    "truncado": false,
    "bytes": 1657,
-   "sha256": "16b93fc7bf9aa2371ac0dc3dd7c75761cdd1aede6d176355b76eec9619c19716",
+   "sha256": "9a3384b58e54d8df54b68d499ea28217a545a989d8126f0085fa1b8477bd6cdd",
    "url": "/api/v2/resultados/encuesta-de-operadores-financieros-ultimas-20-en-aa63e2.json"
   },
   {
@@ -1636,7 +1636,7 @@
    ],
    "truncado": false,
    "bytes": 8008,
-   "sha256": "22888862e7b6ad16a0edf46965e1513857f7da4ab7a55da51e17bc1e735e70f7",
+   "sha256": "9c492b671d1a70e517c899e2a1bc726e658fb072948766d78b1b9fa4dbe0be8c",
    "url": "/api/v2/resultados/catalogo-series-frecuencia-unidad-y-ultima-fecha-4573aa.json"
   },
   {
@@ -1653,7 +1653,7 @@
    ],
    "truncado": false,
    "bytes": 1701,
-   "sha256": "2012f3ab3ba7af092ac6cd5281abb3de1b625b371bdfa9bbcc5e914e666149cf",
+   "sha256": "faaf3d1745c442f112673c9b02e0fe39d41a9f97dfa0484ea497d3ee2970529d",
    "url": "/api/v2/resultados/estado-de-la-ultima-consulta-al-bcch-por-grupo-b5c6d8.json"
   },
   {
@@ -1672,7 +1672,7 @@
    ],
    "truncado": false,
    "bytes": 5933,
-   "sha256": "3e9a5f265b4c2f78b92564809b246c5311ae9fc4a1540b9e883822c815690e46",
+   "sha256": "9eb211864b9dab7f9c907343b3afb3e5b9ca800141cd0bc03fbc4de09f415422",
    "url": "/api/v2/resultados/lista-por-segmento-y-licencia-catalogo-local-53671b.json"
   },
   {
@@ -1688,7 +1688,7 @@
    ],
    "truncado": false,
    "bytes": 1436,
-   "sha256": "98e2a0cdd61bad39a21537cecaaa06e8d7451ba93622d4a1e885a36f7b4df7c5",
+   "sha256": "12e6602a6110b0763eadc63ee4d078f25049c4f35d5f6bee31b26e4e7654438e",
    "url": "/api/v2/resultados/estado-consignado-en-la-lista-e19e45.json"
   },
   {
@@ -1703,7 +1703,7 @@
    ],
    "truncado": false,
    "bytes": 1641,
-   "sha256": "6625cc2111d8af1c803d38c52dc8c5308ace37f97528bfc9b84709823b6a2c7a",
+   "sha256": "a1877a8af803d27013f5b60c3015fa539adfc635b6434d9fe5f22bbebcef213f",
    "url": "/api/v2/resultados/tipos-de-licencia-consignados-939dc6.json"
   },
   {
@@ -1720,7 +1720,7 @@
    ],
    "truncado": false,
    "bytes": 1063,
-   "sha256": "ce9a6b7bc5c0c3ed86ea6d7a21ebbed726e1c9031d9a9c9d8ec2d4d0e2325d0f",
+   "sha256": "a3def0cbf8c3f105594d17f11a3295e98d82e1eff665736e0efa0f3da3c6edc3",
    "url": "/api/v2/resultados/segmentacion-por-linea-de-negocio-18540d.json"
   },
   {
@@ -1745,7 +1745,7 @@
    ],
    "truncado": false,
    "bytes": 112906,
-   "sha256": "6ae629aac2784fc966355425fc4512497dc83354339fa395eb9eeb911b565f43",
+   "sha256": "0bcd76099dc0bfbd03d3e9d9e881b28822c1eaa8f765b99545cfe5d9e1a1aae9",
    "url": "/api/v2/resultados/cuentas-de-balance-cmf-primeros-500-42bcb3.json"
   },
   {
@@ -1770,7 +1770,7 @@
    ],
    "truncado": false,
    "bytes": 109632,
-   "sha256": "6c24830569ce789471a0ce7bcc26f9436deff76fb196bb9441c1e11cb38ea759",
+   "sha256": "66121e5a56dd8f9737f0d111b6aaa12a398e1ca5f2ef9771530481f2e8d21d1f",
    "url": "/api/v2/resultados/cuentas-de-resultados-cmf-primeros-500-55ce02.json"
   },
   {
@@ -1788,7 +1788,7 @@
    ],
    "truncado": true,
    "bytes": 52947,
-   "sha256": "54529250a33e62dc96fd397f992709eae23b4b0d84392cc14211bce46ff8f01e",
+   "sha256": "77baf9df28c30fe6b77aac9e052c7e7f6265ff390bda21ea28f1ff2bafebef4e",
    "url": "/api/v2/resultados/utilidad-del-periodo-1-fila-por-estado-a1faed.json"
   },
   {
@@ -1804,7 +1804,7 @@
    ],
    "truncado": false,
    "bytes": 1204,
-   "sha256": "d553db3888bc9b3e7e4f48de173a97534046f9e4611f5ac057b2af3a9568dc44",
+   "sha256": "6a8040bb60b97063482e585d8be1988889d9e6634877804d078fbddb95a2bdcd",
    "url": "/api/v2/resultados/donde-se-repite-ganancia-perdida-9a8785.json"
   },
   {
@@ -1821,7 +1821,7 @@
    ],
    "truncado": false,
    "bytes": 3772,
-   "sha256": "0644ae519d24a6b7637264b0100059c9d2b96bd0e098ada27f28ee4fae0e4169",
+   "sha256": "47af2d8b506b713b759609209ec00da11eedcea668753a6b1ff28491780aef56",
    "url": "/api/v2/resultados/catalogo-de-corredoras-vigentes-a8dbef.json"
   },
   {
@@ -1836,7 +1836,7 @@
    ],
    "truncado": false,
    "bytes": 1956,
-   "sha256": "6b7dc4f1f0368fe1b4da40790dbd9b805e4d0f1e56050d5817f7eee0a8093084",
+   "sha256": "91b8c040917cf4b4e90edd732456c3ecea6dc4ad0b0c43a1ca74114df2e281ae",
    "url": "/api/v2/resultados/distribucion-por-conglomerado-6d2d35.json"
   },
   {
@@ -1853,7 +1853,7 @@
    ],
    "truncado": false,
    "bytes": 18198,
-   "sha256": "9e004dd630fdb777d7302beb7b47d1b8fd4bac7412aa530bb5315f2167d25f77",
+   "sha256": "1c739d68ccb9a3b9cd2581be63be816be48b8bee7033ace5977769601d411df5",
    "url": "/api/v2/resultados/catalogo-de-corredoras-por-grupo-financiero-826952.json"
   },
   {
@@ -1869,7 +1869,7 @@
    ],
    "truncado": false,
    "bytes": 4487,
-   "sha256": "c84150c7c411d583aca07311fbda72f74e914a2e05e9b5f63b6a54b5ba2555ce",
+   "sha256": "70313dbece5509e8aaf619b3d4e27f94d69e6e9b3820282bdbd971f4ec8c8de7",
    "url": "/api/v2/resultados/distribucion-de-corredoras-por-conglomerado-af4fec.json"
   },
   {
@@ -1887,7 +1887,7 @@
    ],
    "truncado": false,
    "bytes": 5176,
-   "sha256": "bce86635899d07c67cc7b24178620ea7be08bb1fcba6e5f84400a2d2f88e7b98",
+   "sha256": "b9a95098c0874ac2996bf131c6f4e0e215ad0d87cb3a0693e46e98df6c0b8328",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-intermediario-u-7d28ba.json"
   },
   {
@@ -1902,7 +1902,7 @@
    ],
    "truncado": false,
    "bytes": 3653,
-   "sha256": "b1a63f6a07fa3193fc62352073be47892ced3cc70840d3d07cca7c4a562e9437",
+   "sha256": "f590bd23a0b7976d9034114ec35eef46332ce9bc633d027a6c18e2352eea24e1",
    "url": "/api/v2/resultados/evolucion-de-los-corredores-de-bolsa-activos-tot-2dea8f.json"
   },
   {
@@ -1920,7 +1920,7 @@
    ],
    "truncado": false,
    "bytes": 5221,
-   "sha256": "fd83927330038be0f918db34a51d37997ead9e3d2bcee73a69142360e3a99cf7",
+   "sha256": "505e7ee5e763a665bf5d0663c1e8da0994dcb1834e0c0fddc7d1156abd883414",
    "url": "/api/v2/resultados/balance-completo-de-banchile-corredores-ultimo-t-31f63c.json"
   },
   {
@@ -1935,7 +1935,7 @@
    ],
    "truncado": false,
    "bytes": 3744,
-   "sha256": "ad758d3e7e02c8cfcce60919a206a00946884ed4ccd9d80e9180e83c4f6b015d",
+   "sha256": "652547ae3f05b6eff43422cd9b19239892432ae6c00934279e935382dccb0734",
    "url": "/api/v2/resultados/resultado-del-ejercicio-por-intermediario-2025-m-50a3b4.json"
   },
   {
@@ -1953,7 +1953,7 @@
    ],
    "truncado": false,
    "bytes": 5515,
-   "sha256": "73c609b30012e0fcf1fe8f0990e05c64ba05816768718f19fb1e3e931a6b2794",
+   "sha256": "a80384a23c4630000537dd687e2bbc7f1d0d0afa9b442e81e1f825b9d63a62d2",
    "url": "/api/v2/resultados/estructura-de-resultados-de-banchile-corredores--51bf0d.json"
   },
   {
@@ -1969,7 +1969,7 @@
    ],
    "truncado": false,
    "bytes": 5101,
-   "sha256": "9df06b51df47988fd845862d683081a3cf453bd716f15bddd69175e50083d2b4",
+   "sha256": "b3f20707aa874bbf88f95907da5b4b365247404547fa25fa497fe08b72f0abd9",
    "url": "/api/v2/resultados/catalogo-de-cuentas-fecu-de-resultados-472c9e.json"
   },
   {
@@ -1985,7 +1985,7 @@
    ],
    "truncado": false,
    "bytes": 2305,
-   "sha256": "763ba691e591d8d17c1d9ed878e885e9aa360dd9ac10b1b220bbabaf2f79a0f6",
+   "sha256": "45a7842d2be3e16d6a744dd87db7c7ce0d424c94ad002d04a50b412e961da1e2",
    "url": "/api/v2/resultados/catalogo-de-securitizadoras-vigentes-vs-historic-96787b.json"
   },
   {
@@ -2001,7 +2001,7 @@
    ],
    "truncado": false,
    "bytes": 2073,
-   "sha256": "5aca4648bd13a33a844cdb7392e72184b9131446d33913d2933118c04408e66f",
+   "sha256": "b476a79fbebecc2e20204936f7d06c37f0a57b5cd597692f42ff60d0483c4581",
    "url": "/api/v2/resultados/securitizadoras-con-emisiones-activas-cmf-52c2e1.json"
   },
   {
@@ -2020,7 +2020,7 @@
    ],
    "truncado": false,
    "bytes": 2221,
-   "sha256": "c4b8268673e5796da946803396411d2ad44505e76ceb97d677ac83f819a5ffe8",
+   "sha256": "3e635680c7ae4d980355fdeb64af4070f84384727409deeb9d2c764ab4e547ea",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-securitizadora--3cfaa0.json"
   },
   {
@@ -2035,7 +2035,7 @@
    ],
    "truncado": false,
    "bytes": 3584,
-   "sha256": "e850b883700eec6e2d79b8b908d49e245d63d15e9d785c1c71982664bbf85181",
+   "sha256": "d6eb2b9ffca082094054b809a466371c18948913d27d17124cae2f3158c00e9f",
    "url": "/api/v2/resultados/evolucion-del-sector-activos-totales-por-trimest-c0d06c.json"
   },
   {
@@ -2053,7 +2053,7 @@
    ],
    "truncado": false,
    "bytes": 3382,
-   "sha256": "b0d3449879432a3337373fe3a50b6c95535482f7f28a109fd8964ec44a8fd701",
+   "sha256": "dabf3d45ae531f5cc2f1616f3f29b64bb44fa4caaa147619034d6c489a330af3",
    "url": "/api/v2/resultados/balance-completo-de-bci-securitizadora-ultimo-tr-f1004f.json"
   },
   {
@@ -2070,7 +2070,7 @@
    ],
    "truncado": false,
    "bytes": 1884,
-   "sha256": "a4a49f562e6f0f5363d43b65e5d8f7a9b64cec03e947a4cc4fd45df1013ae939",
+   "sha256": "d2dc479935b2115abef240bef488a07da510de676b78c86fd0664d1a2e4c36f5",
    "url": "/api/v2/resultados/ingresos-y-utilidad-por-securitizadora-ejercicio-6670ee.json"
   },
   {
@@ -2086,7 +2086,7 @@
    ],
    "truncado": false,
    "bytes": 1093,
-   "sha256": "a706df2dbfabc3201d3c77e54e94eecbc9a8bdcadc5328a4f5c23ad82be03ae8",
+   "sha256": "5c88820a2e51889a6c2dc02a38e50e724d2e610970f765fe2df61da646fd0c05",
    "url": "/api/v2/resultados/por-que-hay-que-filtrar-ganancia-perdida-aparece-5f46a7.json"
   },
   {
@@ -2101,7 +2101,7 @@
    ],
    "truncado": false,
    "bytes": 1540,
-   "sha256": "871dfc19ec9d7eeaed2142221cdc9e38eb907a90c6add69d63a60c0f6a128330",
+   "sha256": "16e13f5f49b7c8e05e250ee1d687e323c13652ff0768cbb0d5fccca4ba1aa7cd",
    "url": "/api/v2/resultados/utilidad-del-sector-por-ano-cierres-de-diciembre-aca385.json"
   },
   {
@@ -2118,7 +2118,7 @@
    ],
    "truncado": false,
    "bytes": 2640,
-   "sha256": "3a93ea2206097b8dc7074e66c73de05b3f049874128e9ed96cfbdbe49ad3dc67",
+   "sha256": "45433cd47ca97b381dd3f59caed628a531235efb58ff6c86c8d9dc23cfa08165",
    "url": "/api/v2/resultados/estado-de-resultados-completo-de-bci-securitizad-204842.json"
   },
   {
@@ -2133,7 +2133,7 @@
    ],
    "truncado": false,
    "bytes": 1577,
-   "sha256": "ffcacf2eecb00f4c53dbb58f4f724bde48567906b0fe1e72052c390bb7bb16b1",
+   "sha256": "52a4cf5af6cb7b2e1336e085deb92d4aee2323d9132f849dfa8d7c9a26598d04",
    "url": "/api/v2/resultados/lineas-por-clase-de-colateral-00d0bd.json"
   },
   {
@@ -2152,7 +2152,7 @@
    ],
    "truncado": false,
    "bytes": 4661,
-   "sha256": "fdc25d27d3be366751b28c9a62feb49f5d44bdfae39ca6edb3a302a27078cb1c",
+   "sha256": "cd439f7679feeefe0bb54bb28b3b5594372dc5bd4c94cfac9971df25ee7dbd2c",
    "url": "/api/v2/resultados/inscripciones-por-moneda-y-monto-7560ff.json"
   },
   {
@@ -2167,7 +2167,7 @@
    ],
    "truncado": false,
    "bytes": 1803,
-   "sha256": "ab447b74e1e2269b4ab0df4fa9ec216b045060cb451c767729a70b39ea774c7a",
+   "sha256": "8be2ffe25a82119c27fa26505a34ebadb42e17f0e5257c4087ffa0195e6b0a38",
    "url": "/api/v2/resultados/cobertura-por-ano-20102013-sin-datos-396a2f.json"
   },
   {
@@ -2184,7 +2184,7 @@
    ],
    "truncado": false,
    "bytes": 3722,
-   "sha256": "ccf64ea5792160020f0bd634603cac7607b4a7eab9dbb434f80b5ac987ca4cc3",
+   "sha256": "34e789bfdb640413cbf3ac7f7b49e3efe587368acfb89afdc2f5f9fa7a02e4a6",
    "url": "/api/v2/resultados/totales-por-patrimonio-diciembre-2025-717933.json"
   },
   {
@@ -2201,7 +2201,7 @@
    ],
    "truncado": false,
    "bytes": 2132,
-   "sha256": "daf6a94e6f70e177e9c883db682df7c431865115aa7137e782ee1dd7565e67fe",
+   "sha256": "f350381eb6826e945f1e1d56d8effeb05e64037f771ea72b2f8d00a7194a4c42",
    "url": "/api/v2/resultados/agregado-del-sector-por-cierre-9af0b2.json"
   },
   {
@@ -2218,7 +2218,7 @@
    ],
    "truncado": false,
    "bytes": 1988,
-   "sha256": "2e497c716a0b9efdb52b2263cb1c2ed00caf90004da61a3adbeb7a3a2109a9d4",
+   "sha256": "34970258034dd89a2d0442a99f6a6ed4a89b3028b47130c034618064281b5879",
    "url": "/api/v2/resultados/por-securitizadora-diciembre-2025-dc0352.json"
   },
   {
@@ -2234,7 +2234,7 @@
    ],
    "truncado": false,
    "bytes": 4589,
-   "sha256": "c73a590a7fc6eabdf76694152294ba9d949920616203cd5c59225e6510be273f",
+   "sha256": "6843266cc57ce69adbeb32afb53ed35c43f7726018069c7c3cb3d38b1fb78856",
    "url": "/api/v2/resultados/balance-completo-de-un-patrimonio-ca49f0.json"
   },
   {
@@ -2250,7 +2250,7 @@
    ],
    "truncado": false,
    "bytes": 6063,
-   "sha256": "4639298ab41ebd8c434b4322f52d10fb2149b99b03dd05f27104d64f5fd0cb69",
+   "sha256": "cbf1573df839dd2e27b0a9ce595a3827972af3fb75916dd39cb1b6e335a83c4f",
    "url": "/api/v2/resultados/pasivos-de-diciembre-2025-por-cuenta-b5848b.json"
   },
   {
@@ -2266,7 +2266,7 @@
    ],
    "truncado": false,
    "bytes": 3914,
-   "sha256": "658d388663fbeed69a80f25093f6c25a51ba2172c05f974cfecd832bae46d88e",
+   "sha256": "11576f7b166bbb5b8b3506ac2c88bbb983c5b0dd47fd92920f2614128c924b08",
    "url": "/api/v2/resultados/cuentas-mas-frecuentes-por-rubro-747b5d.json"
   },
   {
@@ -2284,7 +2284,7 @@
    ],
    "truncado": false,
    "bytes": 1925,
-   "sha256": "aded4aba9219f35e111a65bb77ff1b874bfe2cd5a7d5c56641a3b4421e87bb23",
+   "sha256": "db7f5865bca5f3c0469b26fd6649a7d26dfd6fc6f4fec46d52060f9c11d85521",
    "url": "/api/v2/resultados/directorio-de-cooperativas-fiscalizadas-8c031f.json"
   },
   {
@@ -2299,7 +2299,7 @@
    ],
    "truncado": false,
    "bytes": 1002,
-   "sha256": "374ccebe5ec28eb61580c62d13c4a2422f053d3f26db3c707a4940f9f5232c41",
+   "sha256": "f8fd1fc6f22f01c0a052827ba3a50c785c20745532857124a2f412dd43bf36b9",
    "url": "/api/v2/resultados/distribucion-regional-de-cooperativas-7bea03.json"
   },
   {
@@ -2317,7 +2317,7 @@
    ],
    "truncado": false,
    "bytes": 1666,
-   "sha256": "62f31d16dc510704f84c99d4fb66176b458c51842b850f9332e746bfe390eac5",
+   "sha256": "73f26422700e73029bd1cb41c20f5e81822922385e9744056526a0d4c006ada9",
    "url": "/api/v2/resultados/catalogo-ccaf-vigentes-vs-absorbidas-a4c741.json"
   },
   {
@@ -2334,7 +2334,7 @@
    ],
    "truncado": false,
    "bytes": 1580,
-   "sha256": "095e1a21232f57002f6bb3fb46c07c7cb382c9d026005322165f8b2aa430bae5",
+   "sha256": "f0435ee0b6848bf6667f7acd78ad12c08a2fa4b9be4b5d1021438a34eb255b93",
    "url": "/api/v2/resultados/ccaf-emisoras-de-bonos-publicos-cmf-cf538c.json"
   },
   {
@@ -2351,7 +2351,7 @@
    ],
    "truncado": false,
    "bytes": 1226,
-   "sha256": "241db44820febea47118e4b62d43cbe4e79268733722ecbd34a384b189df78ba",
+   "sha256": "9324b2d4936bd8348ebef9174aba5a308c0a240d9815c4b5c80682a392f26209",
    "url": "/api/v2/resultados/ccaf-supervisadas-exclusivamente-por-suseso-881802.json"
   },
   {
@@ -2370,7 +2370,7 @@
    ],
    "truncado": false,
    "bytes": 1776,
-   "sha256": "688bd3d793eade5535b7df424e729d1ccc6b85200e3681c3914ec5c53605f979",
+   "sha256": "b582c330162c2625df6564e4cf21e844dfe0a05fcb7de414d5de46a10289793c",
    "url": "/api/v2/resultados/activos-pasivos-y-patrimonio-por-ccaf-ultimo-tri-bca2ef.json"
   },
   {
@@ -2385,7 +2385,7 @@
    ],
    "truncado": false,
    "bytes": 3642,
-   "sha256": "16fb65dbe6fe4b546cbe639a3d7de8fce89ef93ecb49312cfe97cf4e7a95a07c",
+   "sha256": "4212e52bf8ef0862bc1ba3b85c058a0c9e2d7607da88119085f5ce47d5fc7302",
    "url": "/api/v2/resultados/evolucion-del-sector-activos-totales-por-trimest-6b53fd.json"
   },
   {
@@ -2403,7 +2403,7 @@
    ],
    "truncado": false,
    "bytes": 5921,
-   "sha256": "cc242e184b40136fd66335ef722ef1be853d965cb1c106c3b0b30b73f6b7ac00",
+   "sha256": "8dd3aa39731ed2b1bd0f2a6e73519924b40afe34f9bde0d259500239ee6d39f0",
    "url": "/api/v2/resultados/balance-completo-de-ccaf-los-andes-ultimo-trimes-8b33d5.json"
   },
   {
@@ -2420,7 +2420,7 @@
    ],
    "truncado": false,
    "bytes": 1554,
-   "sha256": "739b36e72ae2c8365b33bedcb5c6da81499e886853cae2906c7dfd8d613ac4b5",
+   "sha256": "9ad6646aadeb27bb58c939a26877d3ca136e0f9f6713da885d82f07b62ba050a",
    "url": "/api/v2/resultados/ingresos-y-utilidad-por-ccaf-ejercicio-2025-mm-f6bd8a.json"
   },
   {
@@ -2436,7 +2436,7 @@
    ],
    "truncado": false,
    "bytes": 1008,
-   "sha256": "713b055fda02ffa43b9de85307025ec320fc58f723cb7e92cd498f944b8957d8",
+   "sha256": "db06bd7d50d1fbcf4bf9ed45768bed52ebf43cb88b411e19c21ec5728a4fc836",
    "url": "/api/v2/resultados/por-que-hay-que-filtrar-ganancia-perdida-aparece-d1555d.json"
   },
   {
@@ -2451,7 +2451,7 @@
    ],
    "truncado": false,
    "bytes": 1536,
-   "sha256": "7e6fee490306f264547a57ab30d33fd0eed6a6f55e59d9e3e4a7f544c68e02b5",
+   "sha256": "a022d50519aa684c69d7c40e1bbfa4e71ec69da1c52caf5ab5466c4c7a20c058",
    "url": "/api/v2/resultados/utilidad-del-sector-por-ano-cierres-de-diciembre-fdb371.json"
   },
   {
@@ -2468,7 +2468,7 @@
    ],
    "truncado": false,
    "bytes": 3599,
-   "sha256": "cf5cf6439e874a715e0cdfdebf10d765431c96ae09d8b8659c92eaae01cd2fab",
+   "sha256": "033cc608fa47392b192438f2ef7796cb26221d9642107d665fa753e11a8c45e4",
    "url": "/api/v2/resultados/estado-de-resultados-completo-de-ccaf-los-andes--b8a726.json"
   },
   {
@@ -2484,7 +2484,7 @@
    ],
    "truncado": false,
    "bytes": 3028,
-   "sha256": "ded5cf082ccd7dc01e357c363f4cede9c5e77e973bee50342497cff778ca57f8",
+   "sha256": "18170aaa007327e76f94215aede08bbecfb535fb63407bf1bdf6548ffdde689f",
    "url": "/api/v2/resultados/directorio-de-infraestructuras-0aae44.json"
   },
   {
@@ -2499,7 +2499,7 @@
    ],
    "truncado": false,
    "bytes": 1392,
-   "sha256": "d1e4ca5d70fa692f8d905002ac913906348208b902949852bac9a2c66dfefb5d",
+   "sha256": "ef7d29946bf4f5f63a7f523bada2ee5360e260b822d37f34eabf693bf82cd118",
    "url": "/api/v2/resultados/camaras-y-contrapartes-centrales-cb2f0d.json"
   },
   {
@@ -2515,7 +2515,7 @@
    ],
    "truncado": false,
    "bytes": 2172,
-   "sha256": "8a7efafde57c64f147634104d2a3dfbb531596485b1b3f763a75188f3b0a2f4f",
+   "sha256": "9ec8dc3ca3511db0b06513170b92e56148b6a83950a8d33ea7f190431a851846",
    "url": "/api/v2/resultados/prestadores-vigentes-9a9994.json"
   },
   {
@@ -2529,7 +2529,7 @@
    ],
    "truncado": false,
    "bytes": 858,
-   "sha256": "3686eae4e10a3e3d01968962614fc04aac42c832bdcec2c569a5cbc0ed578a9d",
+   "sha256": "0fbf06023f8973d76f5118e7c9bcbc4485893a09df77a4f24dc8802b983b6d61",
    "url": "/api/v2/resultados/distribucion-regional-28aee1.json"
   },
   {
@@ -2545,7 +2545,7 @@
    ],
    "truncado": false,
    "bytes": 1474,
-   "sha256": "d1073c24ab6160d7b144bc23e8866b7ffb71688e3f5a261a4fe660cad18a7f2e",
+   "sha256": "c873ceb6c2fc39dab38ea4bb591db72a9d873a2dad47b05c0cfd8624f280c275",
    "url": "/api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"
   },
   {
@@ -2561,7 +2561,7 @@
    ],
    "truncado": false,
    "bytes": 1629,
-   "sha256": "ae5105552acbac2ad76edf31cbd0d1f1f23141d3f34e24ddbd80920ef03e78d9",
+   "sha256": "66eaa5ce93d0bc41804c15017a613501a37f93144cc163ed69d6c546d9c2dd43",
    "url": "/api/v2/resultados/fondos-mutuos-posiciones-por-tipo-sin-sumar-valo-449882.json"
   },
   {
@@ -2578,7 +2578,7 @@
    ],
    "truncado": false,
    "bytes": 1610,
-   "sha256": "4c9ba0df9d15f7c233c5a77f3dcbc89dfe937580cfb6a3c10e5fe99d7e585ecc",
+   "sha256": "7941ec96851949786cf8e4e9f39bba45b644f21e8885b150f65c83ac038c3484",
    "url": "/api/v2/resultados/renta-fija-de-seguros-ultimo-periodo-acf3bb.json"
   },
   {
@@ -2595,7 +2595,7 @@
    ],
    "truncado": false,
    "bytes": 1269,
-   "sha256": "419b25c457409a7c0d973aa1c81fc305cb8b5b5fe758399c5a68f89da2402695",
+   "sha256": "14ed0cd7f09e4b631eb55080b2108ffe3836904b42fd79346899ecaac1e3c146",
    "url": "/api/v2/resultados/derivados-de-seguros-por-tipo-ultimo-periodo-d13424.json"
   },
   {
@@ -2611,7 +2611,7 @@
    ],
    "truncado": false,
    "bytes": 1595,
-   "sha256": "a755e25c0128676725fd42a2a01e8fd612c6b624e7a275c8b326ed87c61060f8",
+   "sha256": "adabe178a6ce9de6de7ba701a1ddf4ca6842ed58b4f10308c5cb26cbb237561e",
    "url": "/api/v2/resultados/cartera-extranjera-ffmm-por-pais-ultimo-periodo-038f43.json"
   },
   {
@@ -2629,7 +2629,7 @@
    ],
    "truncado": false,
    "bytes": 4688,
-   "sha256": "54e6362235a17b1f3a9a3a93f7e583f99cf9bf68f7b576f7b484224998c9957d",
+   "sha256": "935a8e3b26b8c8e49e85f83ed7b7be66a1c44c85c3c35cb7b1eecf9b775ebe4b",
    "url": "/api/v2/resultados/fondos-de-inversion-cartera-nacional-por-tipo-y--5736e9.json"
   },
   {
@@ -2647,7 +2647,7 @@
    ],
    "truncado": false,
    "bytes": 8448,
-   "sha256": "d00b8ce8a5a2c6713ab63d8bc6d507a5bf5e7a4fdbd72af991f041d533e12317",
+   "sha256": "651e9cd251029ff74ebf04f3670dcdb7c308ca6107c15adaf9c7dd4e14cc2937",
    "url": "/api/v2/resultados/aseguradoras-que-reportan-7ece34.json"
   }
  ]
