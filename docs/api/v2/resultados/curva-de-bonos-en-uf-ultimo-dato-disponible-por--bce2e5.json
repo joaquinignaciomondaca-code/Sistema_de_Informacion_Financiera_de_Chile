@@ -3,7 +3,7 @@
  "id": "curva-de-bonos-en-uf-ultimo-dato-disponible-por--bce2e5",
  "titulo": "Curva de bonos en UF: último dato disponible por plazo",
  "origen": "explorador",
- "data_release": "2026-12-24.d59c47859ae4",
+ "data_release": "2026-12-25.ff68cf9e5554",
  "generado": "2026-12-25",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -19,6 +19,15 @@
  "filas": 20,
  "truncado": false,
  "datos": [
+  [
+   "2026-12-23",
+   null,
+   2.03,
+   2.53,
+   2.76,
+   null,
+   null
+  ],
   [
    "2026-12-22",
    null,
@@ -187,15 +196,6 @@
    1.8,
    2.42,
    2.79,
-   null,
-   null
-  ],
-  [
-   "2026-11-24",
-   null,
-   1.8,
-   2.46,
-   2.8,
    null,
    null
   ]

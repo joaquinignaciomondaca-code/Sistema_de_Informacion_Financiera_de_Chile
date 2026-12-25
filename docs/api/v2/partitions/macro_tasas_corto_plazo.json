@@ -6,15 +6,15 @@
  "particiones": [
   {
    "archivo": "outputs/macro/macro_tasas_corto_plazo.parquet",
-   "bytes": 13798,
+   "bytes": 13796,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_tasas_corto_plazo.parquet",
    "periodo": "macro_tasas_corto_plazo",
-   "sha256": "48c60a88aa206498a600d4b7a39913a999f834c489bd3b667204a306bd62f550"
+   "sha256": "1400c83f76d6074cf12514363e64f5af6dbedbd6b20367c16b61ab101563f833"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 13798,
+  "bytes": 13796,
   "filas": 3234
  },
  "version": "2.3.0"
