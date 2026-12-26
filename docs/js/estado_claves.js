@@ -2,7 +2,7 @@
 // Fuente: docs/api/claves.csv, medido sobre todas las filas publicadas.
 // data_release: 2026-12-25.ff68cf9e5554
 window.ESTADO_CLAVES = {
- "generado": "2026-12-25",
+ "generado": "2026-12-26",
  "data_release": "2026-12-25.ff68cf9e5554",
  "como_se_genera": "python3 scripts/build_estado_claves.py",
  "resumen": {
