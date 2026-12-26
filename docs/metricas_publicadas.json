@@ -8,7 +8,7 @@
     "particiones_rutas_y_conteos_iguales_por_objeto": true
   },
   "contrato": "sif/metricas-publicadas",
-  "data_release": "2026-12-25.ff68cf9e5554",
+  "data_release": "2026-12-26.97cf1dce28dd",
   "definiciones": {
     "alcance_principal": "Elementos en niveles visibles (núcleo, instituciones y contexto), según el alcance editorial de docs/vocabulario.json.",
     "auxiliares_sql": "Parquet compactos que DuckDB usa para algunas consultas; son copias de lectura, no objetos adicionales ni filas únicas de cobertura.",
@@ -29,13 +29,13 @@
     "api_v2": {
       "archivos_unicos": 743,
       "artefacto": "api/v2/catalog.json",
-      "bytes": 524979322,
+      "bytes": 524979324,
       "con_archivo": 86,
       "con_archivo_sin_filas": 1,
       "con_filas": 85,
       "consultas": 159,
-      "data_release": "2026-12-25.ff68cf9e5554",
-      "filas": 21134008,
+      "data_release": "2026-12-26.97cf1dce28dd",
+      "filas": 21134009,
       "objetos": 90,
       "particiones": 743,
       "por_estado": {
@@ -55,9 +55,9 @@
     "descargas": {
       "archivos_unicos": 743,
       "artefacto": "js/download_catalog.js",
-      "bytes_total": 524979322,
+      "bytes_total": 524979324,
       "elementos": 90,
-      "filas_total": 21134008,
+      "filas_total": 21134009,
       "fuera_de_foco": {
         "bytes": 1921789,
         "elementos": 15,
@@ -193,10 +193,10 @@
           "periodo": null
         },
         "macro": {
-          "bytes": 585111,
+          "bytes": 585113,
           "elementos": 24,
           "etiqueta": "Macroeconomía y Tasas",
-          "filas": 42024,
+          "filas": 42025,
           "fuentes": [
             "BCCh"
           ],
@@ -272,22 +272,22 @@
         }
       },
       "principal": {
-        "bytes": 523054944,
+        "bytes": 523054946,
         "elementos": 74,
-        "filas": 21031657
+        "filas": 21031658
       },
       "variantes": 1
     },
     "inventario_etl": {
       "artefacto": "data_manifest.json",
-      "filas": 21134008,
+      "filas": 21134009,
       "tablas": 89
     }
   },
   "lecturas_duckdb": {
     "archivos_unicos": 747,
-    "bytes": 570419692,
-    "filas_almacenadas": 24928659,
+    "bytes": 570419694,
+    "filas_almacenadas": 24928660,
     "nota": "Suma archivos del contrato y copias compactas de consulta; contiene filas repetidas entre recursos y no representa cobertura única."
   },
   "puentes_reconciliacion": {
