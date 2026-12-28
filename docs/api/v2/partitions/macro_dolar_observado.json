@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/macro/macro_dolar_observado.parquet",
-   "bytes": 25017,
+   "bytes": 25022,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_dolar_observado.parquet",
    "periodo": "macro_dolar_observado",
-   "sha256": "dccb6255a61a92a25f48406f573ced2135e0c2ceea0700ce9b967e12bfb32f4d"
+   "sha256": "f9bf58b522493cb7d00479bb493e8a82f5f462e2bfc9dcb017337e0cb99986fd"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 25017,
-  "filas": 3233
+  "bytes": 25022,
+  "filas": 3234
  },
  "version": "2.3.0"
 }

@@ -6,16 +6,16 @@
  "particiones": [
   {
    "archivo": "outputs/macro/macro_tipo_cambio_multilateral.parquet",
-   "bytes": 43031,
+   "bytes": 43037,
    "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_tipo_cambio_multilateral.parquet",
    "periodo": "macro_tipo_cambio_multilateral",
-   "sha256": "f7692c256fb9015e7b0f10b965e4712473ad2503acae0c55e548593a66960f10"
+   "sha256": "c9e44f64b07c2a5528c416bd8ff02977e45d4d5617184532cc8e681d37d52bf8"
   }
  ],
  "total": {
   "archivos": 1,
-  "bytes": 43031,
-  "filas": 3233
+  "bytes": 43037,
+  "filas": 3234
  },
  "version": "2.3.0"
 }
