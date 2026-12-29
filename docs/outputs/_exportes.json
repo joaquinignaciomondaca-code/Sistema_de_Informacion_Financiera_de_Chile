@@ -4720,43 +4720,43 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_tasas_corto_plazo.parquet",
-     "bytes": 13795
+     "bytes": 13799
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_tasas_corto_plazo.completo.csv",
-    "bytes": 88242,
-    "filas": 3235
+    "bytes": 88267,
+    "filas": 3236
    },
    "json": {
     "ruta": "outputs/macro/macro_tasas_corto_plazo.completo.json",
-    "bytes": 261566
+    "bytes": 261648
    },
    "nota": null,
-   "filas": 3235,
+   "filas": 3236,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_tasas_corto_plazo.parquet",
-      "bytes": 13795
+      "bytes": 13799
      }
     ],
     "where": "",
-    "filas": 3235
+    "filas": 3236
    }
   },
   "macro_swaps_camara": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_swaps_camara.parquet",
-     "bytes": 79826
+     "bytes": 79808
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_swaps_camara.completo.csv",
-    "bytes": 302003,
+    "bytes": 302007,
     "filas": 3249
    },
    "json": {
@@ -4769,7 +4769,7 @@
     "archivos": [
      {
       "ruta": "outputs/macro/macro_swaps_camara.parquet",
-      "bytes": 79826
+      "bytes": 79808
      }
     ],
     "where": "",
@@ -4870,90 +4870,90 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_dolar_observado.parquet",
-     "bytes": 25022
+     "bytes": 25026
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_dolar_observado.completo.csv",
-    "bytes": 83893,
-    "filas": 3234
+    "bytes": 83920,
+    "filas": 3235
    },
    "json": {
     "ruta": "outputs/macro/macro_dolar_observado.completo.json",
-    "bytes": 258487
+    "bytes": 258568
    },
    "nota": null,
-   "filas": 3234,
+   "filas": 3235,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_dolar_observado.parquet",
-      "bytes": 25022
+      "bytes": 25026
      }
     ],
     "where": "",
-    "filas": 3234
+    "filas": 3235
    }
   },
   "macro_euro_observado": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_euro_observado.parquet",
-     "bytes": 24803
+     "bytes": 24806
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_euro_observado.completo.csv",
-    "bytes": 84479,
-    "filas": 3234
+    "bytes": 84506,
+    "filas": 3235
    },
    "json": {
     "ruta": "outputs/macro/macro_euro_observado.completo.json",
-    "bytes": 255840
+    "bytes": 255920
    },
    "nota": null,
-   "filas": 3234,
+   "filas": 3235,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_euro_observado.parquet",
-      "bytes": 24803
+      "bytes": 24806
      }
     ],
     "where": "",
-    "filas": 3234
+    "filas": 3235
    }
   },
   "macro_tipo_cambio_multilateral": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_tipo_cambio_multilateral.parquet",
-     "bytes": 43037
+     "bytes": 43043
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_tipo_cambio_multilateral.completo.csv",
-    "bytes": 126545,
-    "filas": 3234
+    "bytes": 126585,
+    "filas": 3235
    },
    "json": {
     "ruta": "outputs/macro/macro_tipo_cambio_multilateral.completo.json",
-    "bytes": 650307
+    "bytes": 650509
    },
    "nota": null,
-   "filas": 3234,
+   "filas": 3235,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_tipo_cambio_multilateral.parquet",
-      "bytes": 43037
+      "bytes": 43043
      }
     ],
     "where": "",
-    "filas": 3234
+    "filas": 3235
    }
   },
   "macro_tipo_cambio_real": {
@@ -4990,30 +4990,30 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_uf.parquet",
-     "bytes": 35860
+     "bytes": 35871
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_uf.completo.csv",
-    "bytes": 132409,
-    "filas": 4745
+    "bytes": 132437,
+    "filas": 4746
    },
    "json": {
     "ruta": "outputs/macro/macro_uf.completo.json",
-    "bytes": 317437
+    "bytes": 317504
    },
    "nota": null,
-   "filas": 4745,
+   "filas": 4746,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_uf.parquet",
-      "bytes": 35860
+      "bytes": 35871
      }
     ],
     "where": "",
-    "filas": 4745
+    "filas": 4746
    }
   },
   "macro_utm": {
@@ -5170,60 +5170,60 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_cobre.parquet",
-     "bytes": 33606
+     "bytes": 33611
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_cobre.completo.csv",
-    "bytes": 91074,
-    "filas": 3307
+    "bytes": 91101,
+    "filas": 3308
    },
    "json": {
     "ruta": "outputs/macro/macro_cobre.completo.json",
-    "bytes": 424670
+    "bytes": 424798
    },
    "nota": null,
-   "filas": 3307,
+   "filas": 3308,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_cobre.parquet",
-      "bytes": 33606
+      "bytes": 33611
      }
     ],
     "where": "",
-    "filas": 3307
+    "filas": 3308
    }
   },
   "macro_metales_preciosos": {
    "archivos": [
     {
      "ruta": "outputs/macro/macro_metales_preciosos.parquet",
-     "bytes": 47588
+     "bytes": 47603
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_metales_preciosos.completo.csv",
-    "bytes": 112128,
-    "filas": 3234
+    "bytes": 112165,
+    "filas": 3235
    },
    "json": {
     "ruta": "outputs/macro/macro_metales_preciosos.completo.json",
-    "bytes": 351384
+    "bytes": 351495
    },
    "nota": null,
-   "filas": 3234,
+   "filas": 3235,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_metales_preciosos.parquet",
-      "bytes": 47588
+      "bytes": 47603
      }
     ],
     "where": "",
-    "filas": 3234
+    "filas": 3235
    }
   },
   "macro_reservas_internacionales": {
@@ -5260,30 +5260,30 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_tasa_referencia_fed.parquet",
-     "bytes": 12374
+     "bytes": 12395
     }
    ],
    "where": "",
    "csv": {
     "ruta": "outputs/macro/macro_tasa_referencia_fed.completo.csv",
-    "bytes": 79515,
-    "filas": 3373
+    "bytes": 79635,
+    "filas": 3378
    },
    "json": {
     "ruta": "outputs/macro/macro_tasa_referencia_fed.completo.json",
-    "bytes": 231267
+    "bytes": 231612
    },
    "nota": null,
-   "filas": 3373,
+   "filas": 3378,
    "firma": {
     "archivos": [
      {
       "ruta": "outputs/macro/macro_tasa_referencia_fed.parquet",
-      "bytes": 12374
+      "bytes": 12395
      }
     ],
     "where": "",
-    "filas": 3373
+    "filas": 3378
    }
   },
   "macro_deuda_publica_pct_pib": {
@@ -5410,7 +5410,7 @@
    "archivos": [
     {
      "ruta": "outputs/macro/macro_series_catalogo.parquet",
-     "bytes": 10968
+     "bytes": 10971
     }
    ],
    "where": "",
@@ -5429,7 +5429,7 @@
     "archivos": [
      {
       "ruta": "outputs/macro/macro_series_catalogo.parquet",
-      "bytes": 10968
+      "bytes": 10971
      }
     ],
     "where": "",
@@ -7077,7 +7077,7 @@
    }
   }
  },
- "generado": "2026-12-29T12:54:14+00:00",
+ "generado": "2026-12-29T17:57:31+00:00",
  "parametros": {
   "csv_max_mb": 10,
   "json_max_mb": 5,

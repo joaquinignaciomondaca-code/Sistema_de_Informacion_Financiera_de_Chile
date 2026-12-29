@@ -1,9 +1,9 @@
 // GENERADO por scripts/build_estado_claves.py — no editar a mano.
 // Fuente: docs/api/claves.csv, medido sobre todas las filas publicadas.
-// data_release: 2026-12-28.0cfb62518462
+// data_release: 2026-12-29.dd9dedd2d493
 window.ESTADO_CLAVES = {
  "generado": "2026-12-29",
- "data_release": "2026-12-28.0cfb62518462",
+ "data_release": "2026-12-29.dd9dedd2d493",
  "como_se_genera": "python3 scripts/build_estado_claves.py",
  "resumen": {
   "objetos": 90,
@@ -559,8 +559,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_cobre": {
    "estado": "ok",
-   "filas": 3307,
-   "distintas": 3307,
+   "filas": 3308,
+   "distintas": 3308,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -568,7 +568,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.307 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.308 filas."
   },
   "macro_curva_bonos_pesos": {
    "estado": "ok",
@@ -611,8 +611,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_dolar_observado": {
    "estado": "ok",
-   "filas": 3234,
-   "distintas": 3234,
+   "filas": 3235,
+   "distintas": 3235,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -620,12 +620,12 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.234 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.235 filas."
   },
   "macro_euro_observado": {
    "estado": "ok",
-   "filas": 3234,
-   "distintas": 3234,
+   "filas": 3235,
+   "distintas": 3235,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -633,7 +633,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.234 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.235 filas."
   },
   "macro_expectativas_inflacion": {
    "estado": "ok",
@@ -728,8 +728,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_metales_preciosos": {
    "estado": "ok",
-   "filas": 3234,
-   "distintas": 3234,
+   "filas": 3235,
+   "distintas": 3235,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -737,7 +737,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.234 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.235 filas."
   },
   "macro_pib_trimestral": {
    "estado": "ok",
@@ -793,8 +793,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_tasa_referencia_fed": {
    "estado": "ok",
-   "filas": 3373,
-   "distintas": 3373,
+   "filas": 3378,
+   "distintas": 3378,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -802,9 +802,22 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.373 filas."
+   "texto": "Clave verificada: fecha — única sobre 3.378 filas."
   },
   "macro_tasas_corto_plazo": {
+   "estado": "ok",
+   "filas": 3236,
+   "distintas": 3236,
+   "sobrantes": 0,
+   "pct_repetidas": 0.0,
+   "columnas": [
+    "fecha"
+   ],
+   "declarada": true,
+   "tipo_clave": "identifica",
+   "texto": "Clave verificada: fecha — única sobre 3.236 filas."
+  },
+  "macro_tipo_cambio_multilateral": {
    "estado": "ok",
    "filas": 3235,
    "distintas": 3235,
@@ -816,19 +829,6 @@ window.ESTADO_CLAVES = {
    "declarada": true,
    "tipo_clave": "identifica",
    "texto": "Clave verificada: fecha — única sobre 3.235 filas."
-  },
-  "macro_tipo_cambio_multilateral": {
-   "estado": "ok",
-   "filas": 3234,
-   "distintas": 3234,
-   "sobrantes": 0,
-   "pct_repetidas": 0.0,
-   "columnas": [
-    "fecha"
-   ],
-   "declarada": true,
-   "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 3.234 filas."
   },
   "macro_tipo_cambio_real": {
    "estado": "ok",
@@ -845,8 +845,8 @@ window.ESTADO_CLAVES = {
   },
   "macro_uf": {
    "estado": "ok",
-   "filas": 4745,
-   "distintas": 4745,
+   "filas": 4746,
+   "distintas": 4746,
    "sobrantes": 0,
    "pct_repetidas": 0.0,
    "columnas": [
@@ -854,7 +854,7 @@ window.ESTADO_CLAVES = {
    ],
    "declarada": true,
    "tipo_clave": "identifica",
-   "texto": "Clave verificada: fecha — única sobre 4.745 filas."
+   "texto": "Clave verificada: fecha — única sobre 4.746 filas."
   },
   "macro_utm": {
    "estado": "ok",

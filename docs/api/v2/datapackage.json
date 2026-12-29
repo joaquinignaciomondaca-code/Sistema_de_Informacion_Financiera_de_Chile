@@ -1,5 +1,5 @@
 {
- "created": "2026-12-28T00:00:00",
+ "created": "2026-12-29T00:00:00",
  "description": "Datos financieros chilenos normalizados a Parquet desde fuentes públicas (CMF y Banco Central de Chile, entre otras), con esquema verificado y claves comprobadas sobre todas las filas publicadas.",
  "homepage": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile",
  "licenses": [
@@ -9291,10 +9291,10 @@
    "title": "fintech.rpsf_maestro"
   },
   {
-   "bytes": 33606,
+   "bytes": 33611,
    "description": "Precio del cobre refinado en dólares por libra: cotización diaria de la Bolsa de Metales de Londres (BML) y valor referencial mensual publicado por el BCCh (la referencia mensual aparece en la fila del primer día de su mes).",
    "format": "parquet",
-   "hash": "fac688efc62665d1c263dbd51e2c22bb3e0f9e7505e34997dc1b08a9a7ba6964",
+   "hash": "c962a27510fe11486cb20964d5415c1ca8364d6ecb87d8b8110c9ac844998bb7",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9345,11 +9345,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-28",
+    "corte": "2014-01-01 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3307,
+    "filas": 3308,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_cobre",
@@ -9357,16 +9357,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 33606,
-      "filas": 3307,
+      "bytes": 33611,
+      "filas": 3308,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_cobre.parquet",
-      "sha256": "3d3b31f49d22be31301323d51f5bd4b90cc2c397df0e43d3ffd435948ae7bcb6"
+      "sha256": "652b00d057db0af1669d6021ca1eda3256ef2c677bd5d431701de8a31a12eb8f"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_cobre",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9462,7 +9462,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_curva_bonos_pesos",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9576,7 +9576,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_curva_bonos_uf",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9660,7 +9660,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_deuda_publica_pct_pib",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9675,10 +9675,10 @@
    "title": "macro.deuda_publica_pct_pib"
   },
   {
-   "bytes": 25022,
+   "bytes": 25026,
    "description": "Dólar observado: tipo de cambio nominal del dólar de los Estados Unidos en pesos chilenos (CLP por USD), según el Banco Central.",
    "format": "parquet",
-   "hash": "8aa119eba1b3978563888ab59ebca1d94aa6580d95a814392bd4f86000f24e8e",
+   "hash": "dd59983375c1746a3f4661a0dd447590e87bb0262d60848db99a6263e6e37153",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9723,11 +9723,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-28",
+    "corte": "2014-01-02 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3234,
+    "filas": 3235,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_dolar_observado",
@@ -9735,16 +9735,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 25022,
-      "filas": 3234,
+      "bytes": 25026,
+      "filas": 3235,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_dolar_observado.parquet",
-      "sha256": "f9bf58b522493cb7d00479bb493e8a82f5f462e2bfc9dcb017337e0cb99986fd"
+      "sha256": "46f603540c1e9d1be2470a25cf83f285f3050ae8d548bc55af5b70d5551a5cc2"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_dolar_observado",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9759,10 +9759,10 @@
    "title": "macro.dolar_observado"
   },
   {
-   "bytes": 24803,
+   "bytes": 24806,
    "description": "Euro observado: tipo de cambio nominal del euro en pesos chilenos (CLP por EUR), según el Banco Central.",
    "format": "parquet",
-   "hash": "0ecc37c93c535e4ff823abb3c8669f73d0861389b2ce26883230a950fad7ec2f",
+   "hash": "949741861ce8b7c58d15b8e0e414918947884c9af4709964935bcb82890a214a",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -9807,11 +9807,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-28",
+    "corte": "2014-01-02 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3234,
+    "filas": 3235,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_euro_observado",
@@ -9819,16 +9819,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 24803,
-      "filas": 3234,
+      "bytes": 24806,
+      "filas": 3235,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_euro_observado.parquet",
-      "sha256": "58568051cde2d9437949eb596e933c238985e5190deaebdf5ca397becce75226"
+      "sha256": "130a81df5a24ba7d90b6285e16fa39007fcfffe5d01718437679d129f8c0a81a"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_euro_observado",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -9918,7 +9918,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_expectativas_inflacion",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10008,7 +10008,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_expectativas_operadores",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10098,7 +10098,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_expectativas_tpm",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10206,7 +10206,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_imacec",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10296,7 +10296,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_inflacion_implicita",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10392,7 +10392,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_inflacion_ipc",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10494,7 +10494,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_mercado_laboral",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10509,10 +10509,10 @@
    "title": "macro.mercado_laboral"
   },
   {
-   "bytes": 47588,
+   "bytes": 47603,
    "description": "Precios de los metales preciosos en dólares por onza troy: oro y plata, según el Banco Central.",
    "format": "parquet",
-   "hash": "5571c7c493f9b8c95a9e561ea0404baf031ef05085980bba1786112b4f22d4d7",
+   "hash": "57f2f3cbd2ef99eabd959cb769a45279c743653550bdeb9cca4e8ea690b3d7fd",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10563,11 +10563,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-28",
+    "corte": "2014-01-02 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3234,
+    "filas": 3235,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_metales_preciosos",
@@ -10575,16 +10575,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 47588,
-      "filas": 3234,
+      "bytes": 47603,
+      "filas": 3235,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_metales_preciosos.parquet",
-      "sha256": "a1e6073412e56eb10e8228f70233b5c20d71b529a369600f5d883af374235827"
+      "sha256": "55bb455bc7734daf8a1b2ed01510f88be777bc7a2d73fa232bb18f9809b7a24c"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_metales_preciosos",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10668,7 +10668,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_pib_trimestral",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10752,7 +10752,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_reservas_internacionales",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10767,10 +10767,10 @@
    "title": "macro.reservas_internacionales"
   },
   {
-   "bytes": 10968,
+   "bytes": 10971,
    "description": "Catálogo de las series del Banco Central que alimentan las tablas macro: código SIETE, nombre, grupo, frecuencia, unidad, título oficial, cobertura y estado.",
    "format": "parquet",
-   "hash": "6ae075efc3b0c8c4e41fc6cbd2070efc1843bc34a8670a49dd3f6a96410263f0",
+   "hash": "5f43c4b68dab1f5f73eecbe0f974c7ca60b5c654fb9528861fb8cd9affc6bbc2",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10869,7 +10869,7 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-28",
+    "corte": "2014-01-01 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": "2026-10-21",
@@ -10881,16 +10881,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 10968,
+      "bytes": 10971,
       "filas": 51,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_series_catalogo.parquet",
-      "sha256": "45bd7d12855999cd446e893c5850e8548ddf6d286adc7a13c3b62adf43df7960"
+      "sha256": "5c834416b4577fb814ac1eecf19f8b3fe12ef0104a63a65183ef9e293c72a3b0"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_series_catalogo",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -10905,10 +10905,10 @@
    "title": "macro.series_catalogo"
   },
   {
-   "bytes": 79826,
+   "bytes": 79808,
    "description": "Tasa de swap promedio de cámara (SPC) del Banco Central: contratos en pesos a 90, 180 y 360 días y a 2 años, y contrato en UF a 1 año, en porcentaje.",
    "format": "parquet",
-   "hash": "06349e5a4480df198ac46aacfcab34575aa446c9d668bff19999c66595e3f5ef",
+   "hash": "d51a06b71f6918d56b7ec2efb4084dfd97cfb35cc63bc038b000d81b030cdb77",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10989,16 +10989,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 79826,
+      "bytes": 79808,
       "filas": 3249,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_swaps_camara.parquet",
-      "sha256": "f2cce263cb06cda9e24682b0dc6b318ffb4f2308a077169d6535afb7583997d7"
+      "sha256": "34f11c32ce991b46bf1e4e98c7030bcb55ee0a5e3a130ae2dd4bc64122b1f928"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_swaps_camara",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11013,10 +11013,10 @@
    "title": "macro.swaps_camara"
   },
   {
-   "bytes": 12374,
+   "bytes": 12395,
    "description": "Tasa de interés de política monetaria de la Reserva Federal de los Estados Unidos (fed funds), en porcentaje.",
    "format": "parquet",
-   "hash": "8fa32429eaf90f7d735a983d7a41ee979c684fcca43d5317b2df67a7f71ab19f",
+   "hash": "d4c2ba780f5bf7e6d93fe2a498caf3416b96e36d1c7631f1980bc65b83e2f913",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11061,11 +11061,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-22",
+    "corte": "2014-01-01 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3373,
+    "filas": 3378,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_tasa_referencia_fed",
@@ -11073,16 +11073,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 12374,
-      "filas": 3373,
+      "bytes": 12395,
+      "filas": 3378,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_tasa_referencia_fed.parquet",
-      "sha256": "de7ac1fce393531628941d0f7a8ea194d3fd0593bd9c247f3a592ced20a25102"
+      "sha256": "a54a189274565193bfb037dc90b4bf2f939e5dbf295835be0a25cfb8735d3820"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tasa_referencia_fed",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11097,10 +11097,10 @@
    "title": "macro.tasa_referencia_fed"
   },
   {
-   "bytes": 13795,
+   "bytes": 13799,
    "description": "Tasas de referencia de corto plazo de Chile: Tasa de Política Monetaria (TPM) del Banco Central y tasa promedio transada en el mercado interbancario (TIB), en porcentaje.",
    "format": "parquet",
-   "hash": "ee0d8437fd69e5482e7497be4edf4336ad8743af484c064956ff430114da0883",
+   "hash": "a1cf97cd75fd0c113aaa172572f702cd66b71771700e0a0cb5341a61c705a2d7",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11151,11 +11151,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-28",
+    "corte": "2014-01-02 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3235,
+    "filas": 3236,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_tasas_corto_plazo",
@@ -11163,16 +11163,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 13795,
-      "filas": 3235,
+      "bytes": 13799,
+      "filas": 3236,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_tasas_corto_plazo.parquet",
-      "sha256": "1adf4263f68f16966603a0e34328e4072a6126440580ea16003f5313ecf2a49a"
+      "sha256": "bf9f6ce049570550428d65a87ade437d670a85a841590cdba1bf81b4e5b6801c"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tasas_corto_plazo",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11187,10 +11187,10 @@
    "title": "macro.tasas_corto_plazo"
   },
   {
-   "bytes": 43037,
+   "bytes": 43043,
    "description": "Índices de tipo de cambio nominal multilateral del Banco Central: TCM, TCM-5 (monedas de Estados Unidos, Japón, Reino Unido, Canadá y Zona Euro) y TCM-X.",
    "format": "parquet",
-   "hash": "de0977eae4a87590d4855627e53e59f9e27f888ad45c05deaf78f1c2d4d305a1",
+   "hash": "cc774941e3298b801eff1ebfaba7bc2f4340b4ffebdf02eecf26849b05db48c2",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11247,11 +11247,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-02 a 2026-12-28",
+    "corte": "2014-01-02 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 3234,
+    "filas": 3235,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_tipo_cambio_multilateral",
@@ -11259,16 +11259,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 43037,
-      "filas": 3234,
+      "bytes": 43043,
+      "filas": 3235,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_tipo_cambio_multilateral.parquet",
-      "sha256": "c9e44f64b07c2a5528c416bd8ff02977e45d4d5617184532cc8e681d37d52bf8"
+      "sha256": "24b0592e114ef6fc17743b7fd8ec08f634bad3779bff6aa05e056baae854784f"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tipo_cambio_multilateral",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11358,7 +11358,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_tipo_cambio_real",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11373,10 +11373,10 @@
    "title": "macro.tipo_cambio_real"
   },
   {
-   "bytes": 35860,
+   "bytes": 35871,
    "description": "Valor diario de la Unidad de Fomento (UF) en pesos chilenos, según el Banco Central.",
    "format": "parquet",
-   "hash": "3b3273d26f0af2df7e844a00ec4315c36cb60b271dd511be7e8d380abfe8dbf7",
+   "hash": "be981631db9be804a3252db08b4a16b6c8f3c0ab02fc79c5d666b1db46d817fe",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -11421,11 +11421,11 @@
     "api_version": "v2",
     "atribucion": "Fuente: Banco Central de Chile (Base de Datos Estadísticos). La información es propiedad del Banco Central de Chile.",
     "clave_origen": "declarada",
-    "corte": "2014-01-01 a 2026-12-28",
+    "corte": "2014-01-01 a 2026-12-29",
     "deriva_de": null,
     "estado": "publicado",
     "extracted_at": null,
-    "filas": 4745,
+    "filas": 4746,
     "filtro": null,
     "licencia_estado": "verificada",
     "manifest_id": "macro_uf",
@@ -11433,16 +11433,16 @@
     "nota_adaptacion": null,
     "particiones": [
      {
-      "bytes": 35860,
-      "filas": 4745,
+      "bytes": 35871,
+      "filas": 4746,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_uf.parquet",
-      "sha256": "a49fde70f67fd14ec11a4c7f543eca14b7a9dc14d8a6b5e6b167701d1654c832"
+      "sha256": "c52c786921d9f65421f9ff022b74db93544b3882f62d0f5eca2136841593a0a6"
      }
     ],
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_uf",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -11526,7 +11526,7 @@
     "puente": "directo",
     "sector": "macro",
     "sql_view": "macro_utm",
-    "ultima_actualizacion": "2026-12-28",
+    "ultima_actualizacion": "2026-12-29",
     "url_terminos": "https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terms_es.htm"
    },
    "sources": [
@@ -19292,9 +19292,9 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-28.0cfb62518462",
+  "data_release": "2026-12-29.dd9dedd2d493",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
-  "filas_unicas": 21134021,
+  "filas_unicas": 21134033,
   "identificador": {
    "aliases": "los nombres heredados se publican por recurso en sif.aliases y no son identificadores",
    "regla": "el name del recurso es el nombre del objeto del contrato y el de su vista SQL (D2)",
