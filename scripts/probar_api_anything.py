@@ -42,7 +42,7 @@ NOMBRE_REPO = "Sistema_de_Informacion_Financiera_de_Chile"
 
 
 class Silencioso(NoCacheHandler):
-    def log_message(self, *args):  # noqa: D401
+    def log_message(self, *args):
         pass
 
 

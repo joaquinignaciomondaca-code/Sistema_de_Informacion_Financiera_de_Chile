@@ -10,19 +10,20 @@ Restricción estricta de espacio en disco:
   - Auto-consolida cada 12 periodos y al finalizar todo el pipeline.
 """
 
-import os
+import calendar
 import glob
 import json
-import time
-import calendar
-import zipfile
-import xml.etree.ElementTree as ET
-from pathlib import Path
-from concurrent.futures import ProcessPoolExecutor, as_completed
-from playwright.sync_api import sync_playwright
-import pandas as pd
-from pathlib import Path as _Path
+import os
 import os as _os
+import time
+import xml.etree.ElementTree as ET
+import zipfile
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path as _Path
+
+import pandas as pd
+from playwright.sync_api import sync_playwright
+
 _ROOT = _Path(__file__).resolve().parents[2]  # raíz del repo
 _RESPALDO = _Path(_os.environ.get('MFC_RESPALDO_DIR', _Path.home().joinpath('Desktop', 'Respaldo_BCCH')))
 
@@ -375,7 +376,7 @@ def consolidate_partitions():
             print(f"Derivados consolidados: {len(df_derivados):,} registros en afp_derivados.parquet", flush=True)
 
 def run_parallel_pipeline(limit=None):
-    with open(BASE_DIR / "pensiones" / "scripts" / "all_periods.json", "r") as f:
+    with open(BASE_DIR / "pensiones" / "scripts" / "all_periods.json") as f:
         all_periods = json.load(f)
         
     periods_to_run = all_periods[:limit] if limit else all_periods

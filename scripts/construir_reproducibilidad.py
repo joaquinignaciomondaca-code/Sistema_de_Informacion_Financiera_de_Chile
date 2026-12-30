@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Genera los artefactos de reproducibilidad que se publican en la web.
 
 El diccionario de la web es bueno para navegar, pero un investigador necesita
@@ -83,7 +82,7 @@ process.stdout.write(JSON.stringify(eval(arr)));
 
 
 def leer_json(ruta: str) -> dict:
-    with open(ruta, "r", encoding="utf-8") as fh:
+    with open(ruta, encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -286,12 +285,10 @@ def validacion(tablas_diccionario: list[dict]) -> str:
                 except Exception:
                     manifiesto_tabla = {}
         periodos_publicados = manifiesto_tabla.get("periodos")
-        if isinstance(periodos_publicados, list):
+        if isinstance(periodos_publicados, (list, dict)):
             periodos_publicados = sorted(
                 str(p).strip() for p in periodos_publicados if str(p).strip()
             )
-        elif isinstance(periodos_publicados, dict):
-            periodos_publicados = sorted(str(p).strip() for p in periodos_publicados if str(p).strip())
         else:
             periodos_publicados = []
 
@@ -419,7 +416,7 @@ def main() -> int:
             if not os.path.exists(ruta):
                 desactualizados.append(f"{nombre} (no existe)")
                 continue
-            with open(ruta, "r", encoding="utf-8", newline="\n") as fh:
+            with open(ruta, encoding="utf-8", newline="\n") as fh:
                 if fh.read() != contenido:
                     desactualizados.append(nombre)
         if desactualizados:

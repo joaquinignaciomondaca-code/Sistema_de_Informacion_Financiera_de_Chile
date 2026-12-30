@@ -29,8 +29,8 @@ Uso:
 from __future__ import annotations
 
 import argparse
-import io
 import hashlib
+import io
 import json
 import os
 import re
@@ -38,24 +38,24 @@ import sys
 import time
 import urllib.request
 import zipfile
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from pipelines.auto import control_monto
+from pipelines.auto import control_monto, privacidad
 from pipelines.auto import rut as rutmod
 from pipelines.auto.rut import normalizar_dataframe
-from pipelines.auto import privacidad
 from seguros.scripts import metadatos_web
-from seguros.scripts.vistas_1835 import RESUMENES_RELEVANTES
 from seguros.scripts.formato_1835 import ENCABEZADO, LARGO, TIPO_TOTAL, campos, formato_de
+from seguros.scripts.vistas_1835 import RESUMENES_RELEVANTES
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 from pipelines.auto import estable  # noqa: E402
+
 SALIDA = RAIZ / "docs" / "outputs" / "seguros"
 URL = "https://www.cmfchile.cl/institucional/estadisticas/merc_seguros/cartera_inversiones/dcisgv/descarga_cartera_inv.php"
 SECTORES = {"vida": "CSVID", "generales": "CSGEN"}
@@ -198,10 +198,10 @@ def _valor(txt: str, tipo: str, dec: int):
         if not d:
             raise ValueError(f"número {txt!r}")
         v = float(f"{d.group(2) or 0}.{d.group(3)}") * (-1 if d.group(1) == "-" else 1)
-        return v if dec else int(round(v))
+        return v if dec else round(v)
     if not (m.group(1) + m.group(3)).strip():
         return None
-    v = int(m.group(3) or 0) * (-1 if m.group(2) == "-" else 1)
+    v = (int(m.group(3)) if m.group(3) else 0) * (-1 if m.group(2) == "-" else 1)
     return v / 10 ** dec if dec else v
 
 
@@ -337,7 +337,7 @@ def leer_zip(data: bytes, periodo: str, sector: str):
     # Tope: muchos archivos defectuosos a la vez indican una lectura mal hecha (no errores de las
     # compañías), así que el mes no se publica.
     if len(excluidos) > max(2, 0.05 * leidos):
-        errores += [f"{len(excluidos)} de {leidos} archivos con problemas (tope: 2 o 5 %)"] + excluidos
+        errores += [f"{len(excluidos)} de {leidos} archivos con problemas (tope: 2 o 5 %)", *excluidos]
     else:
         avisos += [f"{sector} ARCHIVO EXCLUIDO · {x}" for x in excluidos]
     for t in TABLAS:  # filas de archivos sin encabezado: nombre de la compañía desde sus otros archivos
@@ -358,7 +358,7 @@ def leer_zip(data: bytes, periodo: str, sector: str):
     # lo más probable es que la lectura esté corrida y el mes no se publica.
     for tabla, lista in ilegibles.items():
         if len(lista) > max(0.01 * len(filas[tabla]), 0):
-            errores += [f"{tabla}: {len(lista)} de {len(filas[tabla])} filas con campos ilegibles (más del 1 %)"] + lista[:10]
+            errores += [f"{tabla}: {len(lista)} de {len(filas[tabla])} filas con campos ilegibles (más del 1 %)", *lista[:10]]
         else:
             avisos += [f"{tabla}: campo ilegible, queda vacío · {x}" for x in lista]
     if errores:
@@ -615,7 +615,7 @@ def escribir_manifiestos(control: dict) -> None:
         periodos = sorted(p for p, v in control["periodos"].items() if tabla in v.get("registros", {}))
         man = {"tabla": tabla, "files": [f"outputs/seguros/{tabla}/{r.name}" for r in rutas],
                "total_records": registros, "periodos": periodos,
-               "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+               "updated_at": datetime.now(UTC).isoformat(timespec="seconds")}
         estable.escribir_json((SALIDA / tabla / "manifest.json"), man)
     # Compañías que reportan: primer y último mes por sector.
     filas = []
@@ -735,7 +735,7 @@ def guardar_control(control: dict) -> None:
     c["aseguradoras"] = {f"{s}|{r}": v for (s, r), v in sorted(control["aseguradoras"].items())}
     c["periodos"] = dict(sorted(control["periodos"].items()))
     c["desde"] = {t: DESDE_TABLA.get(t, DESDE) for t in TABLAS}
-    c["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    c["updated_at"] = datetime.now(UTC).isoformat(timespec="seconds")
     estable.escribir_json((SALIDA / "manifest.json"), c)
 
 
@@ -760,7 +760,7 @@ def ultimo_mes_cerrado(hoy: date | None = None) -> str:
 
 def contar_archivos_por_tipo(data: bytes) -> dict[str, int]:
     """Cuenta entradas ZIP por letra de archivo sin leer ni exponer sus contenidos o RUT."""
-    conteos = {letra: 0 for letra in ARCHIVOS}
+    conteos = dict.fromkeys(ARCHIVOS, 0)
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for nombre in z.namelist():
             if nombre.endswith("/"):
@@ -897,7 +897,7 @@ def main(argv=None) -> int:
     SALIDA.mkdir(parents=True, exist_ok=True)
     control = cargar_control()
     hasta = a.hasta or ultimo_mes_cerrado()
-    desde = min([a.desde] + list(DESDE_TABLA.values())) if a.desde == DESDE else a.desde
+    desde = min([a.desde, *DESDE_TABLA.values()]) if a.desde == DESDE else a.desde
     if a.auditar_archivos_fuente:
         periodos = meses(desde, hasta)
         if a.max_periodos > 0:
