@@ -47,9 +47,10 @@ jobs:
           mutmut --version > mutmut.log 2>&1
           mutmut run >> mutmut.log 2>&1
           n=$?
-          tail -40 mutmut.log
-          tail -3 mutmut.log | while IFS= read -r linea; do echo "::error title=Mutación (tail)::${linea:0:300}"; done
-          grep -iE 'error|traceback|exception|failed' mutmut.log | tail -6 | while IFS= read -r linea; do echo "::error title=Mutación::${linea:0:300}"; done
+          tail -60 mutmut.log
+          head -5 mutmut.log | while IFS= read -r linea; do echo "::error title=Mutación (head)::${linea:0:300}"; done
+          grep -nE 'ERROR|FAILED|Error|error|Exception|Traceback|assert|ModuleNotFound|ImportError|No module' mutmut.log | head -15 | while IFS= read -r linea; do echo "::error title=Mutación::${linea:0:300}"; done
+          tail -5 mutmut.log | while IFS= read -r linea; do echo "::error title=Mutación (tail)::${linea:0:300}"; done
           exit $n
       - name: Subir el log de mutmut
         if: always()

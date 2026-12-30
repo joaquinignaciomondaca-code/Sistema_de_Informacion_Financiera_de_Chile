@@ -59,6 +59,7 @@ convention = "google"
 # el catálogo publicado; sin esa copia todos los mutantes «mueren» por
 # error de fixture, señal inválida. Corre en modo aviso en cobertura.yml.
 [tool.mutmut]
+debug = true
 source_paths = ["servidor/guardia.py"]
 also_copy = ["servidor", "docs"]
 pytest_add_cli_args_test_selection = [
