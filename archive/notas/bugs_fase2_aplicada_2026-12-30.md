@@ -77,3 +77,14 @@ cubrir: es integración de transporte, queda para una pasada dedicada.
 - Mutmut sobre `cliente.py`/`agente.py` y el fuzz acotado de parsers
   (ZIP/XML) quedan para la siguiente pasada; el costo de `docs/` en el
   árbol de mutación obliga a evaluar selección de pruebas por archivo.
+
+## Incidente de cableado CI (mutmut)
+
+La primera corrida remota de `mutacion.yml` murió en segundos con
+`ModuleNotFoundError: No module named 'sif_chile'` al cargar el conftest
+dentro del árbol de mutantes: `servidor/app.py` importa el SDK al
+cargar y al workflow le faltaba `-e sdk/python` (el job del servidor de
+`web_audit.yml` sí lo instala, con comentario al respecto). Verificado
+con dos corridas en verde tras el arreglo. El paso emite además las
+últimas líneas de su log como anotaciones `::error::`, visibles por API
+sin abrir el log del job — mismo patrón que ya usa el job del servidor.
