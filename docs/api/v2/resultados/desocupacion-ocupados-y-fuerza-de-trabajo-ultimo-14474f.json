@@ -3,7 +3,7 @@
  "id": "desocupacion-ocupados-y-fuerza-de-trabajo-ultimo-14474f",
  "titulo": "Desocupación, ocupados y fuerza de trabajo: últimos 24 meses",
  "origen": "explorador",
- "data_release": "2026-12-29.dd9dedd2d493",
+ "data_release": "2026-12-30.d9318cd252a0",
  "generado": "2026-12-30",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -17,6 +17,13 @@
  "filas": 24,
  "truncado": false,
  "datos": [
+  [
+   "2026-11",
+   9.65636950742317,
+   9434.05438560159,
+   6879.66060848864,
+   10442.4123030751
+  ],
   [
    "2026-10",
    9.97653277521332,
@@ -177,13 +184,6 @@
    9306.059356852,
    6914.8179198718,
    10124.055733289
-  ],
-  [
-   "2024-11",
-   8.2176493561929,
-   9285.9579713346,
-   6869.5098449873,
-   10117.367779533
   ]
  ],
  "sql": "SELECT periodo, desocupacion_pct, ocupados_miles_personas, asalariados_miles_personas, fuerza_trabajo_miles_personas FROM macro_mercado_laboral ORDER BY periodo DESC LIMIT 24;",

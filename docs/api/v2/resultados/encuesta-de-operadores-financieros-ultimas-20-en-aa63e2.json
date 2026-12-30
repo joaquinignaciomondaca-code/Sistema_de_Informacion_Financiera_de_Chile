@@ -3,7 +3,7 @@
  "id": "encuesta-de-operadores-financieros-ultimas-20-en-aa63e2",
  "titulo": "Encuesta de Operadores Financieros: últimas 20 encuestas",
  "origen": "explorador",
- "data_release": "2026-12-29.dd9dedd2d493",
+ "data_release": "2026-12-30.d9318cd252a0",
  "generado": "2026-12-30",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -15,6 +15,11 @@
  "filas": 20,
  "truncado": false,
  "datos": [
+  [
+   "2026-12-30",
+   3.5,
+   4.75
+  ],
   [
    "2026-12-10",
    3.2,
@@ -108,11 +113,6 @@
   [
    "2025-10-23",
    3.1,
-   4.25
-  ],
-  [
-   "2025-09-30",
-   3.2,
    4.25
   ]
  ],

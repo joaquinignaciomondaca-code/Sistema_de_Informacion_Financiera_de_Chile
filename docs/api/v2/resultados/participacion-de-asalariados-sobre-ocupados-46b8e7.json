@@ -3,7 +3,7 @@
  "id": "participacion-de-asalariados-sobre-ocupados-46b8e7",
  "titulo": "Participación de asalariados sobre ocupados",
  "origen": "explorador",
- "data_release": "2026-12-29.dd9dedd2d493",
+ "data_release": "2026-12-30.d9318cd252a0",
  "generado": "2026-12-30",
  "max_filas": 500,
  "significado_truncado": "true solo cuando el generador recorta más de max_filas filas; un LIMIT del SQL forma parte de la consulta y no se refleja en este indicador.",
@@ -15,6 +15,11 @@
  "filas": 24,
  "truncado": false,
  "datos": [
+  [
+   "2026-11",
+   72.92,
+   9.65636950742317
+  ],
   [
    "2026-10",
    72.8,
@@ -129,11 +134,6 @@
    "2024-12",
    74.3,
    8.079730080387
-  ],
-  [
-   "2024-11",
-   73.98,
-   8.2176493561929
   ]
  ],
  "sql": "SELECT periodo, round(asalariados_miles_personas / ocupados_miles_personas * 100, 2) AS asalariados_sobre_ocupados_pct, desocupacion_pct FROM macro_mercado_laboral ORDER BY periodo DESC LIMIT 24;",
