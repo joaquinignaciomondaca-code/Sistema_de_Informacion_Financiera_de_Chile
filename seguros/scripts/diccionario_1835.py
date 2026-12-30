@@ -27,8 +27,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from seguros.scripts import formato_1835  # noqa: E402
-from seguros.scripts.vistas_1835 import RESUMENES_RELEVANTES  # noqa: E402
+from seguros.scripts import formato_1835
+from seguros.scripts.vistas_1835 import RESUMENES_RELEVANTES
 
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA_JS = RAIZ / "docs" / "js" / "diccionario_seguros.js"
@@ -290,9 +290,9 @@ def _columna_js(fila: dict) -> str:
     unidad = _unidad(fila)
     if unidad:
         significado = f"{significado} Expresado en {unidad}." if significado else f"Expresado en {unidad}."
-    return ('      { name: "%s", type: "%s", role: "%s", significado: "%s", contable: "%s" }'
-            % (fila["columna"], _tipo_js(fila), _rol(fila),
-               significado.replace('"', '\\"'), _contable(fila)))
+    significado_js = significado.replace('"', '\\"')
+    return (f'      {{ name: "{fila["columna"]}", type: "{_tipo_js(fila)}", '
+            f'role: "{_rol(fila)}", significado: "{significado_js}", contable: "{_contable(fila)}" }}')
 
 
 def _actualiza_diccionario_web(texto: str, datos: dict) -> str:
@@ -305,13 +305,13 @@ def _actualiza_diccionario_web(texto: str, datos: dict) -> str:
     for tabla, filas_ in datos.items():
         vista = f"seguros_{tabla}"
         patron = re.compile(
-            r'(id: "%s",(?:.|\n)*?\n)    columnas: \[\n.*?\n    \]\n' % re.escape(vista), re.S)
+            rf'(id: "{re.escape(vista)}",(?:.|\n)*?\n)    columnas: \[\n.*?\n    \]\n', re.S)
         nuevo = "    columnas: [\n" + ",\n".join(_columna_js(f) for f in filas_) + "\n    ]\n"
-        texto, n = patron.subn(lambda m: m.group(1) + nuevo, texto, count=1)
+        texto, n = patron.subn(lambda m, nuevo=nuevo: m.group(1) + nuevo, texto, count=1)
         if not n:
             pendientes.append(vista)
         if tabla in {cfg[0] for cfg in RESUMENES_RELEVANTES.values()}:
-            patron_registros = re.compile(r'(id: "%s",.*?registros: ")[^"]*(")' % re.escape(vista), re.S)
+            patron_registros = re.compile(rf'(id: "{re.escape(vista)}",.*?registros: ")[^"]*(")', re.S)
             texto = patron_registros.sub(lambda m: m.group(1) + "Campos relevantes · conserva las filas" + m.group(2), texto, count=1)
     if pendientes:
         from seguros.scripts import metadatos_web

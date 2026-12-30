@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Backfill: aplica las reglas de privacidad (pipelines/auto/privacidad.py) a lo ya publicado.
 
 Dos reglas, sobre dos tablas concretas:
@@ -62,8 +61,10 @@ def escribir(ruta: Path, tabla: pa.Table, apply: bool) -> None:
     tmp.replace(ruta)
 
 
-def con_columna(tabla: pa.Table, nombre: str, valores, tipo=pa.string()) -> pa.Table:
+def con_columna(tabla: pa.Table, nombre: str, valores, tipo=None) -> pa.Table:
     """Agrega (o reemplaza) una columna al final, conservando las anteriores."""
+    if tipo is None:
+        tipo = pa.string()
     if nombre in tabla.column_names:
         tabla = tabla.drop_columns([nombre])
     return tabla.append_column(nombre, pa.array(valores, type=tipo))
@@ -169,7 +170,7 @@ def procesar_bienes_raices(ruta: Path, apply: bool, sal: str) -> tuple[bool, str
         tabla = con_columna(tabla, columna, [None] * tabla.num_rows)
     tabla = con_columna(tabla, "property_id", ids)
     escribir(ruta, tabla, apply)
-    return True, f"{with_dir:,} direcciones y {with_rol:,} roles retirados; {len(set(i for i in ids if i)):,} property_id"
+    return True, f"{with_dir:,} direcciones y {with_rol:,} roles retirados; {len({i for i in ids if i}):,} property_id"
 
 
 # ---------------------------------------------------------------------------

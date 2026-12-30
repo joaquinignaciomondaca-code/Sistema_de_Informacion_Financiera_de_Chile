@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Aplica el vocabulario canónico (docs/vocabulario.json) a la web.
 
 Qué normaliza, en todos los archivos vivos de `docs/` y de `scripts/`:
@@ -19,7 +18,6 @@ Uso:
 """
 from __future__ import annotations
 
-import io
 import json
 import os
 import re
@@ -50,17 +48,17 @@ TARGETS = [
 
 
 def read(rel: str) -> str:
-    with io.open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
         return fh.read()
 
 
 def write(rel: str, texto: str) -> None:
-    with io.open(os.path.join(ROOT, rel), "w", encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as fh:
         fh.write(texto)
 
 
 def vocabulario() -> dict:
-    with io.open(VOCAB_PATH, encoding="utf-8") as fh:
+    with open(VOCAB_PATH, encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -177,7 +175,7 @@ def reescribir_sectores_por_bloque(texto: str, vocab: dict, patron_contenido: st
             if sector:
                 etiqueta = vocab["sectores"][sector]
                 nuevo, n = re.subn(r'(?P<pre>' + patron_contenido + r':\s*")[^"]*(")',
-                                   lambda m: m.group("pre") + etiqueta + m.group(2), bloque, count=1)
+                                   lambda m, etiqueta=etiqueta: m.group("pre") + etiqueta + m.group(2), bloque, count=1)
                 if n:
                     contador[f"sector:{sector}"] = contador.get(f"sector:{sector}", 0) + 1
                 return nuevo
@@ -237,12 +235,12 @@ def normalizar_nodos_arbol(texto: str, vocab: dict, contador: dict) -> str:
         id_nuevo = id_de_nodo(id_viejo, tablas)
         if id_nuevo and id_viejo != id_nuevo:
             nuevo = re.sub(r'(id: ")' + re.escape(id_viejo) + r'(")',
-                           lambda m: m.group(1) + id_nuevo + m.group(2), nuevo, count=1)
+                           lambda m, id_nuevo=id_nuevo: m.group(1) + id_nuevo + m.group(2), nuevo, count=1)
             contador["nodo:" + id_viejo] = contador.get("nodo:" + id_viejo, 0) + 1
         tipo_tabla = porid[tablas[0]]["tipo"]
         if tipo_tabla.startswith("lista_entidades"):
             etiqueta = "Lista de Entidades" + (" · Registro" if tipo_tabla.endswith("_registro") else "")
-            nuevo = re.sub(r'(\blabel:\s*")[^"]*(")', lambda m: m.group(1) + etiqueta + m.group(2), nuevo, count=1)
+            nuevo = re.sub(r'(\blabel:\s*")[^"]*(")', lambda m, etiqueta=etiqueta: m.group(1) + etiqueta + m.group(2), nuevo, count=1)
         salida.append(texto[ultimo:inicio])
         salida.append(nuevo)
         ultimo = fin
@@ -346,17 +344,6 @@ def normalizar_sidebar(texto: str, vocab: dict, contador: dict) -> str:
         cobertura, texto)
 
     # Nodos de sector: `id: "sector_<clave>"` con su `label`.
-    def nodo_sector(match: re.Match) -> str:
-        clave = match.group("clave")
-        if clave not in vocab["sectores"]:
-            return match.group(0)
-        etiqueta = vocab["sectores"][clave]
-        contador[f"sector:{clave}"] = contador.get(f"sector:{clave}", 0) + 1
-        return f'{match.group("pre")}{etiqueta}{match.group("post")}'
-
-    patron = re.compile(
-        r'id:\s*"sector_(?P<clave>[a-z_]+)"(?P<medio>[\s\S]{0,160}?)label:\s*"(?P<label>[^"]*)(")'
-    )
     texto = re.sub(
         r'(id:\s*"sector_(?P<clave>[a-z_]+)"(?P<medio>[\s\S]{0,160}?)label:\s*")(?P<label>[^"]*)(")',
         lambda m: m.group(1) + vocab["sectores"].get(m.group("clave"), m.group("label")) + m.group(5),
@@ -376,7 +363,7 @@ def reescribir_grupos_visor(texto: str, vocab: dict, contador: dict) -> str:
                 etiqueta = vocab["sectores"][sector]
                 contador[f"sector:{sector}"] = contador.get(f"sector:{sector}", 0) + 1
                 return re.sub(r'(group:\s*")[^"]*(")',
-                              lambda m: m.group(1) + etiqueta + m.group(2), bloque, count=1)
+                              lambda m, etiqueta=etiqueta: m.group(1) + etiqueta + m.group(2), bloque, count=1)
         return bloque
 
     return re.sub(r'\{\s*group:\s*"[\s\S]*?\n  \},', reemplazo, texto)

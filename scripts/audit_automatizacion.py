@@ -49,13 +49,14 @@ Uso:  python scripts/audit_automatizacion.py [--frescura --repo dueño/repo --ra
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
 import sys
 import unicodedata
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -136,7 +137,8 @@ def estatica() -> list[str]:
     tablas_inv, flujos = inv["tablas"], inv["workflows"]
     man = json.loads((RAIZ / "data_manifest.json").read_text(encoding="utf-8"))
     id_canonico = canonico()
-    canon_de = lambda tid: id_canonico.get(tid, tid)
+    def canon_de(tid: str) -> str:
+        return id_canonico.get(tid, tid)
     ids = {canon_de(t["id"]) for t in man["tables"]}
     for t in man["tables"]:
         e = tablas_inv.get(canon_de(t["id"]))
@@ -253,9 +255,7 @@ def alineacion_manifest(vistas: dict[str, str]) -> list[str]:
     * cada id del manifiesto corresponde a una vista del sitio (o a un
       datasete sin vista documentado) y viceversa: cada vista tiene entrada.
     """
-    try:
-        import pyarrow.parquet as pq
-    except ImportError:
+    if importlib.util.find_spec("pyarrow.parquet") is None:
         return ["alineación data_manifest: falta pyarrow (pip install pyarrow) para verificar las filas"]
     raiz = RAIZ
     errores: list[str] = []
@@ -266,7 +266,8 @@ def alineacion_manifest(vistas: dict[str, str]) -> list[str]:
     suma = sum(int(t.get("registros_reales") or 0) for t in tablas)
     if man.get("total_records") != suma:
         errores.append(f"data_manifest.json: total_records={man.get('total_records'):,} pero las entradas suman {suma:,}")
-    canon_de = lambda tid: canonico().get(tid, tid)
+    def canon_de(tid: str) -> str:
+        return canonico().get(tid, tid)
     ids_manifiesto = {canon_de(t["id"]) for t in tablas}
     por_archivo: dict[str, str] = {}
     for t in tablas:
@@ -368,7 +369,7 @@ def workflows_del_commit(sha: str) -> int | None:
                        cwd=RAIZ, capture_output=True, text=True)
     if r.returncode != 0:
         return None
-    return len([l for l in r.stdout.splitlines() if l.strip().endswith((".yml", ".yaml"))])
+    return len([linea for linea in r.stdout.splitlines() if linea.strip().endswith((".yml", ".yaml"))])
 
 
 # Workflows que no producen tablas del manifiesto pero escriben en la rama por su cuenta.
@@ -402,11 +403,11 @@ def workflows_inventariables() -> list[tuple[str, dict]]:
 
 def frescura(repo: str, rama: str) -> list[str]:
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    ahora, errores = datetime.now(timezone.utc), []
+    ahora, errores = datetime.now(UTC), []
     inv_workflows = set(json.loads(INVENTARIO.read_text(encoding="utf-8"))["workflows"])
     recortados: dict[str, str] = {}
     for nombre, wf in workflows_inventariables():
-        def api(ruta: str) -> dict:
+        def api(ruta: str, nombre: str = nombre) -> dict:
             base = f"https://api.github.com/repos/{repo}/actions"
             # `/jobs/<id>` cuelga del repositorio y no del flujo.
             url = (f"{base}/runs/{ruta.removeprefix('/jobs/')}/jobs" if ruta.startswith("/jobs/")

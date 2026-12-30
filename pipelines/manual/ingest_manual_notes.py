@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 ingest_manual_notes.py
 Compilador e ingestor de extracciones manuales y asistidas (NotebookLM / LLM).
 Lee JSON válido, verifica RUTs (Modulo 11) y genera Parquets normalizados; no extrae PDFs ni certifica cuadraturas contables.
 """
 
-import os
-import json
 import glob
+import json
+import os
+
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+
 
 def validar_rut(rut_str):
     try:
@@ -30,7 +31,7 @@ def validar_rut(rut_str):
         res = 11 - (suma % 11)
         dv_calc = "K" if res == 10 else ("0" if res == 11 else str(res))
         return dv == dv_calc
-    except:
+    except Exception:
         return False
 
 def main():
@@ -49,7 +50,7 @@ def main():
     
     for fpath in json_files:
         fname = os.path.basename(fpath)
-        with open(fpath, "r", encoding="utf-8") as f:
+        with open(fpath, encoding="utf-8") as f:
             try:
                 data = json.load(f)
             except Exception as e:
