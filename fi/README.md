@@ -11,69 +11,48 @@ reportantes a la CMF.
 
 ## Balance y estado de resultados
 
-### Publicación y backfill (estado al 2026-12-20)
+### Publicación y backfill
 
-El cierre más reciente publicado es **2026-09** (parcial, ver abajo): censo local de **1.709** RUN; **924** fondos
-con estados, **776** con ausencia explícita de información y **9** excluidos (rechazos de
-descarga CMF). Para septiembre:
+El estado vigente no se escribe aquí: vive en los artefactos que publica cada
+corrida y se regenera solo — el `manifest.json` de `fi_balance/` y de
+`fi_resultados/` (períodos, archivos, total de filas y `updated_at`),
+`fi_eeff_control.json` (períodos sondeados sin datos y cierres parciales con su
+piso de negativas) y la auditoría `python -m fi.scripts.auditar_eeff`. Este
+README conserva las reglas; las cifras con fecha quedan en esos archivos, para
+que ninguna foto en prosa mienta en silencio. Política y diagnóstico:
+[`CONTRIBUTING.md`](../CONTRIBUTING.md) («Documentación») y la nota
+[`investigacion_peso_documental_2026-12-30.md`](../archive/notas/investigacion_peso_documental_2026-12-30.md).
 
-- Balance: **68.208 filas**; resultados: **99.480 filas**.
-- Auditoría del cierre 2026-09: **36.204 reglas contables validadas**, cero fallas.
-- En el cierre 2026-06 (auditado el 2026-10-02) los contextos excluidos con motivo fueron 253 de
-  balance y 135 de resultados. No implican descartar el actual válido del fondo, ni se rellenan
-  sus importes.
+Reglas que no cambian con cada foto:
 
-Desde la publicación inicial del 2026-10-01 se completó un backfill **parcial**: hay **18 cierres
-publicados entre 2022-03 y 2026-09**, con **1.101.198 filas de balance** y **1.329.450 de resultados**.
-No se publica una serie continua: falta el cierre **2025-03**, además de la
-historia anterior a 2022. **2023-06** se publicó parcial (607 de 782 documentos; la CMF rechazó
-175 con `ACCION NO PERMITIDA 16`) y **2026-09** también (8 documentos negados sobre 924 validados),
-con el piso declarado en `fi_eeff_control.json → parciales`. El intento programado del 2026-10-04
-no completó el backfill de 2023-06; en 2025-03 quedaron 3 rechazos y 1 envío pendiente.
-Las compuertas conservaron los períodos válidos ya publicados.
-
-Esa negativa es permanente, no un corte pasajero: reintentar el cierre completo cada tres días
-dejaba el flujo en rojo sin recuperar un solo documento. Desde el 2026-11-04 el cierre se
-publica como **parcial** en cuanto el conjunto de negativas se repite, con el piso declarado en
-`fi_eeff_control.json → parciales` (RUN, validados y motivo) y un aviso en el run. El piso no
-baja solo: una negativa nueva bloquea otra vez hasta que su conjunto también se estabilice.
-
-Los metadatos detallan cada exclusión y la fuente/hash de cada documento aceptado. La revisión de
-cobertura del 2026-10-01 sigue describiendo el padrón y la evidencia disponibles a esa fecha;
-no debe confundirse con el estado del backfill aquí actualizado.
+- No se presenta una serie continua hasta completar el backfill: los cierres
+  efectivamente publicados son los que listan los manifiestos, y los huecos se
+  declaran en el control, no se rellenan.
+- Una negativa de la CMF que se repite sin cambios se publica como **parcial**,
+  con el piso en `fi_eeff_control.json → parciales` y aviso en el run; el piso
+  no baja solo y una negativa nueva vuelve a bloquear hasta que su conjunto
+  también se estabilice (detalle completo en «Validación antes de publicar»).
+- Los metadatos detallan cada exclusión y la fuente/hash de cada documento
+  aceptado. La revisión de cobertura siguiente describe el padrón y la
+  evidencia disponibles a su fecha; no debe confundirse con el estado vigente
+  del backfill, que se lee en los artefactos de arriba.
 
 
-### Revisión de cobertura: rescatables y no rescatables (2026-10-01)
+### Revisión de cobertura (rescatables y no rescatables)
 
-La primera publicación contiene **142 FIRES** y **766 FINRE**: no se omite una categoría.
-De los 765 RUN sin envío de junio, **679** figuran como no vigentes en la copia local y
-**86** como vigentes. En estos últimos, la identificación CMF declara inicio posterior
-al cierre para **31**, no informa fecha de inicio para **48** y muestra **7** en liquidación.
-Una fecha vacía no demuestra que el fondo nunca haya operado, ni la liquidación prueba
-por sí sola una exención de reportar.
+Revisión con fecha cerrada: la evidencia completa por RUN, URL, fecha y
+SHA-256 quedó en la nota
+[`revisión de cobertura`](../archive/notas/revision_cobertura_fi_2026-10-01.md)
+y su [`JSON de evidencia`](../archive/notas/revision_cobertura_fi_2026-10-01.json),
+con las cuatro listas originales como fixtures de regresión. De esa revisión
+siguen vigentes tres conclusiones, que son reglas y no cifras:
 
-Se contrastaron las cuatro listas oficiales y **768** casos (765 ausencias más 3 altas
-fuera de la copia local), consultando **ambos tipos** y **VI/NV** cuando corresponde.
-**Ningún enlace FIEF de junio se recupera cambiando el tipo o la vigencia.** El registro
-oficial observado contiene **1.682 RUN únicos** en 1.683 filas: el RUN 9251 aparece en VI
-y NV simultáneamente, sin cambiar de categoría. El diagnóstico conserva esa ambigüedad
-sin duplicar el fondo ni inventarle una vigencia.
-
-**Padrón local pendiente de actualización:** falta incorporar los RUN **10926** (AMERIS
-Dover Street XII), **10927** (Neorentas Diecinueve) y **10928** (Principal BC XII), todos
-FINRE. Sus fichas tampoco muestran EEFF para junio; incorporarlos al maestro no significa
-crear tres balances de cero. El censo publicado de 1.679 corresponde a la copia local
-anterior a estas altas, no se presenta como el registro CMF actualizado.
-
-Se corrigió además la consulta de los no vigentes: el extractor usa `vig=NV` según el
-padrón, en lugar de pedir siempre `VI`; los cambios de tipo/vigencia invalidan la caché
-pertinente. En la muestra revisada esto corrige la identificación de la ficha, **no añade
-importes ni recupera nuevos estados de junio**. Los datos ya publicados se mantienen.
-
-Informe y evidencia por RUN, URL, fecha y SHA-256:
-[`revisión de cobertura`](../archive/notas/revision_cobertura_fi_2026-10-01.md) y
-[`JSON de evidencia`](../archive/notas/revision_cobertura_fi_2026-10-01.json).
-Las cuatro listas originales comprimidas y sus hashes quedan como fixtures de regresión.
+- Ningún enlace FIEF de junio se recuperaba cambiando el tipo (`FIRES`/`FINRE`)
+  o la vigencia (`VI`/`NV`): no hay recuperación por esa vía.
+- El extractor pide `vig=NV` para los no vigentes según el padrón, en lugar de
+  pedir siempre `VI`; los cambios de tipo/vigencia invalidan la caché.
+- Una fecha de inicio vacía o figurar en liquidación no prueban por sí solos
+  una exención de reportar, ni que el fondo nunca haya operado.
 
 ```bash
 python -m fi.scripts.revisar_cobertura_eeff                  # cruce local, sin red
@@ -81,9 +60,10 @@ python -m fi.scripts.revisar_cobertura_eeff --red            # listas y ausencia
 python -m fi.scripts.revisar_cobertura_eeff --red --reanudar # solo reusa respuestas con hash válido
 ```
 
-El workflow de revisión es **de solo lectura**, sin horario ni permisos de publicación.
-La corrección de `vig` tiene pruebas de conservación/caché; el conjunto FI suma **104 pruebas**
-con `python -m unittest discover -s fi/tests -v`.
+El workflow de revisión es **de solo lectura**, sin horario ni permisos de
+publicación. La corrección de `vig` tiene pruebas de conservación/caché en el
+conjunto FI (`python -m unittest discover -s fi/tests -v`).
+
 
 ### Fuente verificada
 
@@ -91,15 +71,15 @@ Cada ficha CMF (`entidad.php?tipoentidad=FIRES|FINRE&pestania=29&mm=MM&aa=AAAA&t
 enlaza el XML `FIEF…` en `/web/ifrs_xml/fiifr/xml/`. No se adivina su correlativo: se lee el
 nombre de la ficha. La extracción es determinista, sin OCR ni modelo de lenguaje.
 
-Se descargaron **ocho XML originales con sus fichas** desde Actions el 2026-10-01, incluyendo
-2010-12, 2011-03, 2021-12, 2025-12 y 2026-06, FIRES/FINRE, pesos y dólares. Los fixtures de
-`tests/fixtures/` conservan bytes originales y SHA-256. Las **303 identidades evaluables** de
-los contextos admitidos y su cotejo numérico se prueban sin red. Es una muestra de formato y
-lectura, no certifica por sí sola toda la industria.
+Los XML originales con sus fichas se conservan como fixtures en `tests/fixtures/`
+(bytes y SHA-256), con el cotejo numérico de los contextos admitidos probado sin
+red. Es una muestra de formato y lectura, no certifica por sí sola toda la
+industria.
 
-El modelo tiene **42 cuentas de balance** y **30 de resultados integrales** por contexto:
-activos corrientes/no corrientes, pasivos corrientes/no corrientes, patrimonio; ingresos,
-gastos, utilidad antes de impuesto, resultado y otros resultados integrales.
+El catálogo es cerrado —lo define `fi/scripts/eeff_xml.py` y la completitud la
+exigen las pruebas—: cuentas de balance (activos y pasivos corrientes/no
+corrientes, patrimonio) y de resultados integrales (ingresos, gastos, utilidad
+antes de impuesto, resultado y otros resultados integrales) por contexto.
 
 **Importante:** `TotalPasivo` de FI **incluye patrimonio**, como lo presenta la ficha CMF:
 
@@ -251,30 +231,33 @@ WHERE contexto = 'PeriodoActual'
 ORDER BY periodo DESC, patrimonio_miles_clp DESC;
 ```
 
-## Carteras y pactos (estado al 2026-12-20)
+## Carteras y pactos
 
 La CMF no publica un archivo masivo de carteras FI: cada fondo tiene, por trimestre, una
 página por tipo de cartera y otra de pactos. `scripts/actualizar_carteras.py` las recorre.
 
-- **`fi_pactos`** reúne operaciones VRC (venta con compromiso de retrocompra) y CRV (compra con
-  compromiso de retroventa). El manifiesto registra **1.757 filas** en **56 cierres con operaciones**,
-  desde **2012-03** hasta **2026-09**; septiembre de 2026 aporta **59 filas**. La auditoría encontró y
-  quitó 18 filas de plantilla histórica (2012-03–2014-03) que traían `Nemotecnico`, `ISIN` y montos
-  cero; `2012-06`, `2013-03` y `2013-06` quedaron correctamente como cierres sondeados sin operaciones.
-- El barrido histórico exclusivo de pactos cubrió **2008-03–2019-12**, los **48 cierres** y los
-  **1.683 RUN** devueltos por el registro CMF. Los 48 cierres quedaron parseados; **29** tuvieron
-  operaciones reales (**921 filas**) y **19** no devolvieron operaciones reales. Se excluyeron **125 filas
-  centinela** de relleno y no se fabricaron operaciones ni montos cero. `pactos/historico_control.json`
-  conserva el resultado y las huellas SHA-256 por cierre; `periodos_sondeados` distingue la consulta
-  completa de los 56 períodos que sí tienen filas.
-- El backfill de Actions (2026-10-07) completó las 48 consultas históricas sin fallas de descarga;
-  la revisión posterior encontró y corrigió las plantillas descritas arriba. El cierre 2026-09 ya
-  está publicado (59 filas).
-- **Cautela móvil:** para análisis, se recomienda tratar siempre los dos cierres trimestrales más
-  recientes de `fi_pactos` como cautelares por posible rezago de carga de la fuente CMF. Hoy son
-  **2026-06** y **2026-09**. Los registros se conservan, pero no se consideran definitivos para
-  comparaciones concluyentes; al publicarse un trimestre nuevo, la ventana se desplaza al nuevo par.
-  Es una precaución por posible falta de carga, no un fallo del extractor.
+El estado vigente se lee de los artefactos, no de esta prosa: filas y cierres con
+operaciones, en el `manifest.json` de cada salida; el barrido histórico de pactos y
+las huellas SHA-256 por cierre, en `pactos/historico_control.json`, donde
+`periodos_sondeados` distingue la consulta completa de los períodos que sí tienen
+filas. Las reglas que no cambian con la foto:
+
+- **`fi_pactos`** reúne operaciones VRC (venta con compromiso de retrocompra) y
+  CRV (compra con compromiso de retroventa). Solo se eliminan plantillas o
+  filas centinela cuando coinciden varias señales a la vez (contraparte/RUT
+  ficticios, rótulos de columna en lugar de datos y todos los importes y la
+  tasa en cero); nunca se fabrican operaciones ni montos cero, y nunca se
+  filtra una operación solo porque sus montos sean cero (ver «Cómo leer
+  valores cero» y la auditoría enlazada allí).
+- **Cautela móvil:** para análisis, tratar siempre los dos cierres trimestrales
+  más recientes de `fi_pactos` como cautelares por posible rezago de carga de la
+  fuente CMF. Al publicarse un trimestre nuevo, la ventana se desplaza al nuevo
+  par: la regla se nombra por posición, no por fecha, y no requiere editar este
+  texto. Los registros se conservan, pero no se consideran definitivos para
+  comparaciones concluyentes. Es una precaución por posible falta de carga, no
+  un fallo del extractor.
+
+
 - El workflow es incremental; valida encabezados, cuadratura contra la fila TOTAL, legibilidad y
   cobertura respecto al trimestre anterior. Los importes `*_miles_mf` están en miles de la moneda
   funcional de cada fondo y no se deben sumar entre monedas sin conversión.
