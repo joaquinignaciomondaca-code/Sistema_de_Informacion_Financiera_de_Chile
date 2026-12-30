@@ -35,10 +35,12 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: servidor/requirements-dev.txt
-      - name: Instalar servidor (dev) y mutmut
+      - name: Instalar servidor (dev), el SDK y mutmut
+        # El SDK va editable porque servidor/app.py lo importa al cargar
+        # (mismo motivo por el que web_audit lo instala en su job del servidor).
         run: >-
           python -m pip install --disable-pip-version-check
-          -r servidor/requirements-dev.txt "mutmut==3.10.0"
+          -r servidor/requirements-dev.txt -e sdk/python "mutmut==3.10.0"
       - name: Correr mutmut sobre servidor/guardia.py
         # El log completo va a mutmut.log (artefacto) y las últimas líneas a
         # anotaciones ::error::, visibles sin abrir el log del job.
