@@ -70,3 +70,6 @@ dist/
 
 # Árbol de trabajo de mutmut (CI lo regenera)
 mutants/
+
+# Ejemplos guardados de Hypothesis (CI los regenera)
+.hypothesis/

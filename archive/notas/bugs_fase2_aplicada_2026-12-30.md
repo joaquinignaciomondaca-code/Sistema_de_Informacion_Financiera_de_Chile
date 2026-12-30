@@ -216,3 +216,45 @@ resuelven `docs/` subiendo el árbol hasta encontrar
 Pendiente de cobertura de `mcp.py:main` cerrado el mismo día:
 prueba de integración stdio real (subproceso JSON-RPC) y rutas de
 `main()` con stubs; `mcp.py` 43 % → 91 %, total SDK 79 % → 89 %.
+
+## Fuzz acotado de los parsers ZIP/XML de pensiones
+
+`pensiones/tests/test_fuzz_limitado.py`: dos modos sobre los dos
+puntos de entrada fuzzables (`parse_single_zip` y
+`parse_zip_stream`) — documentos estructurados con valores hostiles
+y corrupción de bytes sobre un ZIP semilla válido — más casos
+deterministas. Contrato: retorna filas con montos finitos, o lanza
+solo `BadZipFile`/`ParseError`. Acotado a 200 ejemplos por modo.
+
+Lo que el fuzz encontró y se arregló en los tres parsers que
+duplican esta lógica (`parse_sp_carteras`,
+`pipeline_stream_history`, `pipeline_stream_history_parallel`):
+
+- **Montos infinitos en los datos publicados**: `float('1e999')` es
+  `inf`, y un `monto_dolares` así colaba como fila con
+  `monto_usd_millones=inf`. Ahora `_numero_finito` rechaza inf/nan
+  en los seis sitios de conversión (cuenta como descartada, como el
+  resto de valores ilegibles).
+- **Excepciones ajenas al contrato**: un ZIP vacío explotaba con
+  `IndexError` (`namelist()[0]`), un nombre `…202413.zip` con
+  `IllegalMonthError`, y headers mutados dejaban escapar `OSError`,
+  `NotImplementedError` y errores de zlib desde `zipfile`. Ahora la
+  lectura se normaliza a `BadZipFile` vía el generador
+  `_eventos_xml` (sigue siendo streaming) y el mes se valida antes
+  de construir el período.
+- **Importabilidad**: pandas (y playwright en los pipelines) se
+  importan ahora dentro de las funciones que los usan; los módulos
+  se pueden importar y probar sin esas dependencias (el job de CI
+  de pensiones instala solo pyarrow + hypothesis).
+
+El trabajador paralelo no se fuzzea: escribe Parquet y borra el ZIP
+(efectos laterales); recibió los mismos arreglos por simetría.
+
+**Cuarentena/manifiesto de descartes: diferido a propósito.** Hoy
+cada parser cuenta las descartadas y las imprime por período
+(Fase 3); no existe manifiesto por período donde exponerlas.
+Capturar el contexto de cada descarte en tres copias de la misma
+lógica, sin decidir todavía dónde vive la cuarentena ni su
+retención, sería gasto sin consumidor. Orden sugerido: primero
+deduplicar los tres parsers, después la cuarentena sobre la copia
+única.
