@@ -21,8 +21,8 @@ Lo que se devuelve está pensado para leerse en contexto:
 """
 from __future__ import annotations
 
-import decimal
 import datetime as dt
+import decimal
 import json
 import os
 import re
@@ -171,7 +171,7 @@ def buscar(texto: str, sector: str | None = None, limite: int = 5) -> str:
     for objeto in encontrados[:limite]:
         try:
             columnas = [c["nombre"] for c in sif.esquema(objeto["id"])["columnas"]]
-        except Exception:  # noqa: BLE001 - un esquema roto no debe tumbar la búsqueda
+        except Exception:
             columnas = []
         fichas.append(_ficha(objeto, columnas))
     salida: dict[str, Any] = {"consulta": texto, "total": len(encontrados), "objetos": fichas}
@@ -215,7 +215,7 @@ def ejecutar(sql: str, limite: int = 50) -> str:
     except ValueError as exc:  # el guardia de solo lectura
         return _error(str(exc), "Se aceptan SELECT/WITH/DESCRIBE y una sola sentencia.",
                       clase="refused", reintento="no")
-    except Exception as exc:  # noqa: BLE001 - el agente necesita el motivo, no un traceback
+    except Exception as exc:
         primero = str(exc).splitlines()[0][:300]
         if type(exc).__name__ == "InterruptException":
             return _error(

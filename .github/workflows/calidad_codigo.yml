@@ -1,0 +1,107 @@
+name: Calidad de código · trinquete (Ruff, docstrings, complejidad)
+
+# Compuertas de calidad con adopción por trinquete (ratchet): lo nuevo
+# cumple todo desde el día uno; lo tocado cumple el lint; el resto se
+# reporta sin bloquear para no paralizar el trabajo sobre la base legada.
+# Detalle y línea base 2026-12-30: CONTRIBUTING.md, sección «Calidad de código».
+# Las versiones de herramientas van pinneadas a las de la línea base medida.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Herramientas pinneadas
+        run: >-
+          python -m pip install --disable-pip-version-check
+          ruff==0.17.8 radon==6.0.1 xenon==0.9.3 pydoclint==0.12.1 interrogate==1.7.0
+
+      - name: Archivos .py cambiados y nuevos
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="HEAD~1"
+          fi
+          git diff --name-only --diff-filter=ACMRT "$BASE" HEAD -- '*.py' > "$RUNNER_TEMP/cambiados_py.txt"
+          git diff --name-only --diff-filter=A "$BASE" HEAD -- '*.py' > "$RUNNER_TEMP/nuevos_py.txt"
+          echo "Cambiados:"; cat "$RUNNER_TEMP/cambiados_py.txt"
+          echo "Nuevos:"; cat "$RUNNER_TEMP/nuevos_py.txt"
+
+      - name: Ruff · lint en archivos cambiados
+        run: |
+          if [ -s "$RUNNER_TEMP/cambiados_py.txt" ]; then
+            xargs -a "$RUNNER_TEMP/cambiados_py.txt" ruff check
+          else
+            echo "Sin archivos .py cambiados; nada que revisar."
+          fi
+
+      - name: Ruff · formato en archivos nuevos
+        run: |
+          if [ -s "$RUNNER_TEMP/nuevos_py.txt" ]; then
+            xargs -a "$RUNNER_TEMP/nuevos_py.txt" ruff format --check
+          else
+            echo "Sin archivos .py nuevos; nada que revisar."
+          fi
+
+      - name: Docstrings · pydoclint en archivos cambiados
+        run: |
+          if [ -s "$RUNNER_TEMP/cambiados_py.txt" ]; then
+            xargs -a "$RUNNER_TEMP/cambiados_py.txt" pydoclint --style=google --arg-type-hints-in-docstring=False --skip-checking-short-docstrings=True
+          else
+            echo "Sin archivos .py cambiados; nada que revisar."
+          fi
+
+      - name: Docstrings · completitud en archivos nuevos de código
+        run: |
+          grep -vE '(^|/)tests/|(^|/)test_[^/]*\.py$' "$RUNNER_TEMP/nuevos_py.txt" > "$RUNNER_TEMP/nuevos_no_test_py.txt" || true
+          if [ -s "$RUNNER_TEMP/nuevos_no_test_py.txt" ]; then
+            xargs -a "$RUNNER_TEMP/nuevos_no_test_py.txt" ruff check --select D,D417
+            xargs -a "$RUNNER_TEMP/nuevos_no_test_py.txt" pydoclint --style=google --arg-type-hints-in-docstring=False --skip-checking-short-docstrings=False
+          else
+            echo "Sin archivos .py nuevos de código; nada que revisar."
+          fi
+
+      - name: Complejidad · xenon en archivos nuevos de código
+        run: |
+          if [ -s "$RUNNER_TEMP/nuevos_no_test_py.txt" ]; then
+            xargs -a "$RUNNER_TEMP/nuevos_no_test_py.txt" xenon --max-absolute C --max-modules C --max-average B
+          else
+            echo "Sin archivos .py nuevos de código; nada que revisar."
+          fi
+
+      - name: Reporte no bloqueante · complejidad y línea base
+        run: |
+          echo "Radon en archivos cambiados (referencia):"
+          if [ -s "$RUNNER_TEMP/cambiados_py.txt" ]; then
+            xargs -a "$RUNNER_TEMP/cambiados_py.txt" radon cc -s --total-average || true
+          fi
+          echo "Ruff en todo el repositorio (línea base, no bloquea):"
+          ruff check . --statistics || true
+          echo "Cobertura de docstrings en todo el repositorio (línea base, no bloquea):"
+          interrogate . --fail-under=0 || true

@@ -1,0 +1,17 @@
+# Hooks opcionales de calidad (opt-in). Para activarlos:
+#   pip install pre-commit && pre-commit install
+# El CI repite estas revisiones sobre los archivos cambiados
+# (.github/workflows/calidad_codigo.yml), así que saltarse el hook local
+# no deja pasar código: sólo traslada el aviso al PR.
+#
+# Deliberadamente sin hook de formato: `ruff format` reescribe el archivo
+# completo y la base legada aún no está formateada (16 de 19 archivos de
+# servidor/+sdk/ cambiarían). El formato se exige hoy sólo en archivos
+# nuevos; al sumar el hook, hacerlo junto con la pasada de formato por
+# módulo que lo vuelva innecesario. Ver CONTRIBUTING.md.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]

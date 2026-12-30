@@ -16,11 +16,10 @@ import json
 import os
 import tempfile
 import unittest
-from unittest.mock import patch
 from pathlib import Path
+from unittest.mock import patch
 
 import pyarrow.parquet
-
 import sif_chile
 from sif_chile import guardia
 

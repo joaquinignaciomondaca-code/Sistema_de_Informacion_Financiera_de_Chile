@@ -12,7 +12,6 @@ import unittest
 from pathlib import Path
 
 import pyarrow.parquet
-
 from sif_chile import agente
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"

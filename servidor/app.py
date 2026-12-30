@@ -50,9 +50,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
-from starlette.exceptions import HTTPException as StarletteHTTPException
-
 from sif_chile import cliente as _cliente
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .guardia import GuardiaAST
 
@@ -503,7 +502,7 @@ def crear_app(base: str | None = None, *, token: str | None = None,
             if "does not exist" in primero or "Referenced column" in primero or "Catalog Error" in primero:
                 pista = "Esa tabla o columna no existe: búscala en /v2/catalog."
             return _error("input", primero, pista, "after_fix", 400)
-        except Exception as exc:  # noqa: BLE001 - el cliente recibe el sobre, no un traceback
+        except Exception as exc:
             LOG.exception("error interno al consultar")
             return _error("error", f"Error interno: {type(exc).__name__}",
                           "Reintenta más tarde; si persiste, avisa al mantenedor.", "after_wait", 500)

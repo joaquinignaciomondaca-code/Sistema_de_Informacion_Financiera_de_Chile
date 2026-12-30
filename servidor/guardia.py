@@ -36,7 +36,8 @@ from __future__ import annotations
 
 import json
 import threading
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 import duckdb
 
@@ -200,11 +201,10 @@ class GuardiaAST:
                         f"La función «{nombre}» no está permitida: tiene efectos, lee "
                         "configuración o no es del núcleo de lectura del servidor."
                     )
-            elif tipo == "SHOW_REF":
-                if nodo.get("query") is None:
-                    tabla = str(nodo.get("table_name") or "").strip('"').lower()
-                    if tabla not in SHOW_PERMITIDOS:
-                        return f"SHOW «{tabla}» no está permitido en el servidor."
+            elif tipo == "SHOW_REF" and nodo.get("query") is None:
+                tabla = str(nodo.get("table_name") or "").strip('"').lower()
+                if tabla not in SHOW_PERMITIDOS:
+                    return f"SHOW «{tabla}» no está permitido en el servidor."
             for v in nodo.values():
                 motivo = self._revisar(v, ctes)
                 if motivo:

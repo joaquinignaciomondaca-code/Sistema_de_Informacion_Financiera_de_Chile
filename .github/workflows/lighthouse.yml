@@ -34,7 +34,9 @@ jobs:
           cp -a .pages-site/. .lhci-site/Sistema_de_Informacion_Financiera_de_Chile/
 
       - name: Medir portada y páginas de entrada
-        run: npx --yes @lhci/cli@0.16.1 autorun --collect.numberOfRuns=1
+        # 3 corridas por URL (mediana) y aserciones en lighthouserc.json:
+        # un PR que supere LCP 2.500 ms o CLS 0,1 falla este job.
+        run: npx --yes @lhci/cli@0.16.1 autorun
 
       - name: Guardar informes Lighthouse
         if: always()

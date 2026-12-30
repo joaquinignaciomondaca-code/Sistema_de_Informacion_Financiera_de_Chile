@@ -94,3 +94,23 @@ def test_mensaje_de_funcion(motor):
     ok, motivo = motor.guardia.validar("SELECT * FROM glob('/etc/*')")
     assert not ok
     assert "función de tabla" in motivo
+
+
+def test_funcion_real_fuera_de_la_lista_blanca_inyectada():
+    """La política es de lista blanca: lo que no está en ella se rechaza.
+
+    Mata el mutante `PROHIBIDAS or` -> `and`: con la lista completa de
+    DuckDB ambas formas coinciden, pero si la lista blanca se inyecta
+    acotada, sqrt (función real, no prohibida, no listada) debe rebotar.
+    """
+    from servidor.guardia import GuardiaAST
+
+    guardia = GuardiaAST(relaciones={"bancos_balance"}, funciones={"abs", "count"})
+    try:
+        ok, motivo = guardia.validar("SELECT sqrt(4) FROM bancos_balance")
+        assert not ok
+        assert "sqrt" in motivo
+        ok2, motivo2 = guardia.validar("SELECT abs(-4) FROM bancos_balance")
+        assert ok2, motivo2
+    finally:
+        guardia.cerrar()
