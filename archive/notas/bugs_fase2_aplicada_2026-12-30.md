@@ -1,0 +1,79 @@
+# Bugs Fase 2 aplicada: Hypothesis, mutmut y contadores de descarte (2026-12-30)
+
+Continúa `bugs_segunda_pasada_2026-12-30.md` (§9 Fases 2 y 3 del brief),
+en la misma rama PR #137. La auditoría web de la corrida anterior quedó
+pendiente en cola de GitHub; sus pasos ya corregidos (índice de notas,
+métricas, guardián) se verifican en local en cada cambio.
+
+## Hypothesis formal en la guardia
+
+`servidor/tests/test_guardia_propiedades.py` (3 propiedades, 120
+ejemplos c/u, deadline desactivado para suites lentas):
+
+1. `validar` jamás explota ante texto arbitrario (≤300 caracteres) y
+   siempre devuelve `(bool, str)`.
+2. Texto vacío o solo espacios se rechaza siempre, con motivo.
+3. `SELECT * FROM <identificador>` se acepta si y solo si el identificador
+   es la relación del contrato (metamórfica, con `st.from_regex`).
+
+La dependencia (`hypothesis>=6,<7`) va en `servidor/requirements-dev.txt`,
+que el job del servidor de `web_audit.yml` ya instala: corre en CI sin
+cambio de workflow. Local: 3 passed en 1,5 s.
+
+## Mutmut en modo aviso
+
+Config en `pyproject.toml` `[tool.mutmut]`: muta solo
+`servidor/guardia.py`; `also_copy = ["servidor", "docs"]` porque las
+pruebas ejecutan el Motor sobre las vistas reales (Parquet en
+`docs/outputs`, 712 MB). Sin esa copia, la línea base falla por fixture y
+todo mutante «muere» sin señal — verificado en local antes de cablear.
+
+**Línea base 2026-12-30: 273 mutantes — 154 muertos, 115 sobrevivientes,
+4 sin pruebas (puntaje 57 %).** Muestreo de sobrevivientes: dominan
+equivalentes y cosméticos (capitalización de mensajes, constantes de
+conjuntos, `or ""`→`or "XXXX"` tras la lista blanca, guarda de `cerrar`).
+Quedan como deuda conocida, no como gate: el workflow `mutacion.yml`
+corre en aviso, publica el conteo en el resumen de la corrida y sube el
+JSON de estadísticas como artefacto (mutmut sale 0 siempre; la señal es
+el número). Localmente tardó ~90 s en 2 cores.
+
+## Fase 3 (parcial): contadores de descarte en pensiones
+
+Los 15 `except ValueError: pass` que descartan filas enteras en
+`parse_sp_carteras.py`, `pipeline_stream_history.py` y
+`pipeline_stream_history_parallel.py` ahora incrementan un contador
+`descartadas` (también el sitio que rellena `pct_emisor_val = 0.0` en
+silencio: 6 sitios por archivo, 18 en total). Al cerrar cada archivo se
+imprime una sola línea con el conteo si es > 0; en corridas limpias no
+hay ruido nuevo. Antes de instrumentar se limpiaron los 6 hallazgos Ruff
+de esos archivos (imports), que el ratchet habría exigido al tocarlos.
+
+El sitio equivalente de FI (`json_atomico`) se revisó y está bien:
+JSON ilegible → reescribe el archivo (no pierde datos). Sin cambio.
+
+Pendiente de diseño (próximo paso de Fase 3): publicar el conteo en el
+manifiesto o derivarlo a una cuarentena visible, en vez de solo log.
+
+## SDK: ramas baratas cubiertas
+
+4 pruebas nuevas en `sdk/python/tests/test_sdk.py`: formato desconocido
+en `_materializar`, `ImportError` cuando se pide pandas sin tenerlo
+(`_hay_pandas` simulado), y `_leer` con caché HTTP (golpe de caché sin
+red; descarga con `urlopen` simulado que además guarda en caché).
+Cobertura de producción del SDK: `cliente.py` 74 % → **81 %** (total
+79 %). `mcp.py:105-140` (`main()` y arranque del servidor) sigue sin
+cubrir: es integración de transporte, queda para una pasada dedicada.
+
+## Lo que sigue abierto
+
+- **Alertas de CodeQL**: el análisis corre en verde (modo aviso), pero
+  leer las alertas por API desde este entorno devuelve 403 (falta el
+  permiso `code-scanning`). El triaje vive en la pestaña Security del
+  repositorio.
+- **Lighthouse**: las aserciones nuevas (LCP ≤ 2.500 ms error) fallan
+  sobre el sitio actual sin cambios de esta rama; decisión pendiente
+  entre mergear y pasar rendimiento después, o recalibrar a `warn`.
+  Comentado en el PR #137.
+- Mutmut sobre `cliente.py`/`agente.py` y el fuzz acotado de parsers
+  (ZIP/XML) quedan para la siguiente pasada; el costo de `docs/` en el
+  árbol de mutación obliga a evaluar selección de pruebas por archivo.
