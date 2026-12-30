@@ -10770,7 +10770,7 @@
    "bytes": 10965,
    "description": "Catálogo de las series del Banco Central que alimentan las tablas macro: código SIETE, nombre, grupo, frecuencia, unidad, título oficial, cobertura y estado.",
    "format": "parquet",
-   "hash": "f9dd777e3ffece9d5782a248aecb67ecb5ddb08d297ecf61a0aeb9ed54c38bbf",
+   "hash": "76fe69bbde940f47923c17e7260eab3eb0427dcd232e72c1193733f0fd811134",
    "licenses": [
     {
      "name": "Datos de BCCh: citar la fuente",
@@ -10884,7 +10884,7 @@
       "bytes": 10965,
       "filas": 51,
       "path": "https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/macro/macro_series_catalogo.parquet",
-      "sha256": "3d321ecd23a8f4e0bdaf13db74dee850710a2d380c58e06a2531e424ca21d8ec"
+      "sha256": "9e27052a85db88516af66ee270e3198c4a8162fbfd87f93fffaf8c4f7f158c7b"
      }
     ],
     "puente": "directo",
@@ -19292,7 +19292,7 @@
    "licencia": "https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/DATA_LICENSE.md",
    "reconciliacion": "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/reconciliacion.csv"
   },
-  "data_release": "2026-12-30.d9318cd252a0",
+  "data_release": "2026-12-30.ae7e71f48448",
   "espejo": "https://sistema-de-informacion-financiera-de-chile-docs.vercel.app",
   "filas_unicas": 21134046,
   "identificador": {
