@@ -13,6 +13,7 @@ Restricción estricta de espacio en disco:
 import calendar
 import glob
 import json
+import math
 import os
 import os as _os
 import time
@@ -20,9 +21,6 @@ import xml.etree.ElementTree as ET
 import zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path as _Path
-
-import pandas as pd
-from playwright.sync_api import sync_playwright
 
 _ROOT = _Path(__file__).resolve().parents[2]  # raíz del repo
 _RESPALDO = _Path(_os.environ.get('MFC_RESPALDO_DIR', _Path.home().joinpath('Desktop', 'Respaldo_BCCH')))
@@ -72,10 +70,24 @@ def is_period_processed(periodo: str) -> bool:
     a_part = PARTITIONS_DIR / f"acciones_{periodo}.parquet"
     return b_part.exists() and a_part.exists()
 
+def _numero_finito(txt):
+    """float() que rechaza inf/nan: un monto infinito es un dato corrupto.
+
+    Sin esto, un monto_dolares='1e999' (o 'inf') en el XML colaba como fila
+    con monto_usd_millones=inf y contaminaba los totales. Al lanzar
+    ValueError, los sitios de conversión lo cuentan como descartada.
+    """
+    valor = float(txt)
+    if not math.isfinite(valor):
+        raise ValueError(f"valor no finito: {txt!r}")
+    return valor
+
+
 def parse_and_cleanup_worker(zip_path: str, periodo: str):
     """
     Función de trabajador paralelo: parsea el ZIP y lo ELIMINA inmediatamente al terminar.
     """
+    import pandas as pd  # diferido: este módulo debe poder importarse sin pandas
     periodo_iso = f"{periodo[:4]}-{periodo[4:]}"
     fecha_corte = get_end_of_month(periodo_iso)
     
@@ -115,7 +127,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                             pe_txt = total_node.findtext('{http://www.spensiones.cl/xml}porcentaje_sobre_emisor')
                                             if pe_txt:
                                                 try:
-                                                    pct_emisor_val = float(pe_txt)
+                                                    pct_emisor_val = _numero_finito(pe_txt)
                                                 except ValueError:
                                                     pct_emisor_val = 0.0
                                                     descartadas += 1
@@ -128,7 +140,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                 monto_txt = afp.findtext('{http://www.spensiones.cl/xml}monto_dolares')
                                                 if num and dv and monto_txt:
                                                     try:
-                                                        monto_usd = float(monto_txt)
+                                                        monto_usd = _numero_finito(monto_txt)
                                                         if monto_usd > 0:
                                                             rut_afp, nom_afp = clean_rut(num, dv)
                                                             acciones_rows.append({
@@ -162,7 +174,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                 monto_txt = afp.findtext('{http://www.spensiones.cl/xml}monto_dolares')
                                                 if num and dv and monto_txt:
                                                     try:
-                                                        monto_usd = float(monto_txt)
+                                                        monto_usd = _numero_finito(monto_txt)
                                                         if monto_usd > 0:
                                                             rut_afp, nom_afp = clean_rut(num, dv)
                                                             bonos_rows.append({
@@ -190,8 +202,8 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                         total_pct = 0.0
                                         if total_node is not None:
                                             try:
-                                                total_usd = float(total_node.findtext('{http://www.spensiones.cl/xml}monto_dolares') or 0)
-                                                total_pct = float(total_node.findtext('{http://www.spensiones.cl/xml}porcentaje') or 0)
+                                                total_usd = _numero_finito(total_node.findtext('{http://www.spensiones.cl/xml}monto_dolares') or 0)
+                                                total_pct = _numero_finito(total_node.findtext('{http://www.spensiones.cl/xml}porcentaje') or 0)
                                             except ValueError:
                                                 descartadas += 1
                                         
@@ -203,7 +215,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                 pct_txt = afp.findtext('{http://www.spensiones.cl/xml}porcentaje')
                                                 if num and dv and pct_txt:
                                                     try:
-                                                        pct_afp = float(pct_txt)
+                                                        pct_afp = _numero_finito(pct_txt)
                                                         if pct_afp > 0:
                                                             rut_afp, nom_afp = clean_rut(num, dv)
                                                             factor = (pct_afp / total_pct) if total_pct > 0 else (1.0 / 7.0)
@@ -242,7 +254,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                 monto_txt = afp.findtext('{http://www.spensiones.cl/xml}monto_dolares')
                                                 if num and dv and monto_txt:
                                                     try:
-                                                        monto_usd = float(monto_txt)
+                                                        monto_usd = _numero_finito(monto_txt)
                                                         if monto_usd > 0:
                                                             rut_afp, nom_afp = clean_rut(num, dv)
                                                             derivados_rows.append({
@@ -319,6 +331,7 @@ def download_period_zip(page, periodo: str) -> str:
     return ""
 
 def consolidate_partitions():
+    import pandas as pd  # diferido (ver el trabajador)
     print("\n--- CONSOLIDANDO TODAS LAS PARTICIONES MENSUALES ---", flush=True)
     bono_files = sorted(glob.glob(str(PARTITIONS_DIR / "bonos_*.parquet")))
     accion_files = sorted(glob.glob(str(PARTITIONS_DIR / "acciones_*.parquet")))
@@ -380,6 +393,7 @@ def consolidate_partitions():
             print(f"Derivados consolidados: {len(df_derivados):,} registros en afp_derivados.parquet", flush=True)
 
 def run_parallel_pipeline(limit=None):
+    from playwright.sync_api import sync_playwright  # diferido: solo el pipeline con navegador lo necesita
     with open(BASE_DIR / "pensiones" / "scripts" / "all_periods.json") as f:
         all_periods = json.load(f)
         

@@ -71,7 +71,10 @@
             if (cierre === "'" && s[j + 1] === "'") { j += 2; continue; }
             break;
           }
-          if (s[j] === "\\") { j += 2; continue; }
+          // Sin caso para la barra: en DuckDB no escapa la comilla en un
+          // literal estándar (solo '' duplica); tratarla como escape abría
+          // un bypass ('a\' ; DROP ...' era un literal aquí y dos sentencias
+          // al ejecutar). Los E'…' con \' quedan del lado estricto.
           j++;
         }
         out += " " + "·".repeat(Math.max(1, j - i)) + " ";

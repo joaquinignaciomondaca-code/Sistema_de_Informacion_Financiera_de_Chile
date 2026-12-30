@@ -35,3 +35,19 @@ sif-mcp = "sif_chile.mcp:main"
 
 [tool.setuptools]
 packages = ["sif_chile"]
+
+# Mutación del guardia del SDK (ver el job «Mutantes del guardia del SDK» en
+# .github/workflows/mutacion.yml). Se corre desde este directorio:
+#     cd sdk/python && mutmut run
+# Solo guardia.py: es la frontera de solo lectura del SDK. Fuera de ESTA
+# corrida (siguen en la suite normal): test_mcp_stdio.py, porque su
+# subproceso importa el paquete real vía PYTHONPATH y mutmut no puede
+# alcanzarlo; test_mcp_http.py, porque levanta uvicorn en cada corrida
+# seleccionada y su cobertura del guardia ya la ejercitan las pruebas de
+# agente; y la clase Concurrencia (-k), porque duerme ~1,4 s por corrida y
+# afirma serialización, no semántica del guardia.
+[tool.mutmut]
+source_paths = ["sif_chile/guardia.py"]
+also_copy = ["sif_chile"]
+pytest_add_cli_args_test_selection = ["tests/test_sdk.py", "tests/test_agente.py", "-k", "not Concurrencia"]
+debug = true

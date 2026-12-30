@@ -12,6 +12,14 @@ name: Mutación (informe, no bloquea)
 # mutación copia docs/ entero porque el Motor ejecuta las vistas reales
 # sobre los Parquet publicados: sin eso, todo mutante «muere» por error de
 # fixture y la señal no vale.
+#
+# Segundo job: el guardia del SDK (sdk/python/sif_chile/guardia.py), con su
+# propia config en sdk/python/pyproject.toml ([tool.mutmut], corrido desde
+# ese directorio). Línea base 2026-12-30: 199 muertos, 175 sobrevivientes,
+# 15 por timeout, 0 sin pruebas (puntaje 53 %); el muestreo muestra
+# equivalentes enmascarados por la doble capa (esqueleto + AST) y cosméticos
+# de mensajes. Las pruebas del SDK resuelven docs/ subiendo el árbol, así
+# que el árbol mutante lee los Parquet reales del checkout sin copiarlos.
 
 on:
   push:
@@ -78,4 +86,56 @@ jobs:
         with:
           name: mutacion-stats
           path: mutants/mutmut-cicd-stats.json
+          if-no-files-found: ignore
+
+  mutacion-sdk:
+    name: Mutantes del guardia del SDK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: servidor/requirements-dev.txt
+      - name: Instalar dependencias y mutmut
+        run: >-
+          python -m pip install --disable-pip-version-check
+          -r servidor/requirements-dev.txt -e sdk/python "mutmut==3.10.0"
+      - name: Correr mutmut sobre sdk/python/sif_chile/guardia.py
+        working-directory: sdk/python
+        run: |
+          set +e
+          mutmut --version > ../../mutmut-sdk.log 2>&1
+          mutmut run >> ../../mutmut-sdk.log 2>&1
+          n=$?
+          tail -60 ../../mutmut-sdk.log
+          head -5 ../../mutmut-sdk.log | while IFS= read -r linea; do echo "::error title=Mutación SDK (head)::${linea:0:300}"; done
+          grep -nE 'ERROR|FAILED|Error|error|Exception|Traceback|assert|ModuleNotFound|ImportError|No module' ../../mutmut-sdk.log | head -15 | while IFS= read -r linea; do echo "::error title=Mutación SDK::${linea:0:300}"; done
+          tail -5 ../../mutmut-sdk.log | while IFS= read -r linea; do echo "::error title=Mutación SDK (tail)::${linea:0:300}"; done
+          exit $n
+      - name: Subir el log de mutmut del SDK
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutacion-sdk-log
+          path: mutmut-sdk.log
+          if-no-files-found: ignore
+      - name: Publicar el conteo en el resumen
+        if: always()
+        run: |
+          if [ -f sdk/python/mutants/mutmut-cicd-stats.json ]; then
+            {
+              echo "## Mutación — sdk/python/sif_chile/guardia.py (mutmut)"
+              echo
+              python3 -c "import json; d = json.load(open('sdk/python/mutants/mutmut-cicd-stats.json', encoding='utf-8')); k, s = d['killed'], d['survived']; print(f'- muertos: {k}'); print(f'- sobrevivientes: {s}'); print(f'- por timeout: {d[\"timeout\"]}'); print(f'- sin pruebas: {d[\"no_tests\"]}'); print(f'- puntaje: {k / (k + s):.0%}' if k + s else '- puntaje: sin mutantes medibles')"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Subir las estadísticas del SDK
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutacion-sdk-stats
+          path: sdk/python/mutants/mutmut-cicd-stats.json
           if-no-files-found: ignore

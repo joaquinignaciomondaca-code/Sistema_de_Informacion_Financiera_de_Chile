@@ -42,6 +42,8 @@ const rechaza = (sql, msg) => {
 
 // --- Lo que el visitante (o un enlace ajeno) no debe poder ejecutar -----------
 rechaza("DROP VIEW agf_balance;", "DROP VIEW de una tabla publicada");
+rechaza("SELECT 'a\\' ; DROP VIEW IF EXISTS t -- '",
+  "bypass por barra previa a la comilla ('a\\' cierra el literal en DuckDB)");
 rechaza("drop view ccaf_resultados", "DROP VIEW en minúsculas");
 rechaza("DROP TABLE macro_uf;", "DROP TABLE");
 rechaza("DELETE FROM agf_balance WHERE periodo = '2025-12';", "DELETE de filas");

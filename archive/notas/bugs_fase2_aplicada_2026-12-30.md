@@ -167,3 +167,94 @@ por flotantes en el borde de un `ROUND()` (5.389↔5.390): el pin
 exacto 2.0.1 que ya comparten `contrato_publicado.yml` y
 `web_audit.yml` es el que mantiene los bytes estables — subirlo
 exige regenerar.
+
+## Bypass por barra previa a la comilla (guardias de esqueleto)
+
+El muestreo de sobrevivientes de mutmut sobre el guardia del SDK
+(`limpiar`) llevó a sondear los bordes del escáner de literales, y
+apareció un bypass real: `limpiar` trataba `\` como escape de la
+comilla siguiente, pero DuckDB **no** escapa con barra en literales
+estándar (solo `''` duplica). Entonces el esqueleto veía
+`'a\' ; DROP ...` como un solo literal y aprobaba, mientras DuckDB
+ejecutaba dos sentencias. La capa AST no rescataba el caso:
+`json_serialize_sql` ante multi-sentencia devuelve «not implemented»
+y esa ruta se salta a propósito (EXPLAIN/PRAGMA legítimos).
+
+Estaban afectadas las dos guardias de esqueleto: la del SDK y la de
+la consola web (`docs/js/sql_guard.js`, misma línea). El servidor
+no: su guardia AST rechaza todo lo no serializable. Arreglo en
+ambas: quitar el caso especial de la barra, alineando el esqueleto
+con la semántica de DuckDB (los `E'…'` con `\'` quedan del lado
+estricto: se rechazan de más, nunca de menos). Regresión fijada en
+las tres suites: caso nuevo en `test_guardia.py` del servidor, en
+la clase `Guardia` del SDK y en `scripts/audit_sql_guard.js`.
+
+## Mutmut sobre el guardia del SDK
+
+Segunda línea base de mutación, espejo de la del servidor: config
+en `sdk/python/pyproject.toml` (`[tool.mutmut]`, corrido desde ese
+directorio), job «Mutantes del guardia del SDK» en
+`mutacion.yml` (aviso, timeout 30 min). Quedan fuera de la corrida
+mutante —siguen en la suite— `test_mcp_stdio.py` (su subproceso
+importa el paquete real), `test_mcp_http.py` (levanta uvicorn por
+corrida) y la clase `Concurrencia` (duerme ~1,4 s y afirma
+serialización, no semántica del guardia).
+
+Resultado local 2026-12-30: **391 mutantes, 199 muertos, 175
+sobrevivientes, 15 por timeout, 0 sin pruebas (53 %)**. Antes de
+agregar las pruebas de borde de `limpiar` eran 174/215: el muestreo
+había concentrado sobrevivientes ahí (60), y bajó a 24. Lo que
+queda son sobre todo equivalentes enmascarados por la doble capa
+(esqueleto + AST: p. ej. mutar el tipo `TABLE_FUNCTION` no surte
+efecto porque la rama `FUNCTION`/`PROHIBIDAS` también rechaza) y
+cosméticos de mensajes, muestreados a mano — mismo patrón que la
+línea base del servidor. Para correrla, las pruebas del SDK
+resuelven `docs/` subiendo el árbol hasta encontrar
+`api/v2/catalog.json`: dentro del árbol mutante encuentran el
+`docs/` real del checkout sin copiar 700 MB.
+
+Pendiente de cobertura de `mcp.py:main` cerrado el mismo día:
+prueba de integración stdio real (subproceso JSON-RPC) y rutas de
+`main()` con stubs; `mcp.py` 43 % → 91 %, total SDK 79 % → 89 %.
+
+## Fuzz acotado de los parsers ZIP/XML de pensiones
+
+`pensiones/tests/test_fuzz_limitado.py`: dos modos sobre los dos
+puntos de entrada fuzzables (`parse_single_zip` y
+`parse_zip_stream`) — documentos estructurados con valores hostiles
+y corrupción de bytes sobre un ZIP semilla válido — más casos
+deterministas. Contrato: retorna filas con montos finitos, o lanza
+solo `BadZipFile`/`ParseError`. Acotado a 200 ejemplos por modo.
+
+Lo que el fuzz encontró y se arregló en los tres parsers que
+duplican esta lógica (`parse_sp_carteras`,
+`pipeline_stream_history`, `pipeline_stream_history_parallel`):
+
+- **Montos infinitos en los datos publicados**: `float('1e999')` es
+  `inf`, y un `monto_dolares` así colaba como fila con
+  `monto_usd_millones=inf`. Ahora `_numero_finito` rechaza inf/nan
+  en los seis sitios de conversión (cuenta como descartada, como el
+  resto de valores ilegibles).
+- **Excepciones ajenas al contrato**: un ZIP vacío explotaba con
+  `IndexError` (`namelist()[0]`), un nombre `…202413.zip` con
+  `IllegalMonthError`, y headers mutados dejaban escapar `OSError`,
+  `NotImplementedError` y errores de zlib desde `zipfile`. Ahora la
+  lectura se normaliza a `BadZipFile` vía el generador
+  `_eventos_xml` (sigue siendo streaming) y el mes se valida antes
+  de construir el período.
+- **Importabilidad**: pandas (y playwright en los pipelines) se
+  importan ahora dentro de las funciones que los usan; los módulos
+  se pueden importar y probar sin esas dependencias (el job de CI
+  de pensiones instala solo pyarrow + hypothesis).
+
+El trabajador paralelo no se fuzzea: escribe Parquet y borra el ZIP
+(efectos laterales); recibió los mismos arreglos por simetría.
+
+**Cuarentena/manifiesto de descartes: diferido a propósito.** Hoy
+cada parser cuenta las descartadas y las imprime por período
+(Fase 3); no existe manifiesto por período donde exponerlas.
+Capturar el contexto de cada descarte en tres copias de la misma
+lógica, sin decidir todavía dónde vive la cuarentena ni su
+retención, sería gasto sin consumidor. Orden sugerido: primero
+deduplicar los tres parsers, después la cuarentena sobre la copia
+única.

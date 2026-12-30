@@ -23,8 +23,23 @@ import pyarrow.parquet
 import sif_chile
 from sif_chile import guardia
 
-RAIZ = Path(__file__).resolve().parents[3]
-DOCS = RAIZ / "docs"
+
+def _buscar_docs() -> Path:
+    """La carpeta docs/ del repo, subiendo desde este archivo.
+
+    No es `parents[3]`: dentro del árbol de mutmut el archivo vive en
+    `mutants/tests/`, y la búsqueda encuentra el `docs/` real del checkout
+    (las pruebas solo leen de ahí).
+    """
+    for padre in Path(__file__).resolve().parents:
+        candidata = padre / "docs"
+        if (candidata / "api" / "v2" / "catalog.json").is_file():
+            return candidata
+    raise RuntimeError("no se encontró docs/api/v2/catalog.json sobre este archivo")
+
+
+DOCS = _buscar_docs()
+RAIZ = DOCS.parent
 
 
 class Contrato(unittest.TestCase):
@@ -264,6 +279,56 @@ class Guardia(unittest.TestCase):
             "WITH x AS (SELECT 1 AS a) SELECT * FROM x",
             "SELECT * FROM bancos_balance",
             "SELECT count(*) FROM bancos_balance",
+        ):
+            ok, motivo = guardia.validar(sql)
+            self.assertTrue(ok, f"{sql!r}: {motivo}")
+
+    def test_bloquea_bypass_de_barra_antes_de_comilla(self):
+        # En DuckDB la barra no escapa la comilla: 'a\' cierra el literal y lo
+        # que sigue es otra sentencia. El esqueleto trataba \' como escape,
+        # veía un solo literal y aprobaba (mutación/bypass del humo). Servidor
+        # (AST) ya lo rechazaba; la consola JS tenía el mismo hueco.
+        ok, _ = guardia.validar(r"SELECT 'a\' ; DROP VIEW IF EXISTS t -- '")
+        self.assertFalse(ok)
+
+    def test_limpiar_casos_borde(self):
+        # Comentario de línea tras saltos previos: corta solo su línea.
+        esqueleto = guardia.limpiar("SELECT 1\nSELECT 2 -- oculto ; DROP\nSELECT 3")
+        self.assertIn("SELECT 3", esqueleto)
+        self.assertNotIn("DROP", esqueleto)
+        self.assertNotIn("oculto", esqueleto)
+        # Bloque sin cerrar: el resto es comentario.
+        self.assertNotIn("DROP", guardia.limpiar("SELECT 1 /* sin cerrar DROP"))
+        # Dos bloques: el segundo también se quita entero.
+        esqueleto = guardia.limpiar("SELECT /*a*/ 1 /*b DROP*/ FROM t")
+        self.assertNotIn("DROP", esqueleto)
+        self.assertIn("FROM t", esqueleto)
+        # `--` y `/*` dentro de un literal no abren comentario.
+        esqueleto = guardia.limpiar("SELECT '--x', '/*y*/'")
+        self.assertNotIn("--", esqueleto)
+        self.assertNotIn("/*", esqueleto)
+        # La comilla duplicada '' no cierra el literal (y el ; de adentro no parte).
+        ok, motivo = guardia.validar("SELECT * FROM t WHERE x = 'it''s a drop; trick'")
+        self.assertTrue(ok, motivo)
+        # None y solo-comentarios se tratan como consulta vacía.
+        self.assertEqual(guardia.limpiar(None), "")
+        self.assertEqual(guardia.limpiar(""), "")
+        for sql in (None, "   -- solo un comentario\n/* y otro */"):
+            ok, _ = guardia.validar(sql)
+            self.assertFalse(ok, f"debió bloquear: {sql!r}")
+
+    def test_capa_ast_casos_borde(self):
+        # La función de tabla escondida en una CTE sigue siéndolo.
+        ok, _ = guardia.validar(
+            "WITH t AS (SELECT * FROM read_parquet('x.parquet')) SELECT * FROM t")
+        self.assertFalse(ok)
+        ok, _ = guardia.validar(
+            "WITH x AS (SELECT * FROM '/tmp/datos.parquet') SELECT * FROM x")
+        self.assertFalse(ok)
+        # Vista calificada por esquema y CTE recursiva: permitidas.
+        for sql in (
+            "SELECT * FROM main.bancos_balance",
+            "WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r WHERE n < 3) SELECT * FROM r",
         ):
             ok, motivo = guardia.validar(sql)
             self.assertTrue(ok, f"{sql!r}: {motivo}")

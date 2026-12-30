@@ -92,9 +92,12 @@ def limpiar(sql: str) -> str:
                         j += 2
                         continue
                     break
-                if s[j] == "\\":
-                    j += 2
-                    continue
+                # Sin caso especial para la barra: en DuckDB la barra NO escapa
+                # la comilla en un literal estándar (solo '' duplica). Tratarla
+                # como escape abría un bypass: el esqueleto veía
+                # 'a\' ; DROP ...' como un solo literal y DuckDB ejecutaba dos
+                # sentencias. Quien escriba E'…' con \' queda del lado estricto
+                # (se rechaza de más, nunca de menos).
                 j += 1
             salida.append(" " + "·" * max(1, j - i) + " ")
             i = j + 1

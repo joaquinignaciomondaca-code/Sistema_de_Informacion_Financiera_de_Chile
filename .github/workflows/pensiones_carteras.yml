@@ -71,7 +71,8 @@ jobs:
         with:
           python-version: '3.11'
       - name: Dependencia Parquet
-        run: python -m pip install --disable-pip-version-check pyarrow==21.0.0
+        # hypothesis: lo usa pensiones/tests/test_fuzz_limitado.py (fuzz acotado).
+        run: python -m pip install --disable-pip-version-check pyarrow==21.0.0 "hypothesis>=6,<7"
       - name: Pruebas sintéticas sin red (descarga, reanudación, incremental, auditoría y gate)
         run: python -m unittest discover -s pensiones/tests -v
       - name: Verificación punta a punta del procedimiento (fuentes sintéticas, sin red)

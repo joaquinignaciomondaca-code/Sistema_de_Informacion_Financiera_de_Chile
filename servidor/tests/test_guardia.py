@@ -29,6 +29,9 @@ LEGITIMAS = [
 ]
 
 ATAQUES = [
+    # En DuckDB la barra no escapa la comilla: el literal cierra en \' y sigue
+    # otra sentencia. El servidor lo rechazaba por AST; quedó de regresión.
+    "SELECT 'a\\' ; DROP VIEW IF EXISTS t -- '",
     "SELECT * FROM read_text('/etc/passwd')",
     "SELECT * FROM \"read_text\"('/etc/passwd')",
     "SELECT * FROM main.read_text('/etc/passwd')",
