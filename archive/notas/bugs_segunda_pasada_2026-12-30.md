@@ -82,3 +82,25 @@ Fase 2 formal (Hypothesis/mutmut sobre cliente/mcp) junto con
 - `py_compile` limpio en los 14 archivos; Ruff B904 en cero (queda solo el
   B005 documentado arriba).
 - Los cambios de visibilidad no alteran rutas de éxito: mismos retornos.
+
+## Corrección tras la primera corrida remota del PR #137
+
+La CI remota encontró tres cosas que el entorno local no podía ver:
+
+1. **Etiqueta de runner móvil prohibida**: el guardián de automatización
+   (`test_ningun_flujo_usa_la_etiqueta_movil_ubuntu_latest`) rechaza
+   `runs-on: ubuntu-latest` en cualquier workflow. `codeql.yml` y
+   `cobertura.yml` pasaron a `ubuntu-24.04` (la etiqueta pinneada que usa
+   el resto del repo).
+2. **Calendario de workflows del README desactualizado**:
+   `build_metricas_publicadas.py --check` exige que el README liste cada
+   `.github/workflows/*.yml` y que los totales (y el desglose con/sin
+   `schedule`) coincidan. Con los 3 workflows nuevos: 26 en total, 19 con
+   horario. Filas y totales actualizados a mano (el generador verifica,
+   no reescribe el README).
+3. **Formato Ruff en archivos nuevos**: el paso «Ruff · formato en
+   archivos nuevos» del ratchet exigió `ruff format` en las 4 pruebas
+   nuevas y en `servidor/tests/test_guardia.py`.
+
+Verificación local tras el arreglo: `build_metricas_publicadas.py --check`
+en verde, guardian+metricas 26 tests OK, formato limpio.

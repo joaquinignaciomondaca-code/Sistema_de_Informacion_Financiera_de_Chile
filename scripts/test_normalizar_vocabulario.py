@@ -7,6 +7,7 @@ etiquetas distintas obligan a que cada reemplazo use SU etiqueta, no la
 
   python -m unittest scripts.test_normalizar_vocabulario
 """
+
 from __future__ import annotations
 
 import sys
@@ -28,14 +29,7 @@ class ReescribirGruposVisorTest(unittest.TestCase):
             ],
             "sectores": {"vida": "Seguros de Vida", "bancos": "Bancos"},
         }
-        texto = (
-            '{ group: "Grupo viejo A",\n'
-            '  id: "vida_x",\n'
-            '  },\n'
-            '{ group: "Grupo viejo B",\n'
-            '  id: "bancos_x",\n'
-            '  },\n'
-        )
+        texto = '{ group: "Grupo viejo A",\n  id: "vida_x",\n  },\n{ group: "Grupo viejo B",\n  id: "bancos_x",\n  },\n'
         contador: dict = {}
         salida = nv.reescribir_grupos_visor(texto, vocab, contador)
         self.assertIn('group: "Seguros de Vida"', salida)
@@ -49,17 +43,11 @@ class NormalizarNodosArbolTest(unittest.TestCase):
     def test_nodo_circular_renombra_id_y_etiqueta(self):
         vocab = {
             "tablas": [
-                {"id": "bancos_lista_entidades", "sector": "bancos",
-                 "tipo": "lista_entidades_registro"},
+                {"id": "bancos_lista_entidades", "sector": "bancos", "tipo": "lista_entidades_registro"},
             ],
             "sectores": {"bancos": "Bancos"},
         }
-        texto = (
-            'id: "nodo_viejo",\n'
-            '  type: "circular",\n'
-            '  label: "Etiqueta vieja",\n'
-            '  id: "bancos_lista_entidades",\n'
-        )
+        texto = 'id: "nodo_viejo",\n  type: "circular",\n  label: "Etiqueta vieja",\n  id: "bancos_lista_entidades",\n'
         contador: dict = {}
         salida = nv.normalizar_nodos_arbol(texto, vocab, contador)
         self.assertIn('id: "cat_bancos_lista_entidades"', salida)

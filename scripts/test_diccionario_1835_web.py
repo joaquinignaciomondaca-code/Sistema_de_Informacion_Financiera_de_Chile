@@ -6,6 +6,7 @@ columnas cambia, estas pruebas rompen antes que la web publicada.
 
   python -m unittest scripts.test_diccionario_1835_web
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -18,8 +19,13 @@ spec = importlib.util.spec_from_file_location("diccionario_1835", RUTA)
 dicc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dicc)
 
-FILA = {"columna": "nombre_aseguradora", "tipo": "t", "decimales": 0,
-        "descripcion": "Nombre de la compañía", "unidad": ""}
+FILA = {
+    "columna": "nombre_aseguradora",
+    "tipo": "t",
+    "decimales": 0,
+    "descripcion": "Nombre de la compañía",
+    "unidad": "",
+}
 
 
 class ColumnaJsTest(unittest.TestCase):

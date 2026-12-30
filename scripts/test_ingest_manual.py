@@ -6,6 +6,7 @@ que entradas basura devuelven False sin tragar interrupciones del proceso.
 
   python -m unittest scripts.test_ingest_manual
 """
+
 from __future__ import annotations
 
 import importlib.util

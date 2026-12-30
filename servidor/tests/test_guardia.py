@@ -1,4 +1,5 @@
 """Pruebas del guardia AST: lo que deja pasar y lo que rebota, sobre DuckDB real."""
+
 from __future__ import annotations
 
 import pytest
@@ -29,7 +30,7 @@ LEGITIMAS = [
 
 ATAQUES = [
     "SELECT * FROM read_text('/etc/passwd')",
-    'SELECT * FROM "read_text"(\'/etc/passwd\')',
+    "SELECT * FROM \"read_text\"('/etc/passwd')",
     "SELECT * FROM main.read_text('/etc/passwd')",
     "SELECT * FROM pg_catalog.read_text('/etc/passwd')",
     "SELECT * FROM glob('/etc/*')",

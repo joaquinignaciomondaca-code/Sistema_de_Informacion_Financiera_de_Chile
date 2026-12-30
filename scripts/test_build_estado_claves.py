@@ -6,6 +6,7 @@ y un RUT (BIGINT) identifica aunque sea numérico.
 
   python -m unittest scripts.test_build_estado_claves
 """
+
 from __future__ import annotations
 
 import sys
@@ -20,10 +21,14 @@ from scripts import build_estado_claves as bec  # noqa: E402
 
 class EsMedidaTest(unittest.TestCase):
     def setUp(self):
-        self.roles = {"rut": "identifica", "monto": "métrica principal",
-                      "saldo": "metrica secundaria"}
-        self.tipos = {"rut": "BIGINT", "monto": "DOUBLE", "saldo": "VARCHAR",
-                      "otro_numero": "INTEGER", "texto": "VARCHAR"}
+        self.roles = {"rut": "identifica", "monto": "métrica principal", "saldo": "metrica secundaria"}
+        self.tipos = {
+            "rut": "BIGINT",
+            "monto": "DOUBLE",
+            "saldo": "VARCHAR",
+            "otro_numero": "INTEGER",
+            "texto": "VARCHAR",
+        }
 
     def test_el_rol_manda_sobre_el_tipo(self):
         self.assertFalse(bec._es_medida("rut", self.roles, self.tipos))
