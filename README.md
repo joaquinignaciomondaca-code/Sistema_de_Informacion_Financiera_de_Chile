@@ -26,7 +26,7 @@ Extrae, valida y publica archivos financieros y series que las entidades reporta
 | Sectores del catálogo | **15**; fuentes directas: CMF, Banco Central y SPensiones. El padrón CCAF conserva procedencia histórica de SUSESO |
 | Objetos publicados | **90** (86 con archivo, 85 con filas) · más de 20 millones de filas · **≈488 MB** en 728 archivos referenciados por el catálogo |
 | Consultas sugeridas listas para usar | **159** |
-| Actualización | **23 workflows** en GitHub Actions (18 con horario; 5 sin `schedule`) |
+| Actualización | **24 workflows** en GitHub Actions (18 con horario; 6 sin `schedule`) |
 | Verificación | Auditorías de datos, interfaz, privacidad, automatización y pruebas unitarias en CI |
 
 Las auditorías de CI comprueban reglas concretas; no constituyen una certificación
@@ -261,7 +261,7 @@ Para agentes, el SDK expone un servidor MCP de dos herramientas (`sif_buscar`, `
 
 ## 6. Se mantiene solo
 
-Hay **23 workflows** en GitHub Actions: **18 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml`, `sdk_publicado.yml`, `lighthouse.yml` y `rotar_seudonimos.yml` son los cinco sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
+Hay **24 workflows** en GitHub Actions: **18 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml`, `sdk_publicado.yml`, `lighthouse.yml`, `rotar_seudonimos.yml` y `autoria_contribuyentes.yml` son los seis sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
 
 La ausencia de un workflow no implica ausencia de procesamiento automático. El catálogo distingue tres modalidades: **Automático** (extracción, validación y publicación programadas), **Híbrido** (extracción o curación inicial local desde fuentes no estructuradas, seguida de validación y compilación reproducibles) y **Manual** (intervención todavía no respaldada por un compilador reproducible). El balance de patrimonios separados es actualmente híbrido: la CMF publica los estados como PDF, la consolidación inicial se hace fuera de Actions y `05_publicar_balance_patrimonios.py` ejecuta las validaciones y genera el Parquet.
 
@@ -293,6 +293,7 @@ La ausencia de un workflow no implica ausencia de procesamiento automático. El 
 | `sdk_publicado.yml` | tras publicar GitHub Pages | nada: instala el SDK y consulta un Parquet del sitio publicado |
 | `lighthouse.yml` | `pull_request` o `workflow_dispatch` | nada: mide SEO, accesibilidad y rendimiento de páginas clave y guarda los informes por 14 días |
 | `rotar_seudonimos.yml` | sin horario (`workflow_dispatch`) | Aplica la sal secreta a los seudónimos `EMI-`/`BIEN-` publicados sin ella; una sola vez por cierre |
+| `autoria_contribuyentes.yml` | PR y push a `main` | nada: comprueba que cada commit quede firmado sólo por la cuenta dueña y sin coautorías ajenas, para que el panel «Contributors» siga en una sola cuenta ([criterios](docs/AUTORIA.md)) |
 
 Cada publicador deja su rastro en la cabecera del archivo de datos y en `data_manifest.json`; los horarios
 son los `cron` reales de `.github/workflows/*.yml`. Los nueve flujos de extracción que antes decían
@@ -395,6 +396,7 @@ Para una versión generada automáticamente por IA a partir del código, ver el 
 [`pipelines/README.md`](pipelines/README.md) — operación de datos y credenciales ·
 [`docs/vendor/duckdb/README.md`](docs/vendor/duckdb/README.md) — cómo se vendoriza el motor ·
 [`archive/notas/version_academica_y_privacidad_2026-10-20.md`](archive/notas/version_academica_y_privacidad_2026-10-20.md) — versión citable, reproducibilidad y protección de identificadores ·
+[`docs/AUTORIA.md`](docs/AUTORIA.md) — autoría de los commits y panel «Contributors» ·
 [`servidor/README.md`](servidor/README.md) — API HTTP de consultas opcional (autoalojada) ·
 [`integraciones/api-anything/README.md`](integraciones/api-anything/README.md) — spec api-anything del contrato y experimento ETL ·
 READMEs por sector en `bancos/`, `ccaf/`, `factoring_leasing/`, `ffmm/`, `fi/`, `macro/`, `pensiones/` y `seguros/`.
