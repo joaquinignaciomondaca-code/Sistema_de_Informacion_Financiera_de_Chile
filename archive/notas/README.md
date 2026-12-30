@@ -3,7 +3,7 @@
 <!-- Generado por scripts/build_indice_notas.py. No editar a mano:
      --check falla si no coincide con las notas de la carpeta. -->
 
-Las 70 notas de esta carpeta. Cada una registra una decisión, una
+Las 76 notas de esta carpeta. Cada una registra una decisión, una
 medición o una corrección, con la fecha en que se hizo y el motivo. Se citan
 desde el código, la web y las respuestas a las revisiones externas, así que
 están escritas para poder verificarse: qué se afirmó, contra qué se contrastó
@@ -15,6 +15,12 @@ Para añadir una: crea `AAAA-MM-DD_tema.md` con un `# Título` y ejecuta
 
 ## diciembre de 2026
 
+- [Calidad aplicada: compuertas, línea base y primeras correcciones — 2026-12-30](mejora_calidad_aplicada_2026-12-30.md) — aplicar al proyecto lo investigado en
+- [Investigación: herramientas y conocimientos para código limpio, optimización de funciones, documentación y rendimiento web](investigacion_herramientas_calidad_rendimiento_2026-12-30.md) — antes de iniciar trabajos sobre el repositorio, investigar herramientas y conocimientos para optimizar código y funciones, escribir código limpio, documentar…
+- [Investigación: detección y corrección de bugs — herramientas, conocimientos y habilidades](investigacion_deteccion_correccion_bugs_2026-12-30.md) — siguiente fase tras la mejora de calidad aplicada.
+- [Contributors: verificación «sólo mi perfil» y guía adaptada — 2026-12-30](contributors_solo_perfil_verificacion_2026-12-30.md) — aplicar/contemplar la guía recibida para dejar un solo perfil
+- [Bugs: segunda pasada — excepts silenciosos, B904 y pendientes (2026-12-30)](bugs_segunda_pasada_2026-12-30.md) — Continuación de bugs_fase1_aplicada_2026-12-30.md, en la misma rama
+- [Bugs Fase 1 aplicada: forzado, mutación y correcciones (2026-12-30)](bugs_fase1_aplicada_2026-12-30.md) — Evidencia de la ejecución de la §9 Fase 1 de
 - [Revisión externa del 2026-12-20: qué se corrigió y qué queda abierto](revision_externa_2026-12-20.md) — revisión externa del repositorio completo (2.048 archivos, 22 workflows, ~783 pruebas)
 
 ## noviembre de 2026

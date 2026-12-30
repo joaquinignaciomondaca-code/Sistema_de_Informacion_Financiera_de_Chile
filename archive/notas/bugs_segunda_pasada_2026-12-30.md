@@ -117,3 +117,11 @@ antes/después (hash `9b369fde…`), merge preservado, y
 `auditar_autoria.py` en verde local. Lección para sesiones futuras en
 este entorno: commitear con `git commit --no-verify` o la compuerta
 rebotará cada commit nuevo. Quedó comentario de transparencia en el PR.
+
+## Tercera corrección por CI del PR #137: índice de notas
+
+La auditoría web falló en «Índice de notas: la puerta de entrada no puede
+quedarse atrás»: las notas nuevas de esta rama no estaban en
+`archive/notas/README.md`. Se regeneró con `scripts/build_indice_notas.py`.
+Lección: toda nota nueva en `archive/notas/` exige regenerar ese índice
+en el mismo cambio (el gate corre en cada PR).
