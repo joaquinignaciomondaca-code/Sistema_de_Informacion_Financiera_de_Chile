@@ -333,8 +333,8 @@ def fetch_infra_balance_task(task):
                 parsed["total_activos_m_usd"] = None
                 parsed["patrimonio_neto_m_usd"] = None
             return parsed
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[sistemas_pago] no se pudo extraer el balance de rut={rut} período {y}-{m:02d}: {type(exc).__name__}: {exc}", flush=True)
     return None
 
 def extract_bcch_payment_stats(tc_map):

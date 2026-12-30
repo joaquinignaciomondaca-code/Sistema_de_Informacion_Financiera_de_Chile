@@ -142,8 +142,8 @@ def fetch_entity_metadata(rut_str: str) -> dict:
                     meta["sitio_web"] = v
                 elif "nombre de fantasía" in k or "nombre de fantasia" in k:
                     meta["nombre_fantasia"] = v
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[fintech] no se pudo leer la metadata de {rut_str}: {type(exc).__name__}: {exc}", flush=True)
     return meta
 
 def main():

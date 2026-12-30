@@ -69,8 +69,8 @@ def fetch_registry():
                     yr = int(parts_date[2])
                     if yr >= 2024:
                         es_activo_2024 = True
-            except Exception:
-                pass
+            except (ValueError, IndexError, AttributeError) as exc:
+                print(f"Fecha de término no interpretable ({fecha_termino!r}): {type(exc).__name__}: {exc}; fondo tratado como inactivo")
 
         if not es_activo_2024:
             continue

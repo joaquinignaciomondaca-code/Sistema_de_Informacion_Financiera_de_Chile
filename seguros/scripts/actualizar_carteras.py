@@ -313,7 +313,7 @@ def leer_zip(data: bytes, periodo: str, sector: str):
     try:
         z = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile as e:
-        raise ErrorValidacion(f"{sector} {periodo}: ZIP inválido ({e})")
+        raise ErrorValidacion(f"{sector} {periodo}: ZIP inválido ({e})") from e
     excluidos: list[str] = []
     leidos = 0
     for nombre in sorted(z.namelist()):

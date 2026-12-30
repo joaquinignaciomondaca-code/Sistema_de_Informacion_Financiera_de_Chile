@@ -375,4 +375,4 @@ if __name__ == "__main__":
         raise
     except Exception as exc:  # el CI necesita una línea, no un traceback remoto
         print(f"[FALLA] excepción: {type(exc).__name__}: {exc}")
-        raise SystemExit(1)
+        raise SystemExit(1) from None

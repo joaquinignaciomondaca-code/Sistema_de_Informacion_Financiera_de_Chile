@@ -58,8 +58,8 @@ def correr(cli: list[str], env: dict, *args: str, timeout: int = 180) -> dict:
     r = subprocess.run(cli + list(args), env=env, capture_output=True, text=True, timeout=timeout)
     try:
         salida = json.loads(r.stdout.strip().splitlines()[-1])
-    except (json.JSONDecodeError, IndexError):
-        raise RuntimeError(f"salida no JSON de {' '.join(args)}: {r.stdout[:300]} {r.stderr[:300]}")
+    except (json.JSONDecodeError, IndexError) as exc:
+        raise RuntimeError(f"salida no JSON de {' '.join(args)}: {r.stdout[:300]} {r.stderr[:300]}") from exc
     salida["_rc"] = r.returncode
     return salida
 

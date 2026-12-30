@@ -426,8 +426,8 @@ def run_parallel_pipeline(limit=None):
                     if not f.done():
                         try:
                             f.result(timeout=60)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            print(f"[{per}] worker falló al consolidar el checkpoint y se ignora: {type(exc).__name__}: {exc}", flush=True)
                 consolidate_partitions()
                 futures = []
                 batch_counter = 0

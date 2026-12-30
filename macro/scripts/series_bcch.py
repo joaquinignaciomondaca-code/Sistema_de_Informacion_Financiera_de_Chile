@@ -148,8 +148,8 @@ def consultar(serie_id: str, desde: str, hasta: str, usuario: str, clave: str) -
         texto = crudo.decode("cp1252", errors="replace")
     try:
         d = json.loads(texto)
-    except ValueError:
-        raise ErrorApi("respuesta no es JSON")
+    except ValueError as exc:
+        raise ErrorApi("respuesta no es JSON") from exc
     if d.get("Codigo") != 0:
         raise ErrorApi(f"BCCh código {d.get('Codigo')}: {d.get('Descripcion')}")
     serie = d.get("Series") or {}

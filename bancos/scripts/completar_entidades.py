@@ -139,7 +139,7 @@ def _inspeccionar(archivo: Path, entidades: dict[str, dict[str, str]]) -> tuple[
     esperado_rut = [entidades.get(c, {}).get("rut") for c in codigos]
     sin_entidad = sum(1 for c in codigos if c not in entidades)
     esperado_razon = [entidades.get(c, {}).get("razon_social") for c in codigos]
-    malas = sum(1 for a, b, c, d in zip(ruts, esperado_rut, razones, esperado_razon) if a != b or c != d)
+    malas = sum(1 for a, b, c, d in zip(ruts, esperado_rut, razones, esperado_razon, strict=True) if a != b or c != d)
     return malas, tabla.num_rows, sin_entidad
 
 

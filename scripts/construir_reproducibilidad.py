@@ -215,7 +215,8 @@ def cobertura() -> str:
         ruta = os.path.join(actual, "manifest.json")
         try:
             manifesto = leer_json(ruta)
-        except Exception:
+        except Exception as exc:
+            print(f"aviso: manifiesto ilegible omitido ({ruta}): {type(exc).__name__}: {exc}")
             continue
         periodos = manifesto.get("periodos") if isinstance(manifesto, dict) else None
         if not isinstance(periodos, dict):
@@ -247,7 +248,8 @@ def validacion(tablas_diccionario: list[dict]) -> str:
             continue
         try:
             datos = leer_json(os.path.join(actual, "manifest.json"))
-        except Exception:
+        except Exception as exc:
+            print(f"aviso: manifiesto ilegible omitido ({os.path.join(actual, 'manifest.json')}): {type(exc).__name__}: {exc}")
             continue
         periodos = datos.get("periodos") if isinstance(datos, dict) else None
         if not isinstance(periodos, dict):
