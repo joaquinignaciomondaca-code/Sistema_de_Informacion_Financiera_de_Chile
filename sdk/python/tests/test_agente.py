@@ -17,7 +17,21 @@ from pathlib import Path
 import pyarrow.parquet
 from sif_chile import agente
 
-DOCS = Path(__file__).resolve().parents[3] / "docs"
+
+def _buscar_docs() -> Path:
+    """La carpeta docs/ del repo, subiendo desde este archivo.
+
+    No es `parents[3]`: dentro del árbol de mutmut el archivo vive en
+    `mutants/tests/`, y la búsqueda encuentra el `docs/` real del checkout.
+    """
+    for padre in Path(__file__).resolve().parents:
+        candidata = padre / "docs"
+        if (candidata / "api" / "v2" / "catalog.json").is_file():
+            return candidata
+    raise RuntimeError("no se encontró docs/api/v2/catalog.json sobre este archivo")
+
+
+DOCS = _buscar_docs()
 
 
 class Agente(unittest.TestCase):

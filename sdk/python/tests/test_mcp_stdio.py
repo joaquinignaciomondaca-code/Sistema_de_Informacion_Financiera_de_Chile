@@ -25,8 +25,18 @@ from unittest import mock
 
 from sif_chile import mcp as sif_mcp
 
-RAIZ = Path(__file__).resolve().parents[3]
-DOCS = RAIZ / "docs"
+
+def _buscar_docs() -> Path:
+    """La carpeta docs/ del repo, subiendo desde este archivo."""
+    for padre in Path(__file__).resolve().parents:
+        candidata = padre / "docs"
+        if (candidata / "api" / "v2" / "catalog.json").is_file():
+            return candidata
+    raise RuntimeError("no se encontró docs/api/v2/catalog.json sobre este archivo")
+
+
+DOCS = _buscar_docs()
+RAIZ = DOCS.parent
 SDK = Path(__file__).resolve().parents[1]
 
 try:
