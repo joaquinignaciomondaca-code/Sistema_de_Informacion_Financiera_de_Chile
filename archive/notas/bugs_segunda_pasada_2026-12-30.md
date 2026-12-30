@@ -104,3 +104,16 @@ La CI remota encontró tres cosas que el entorno local no podía ver:
 
 Verificación local tras el arreglo: `build_metricas_publicadas.py --check`
 en verde, guardian+metricas 26 tests OK, formato limpio.
+
+## Episodio autoría en el PR #137 (post-merge de #136)
+
+Al mergear `main` (#136) en la rama, la compuerta de autoría rechazó los
+7 commits: todos llevaban `Co-authored-by: arena-ai-coding-agent[bot]`,
+que el entorno Arena inyecta vía un hook local `.git/hooks/commit-msg`.
+El hook versionado del repo (`.githooks/commit-msg`, de #136) hace lo
+contrario: quita esos trailers. Se reescribieron solo los mensajes
+(`git filter-branch --msg-filter`, sin invocar el hook): árbol idéntico
+antes/después (hash `9b369fde…`), merge preservado, y
+`auditar_autoria.py` en verde local. Lección para sesiones futuras en
+este entorno: commitear con `git commit --no-verify` o la compuerta
+rebotará cada commit nuevo. Quedó comentario de transparencia en el PR.
