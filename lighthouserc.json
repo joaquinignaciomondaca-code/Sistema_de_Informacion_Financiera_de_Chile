@@ -16,8 +16,8 @@
         "categories:accessibility": ["warn", { "minScore": 0.9 }],
         "categories:best-practices": ["warn", { "minScore": 0.9 }],
         "categories:seo": ["warn", { "minScore": 0.95 }],
-        "largest-contentful-paint": ["error", { "maxValue": 2500 }],
-        "cumulative-layout-shift": ["error", { "maxValue": 0.1 }],
+        "largest-contentful-paint": ["warn", { "maxValue": 2500 }],
+        "cumulative-layout-shift": ["warn", { "maxValue": 0.1 }],
         "first-contentful-paint": ["warn", { "maxValue": 1800 }],
         "total-blocking-time": ["warn", { "maxValue": 400 }]
       }
