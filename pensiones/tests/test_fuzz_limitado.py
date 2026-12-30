@@ -25,6 +25,7 @@ semilla válida) y están acotados (200 por modo): esto es una red de
 regresión, no una campaña de fuzzing. El ruido de los `print` de los parsers
 se captura para no ensuciar el log de la corrida.
 """
+
 from __future__ import annotations
 
 import contextlib
@@ -61,8 +62,16 @@ def _q(tag: str) -> str:
     return f"{{{NS}}}{tag}"
 
 
-def doc_xml(glosa="EMISOR UNO", emisor="EMISOR UNO", monto="123.456", pct="1.5",
-            listado="12", tipo="N", numero="76123456", dv="7") -> bytes:
+def doc_xml(
+    glosa="EMISOR UNO",
+    emisor="EMISOR UNO",
+    monto="123.456",
+    pct="1.5",
+    listado="12",
+    tipo="N",
+    numero="76123456",
+    dv="7",
+) -> bytes:
     """Un XML de carteras mínimo y bien formado, con los campos que lee el parser."""
     root = ET.Element(_q("carteras"))
     lst = ET.SubElement(root, _q("listado"), {"numero": listado})
@@ -177,21 +186,44 @@ class CasosDeterministas(unittest.TestCase):
 
 
 if HAY_HYPOTHESIS:
-    NUMS = ["", "0", "-0.5", "123.456", "1e999", "1e-999", "nan", "NaN", "inf", "-inf",
-            "abc", "1,5", " 7 ", "999999999999999999999999", "+3", ".5", "5.", "TOTAL"]
+    NUMS = [
+        "",
+        "0",
+        "-0.5",
+        "123.456",
+        "1e999",
+        "1e-999",
+        "nan",
+        "NaN",
+        "inf",
+        "-inf",
+        "abc",
+        "1,5",
+        " 7 ",
+        "999999999999999999999999",
+        "+3",
+        ".5",
+        "5.",
+        "TOTAL",
+    ]
     _texto = st.text(max_size=15)
     _numero = st.one_of(st.sampled_from(NUMS), st.text(max_size=6).filter(str.isdigit))
     XML_DOC = st.builds(
-        doc_xml, _texto, _texto, st.sampled_from(NUMS), st.sampled_from(NUMS),
+        doc_xml,
+        _texto,
+        _texto,
+        st.sampled_from(NUMS),
+        st.sampled_from(NUMS),
         st.sampled_from(["12", "15", "1", "26", "28", "99", ""]),
-        st.sampled_from(["N", "E", "", "X"]), _numero, _texto,
+        st.sampled_from(["N", "E", "", "X"]),
+        _numero,
+        _texto,
     )
 
     @st.composite
     def ZIP_CORRUPTO(draw):
         datos = bytearray(zip_bytes(draw(XML_DOC)))
-        modo = draw(st.sampled_from(
-            ["truncar", "flip", "borrar", "agregar", "vacio", "sin_xml"]))
+        modo = draw(st.sampled_from(["truncar", "flip", "borrar", "agregar", "vacio", "sin_xml"]))
         if modo == "vacio":
             return b""
         if modo == "sin_xml":
@@ -201,7 +233,7 @@ if HAY_HYPOTHESIS:
                 z.writestr("carpeta/", b"")
             return buf.getvalue()
         if modo == "truncar":
-            return bytes(datos[:draw(st.integers(0, len(datos)))])
+            return bytes(datos[: draw(st.integers(0, len(datos)))])
         if modo == "flip":
             for _ in range(draw(st.integers(1, 8))):
                 datos[draw(st.integers(0, len(datos) - 1))] ^= 0xFF
@@ -213,7 +245,8 @@ if HAY_HYPOTHESIS:
         return bytes(datos) + draw(st.binary(max_size=64))
 
     AJUSTES = settings(
-        max_examples=200, deadline=5000,
+        max_examples=200,
+        deadline=5000,
         suppress_health_check=[HealthCheck.too_slow],
     )
 

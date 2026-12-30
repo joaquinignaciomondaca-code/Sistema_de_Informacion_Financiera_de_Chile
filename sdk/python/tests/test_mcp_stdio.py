@@ -9,6 +9,7 @@ de ella, ese tramo solo se ejercitaba a mano.
 Las rutas de `main()` sin servidor real (errores de arranque y modo HTTP)
 se prueban con stubs, sin abrir sockets.
 """
+
 from __future__ import annotations
 
 import contextlib
@@ -41,6 +42,7 @@ SDK = Path(__file__).resolve().parents[1]
 
 try:
     import mcp  # noqa: F401
+
     HAY_MCP = True
 except ImportError:
     HAY_MCP = False
@@ -101,23 +103,32 @@ class MCPStdio(unittest.TestCase):
             self.fail(f"sin respuesta para id={ident} en {timeout}s")
 
     def _inicializar(self) -> None:
-        self._enviar({
-            "jsonrpc": "2.0", "id": 1, "method": "initialize",
-            "params": {
-                "protocolVersion": "2024-11-05", "capabilities": {},
-                "clientInfo": {"name": "prueba", "version": "0"},
-            },
-        })
+        self._enviar(
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {},
+                    "clientInfo": {"name": "prueba", "version": "0"},
+                },
+            }
+        )
         respuesta = self._esperar(1)
         self.assertIn("result", respuesta)
         self.assertIn("sif_ejecutar", json.dumps(respuesta["result"], ensure_ascii=False))
         self._enviar({"jsonrpc": "2.0", "method": "notifications/initialized"})
 
     def _llamar(self, ident: int, sql: str) -> dict:
-        self._enviar({
-            "jsonrpc": "2.0", "id": ident, "method": "tools/call",
-            "params": {"name": "sif_ejecutar", "arguments": {"sql": sql}},
-        })
+        self._enviar(
+            {
+                "jsonrpc": "2.0",
+                "id": ident,
+                "method": "tools/call",
+                "params": {"name": "sif_ejecutar", "arguments": {"sql": sql}},
+            }
+        )
         respuesta = self._esperar(ident)
         texto = respuesta["result"]["content"][0]["text"]
         return json.loads(texto)
@@ -129,10 +140,14 @@ class MCPStdio(unittest.TestCase):
         self.assertEqual(nombres, {"sif_buscar", "sif_ejecutar"})
 
         # La otra herramienta también está viva a través del transporte.
-        self._enviar({
-            "jsonrpc": "2.0", "id": 25, "method": "tools/call",
-            "params": {"name": "sif_buscar", "arguments": {"texto": "seguros renta fija"}},
-        })
+        self._enviar(
+            {
+                "jsonrpc": "2.0",
+                "id": 25,
+                "method": "tools/call",
+                "params": {"name": "sif_buscar", "arguments": {"texto": "seguros renta fija"}},
+            }
+        )
         ficha = json.loads(self._esperar(25)["result"]["content"][0]["text"])
         self.assertEqual(ficha["objetos"][0]["id"], "seguros_renta_fija")
 
@@ -154,16 +169,25 @@ class MCPStdio(unittest.TestCase):
         # Regresión del humo: dos tools/call simultáneas sobre el cliente
         # singleton devolvían «connection is busy» antes de serializar.
         self._inicializar()
-        self._enviar({
-            "jsonrpc": "2.0", "id": 10, "method": "tools/call",
-            "params": {"name": "sif_ejecutar",
-                       "arguments": {"sql": "SELECT count(*) AS c FROM seguros_lista_entidades"}},
-        })
-        self._enviar({
-            "jsonrpc": "2.0", "id": 11, "method": "tools/call",
-            "params": {"name": "sif_ejecutar",
-                       "arguments": {"sql": "SELECT count(*) AS c FROM bancos_balance"}},
-        })
+        self._enviar(
+            {
+                "jsonrpc": "2.0",
+                "id": 10,
+                "method": "tools/call",
+                "params": {
+                    "name": "sif_ejecutar",
+                    "arguments": {"sql": "SELECT count(*) AS c FROM seguros_lista_entidades"},
+                },
+            }
+        )
+        self._enviar(
+            {
+                "jsonrpc": "2.0",
+                "id": 11,
+                "method": "tools/call",
+                "params": {"name": "sif_ejecutar", "arguments": {"sql": "SELECT count(*) AS c FROM bancos_balance"}},
+            }
+        )
         for ident in (10, 11):
             datos = self._llamar_directo(ident)
             self.assertNotIn("error", datos, datos)
@@ -204,7 +228,8 @@ class MainMcp(unittest.TestCase):
 
     def test_sin_paquete_mcp_avisa_y_devuelve_2(self):
         codigo, error = self._correr_main(
-            [], **{"sif_chile.mcp.crear_servidor": mock.Mock(side_effect=ImportError("no"))})
+            [], **{"sif_chile.mcp.crear_servidor": mock.Mock(side_effect=ImportError("no"))}
+        )
         self.assertEqual(codigo, 2)
         self.assertIn("pip install mcp", error)
 
@@ -216,8 +241,7 @@ class MainMcp(unittest.TestCase):
 
     def test_http_sin_uvicorn_devuelve_2(self):
         with mock.patch.dict(sys.modules, {"uvicorn": None}):
-            codigo, error = self._correr_main(
-                ["--http"], **{"sif_chile.mcp.crear_servidor": ServidorFalso})
+            codigo, error = self._correr_main(["--http"], **{"sif_chile.mcp.crear_servidor": ServidorFalso})
         self.assertEqual(codigo, 2)
         self.assertIn("uvicorn", error)
 
@@ -228,8 +252,7 @@ class MainMcp(unittest.TestCase):
                 ["--http"],
                 **{
                     "sif_chile.mcp.crear_servidor": ServidorFalso,
-                    "sif_chile.mcp.crear_app_http": mock.Mock(
-                        side_effect=RuntimeError("El modo HTTP requiere mcp>=2")),
+                    "sif_chile.mcp.crear_app_http": mock.Mock(side_effect=RuntimeError("El modo HTTP requiere mcp>=2")),
                 },
             )
         self.assertEqual(codigo, 2)
@@ -292,10 +315,12 @@ class CrearAppHttp(unittest.TestCase):
         self.assertTrue(any(o.startswith("http://127.0.0.1") for o in seguridad.allowed_origins))
 
     def test_con_entorno_usa_lo_declarado(self):
-        seguridad, _host = self._crear({
-            "SIF_MCP_ALLOWED_HOSTS": "datos.example.cl",
-            "SIF_MCP_ALLOWED_ORIGINS": "https://datos.example.cl",
-        })
+        seguridad, _host = self._crear(
+            {
+                "SIF_MCP_ALLOWED_HOSTS": "datos.example.cl",
+                "SIF_MCP_ALLOWED_ORIGINS": "https://datos.example.cl",
+            }
+        )
         self.assertEqual(seguridad.allowed_hosts, ["datos.example.cl"])
         self.assertEqual(seguridad.allowed_origins, ["https://datos.example.cl"])
 
