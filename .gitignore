@@ -64,3 +64,6 @@ dist/
 # Secretos locales del repositorio (nunca se versionan; el valor canónico
 # vive en Settings → Secrets and variables → Actions del repo de GitHub)
 .secrets/
+
+# Reporte de cobertura local (el de CI va como artefacto)
+.coverage

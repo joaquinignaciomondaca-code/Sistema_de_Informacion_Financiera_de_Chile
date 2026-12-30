@@ -1,0 +1,47 @@
+name: CodeQL (aviso, no bloquea)
+
+# Análisis estático de seguridad (SAST) con la suite por defecto de CodeQL
+# para Python y JavaScript/TypeScript. Fase 1 de
+# archive/notas/investigacion_deteccion_correccion_bugs_2026-12-30.md.
+#
+# Modo aviso: las alertas aparecen en la pestaña Security del repositorio y
+# este workflow NO se exige como check obligatorio de rama. El triaje es
+# humano y queda registrado en cada alerta: verdadero positivo (se corrige),
+# falso positivo (se descarta con motivo) o riesgo aceptado (con motivo).
+# Recién cuando el ruido baje se evaluará bloquear solo las alertas nuevas.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analizar (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/autobuild@v4
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"
