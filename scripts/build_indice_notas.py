@@ -111,6 +111,12 @@ def bloque() -> str:
         "Para añadir una: crea `AAAA-MM-DD_tema.md` con un `# Título` y ejecuta",
         "`python3 scripts/build_indice_notas.py`; el índice se rehace solo.",
         "",
+        "Las notas no se reescriben: son el registro de su fecha. Si una cifra",
+        "quedó vieja, la corrección es una nota nueva y breve que cita a la",
+        "anterior, no editar esta. Las cifras vigentes viven en los artefactos",
+        "generados (contrato, métricas, particiones), no en la prosa. Política",
+        "completa en CONTRIBUTING.md («Documentación»).",
+        "",
     ]
 
     actual = ""

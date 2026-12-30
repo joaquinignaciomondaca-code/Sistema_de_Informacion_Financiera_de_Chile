@@ -126,6 +126,26 @@ Criterios de código nuevo:
 - En JavaScript nuevo de `docs/js/`, JSDoc breve en las funciones que
   otros archivos llaman; el chequeo fino lo dan las auditorías existentes
   (`scripts/audit_*.js`), que deben seguir en verde.
+- **Dónde va cada cosa (cuatro tipos, una página cada uno).** El README es
+  la puerta: qué es el sistema y enlaces, no el manual. Tutoriales y
+  cómo: `docs/guias/` y las secciones de uso del README. Referencia:
+  `docs/api/` y el contrato generado (números y esquemas salen de los
+  artefactos, no de la prosa). Explicación y decisiones: `archive/notas/`.
+  Si un texto mezcla tipos, se parte y se enlaza: es más barato que
+  mantenerlo mezclado. Diagnóstico y evidencia:
+  `archive/notas/investigacion_peso_documental_2026-12-30.md`.
+- **El archivo de notas es evidencia congelada.** No se reescriben notas
+  viejas: si una cifra quedó superada, la corrección es una nota nueva y
+  breve que cita a la anterior. Las cifras con fecha viven en los
+  artefactos generados (contrato, métricas, particiones), no en notas ni
+  en READMEs de área: una foto fechada en prosa miente en silencio a los
+  tres meses. Nota nueva de una página: decisión (qué, porqué,
+  alternativa) o medición (método, número, comando para repetirla).
+- **Docstring proporcional a la superficie.** API pública: Google
+  completo, como el ejemplo de arriba. Helper interno: una línea con el
+  qué y el porqué no obvio basta; el gate ya salta los docstrings cortos.
+  Lo que no suma es el scaffolding a medias (`Args:` vacío o que repite
+  las anotaciones): o completo porque es API, o corto porque es interno.
 
 ## Rendimiento web
 
