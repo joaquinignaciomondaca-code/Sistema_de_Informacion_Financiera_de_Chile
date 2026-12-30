@@ -67,16 +67,17 @@ class MCPHTTP(unittest.TestCase):
     def test_initialize_list_tools_y_call(self):
         async def correr():
             url = f"http://127.0.0.1:{self.port}/mcp"
-            async with streamable_http_client(url) as (lectura, escritura):
-                async with ClientSession(lectura, escritura) as sesion:
-                    await sesion.initialize()
-                    herramientas = (await sesion.list_tools()).tools
-                    self.assertEqual({h.name for h in herramientas}, {"sif_buscar", "sif_ejecutar"})
-                    r = await sesion.call_tool("sif_ejecutar", {"sql": "SELECT 42 AS respuesta"})
-                    texto = r.content[0].text if r.content else json.dumps(r.structuredContent)
-                    datos = json.loads(texto)
-                    self.assertEqual(datos["datos"], [[42]])
-                    self.assertIn("celdas_recortadas", datos)
+            async with streamable_http_client(url) as (lectura, escritura), ClientSession(
+                lectura, escritura
+            ) as sesion:
+                await sesion.initialize()
+                herramientas = (await sesion.list_tools()).tools
+                self.assertEqual({h.name for h in herramientas}, {"sif_buscar", "sif_ejecutar"})
+                r = await sesion.call_tool("sif_ejecutar", {"sql": "SELECT 42 AS respuesta"})
+                texto = r.content[0].text if r.content else json.dumps(r.structuredContent)
+                datos = json.loads(texto)
+                self.assertEqual(datos["datos"], [[42]])
+                self.assertIn("celdas_recortadas", datos)
         asyncio.run(correr())
 
     def test_host_ajeno_es_421(self):

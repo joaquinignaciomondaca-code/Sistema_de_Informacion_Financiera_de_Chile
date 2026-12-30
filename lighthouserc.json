@@ -8,7 +8,19 @@
         "http://localhost/Sistema_de_Informacion_Financiera_de_Chile/temas/carteras-inversion-seguros-chile/",
         "http://localhost/Sistema_de_Informacion_Financiera_de_Chile/guias/consulta-cartera-seguros-python/"
       ],
-      "numberOfRuns": 1
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.85 }],
+        "categories:accessibility": ["warn", { "minScore": 0.9 }],
+        "categories:best-practices": ["warn", { "minScore": 0.9 }],
+        "categories:seo": ["warn", { "minScore": 0.95 }],
+        "largest-contentful-paint": ["warn", { "maxValue": 2500 }],
+        "cumulative-layout-shift": ["warn", { "maxValue": 0.1 }],
+        "first-contentful-paint": ["warn", { "maxValue": 1800 }],
+        "total-blocking-time": ["warn", { "maxValue": 400 }]
+      }
     },
     "upload": {
       "target": "filesystem",

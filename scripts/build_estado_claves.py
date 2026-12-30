@@ -31,7 +31,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -128,6 +127,14 @@ def impacto(archivo: Path, columnas: list[str]) -> dict | None:
     return max(importes or candidatas, key=lambda c: abs(c["pct"]))
 
 
+def _es_medida(columna: str, roles: dict, tipos: dict) -> bool:
+    """True si la columna es una medida: el rol manda sobre el tipo (un RUT es BIGINT e identifica)."""
+    rol = (roles.get(columna) or "").lower()
+    if rol:
+        return rol.startswith("métrica") or rol.startswith("metrica")
+    return tipos.get(columna) in NUMERICO
+
+
 def construir() -> dict:
     catalogo = json.loads(CATALOGO.read_text(encoding="utf-8"))
     esquemas = json.loads(ESQUEMAS.read_text(encoding="utf-8"))["objetos"]
@@ -187,12 +194,7 @@ def construir() -> dict:
             # posición: deduplica. Se marca cuando las medidas son la mayoría.
             # El rol manda sobre el tipo: un RUT es BIGINT y sí identifica
             # (`agf_lista_entidades` se marcaba como «sólo importes» por esto).
-            def es_medida(col: str) -> bool:
-                rol = (roles.get(col) or "").lower()
-                if rol:
-                    return rol.startswith("métrica") or rol.startswith("metrica")
-                return tipos.get(col) in NUMERICO
-            medidas = sum(1 for c in columnas if es_medida(c))
+            medidas = sum(1 for c in columnas if _es_medida(c, roles, tipos))
             entrada["tipo_clave"] = "medidas" if medidas / len(columnas) >= 0.7 else "identifica"
 
         if estado == "sin_datos":

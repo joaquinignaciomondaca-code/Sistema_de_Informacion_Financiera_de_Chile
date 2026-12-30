@@ -33,7 +33,7 @@ import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -43,6 +43,7 @@ import pyarrow.parquet as pq
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 from pipelines.auto import estable  # noqa: E402
+
 SALIDA = RAIZ / "docs" / "outputs" / "macro"
 CARPETA = SALIDA / "series"
 CATALOGO_PQ = SALIDA / "macro_series_catalogo.parquet"
@@ -148,8 +149,8 @@ def consultar(serie_id: str, desde: str, hasta: str, usuario: str, clave: str) -
         texto = crudo.decode("cp1252", errors="replace")
     try:
         d = json.loads(texto)
-    except ValueError:
-        raise ErrorApi("respuesta no es JSON")
+    except ValueError as exc:
+        raise ErrorApi("respuesta no es JSON") from exc
     if d.get("Codigo") != 0:
         raise ErrorApi(f"BCCh código {d.get('Codigo')}: {d.get('Descripcion')}")
     serie = d.get("Series") or {}
@@ -230,7 +231,7 @@ def escribir_catalogo(df: pd.DataFrame, control: dict) -> None:
         filas.append({**{k: c[k] for k in ("clave", "serie_id", "nombre", "grupo", "unidad")},
                       "frecuencia": FRECUENCIA[c["frecuencia"]], "titulo_bcch": info.get("titulo_bcch"),
                       "primera_fecha": sub.min() if len(sub) else None, "ultima_fecha": sub.max() if len(sub) else None,
-                      "observaciones": int(len(sub)), "estado": info.get("estado", "pendiente"),
+                      "observaciones": len(sub), "estado": info.get("estado", "pendiente"),
                       "ultima_consulta_utc": info.get("ultima_consulta_utc")})
     t = pd.DataFrame(filas)
     t["observaciones"] = t["observaciones"].astype("int64")
@@ -289,7 +290,7 @@ def main(argv=None) -> int:
             return c, desde, None, str(e)
 
     df, fallas, nuevas_obs = previo.copy(), [], 0
-    ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    ahora = datetime.now(UTC).isoformat(timespec="seconds")
     # Los términos de la API permiten «un máximo de 5 series simultáneas por
     # segundo (correspondientes a 5 consultas a la API), por cuenta habilitada».
     # Se deja un margen: 4 hilos simultáneos con la espera entre reintentos ya

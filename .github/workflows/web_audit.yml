@@ -44,6 +44,10 @@ on:
       - 'macro/scripts/build_tablas_tematicas.py'
       - 'scripts/build_indice_notas.py'
       - 'scripts/test_build_indice_notas.py'
+      - 'scripts/test_normalizar_vocabulario.py'
+      - 'scripts/test_build_estado_claves.py'
+      - 'scripts/test_ingest_manual.py'
+      - 'scripts/test_diccionario_1835_web.py'
       - 'scripts/build_ficha_piloto.py'
       - 'scripts/build_api.py'
       - 'scripts/ficha_renderer.py'
@@ -792,6 +796,10 @@ jobs:
           macro.tests.test_build_tablas_tematicas
           seguros.tests.test_formato_1835
           seguros.tests.test_avisos_repeticiones
+          scripts.test_normalizar_vocabulario
+          scripts.test_build_estado_claves
+          scripts.test_ingest_manual
+          scripts.test_diccionario_1835_web
       - name: Fondos de inversión · XML original, cotejo, contextos y publicación
         run: python -m unittest discover -s fi/tests -v
       - name: Factoring y leasing · extracción y publicación

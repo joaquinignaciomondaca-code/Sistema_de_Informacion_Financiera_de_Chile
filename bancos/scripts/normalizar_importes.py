@@ -95,7 +95,7 @@ def inspeccionar(archivo: Path) -> tuple[int, int, int]:
     tabla = pq.read_table(archivo, columns=columnas)
     malas = 0
     fraccionarios = 0
-    for raw, importe in zip(*(tabla.column(c).to_pylist() for c in columnas)):
+    for raw, importe in zip(*(tabla.column(c).to_pylist() for c in columnas), strict=True):
         esperado, con_fraccion = calcular(raw)
         fraccionarios += con_fraccion
         if importe != esperado:

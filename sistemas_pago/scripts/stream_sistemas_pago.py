@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 stream_sistemas_pago.py
 Pipeline de extracción, procesamiento y generación de datasets para:
@@ -8,13 +7,10 @@ Fuentes: Registros CMF (RGCCO, DCVAL, BCSAG, RVEMI, TPOPE), Balances IFRS y BCCh
 """
 
 import os
-import sys
 import re
-import json
-import urllib.request
 import urllib.parse
-from concurrent.futures import ThreadPoolExecutor, as_completed
-import math
+import urllib.request
+
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -333,8 +329,8 @@ def fetch_infra_balance_task(task):
                 parsed["total_activos_m_usd"] = None
                 parsed["patrimonio_neto_m_usd"] = None
             return parsed
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[sistemas_pago] no se pudo extraer el balance de rut={rut} período {y}-{m:02d}: {type(exc).__name__}: {exc}", flush=True)
     return None
 
 def extract_bcch_payment_stats(tc_map):
@@ -390,7 +386,7 @@ def extract_bcch_payment_stats(tc_map):
         if usd is not None and tpm is not None:
             df_m = pd.merge(usd.rename("usd_clp_promedio").reset_index(), tpm.rename("tpm").reset_index(), on="periodo", how="inner")
             df_m = df_m[(df_m["periodo"] >= "2018-01") & (df_m["periodo"] <= "2026-06")].sort_values("periodo")
-            for idx, r in df_m.iterrows():
+            for _idx, r in df_m.iterrows():
                 per = r["periodo"]
                 parts = per.split("-")
                 y = int(parts[0])
@@ -442,7 +438,7 @@ def main():
     out_dir = os.path.join(base_dir, "docs", "outputs", "sistemas_pago")
     os.makedirs(out_dir, exist_ok=True)
 
-    tc_map = obtener_tc_map(base_dir)
+    obtener_tc_map(base_dir)  # solo por sus avisos; el mapa se obtiene donde se usa
 
     # 1. Catálogo Institucional de Infraestructuras y Cámaras de Pago
     print("1. Construyendo catálogo sistemas_pago_maestro...", flush=True)

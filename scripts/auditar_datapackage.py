@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 import time
 from pathlib import Path
 
@@ -166,4 +165,4 @@ if __name__ == "__main__":
         raise
     except Exception as exc:  # el CI necesita una línea, no un traceback en un log remoto
         print(f"[FALLA] excepción: {type(exc).__name__}: {exc}")
-        raise SystemExit(1)
+        raise SystemExit(1) from None

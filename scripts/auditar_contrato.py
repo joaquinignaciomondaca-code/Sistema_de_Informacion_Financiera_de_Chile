@@ -41,8 +41,8 @@ DOCS = RAIZ / "docs"
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
 from compatibilidad_resultados import ALIAS_IDS_RESULTADOS  # noqa: E402
+from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
 
 V2 = DOCS / "api" / API_VERSION
 
@@ -65,7 +65,7 @@ def sha256(ruta: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="exit 1 si algo no cuadra")
-    args = ap.parse_args()
+    ap.parse_args()  # valida los argumentos; el modo se lee de sys.argv
 
     t0 = time.time()
     problemas: list[str] = []
@@ -174,9 +174,8 @@ def main() -> int:
     if set(enum_consultas) != vistos | set(ALIAS_IDS_RESULTADOS):
         problemas.append("/api/v2/resultados/{id}.json: el enum no cubre las consultas")
     for ruta in openapi["paths"]:
-        if ruta.startswith("/outputs") or ruta.startswith("/api/"):
-            if "get" not in openapi["paths"][ruta]:
-                problemas.append(f"{ruta}: no declara GET")
+        if (ruta.startswith("/outputs") or ruta.startswith("/api/")) and "get" not in openapi["paths"][ruta]:
+            problemas.append(f"{ruta}: no declara GET")
     print(f"OpenAPI: {len(openapi['paths'])} rutas, todas con GET y los 90 ids")
 
     # 4b. Resultados precalculados (fase 3) ---------------------------------
@@ -263,7 +262,7 @@ def main() -> int:
                 continue
             try:
                 con.execute(f'SELECT count(*) FROM "{objeto["id"]}"').fetchone()
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 problemas.append(f"{objeto['id']}: la vista no responde ({str(exc).splitlines()[0][:80]})")
         con.close()
     except ImportError:
@@ -375,4 +374,4 @@ if __name__ == "__main__":
         raise
     except Exception as exc:  # el CI necesita una línea, no un traceback remoto
         print(f"[FALLA] excepción: {type(exc).__name__}: {exc}")
-        raise SystemExit(1)
+        raise SystemExit(1) from None

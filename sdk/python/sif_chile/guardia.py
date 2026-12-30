@@ -16,9 +16,19 @@ lectura y que el SDK nunca ejecuta SQL que no venga del usuario.
 Se aplica **después** de quitar comentarios y literales, para que un valor que
 contenga la palabra "drop" no bloquee una consulta legítima y para que un
 comentario no pueda esconder una sentencia.
+
+Sobre ese esqueleto se suma una segunda pasada sobre el AST de DuckDB, con el
+mismo criterio que `servidor/guardia.py`: se rechazan las funciones de tabla
+(`read_text`, `glob`, `read_parquet`, …), las funciones prohibidas y cualquier
+relación que parezca una ruta de archivo (`FROM '/tmp/x.parquet'`). El
+esqueleto solo no veía `read_text('/etc/passwd')` porque el literal se borra
+antes de revisar; el AST sí. A diferencia del servidor no hay lista blanca de
+relaciones ni de funciones: esto corre en la máquina del usuario, sobre su
+propia sesión, y basta con bloquear efectos y lectura de archivos.
 """
 from __future__ import annotations
 
+import json
 import re
 
 # Sentencias que solo leen. Todo lo demás queda fuera.
@@ -30,6 +40,28 @@ PERMITIDAS = (
 # Palabras que convierten una consulta en escritura aunque no vayan al inicio.
 # `SELECT ... INTO tabla` crea una tabla (CTAS) sin que suene a escritura.
 ESCRITURA_SUELTA = re.compile(r"\b(INTO|COPY|ATTACH|DETACH|INSTALL|LOAD)\b", re.I)
+
+# Funciones con efectos o que leen archivos, red o configuración. Espejo de
+# `servidor/guardia.py:PROHIBIDAS`; una prueba del servidor fija la paridad.
+PROHIBIDAS = frozenset({
+    "read_text", "read_blob", "read_parquet", "read_csv", "read_csv_auto",
+    "read_json", "read_json_auto", "read_ndjson", "read_ndjson_auto",
+    "read_avro", "read_arrow", "glob", "parquet_scan", "csv_scan", "json_scan",
+    "ndjson_scan", "avro_scan", "arrow_scan", "sniff_csv", "parquet_metadata",
+    "parquet_schema", "parquet_file_metadata", "csv_metadata",
+    "sqlite_scan", "sqlite_attach", "postgres_scan", "postgres_attach",
+    "mysql_scan", "mysql_attach", "odbc_scan", "delta_scan", "iceberg_scan",
+    "iceberg_metadata", "query", "query_table", "from_text",
+    "load_extension", "install_extension", "force_install", "attach",
+    "detach", "copy", "export", "import", "ingest",
+    "setseed", "nextval", "currval", "setvariable", "getvariable",
+    "current_setting", "json_serialize_sql", "pg_sleep",
+    "inet_client_addr", "inet_client_port", "inet_server_addr", "inet_server_port",
+})
+
+# Una relación «tabla» que en realidad nombra un archivo (con o sin ruta).
+_ARCHIVO = re.compile(
+    r"\.(parquet|csv|tsv|json|txt|xml|avro|duckdb|sqlite|db)$", re.I)
 
 
 def limpiar(sql: str) -> str:
@@ -81,6 +113,111 @@ def primera_palabra(sentencia: str) -> str:
     return m.group(1).upper() if m else ""
 
 
+def _ctes(nodo) -> set[str]:
+    """Nombres de CTE definidos en la consulta (incluidas las recursivas)."""
+    nombres: set[str] = set()
+
+    def walk(n) -> None:
+        if isinstance(n, dict):
+            if n.get("type") == "RECURSIVE_CTE_NODE" and n.get("cte_name"):
+                nombres.add(str(n["cte_name"]).lower())
+            mapa = n.get("cte_map")
+            if isinstance(mapa, dict):
+                for entrada in mapa.get("map") or []:
+                    if isinstance(entrada, dict) and entrada.get("key"):
+                        nombres.add(str(entrada["key"]).lower())
+            for v in n.values():
+                walk(v)
+        elif isinstance(n, list):
+            for v in n:
+                walk(v)
+
+    walk(nodo)
+    return nombres
+
+
+def _parece_archivo(nodo: dict) -> bool:
+    """True si la relación nombra una ruta o un archivo con extensión de datos."""
+    partes = [str(nodo.get(k) or "") for k in ("catalog_name", "schema_name", "table_name")]
+    if any("/" in p or "\\" in p for p in partes):
+        return True
+    unido = ".".join(p for p in partes if p).lower()
+    return bool(_ARCHIVO.search(unido))
+
+
+def _revisar_nodos(nodo, ctes: set[str]) -> str:
+    """Camina el AST buscando funciones de tabla/prohibidas y rutas como relación."""
+    if isinstance(nodo, dict):
+        tipo = nodo.get("type")
+        if tipo == "TABLE_FUNCTION":
+            fn = (nodo.get("function") or {}).get("function_name") or "tabla"
+            return (
+                f"La función de tabla «{fn}» no está permitida: el SDK no abre "
+                "archivos, red ni otras bases. Consulta las vistas del contrato "
+                "con sif.tabla() o sif.sql() sobre ellas."
+            )
+        if tipo == "FUNCTION":
+            nombre = str(nodo.get("function_name") or "").lower()
+            if nombre in PROHIBIDAS:
+                return (
+                    f"La función «{nombre}» no está permitida en el SDK: lee "
+                    "archivos, red, configuración o tiene efectos."
+                )
+        elif tipo == "BASE_TABLE":
+            if nodo.get("at_clause") is not None:
+                return "No se acepta AT/VERSION sobre una relación."
+            nombre = str(nodo.get("table_name") or "")
+            if nombre.lower() not in ctes and _parece_archivo(nodo):
+                return (
+                    f"«{nombre}» parece un archivo, no una vista del contrato. "
+                    "El SDK no lee archivos por SQL: usa sif.tabla() o "
+                    "sif.descargar() para bajarlos."
+                )
+        for v in nodo.values():
+            motivo = _revisar_nodos(v, ctes)
+            if motivo:
+                return motivo
+    elif isinstance(nodo, list):
+        for v in nodo:
+            motivo = _revisar_nodos(v, ctes)
+            if motivo:
+                return motivo
+    return ""
+
+
+def _revisar_ast(sql: str) -> str:
+    """Segunda pasada (AST de DuckDB). Devuelve motivo de rechazo o "".
+
+    Las sentencias no serializables (EXPLAIN, PRAGMA, PIVOT) se devuelven sin
+    revisión: ya pasaron el esqueleto y no se pueden caminar como AST (el
+    servidor las rechaza del todo; acá se conserva el comportamiento previo
+    del SDK, con la excepción de EXPLAIN ANALYZE, que sí ejecuta).
+    """
+    try:
+        import duckdb
+    except ImportError:
+        return ""
+    try:
+        con = duckdb.connect()
+        try:
+            crudo = con.execute("SELECT json_serialize_sql(?)", [sql]).fetchone()[0]
+        finally:
+            con.close()
+    except Exception:
+        return "No se pudo analizar la consulta; el SDK la rechaza por seguridad."
+    ast = json.loads(crudo)
+    if ast.get("error"):
+        if ast.get("error_type") == "not implemented":
+            return ""
+        return (
+            "No se pudo analizar la consulta: "
+            f"{str(ast.get('error_message', ''))[:160]}"
+        )
+    if len(ast.get("statements") or []) != 1:
+        return "Solo se ejecuta una sentencia por vez."
+    return _revisar_nodos(ast, _ctes(ast))
+
+
 def validar(sql: str) -> tuple[bool, str]:
     """Devuelve (permitida, motivo). El motivo está escrito para mostrarse tal cual."""
     original = "" if sql is None else str(sql)
@@ -115,6 +252,14 @@ def validar(sql: str) -> tuple[bool, str]:
             "que escribe en la base (por ejemplo SELECT ... INTO crea una tabla). "
             "El SDK es de solo lectura."
         )
+    if re.search(r"\bEXPLAIN\s+ANALYZE\b", sentencia, re.I):
+        return False, (
+            "«EXPLAIN ANALYZE» sí ejecuta la consulta, no solo muestra el plan: "
+            "el SDK lo rechaza. Usa EXPLAIN a secas para ver el plan sin ejecutar."
+        )
+    motivo_ast = _revisar_ast(original)
+    if motivo_ast:
+        return False, motivo_ast
     return True, ""
 
 

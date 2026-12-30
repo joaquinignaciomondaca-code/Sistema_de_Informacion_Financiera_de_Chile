@@ -1,0 +1,53 @@
+name: Cobertura (informe, no bloquea)
+
+# Cobertura de ramas de servidor/ y sdk/python/ como informe, sin umbral.
+# Fase 1 de archive/notas/investigacion_deteccion_correccion_bugs_2026-12-30.md.
+#
+# No bloquea merges: los mismos tests ya corren de forma bloqueante en
+# web_audit.yml (servidor) y en el paso «SDK de Python». Acá solo se publica
+# el número por corrida y el XML como artefacto, para observar la tendencia
+# y detectar archivos nuevos sin pruebas. Línea base 2026-12-30 (solo
+# producción): guardia.py 95%, agente.py 92%, app.py 82%, sdk/guardia.py 82%,
+# cliente.py 75%.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cobertura:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            servidor/requirements-dev.txt
+            sdk/python/pyproject.toml
+      - name: Instalar servidor (dev), SDK y coverage
+        run: >-
+          python -m pip install --disable-pip-version-check
+          -r servidor/requirements-dev.txt -e sdk/python "coverage==7.18.1"
+      - name: Medir cobertura de ramas (solo producción)
+        run: |
+          python -m coverage run --branch --source=servidor,sdk/python --omit="*/tests/*" -m pytest servidor/tests sdk/python/tests -q
+          python -m coverage xml -o cobertura.xml
+          python -m coverage report > cobertura.txt
+          cat cobertura.txt
+          { echo "## Cobertura de ramas — servidor + SDK"; echo; echo '```'; cat cobertura.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Subir el informe XML
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura
+          path: cobertura.xml
+          if-no-files-found: ignore

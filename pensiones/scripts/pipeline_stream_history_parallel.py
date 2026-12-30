@@ -10,19 +10,20 @@ Restricción estricta de espacio en disco:
   - Auto-consolida cada 12 periodos y al finalizar todo el pipeline.
 """
 
-import os
+import calendar
 import glob
 import json
-import time
-import calendar
-import zipfile
-import xml.etree.ElementTree as ET
-from pathlib import Path
-from concurrent.futures import ProcessPoolExecutor, as_completed
-from playwright.sync_api import sync_playwright
-import pandas as pd
-from pathlib import Path as _Path
+import os
 import os as _os
+import time
+import xml.etree.ElementTree as ET
+import zipfile
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path as _Path
+
+import pandas as pd
+from playwright.sync_api import sync_playwright
+
 _ROOT = _Path(__file__).resolve().parents[2]  # raíz del repo
 _RESPALDO = _Path(_os.environ.get('MFC_RESPALDO_DIR', _Path.home().joinpath('Desktop', 'Respaldo_BCCH')))
 
@@ -81,6 +82,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
     bonos_rows = []
     acciones_rows = []
     derivados_rows = []
+    descartadas = 0  # Fase 3: conversiones fallidas (filas omitidas o valores en cero)
     
     t0 = time.time()
     try:
@@ -116,6 +118,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                     pct_emisor_val = float(pe_txt)
                                                 except ValueError:
                                                     pct_emisor_val = 0.0
+                                                    descartadas += 1
                                                     
                                         cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                         if cols is not None:
@@ -141,7 +144,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                                 # 2. BONOS CORPORATIVOS (Listado 15)
                                 elif current_listado == '15':
@@ -174,7 +177,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                                 # 3. BONOS ESTATALES (Listado 1)
                                 elif current_listado == '1':
@@ -190,7 +193,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                 total_usd = float(total_node.findtext('{http://www.spensiones.cl/xml}monto_dolares') or 0)
                                                 total_pct = float(total_node.findtext('{http://www.spensiones.cl/xml}porcentaje') or 0)
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
                                         
                                         cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                         if cols is not None and total_usd > 0:
@@ -217,7 +220,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                                 # 4. DERIVADOS / SWAPS (Listado 26 y 28)
                                 elif current_listado in ('26', '28'):
@@ -254,7 +257,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                             elif tag == 'listado':
                                 elem.clear()
@@ -281,6 +284,8 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
     df_d.to_parquet(PARTITIONS_DIR / f"derivados_{periodo}.parquet", index=False)
     
     dt = time.time() - t0
+    if descartadas:
+        print(f"  [parallel] {periodo_iso}: {descartadas} conversiones fallidas (filas descartadas o valores en cero)", flush=True)
     return periodo, len(df_b), len(df_a), len(df_d), dt
 
 def download_period_zip(page, periodo: str) -> str:
@@ -375,7 +380,7 @@ def consolidate_partitions():
             print(f"Derivados consolidados: {len(df_derivados):,} registros en afp_derivados.parquet", flush=True)
 
 def run_parallel_pipeline(limit=None):
-    with open(BASE_DIR / "pensiones" / "scripts" / "all_periods.json", "r") as f:
+    with open(BASE_DIR / "pensiones" / "scripts" / "all_periods.json") as f:
         all_periods = json.load(f)
         
     periods_to_run = all_periods[:limit] if limit else all_periods
@@ -426,8 +431,8 @@ def run_parallel_pipeline(limit=None):
                     if not f.done():
                         try:
                             f.result(timeout=60)
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            print(f"[{per}] worker falló al consolidar el checkpoint y se ignora: {type(exc).__name__}: {exc}", flush=True)
                 consolidate_partitions()
                 futures = []
                 batch_counter = 0

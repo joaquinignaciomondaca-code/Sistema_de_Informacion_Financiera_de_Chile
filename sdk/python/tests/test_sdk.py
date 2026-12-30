@@ -16,11 +16,10 @@ import json
 import os
 import tempfile
 import unittest
-from unittest.mock import patch
 from pathlib import Path
+from unittest.mock import patch
 
 import pyarrow.parquet
-
 import sif_chile
 from sif_chile import guardia
 
@@ -243,6 +242,32 @@ class Guardia(unittest.TestCase):
         ok, _ = guardia.validar("-- SELECT 1\nDROP VIEW x")
         self.assertFalse(ok)
 
+    def test_bloquea_funciones_de_tabla_y_archivos(self):
+        # El esqueleto borra los literales y no veía read_text('···'); el AST sí.
+        for sql in (
+            "SELECT * FROM read_text('/etc/passwd')",
+            "SELECT read_text('/etc/passwd')",
+            "SELECT * FROM '/etc/passwd'",
+            "SELECT * FROM glob('/etc/*')",
+            "SELECT * FROM read_parquet('datos.parquet')",
+            "SELECT * FROM datos.parquet",
+            "SELECT/**/ * FROM read_text('/etc/passwd')",
+            "SELECT current_setting('threads')",
+            "EXPLAIN ANALYZE SELECT * FROM t",
+        ):
+            ok, motivo = guardia.validar(sql)
+            self.assertFalse(ok, f"debió bloquear: {sql!r}")
+            self.assertTrue(motivo, f"sin motivo: {sql!r}")
+
+    def test_permite_cte_y_vistas_nombradas(self):
+        for sql in (
+            "WITH x AS (SELECT 1 AS a) SELECT * FROM x",
+            "SELECT * FROM bancos_balance",
+            "SELECT count(*) FROM bancos_balance",
+        ):
+            ok, motivo = guardia.validar(sql)
+            self.assertTrue(ok, f"{sql!r}: {motivo}")
+
     def test_sql_lanza_valueerror(self):
         sif = sif_chile.connect(base=str(DOCS))
         try:
@@ -254,3 +279,47 @@ class Guardia(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MaterializarFormato(unittest.TestCase):
+    """Ramas de formato de _materializar que no necesitan conexión."""
+
+    def test_formato_desconocido_rechaza(self):
+        from sif_chile.cliente import _materializar
+
+        with self.assertRaises(ValueError):
+            _materializar(None, "SELECT 1", formato="xml")
+
+    def test_pandas_pedido_sin_pandas_instalado(self):
+        from sif_chile.cliente import _materializar
+
+        with patch("sif_chile.cliente._hay_pandas", return_value=False), self.assertRaises(ImportError):
+            _materializar(None, "SELECT 1", formato="pandas")
+
+
+class LeerConCache(unittest.TestCase):
+    """_leer con caché HTTP: golpea la caché o descarga y la guarda."""
+
+    def test_lee_de_la_cache_sin_red(self):
+        from sif_chile.cliente import Sif
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sif = Sif(base="https://ejemplo.invalid", cache=tmp, conectar=False)
+            destino = Path(tmp) / "contrato" / "api__v2__catalog.json"
+            destino.parent.mkdir(parents=True)
+            destino.write_bytes(b"{}")
+            # Si intentara HTTP, el DNS de ejemplo.invalid fallaría.
+            self.assertEqual(sif._leer("api/v2/catalog.json"), b"{}")
+
+    def test_descarga_y_guarda_en_cache(self):
+        from sif_chile.cliente import Sif
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sif = Sif(base="https://ejemplo.invalid", cache=tmp, conectar=False)
+            with patch(
+                "sif_chile.cliente.urllib.request.urlopen",
+                return_value=io.BytesIO(b"datos"),
+            ):
+                self.assertEqual(sif._leer("api/v2/catalog.json"), b"datos")
+            guardado = Path(tmp) / "contrato" / "api__v2__catalog.json"
+            self.assertEqual(guardado.read_bytes(), b"datos")

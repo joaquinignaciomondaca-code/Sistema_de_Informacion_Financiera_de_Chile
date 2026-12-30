@@ -1,0 +1,68 @@
+# Configuración de herramientas de calidad de SIF Chile (Python 3.11).
+#
+# Este archivo NO declara un paquete instalable: sólo concentra la config de
+# Ruff. Las dependencias de ejecución siguen en requirements.txt (y en
+# servidor/requirements-dev.txt para el servidor), como hasta ahora.
+#
+# Regla de adopción («trinquete»): las reglas de abajo se exigen en CI sobre
+# los archivos tocados por cada PR y completas sobre los archivos nuevos.
+# La deuda legada se mide en el reporte no bloqueante de
+# .github/workflows/calidad_codigo.yml y se reduce módulo a módulo; ver
+# CONTRIBUTING.md («Calidad de código») y la línea base 2026-12-30 ahí mismo.
+
+[tool.ruff]
+target-version = "py311"
+# 120: el código del repo trae mensajes y nombres largos en español
+# (línea base medida: 748 líneas >120 vs 6.575 >88). El formateador no
+# parte comentarios ni cadenas, así que el largo efectivo lo manda el código.
+line-length = 120
+extend-exclude = [
+    ".pages-site",
+    ".lhci-site",
+    "lighthouse-reports",
+    "node_modules",
+    "snapshot",
+]
+
+[tool.ruff.lint]
+# E501 queda fuera a propósito (categoría E5 no seleccionada): se adoptará
+# por módulo cuando su conteo baje; hoy hay 748 líneas >120 en todo el repo.
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "C4", "SIM", "RUF"]
+ignore = [
+    # zip(strict=...) cambia el comportamiento ante largos distintos:
+    # se adopta al revisar cada llamada, no como barrido global.
+    "B905",
+    # El texto en español usa tildes y comillas latinas «» legítimas.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# En las pruebas, el nombre del método ya dice qué verifica; los docstrings
+# se exigen sólo en archivos nuevos de código (paso «Docstrings» del CI).
+"**/test_*.py" = ["D"]
+"**/tests/**" = ["D"]
+# Los lanzadores de sector ajustan sys.path para importar su paquete antes
+# que las dependencias; reordenar eso es un cambio por lanzador, no global.
+# Lista cerrada a propósito: un archivo nuevo bajo scripts/ no hereda el
+# permiso salvo que su PR lo declare aquí a la vista.
+"fi/scripts/**" = ["E402"]
+"pensiones/scripts/**" = ["E402"]
+"pensiones/tests/test_carteras.py" = ["E402"]
+
+# Mutación (Fase 2): solo la guardia, que es la frontera de seguridad.
+# El árbol mutants/ copia servidor/ y docs/api/ porque las fixtures leen
+# el catálogo publicado; sin esa copia todos los mutantes «mueren» por
+# error de fixture, señal inválida. Corre en modo aviso en cobertura.yml.
+[tool.mutmut]
+debug = true
+source_paths = ["servidor/guardia.py"]
+also_copy = ["servidor", "docs"]
+pytest_add_cli_args_test_selection = [
+    "servidor/tests/test_guardia.py",
+    "servidor/tests/test_guardia_propiedades.py",
+]

@@ -26,7 +26,7 @@ Extrae, valida y publica archivos financieros y series que las entidades reporta
 | Sectores del catálogo | **15**; fuentes directas: CMF, Banco Central y SPensiones. El padrón CCAF conserva procedencia histórica de SUSESO |
 | Objetos publicados | **90** (86 con archivo, 85 con filas) · más de 20 millones de filas · **≈488 MB** en 728 archivos referenciados por el catálogo |
 | Consultas sugeridas listas para usar | **159** |
-| Actualización | **24 workflows** en GitHub Actions (18 con horario; 6 sin `schedule`) |
+| Actualización | **28 workflows** en GitHub Actions (19 con horario; 9 sin `schedule`) |
 | Verificación | Auditorías de datos, interfaz, privacidad, automatización y pruebas unitarias en CI |
 
 Las auditorías de CI comprueban reglas concretas; no constituyen una certificación
@@ -261,12 +261,12 @@ Para agentes, el SDK expone un servidor MCP de dos herramientas (`sif_buscar`, `
 
 ## 6. Se mantiene solo
 
-Hay **24 workflows** en GitHub Actions: **18 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml`, `sdk_publicado.yml`, `lighthouse.yml`, `rotar_seudonimos.yml` y `autoria_contribuyentes.yml` son los seis sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
+Hay **28 workflows** en GitHub Actions: **19 tienen horario (`schedule`)** y `fi_cobertura_eeff.yml`, `seo_indexnow.yml`, `sdk_publicado.yml`, `lighthouse.yml`, `rotar_seudonimos.yml`, `autoria_contribuyentes.yml`, `calidad_codigo.yml`, `cobertura.yml` y `mutacion.yml` son los nueve sin horario; varios flujos también corren en `push`, `pull_request` o `workflow_dispatch`. La existencia de un cron no implica que un paso protegido publique datos: `pensiones_carteras.yml` depende de runner privado y gates. Un **guardián de automatización** cruza el manifiesto de datos, el inventario de flujos y las vistas del sitio: cada tabla publicada tiene un responsable declarado, y si una fuente se atrasa más allá de su plazo, se abre un issue automáticamente.
 
 La ausencia de un workflow no implica ausencia de procesamiento automático. El catálogo distingue tres modalidades: **Automático** (extracción, validación y publicación programadas), **Híbrido** (extracción o curación inicial local desde fuentes no estructuradas, seguida de validación y compilación reproducibles) y **Manual** (intervención todavía no respaldada por un compilador reproducible). El balance de patrimonios separados es actualmente híbrido: la CMF publica los estados como PDF, la consolidación inicial se hace fuera de Actions y `05_publicar_balance_patrimonios.py` ejecuta las validaciones y genera el Parquet.
 
 <details>
-<summary>Calendario de los 22 flujos (18 con horario)</summary>
+<summary>Calendario de los 28 flujos (19 con horario)</summary>
 
 | Flujo | Frecuencia (UTC) | Publica |
 |---|---|---|
@@ -292,6 +292,10 @@ La ausencia de un workflow no implica ausencia de procesamiento automático. El 
 | `seo_indexnow.yml` | tras publicar GitHub Pages, push manual o `workflow_dispatch` | nada: avisa IndexNow (Bing, Yandex, Naver) para descubrir el sitemap |
 | `sdk_publicado.yml` | tras publicar GitHub Pages | nada: instala el SDK y consulta un Parquet del sitio publicado |
 | `lighthouse.yml` | `pull_request` o `workflow_dispatch` | nada: mide SEO, accesibilidad y rendimiento de páginas clave y guarda los informes por 14 días |
+| `calidad_codigo.yml` | `push` a `main`, `pull_request` o `workflow_dispatch` | nada: ratchet de calidad de código (Ruff, formato, docstrings y complejidad solo sobre lo nuevo o modificado) |
+| `cobertura.yml` | `push` a `main`, `pull_request` o `workflow_dispatch` | nada: informe de cobertura de ramas de `servidor/` y el SDK (sin umbral) |
+| `codeql.yml` | `push` a `main`, `pull_request`, `workflow_dispatch` y semanal (lun 06:23) | nada: análisis estático de seguridad (CodeQL) en modo aviso; las alertas van a la pestaña Security |
+| `mutacion.yml` | `push` a `main`, `pull_request` o `workflow_dispatch` | nada: mutación de pruebas de `servidor/guardia.py` (mutmut) en modo aviso; el puntaje va al resumen de la corrida |
 | `rotar_seudonimos.yml` | sin horario (`workflow_dispatch`) | Aplica la sal secreta a los seudónimos `EMI-`/`BIEN-` publicados sin ella; una sola vez por cierre |
 | `autoria_contribuyentes.yml` | PR y push a `main` | nada: comprueba que cada commit quede firmado sólo por la cuenta dueña y sin coautorías ajenas, para que el panel «Contributors» siga en una sola cuenta ([criterios](docs/AUTORIA.md)) |
 

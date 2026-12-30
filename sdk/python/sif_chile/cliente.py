@@ -16,8 +16,9 @@ import importlib.util
 import json
 import os
 import urllib.request
+from contextlib import suppress
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
@@ -114,7 +115,7 @@ class Sif:
         return self._catalogo
 
     def _objeto(self, nombre: str) -> dict:
-        self.catalogo  # asegura el índice
+        _ = self.catalogo  # asegura el índice (carga perezosa del catálogo)
         ident = nombre if nombre in self._por_id else self._por_alias.get(nombre)
         if ident is None:
             parecidos = [i for i in self._por_id if nombre.lower() in i.lower()][:5]
@@ -137,14 +138,11 @@ class Sif:
         con = duckdb.connect()
         if not self.local:
             # En DuckDB-Wasm httpfs viene incluido; en Python hay que pedirlo.
-            try:
+            # Ya instalada o sin red para el repo de extensiones: no es fatal.
+            with suppress(Exception):
                 con.execute("INSTALL httpfs")
-            except Exception:  # noqa: BLE001 - ya instalada o sin red para el repo
-                pass
-            try:
+            with suppress(Exception):
                 con.execute("LOAD httpfs")
-            except Exception:  # noqa: BLE001
-                pass
         # El DDL publicado es la única fuente de las vistas: si el contrato
         # añade un objeto, el cliente lo tiene sin actualizar el paquete.
         ddl = self._leer("api/v2/views.sql").decode("utf-8")
@@ -176,7 +174,7 @@ class Sif:
             self._con.close()
             self._con = None
 
-    def __enter__(self) -> "Sif":
+    def __enter__(self) -> Sif:
         return self
 
     def __exit__(self, *_: object) -> None:

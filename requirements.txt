@@ -6,7 +6,12 @@
 # versión distinta, mantén acá la misma para no tener dos entornos distintos.
 
 # Datos y Parquet (extracción, validación y publicación)
-pandas>=2.2,<4
+# Tope <3 a propósito: pandas 3.0 vuelve la asignación encadenada
+# (df[mask]["col"] = x) un no-op silencioso con Copy-on-Write, y ninguna
+# advertencia avisa. Los flujos fijan pandas==2.2.3; subir este tope exige
+# probar antes la actualización. Ver §7 de
+# archive/notas/investigacion_deteccion_correccion_bugs_2026-12-30.md.
+pandas>=2.2,<3
 numpy>=1.26,<3
 pyarrow==21.0.0
 

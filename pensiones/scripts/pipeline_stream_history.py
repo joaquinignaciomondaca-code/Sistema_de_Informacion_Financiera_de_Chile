@@ -8,18 +8,18 @@ Cumple con la restricción estricta de espacio en disco:
   - Al completar los periodos seleccionados, consolida todas las particiones en las tablas maestras.
 """
 
-import os
+import calendar
 import glob
 import json
-import time
-import calendar
-import zipfile
-import xml.etree.ElementTree as ET
-from pathlib import Path
-from playwright.sync_api import sync_playwright
-import pandas as pd
-from pathlib import Path as _Path
 import os as _os
+import time
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path as _Path
+
+import pandas as pd
+from playwright.sync_api import sync_playwright
+
 _ROOT = _Path(__file__).resolve().parents[2]  # raíz del repo
 _RESPALDO = _Path(_os.environ.get('MFC_RESPALDO_DIR', _Path.home().joinpath('Desktop', 'Respaldo_BCCH')))
 
@@ -75,6 +75,7 @@ def parse_zip_stream(zip_path: str, periodo: str):
     bonos_rows = []
     acciones_rows = []
     derivados_rows = []
+    descartadas = 0  # Fase 3: conversiones fallidas (filas omitidas o valores en cero)
     
     with zipfile.ZipFile(zip_path, 'r') as z:
         namelist = z.namelist()
@@ -110,6 +111,7 @@ def parse_zip_stream(zip_path: str, periodo: str):
                                             pct_emisor_val = float(pe_txt)
                                         except ValueError:
                                             pct_emisor_val = 0.0
+                                            descartadas += 1
                                             
                                 cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                 if cols is not None:
@@ -135,7 +137,7 @@ def parse_zip_stream(zip_path: str, periodo: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                         # 2. BONOS CORPORATIVOS (Listado 15)
                         elif current_listado == '15':
@@ -168,7 +170,7 @@ def parse_zip_stream(zip_path: str, periodo: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                         # 3. BONOS ESTATALES (Listado 1)
                         elif current_listado == '1':
@@ -184,7 +186,7 @@ def parse_zip_stream(zip_path: str, periodo: str):
                                         total_usd = float(total_node.findtext('{http://www.spensiones.cl/xml}monto_dolares') or 0)
                                         total_pct = float(total_node.findtext('{http://www.spensiones.cl/xml}porcentaje') or 0)
                                     except ValueError:
-                                        pass
+                                        descartadas += 1
                                 
                                 cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                 if cols is not None and total_usd > 0:
@@ -211,7 +213,7 @@ def parse_zip_stream(zip_path: str, periodo: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                         # 4. DERIVADOS / SWAPS (Listado 26 y 28)
                         elif current_listado in ('26', '28'):
@@ -248,7 +250,7 @@ def parse_zip_stream(zip_path: str, periodo: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                     elif tag == 'listado':
                         elem.clear()
@@ -257,6 +259,8 @@ def parse_zip_stream(zip_path: str, periodo: str):
                             break
                         current_listado = None
                         
+    if descartadas:
+        print(f"  [stream_history] {periodo_iso}: {descartadas} conversiones fallidas (filas descartadas o valores en cero)", flush=True)
     return bonos_rows, acciones_rows, derivados_rows
 
 def process_single_period(page, periodo: str) -> bool:
@@ -385,7 +389,7 @@ def consolidate_partitions():
             print(f"Derivados consolidados: {len(df_derivados):,} registros en afp_derivados.parquet", flush=True)
 
 def run_pipeline(limit=None):
-    with open(BASE_DIR / "pensiones" / "scripts" / "all_periods.json", "r") as f:
+    with open(BASE_DIR / "pensiones" / "scripts" / "all_periods.json") as f:
         all_periods = json.load(f)
         
     periods_to_run = all_periods[:limit] if limit else all_periods

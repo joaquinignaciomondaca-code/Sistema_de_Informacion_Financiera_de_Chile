@@ -9,17 +9,18 @@ Garantiza:
   - Integridad referencial con afp_maestro_administradora.
 """
 
-import os
-import glob
-import time
 import calendar
-import zipfile
-import xml.etree.ElementTree as ET
-from concurrent.futures import ProcessPoolExecutor
-import pandas as pd
-import numpy as np
-from pathlib import Path as _Path
+import glob
+import os
 import os as _os
+import time
+import xml.etree.ElementTree as ET
+import zipfile
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path as _Path
+
+import pandas as pd
+
 _ROOT = _Path(__file__).resolve().parents[2]  # raíz del repo
 _RESPALDO = _Path(_os.environ.get('MFC_RESPALDO_DIR', _Path.home().joinpath('Desktop', 'Respaldo_BCCH')))
 
@@ -71,6 +72,7 @@ def parse_single_zip(zip_path: str):
     bonos_rows = []
     acciones_rows = []
     derivados_rows = []
+    descartadas = 0  # Fase 3: conversiones fallidas (filas omitidas o valores en cero)
     
     t0 = time.time()
     
@@ -104,6 +106,7 @@ def parse_single_zip(zip_path: str):
                                             pct_emisor_val = float(pe_txt)
                                         except ValueError:
                                             pct_emisor_val = 0.0
+                                            descartadas += 1
                                             
                                 cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                 if cols is not None:
@@ -129,7 +132,7 @@ def parse_single_zip(zip_path: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                         # 2. BONOS CORPORATIVOS (Listado 15)
                         elif current_listado == '15':
@@ -163,7 +166,7 @@ def parse_single_zip(zip_path: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                         # 3. BONOS ESTATALES (Listado 1)
                         elif current_listado == '1':
@@ -179,7 +182,7 @@ def parse_single_zip(zip_path: str):
                                         total_usd = float(total_node.findtext('{http://www.spensiones.cl/xml}monto_dolares') or 0)
                                         total_pct = float(total_node.findtext('{http://www.spensiones.cl/xml}porcentaje') or 0)
                                     except ValueError:
-                                        pass
+                                        descartadas += 1
                                 
                                 cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                 if cols is not None and total_usd > 0:
@@ -206,7 +209,7 @@ def parse_single_zip(zip_path: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                         # 4. DERIVADOS / SWAPS (Listado 26 y 28)
                         elif current_listado in ('26', '28'):
@@ -243,7 +246,7 @@ def parse_single_zip(zip_path: str):
                                                         'fuente': 'Superintendencia de Pensiones'
                                                     })
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
 
                     elif tag == 'listado':
                         elem.clear()
@@ -254,6 +257,8 @@ def parse_single_zip(zip_path: str):
                         
     dt = time.time() - t0
     print(f"Finalizado {base_name} en {dt:.1f} s: {len(bonos_rows)} bonos, {len(acciones_rows)} acciones, {len(derivados_rows)} derivados", flush=True)
+    if descartadas:
+        print(f"  [parse_sp] {periodo_iso}: {descartadas} conversiones fallidas (filas descartadas o valores en cero)", flush=True)
     return bonos_rows, acciones_rows, derivados_rows
 
 def run_parallel_parser():

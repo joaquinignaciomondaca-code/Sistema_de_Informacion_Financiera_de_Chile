@@ -6,11 +6,12 @@ Salidas:
   - docs/outputs/ffmm/ffmm_registro_fondos.json
 """
 
-import urllib.request
-import ssl
 import json
 import os
+import ssl
 import sys
+import urllib.request
+
 import pandas as pd
 
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -36,7 +37,6 @@ def fetch_registry():
     headers = [h.strip() for h in lines[0].split(';')]
     print(f"Encabezados CMF: {headers}")
 
-    records = []
     seen_runs = {}
 
     for line in lines[1:]:
@@ -49,8 +49,6 @@ def fetch_registry():
         run_fondo = parts[2]
         nombre_fondo = parts[3]
         nombre_corto = parts[4] if len(parts) > 4 else ''
-        fecha_res = parts[5] if len(parts) > 5 else ''
-        nro_res = parts[6] if len(parts) > 6 else ''
         tipo_fondo = parts[7] if len(parts) > 7 else ''
         fecha_inicio = parts[8] if len(parts) > 8 else ''
         fecha_termino = parts[9] if len(parts) > 9 else ''
@@ -69,8 +67,8 @@ def fetch_registry():
                     yr = int(parts_date[2])
                     if yr >= 2024:
                         es_activo_2024 = True
-            except Exception:
-                pass
+            except (ValueError, IndexError, AttributeError) as exc:
+                print(f"Fecha de término no interpretable ({fecha_termino!r}): {type(exc).__name__}: {exc}; fondo tratado como inactivo")
 
         if not es_activo_2024:
             continue

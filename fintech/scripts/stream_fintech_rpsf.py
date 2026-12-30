@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 stream_fintech_rpsf.py
 Pipeline de extracción, procesamiento y generación de datasets para:
@@ -8,13 +7,13 @@ Fuente oficial: Comisión para el Mercado Financiero (CMF)
 Registro de Prestadores de Servicios Financieros (RPSF) bajo Ley N° 21.521 (Ley Fintec) y NCG N° 502.
 """
 
+import json
 import os
 import sys
-import re
-import json
-import urllib.request
 import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -26,6 +25,7 @@ RAIZ_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 if RAIZ_REPO not in sys.path:
     sys.path.insert(0, RAIZ_REPO)
 from pipelines.auto import privacidad  # noqa: E402
+
 
 def calcular_dv(rut_num: int) -> str:
     s = str(rut_num).strip()
@@ -142,8 +142,8 @@ def fetch_entity_metadata(rut_str: str) -> dict:
                     meta["sitio_web"] = v
                 elif "nombre de fantasía" in k or "nombre de fantasia" in k:
                     meta["nombre_fantasia"] = v
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[fintech] no se pudo leer la metadata de {rut_str}: {type(exc).__name__}: {exc}", flush=True)
     return meta
 
 def main():
@@ -175,15 +175,13 @@ def main():
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         futs = {ex.submit(fetch_entity_metadata, r): r for r in ruts_str}
-        completed = 0
-        for fut in as_completed(futs):
+        for completed, fut in enumerate(as_completed(futs), 1):
             r = futs[fut]
             try:
                 res = fut.result()
                 meta_cache[r] = res
             except Exception:
                 meta_cache[r] = {}
-            completed += 1
             if completed % 50 == 0 or completed == len(ruts_str):
                 print(f"  [{completed}/{len(ruts_str)}] fichas de prestadores procesadas...", flush=True)
 

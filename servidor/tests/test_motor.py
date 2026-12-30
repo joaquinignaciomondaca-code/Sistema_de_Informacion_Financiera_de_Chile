@@ -1,7 +1,6 @@
 """Pruebas del Motor sobre los Parquet reales del contrato (modo local)."""
 from __future__ import annotations
 
-import threading
 from pathlib import Path
 
 import pytest

@@ -34,7 +34,14 @@ jobs:
           cp -a .pages-site/. .lhci-site/Sistema_de_Informacion_Financiera_de_Chile/
 
       - name: Medir portada y páginas de entrada
-        run: npx --yes @lhci/cli@0.16.1 autorun --collect.numberOfRuns=1
+        # 3 corridas por URL (mediana) y aserciones en lighthouserc.json.
+        # LCP/CLS van en warn (umbrales 2.500 ms / 0,1): con el sitio byte a
+        # byte idéntico, unas corridas pasaban y otras fallaban — el umbral
+        # quedaba dentro del ruido del runner y la compuerta parpadeaba
+        # bloqueando PRs al azar. Cuando se conozcan los valores reales del
+        # artefacto (lighthouse-<run_id>, 14 días), se puede volver a error
+        # con margen real.
+        run: npx --yes @lhci/cli@0.16.1 autorun
 
       - name: Guardar informes Lighthouse
         if: always()

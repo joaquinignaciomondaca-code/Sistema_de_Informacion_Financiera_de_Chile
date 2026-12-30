@@ -106,7 +106,7 @@ def estado(url: str, metodo: str = "HEAD") -> int:
             return r.status
     except urllib.error.HTTPError as exc:
         return exc.code
-    except Exception:  # noqa: BLE001 - red caída o timeout
+    except Exception:
         return 0
 
 
@@ -210,7 +210,7 @@ def ejecutar(raiz: Path, base: str) -> tuple[list[tuple[str, bool, str]], list[s
     for consulta in consultas:
         try:
             filas = con.execute(consulta["sql"]).fetchall()
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             fallidas.append(f"{consulta['id']}: {str(exc).splitlines()[0][:70]}")
             continue
         if not filas:
@@ -522,4 +522,4 @@ if __name__ == "__main__":
         raise
     except Exception as exc:  # el CI necesita una línea, no un traceback remoto
         print(f"[FALLA] excepción: {type(exc).__name__}: {exc}")
-        raise SystemExit(1)
+        raise SystemExit(1) from None
