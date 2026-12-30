@@ -144,3 +144,26 @@ pesa 180K y el JS máximo 96K con `defer` — no hay un culpable obvio
 y barato. Camino para endurecer después: abrir un artefacto de
 Lighthouse, anotar LCP/CLS reales por URL, y recién ahí elegir
 umbral con margen o atacar la causa con medición local.
+
+## Auditoría web: el check de resultados leía main remoto
+
+Al pushear el cambio de Lighthouse, el job `audit` falló con ocho
+resultados «atrasados» (macro) sin que el commit tocara `docs/`. La
+causa: `build_resultados._conectar()` reemplazaba en `views.sql` la
+URL de GitHub Pages (`BASE`), pero `views.sql` pasó hace tiempo a
+`SET VARIABLE sif_base = 'https://raw.githubusercontent.../main/docs'`
+— el reemplazo era un no-op silencioso y el `--check` reconstruía
+contra los Parquet **remotos de main**. Una ingesta programada de
+Macro BCCh a las 17:39 UTC movió main entre dos corridas y rompió el
+PR abierto. `auditar_contrato.py` sí hacía el reemplazo contra su
+constante actual y fallaba fuerte si faltaba.
+
+Arreglo: `_conectar()` ahora reescribe por regex la asignación de
+`sif_base` (no una URL concreta, que volvería a pudrirse) y lanza si
+el patrón desaparece. Verificado hermético con el DuckDB 2.0.1 que
+pincha CI: `RESULTADOS: 159 consultas ... al día`, exit 0. Dato
+colateral medido: con DuckDB 2.0.0 el rebuild difiere en 4 archivos
+por flotantes en el borde de un `ROUND()` (5.389↔5.390): el pin
+exacto 2.0.1 que ya comparten `contrato_publicado.yml` y
+`web_audit.yml` es el que mantiene los bytes estables — subirlo
+exige regenerar.

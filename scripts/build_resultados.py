@@ -35,8 +35,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 DOCS = RAIZ / "docs"
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
 from compatibilidad_resultados import ALIAS_IDS_RESULTADOS  # noqa: E402
+from version_contrato import API_VERSION, VERSION_CONTRATO  # noqa: E402
 
 V2 = DOCS / "api" / API_VERSION
 SALIDA = V2 / "resultados"
@@ -64,8 +64,26 @@ def _conectar():
     import duckdb
 
     sql = (V2 / "views.sql").read_text(encoding="utf-8")
+    # Hermético: `sif_base` apunta a esta copia de docs/, no a la URL que
+    # publica views.sql. Antes se buscaba la URL de GitHub Pages y el
+    # reemplazo quedó como no-op en silencio cuando views.sql pasó a usar
+    # raw.githubusercontent: el --check comparaba los resultados del
+    # checkout contra los Parquet remotos de main, y cualquier ingesta
+    # programada rompía los PRs abiertos. Por eso esto busca la asignación
+    # de la variable (no una URL concreta) y falla fuerte si desaparece.
+    sql, reemplazos = re.subn(
+        r"(SET VARIABLE sif_base\s*=\s*)'[^']*'",
+        lambda m: f"{m.group(1)}'{DOCS}'",
+        sql,
+        count=1,
+    )
+    if reemplazos != 1:
+        raise RuntimeError(
+            "views.sql ya no declara SET VARIABLE sif_base; "
+            "revisa _conectar antes de seguir en silencio."
+        )
     con = duckdb.connect()
-    con.execute(sql.replace(f"'{BASE}'", f"'{DOCS}'"))
+    con.execute(sql)
     return con
 
 
