@@ -8,6 +8,7 @@ viven en test_guardia.py; aquí se fija el contrato para todo texto.
 El número de ejemplos está acotado (120) para que la suite siga rápida:
 con 250 ejemplos manuales ya se ejercitó en la Fase 1 sin hallazgos.
 """
+
 from __future__ import annotations
 
 import pytest

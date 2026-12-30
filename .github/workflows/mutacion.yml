@@ -40,7 +40,24 @@ jobs:
           python -m pip install --disable-pip-version-check
           -r servidor/requirements-dev.txt "mutmut==3.10.0"
       - name: Correr mutmut sobre servidor/guardia.py
-        run: mutmut run
+        # El log completo va a mutmut.log (artefacto) y las últimas líneas a
+        # anotaciones ::error::, visibles sin abrir el log del job.
+        run: |
+          set +e
+          mutmut --version > mutmut.log 2>&1
+          mutmut run >> mutmut.log 2>&1
+          n=$?
+          tail -40 mutmut.log
+          tail -3 mutmut.log | while IFS= read -r linea; do echo "::error title=Mutación (tail)::${linea:0:300}"; done
+          grep -iE 'error|traceback|exception|failed' mutmut.log | tail -6 | while IFS= read -r linea; do echo "::error title=Mutación::${linea:0:300}"; done
+          exit $n
+      - name: Subir el log de mutmut
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutacion-log
+          path: mutmut.log
+          if-no-files-found: ignore
       - name: Publicar el conteo en el resumen
         if: always()
         run: |
