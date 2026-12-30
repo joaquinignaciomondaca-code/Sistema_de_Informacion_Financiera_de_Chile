@@ -253,3 +253,47 @@ class Guardia(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MaterializarFormato(unittest.TestCase):
+    """Ramas de formato de _materializar que no necesitan conexión."""
+
+    def test_formato_desconocido_rechaza(self):
+        from sif_chile.cliente import _materializar
+
+        with self.assertRaises(ValueError):
+            _materializar(None, "SELECT 1", formato="xml")
+
+    def test_pandas_pedido_sin_pandas_instalado(self):
+        from sif_chile.cliente import _materializar
+
+        with patch("sif_chile.cliente._hay_pandas", return_value=False), self.assertRaises(ImportError):
+            _materializar(None, "SELECT 1", formato="pandas")
+
+
+class LeerConCache(unittest.TestCase):
+    """_leer con caché HTTP: golpea la caché o descarga y la guarda."""
+
+    def test_lee_de_la_cache_sin_red(self):
+        from sif_chile.cliente import Sif
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sif = Sif(base="https://ejemplo.invalid", cache=tmp, conectar=False)
+            destino = Path(tmp) / "contrato" / "api__v2__catalog.json"
+            destino.parent.mkdir(parents=True)
+            destino.write_bytes(b"{}")
+            # Si intentara HTTP, el DNS de ejemplo.invalid fallaría.
+            self.assertEqual(sif._leer("api/v2/catalog.json"), b"{}")
+
+    def test_descarga_y_guarda_en_cache(self):
+        from sif_chile.cliente import Sif
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sif = Sif(base="https://ejemplo.invalid", cache=tmp, conectar=False)
+            with patch(
+                "sif_chile.cliente.urllib.request.urlopen",
+                return_value=io.BytesIO(b"datos"),
+            ):
+                self.assertEqual(sif._leer("api/v2/catalog.json"), b"datos")
+            guardado = Path(tmp) / "contrato" / "api__v2__catalog.json"
+            self.assertEqual(guardado.read_bytes(), b"datos")

@@ -82,6 +82,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
     bonos_rows = []
     acciones_rows = []
     derivados_rows = []
+    descartadas = 0  # Fase 3: conversiones fallidas (filas omitidas o valores en cero)
     
     t0 = time.time()
     try:
@@ -117,6 +118,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                     pct_emisor_val = float(pe_txt)
                                                 except ValueError:
                                                     pct_emisor_val = 0.0
+                                                    descartadas += 1
                                                     
                                         cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                         if cols is not None:
@@ -142,7 +144,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                                 # 2. BONOS CORPORATIVOS (Listado 15)
                                 elif current_listado == '15':
@@ -175,7 +177,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                                 # 3. BONOS ESTATALES (Listado 1)
                                 elif current_listado == '1':
@@ -191,7 +193,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                 total_usd = float(total_node.findtext('{http://www.spensiones.cl/xml}monto_dolares') or 0)
                                                 total_pct = float(total_node.findtext('{http://www.spensiones.cl/xml}porcentaje') or 0)
                                             except ValueError:
-                                                pass
+                                                descartadas += 1
                                         
                                         cols = elem.find('{http://www.spensiones.cl/xml}columnas')
                                         if cols is not None and total_usd > 0:
@@ -218,7 +220,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                                 # 4. DERIVADOS / SWAPS (Listado 26 y 28)
                                 elif current_listado in ('26', '28'):
@@ -255,7 +257,7 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
                                                                 'fuente': 'Superintendencia de Pensiones'
                                                             })
                                                     except ValueError:
-                                                        pass
+                                                        descartadas += 1
 
                             elif tag == 'listado':
                                 elem.clear()
@@ -282,6 +284,8 @@ def parse_and_cleanup_worker(zip_path: str, periodo: str):
     df_d.to_parquet(PARTITIONS_DIR / f"derivados_{periodo}.parquet", index=False)
     
     dt = time.time() - t0
+    if descartadas:
+        print(f"  [parallel] {periodo_iso}: {descartadas} conversiones fallidas (filas descartadas o valores en cero)", flush=True)
     return periodo, len(df_b), len(df_a), len(df_d), dt
 
 def download_period_zip(page, periodo: str) -> str:

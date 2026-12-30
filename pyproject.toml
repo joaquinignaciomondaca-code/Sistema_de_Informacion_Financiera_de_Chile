@@ -53,3 +53,15 @@ convention = "google"
 "fi/scripts/**" = ["E402"]
 "pensiones/scripts/**" = ["E402"]
 "pensiones/tests/test_carteras.py" = ["E402"]
+
+# Mutación (Fase 2): solo la guardia, que es la frontera de seguridad.
+# El árbol mutants/ copia servidor/ y docs/api/ porque las fixtures leen
+# el catálogo publicado; sin esa copia todos los mutantes «mueren» por
+# error de fixture, señal inválida. Corre en modo aviso en cobertura.yml.
+[tool.mutmut]
+source_paths = ["servidor/guardia.py"]
+also_copy = ["servidor", "docs"]
+pytest_add_cli_args_test_selection = [
+    "servidor/tests/test_guardia.py",
+    "servidor/tests/test_guardia_propiedades.py",
+]

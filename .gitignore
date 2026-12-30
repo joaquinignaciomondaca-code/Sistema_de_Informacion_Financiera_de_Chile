@@ -67,3 +67,6 @@ dist/
 
 # Reporte de cobertura local (el de CI va como artefacto)
 .coverage
+
+# Árbol de trabajo de mutmut (CI lo regenera)
+mutants/

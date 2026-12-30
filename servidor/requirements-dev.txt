@@ -7,3 +7,5 @@
 # pytest falla en conftest.py con "requires the httpx2 package to be installed".
 httpx2>=2.0.0,<3
 pytest>=8,<10
+# Pruebas de propiedades de la guardia (servidor/tests/test_guardia_propiedades.py)
+hypothesis>=6,<7
