@@ -88,3 +88,39 @@ cargar y al workflow le faltaba `-e sdk/python` (el job del servidor de
 con dos corridas en verde tras el arreglo. El paso emite además las
 últimas líneas de su log como anotaciones `::error::`, visibles por API
 sin abrir el log del job — mismo patrón que ya usa el job del servidor.
+
+## Humo adversarial usando la herramienta (2026-12-30)
+
+Batería de uso real contra las tres superficies, buscando que algo se
+cayera en vez de solo leer código:
+
+- **HTTP** (`TestClient` con `raise_server_exceptions=False` + uvicorn
+  por socket): 39 casos — consultas legítimas, 11 ataques SQL
+  (`read_text`, archivo directo, DROP, multi-sentencia, `glob`, CTE a
+  archivo, `current_setting`, comentario ofuscado, `query()`,
+  `AT VERSION`, INSERT) y payloads malformados (JSON roto, tipos
+  erróneos, `limite` 0/texto, SQL de 60k, NUL, rutas inexistentes,
+  métodos no permitidos). Sin 5xx, sin tracebacks ni rutas filtradas;
+  los ataques vuelven 403 JSON en <0,01 s.
+- **SDK**: `sif.sql("SELECT * FROM read_text('/etc/passwd')")` era
+  aceptado por la guardia regex (borra los literales del esqueleto)
+  y al materializar devolvía el archivo. El servidor HTTP sí lo
+  rechazaba (guardia AST). Se sumó al guardia del SDK la misma
+  segunda pasada AST del servidor — `TABLE_FUNCTION`, funciones de
+  `PROHIBIDAS` espejada (una prueba del servidor fija la paridad) y
+  relaciones que parecen rutas — conservando la capa esqueleto, sus
+  mensajes y los verbos legítimos (`DESCRIBE`, `SUMMARIZE`) que el
+  AST no serializa. También se rechaza `EXPLAIN ANALYZE` (ejecuta).
+- **MCP por stdio** (como lo arranca un cliente): initialize,
+  tools/list y tools/call legítimas y hostiles responden bien, y el
+  proceso termina limpio. Pero dos llamadas en paralelo devolvían
+  «connection is busy»: `agente.cliente()` es un singleton con una
+  única conexión DuckDB y DuckDB no admite uso simultáneo de la
+  misma conexión (además, el timer de timeout habría interrumpido la
+  consulta ajena). `ejecutar` ahora serializa con `_candado_consulta`;
+  hay prueba de regresión con barrera y contador de concurrencia.
+
+Verificado después del arreglo: exploit del SDK cerrado con
+`ValueError` antes de ejecutar, MCP paralelo limpio en 3 rondas,
+suite SDK 50 passed, guardia del servidor 68 passed, Ruff limpio en
+los archivos tocados.

@@ -115,3 +115,11 @@ def test_funcion_real_fuera_de_la_lista_blanca_inyectada():
         assert ok2, motivo2
     finally:
         guardia.cerrar()
+
+
+def test_prohibidas_en_paridad_con_el_sdk():
+    """El guardia del SDK espeja PROHIBIDAS del servidor (ver sif_chile/guardia)."""
+    guardia_sdk = pytest.importorskip("sif_chile.guardia")
+    from servidor.guardia import PROHIBIDAS as prohibidas_servidor
+
+    assert prohibidas_servidor == guardia_sdk.PROHIBIDAS

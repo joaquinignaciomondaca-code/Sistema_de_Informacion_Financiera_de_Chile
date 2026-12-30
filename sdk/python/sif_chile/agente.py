@@ -45,6 +45,11 @@ TIMEOUT_S = float(os.environ.get("SIF_AGENTE_TIMEOUT_S", "10"))
 
 _cliente: Sif | None = None
 _candado = threading.Lock()
+# Una consulta a la vez sobre la conexión compartida: DuckDB no admite dos
+# llamadas simultáneas sobre la misma conexión («connection is busy») y un
+# cliente MCP puede pedir en paralelo. Sin esto, el temporizador de timeout
+# de una llamada interrumpiría la consulta de la otra.
+_candado_consulta = threading.Lock()
 
 
 def cliente() -> Sif:
@@ -204,32 +209,33 @@ def ejecutar(sql: str, limite: int = 50) -> str:
     limite = max(1, min(int(limite or 50), MAX_FILAS))
     sif = cliente()
     t0 = time.perf_counter()
-    temporizador = None
-    if TIMEOUT_S > 0:
-        temporizador = threading.Timer(TIMEOUT_S, sif.con.interrupt)
-        temporizador.start()
-    try:
-        consulta = sif.sql(sql, limite=limite + 1)
-        columnas = [d[0] for d in consulta.description]
-        filas = consulta.fetchall()
-    except ValueError as exc:  # el guardia de solo lectura
-        return _error(str(exc), "Se aceptan SELECT/WITH/DESCRIBE y una sola sentencia.",
-                      clase="refused", reintento="no")
-    except Exception as exc:
-        primero = str(exc).splitlines()[0][:300]
-        if type(exc).__name__ == "InterruptException":
-            return _error(
-                f"La consulta superó el tiempo máximo de {TIMEOUT_S:g} s.",
-                "Acota la consulta: filtra por periodo y agrega antes de devolver filas.",
-                clase="timeout", reintento="after_fix")
-        pista = ("Revisa el nombre de la tabla y sus columnas con sif_buscar antes de "
-                 "reintentar; no inventes columnas.")
-        if "does not exist" in primero or "Referenced column" in primero:
-            pista = "Esa tabla o columna no existe en el contrato: búscala con sif_buscar."
-        return _error(primero, pista, clase="input", reintento="after_fix")
-    finally:
-        if temporizador is not None:
-            temporizador.cancel()
+    with _candado_consulta:
+        temporizador = None
+        if TIMEOUT_S > 0:
+            temporizador = threading.Timer(TIMEOUT_S, sif.con.interrupt)
+            temporizador.start()
+        try:
+            consulta = sif.sql(sql, limite=limite + 1)
+            columnas = [d[0] for d in consulta.description]
+            filas = consulta.fetchall()
+        except ValueError as exc:  # el guardia de solo lectura
+            return _error(str(exc), "Se aceptan SELECT/WITH/DESCRIBE y una sola sentencia.",
+                          clase="refused", reintento="no")
+        except Exception as exc:
+            primero = str(exc).splitlines()[0][:300]
+            if type(exc).__name__ == "InterruptException":
+                return _error(
+                    f"La consulta superó el tiempo máximo de {TIMEOUT_S:g} s.",
+                    "Acota la consulta: filtra por periodo y agrega antes de devolver filas.",
+                    clase="timeout", reintento="after_fix")
+            pista = ("Revisa el nombre de la tabla y sus columnas con sif_buscar antes de "
+                     "reintentar; no inventes columnas.")
+            if "does not exist" in primero or "Referenced column" in primero:
+                pista = "Esa tabla o columna no existe en el contrato: búscala con sif_buscar."
+            return _error(primero, pista, clase="input", reintento="after_fix")
+        finally:
+            if temporizador is not None:
+                temporizador.cancel()
 
     truncado = len(filas) > limite
     datos = [[_recortar(v) for v in fila] for fila in filas[:limite]]

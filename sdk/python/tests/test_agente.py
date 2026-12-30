@@ -6,8 +6,11 @@ lenguaje natural, que la ficha quepa en contexto y que un error llegue como
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
+import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -100,6 +103,74 @@ class Agente(unittest.TestCase):
         # aquí se vigila la otra mitad: que una búsqueda normal no explote.
         texto = agente.buscar("fondos mutuos", limite=3)
         self.assertLess(agente.contar_tokens(texto), 500)
+
+
+class Concurrencia(unittest.TestCase):
+    """Un cliente MCP puede pedir dos herramientas a la vez (en paralelo).
+
+    `agente.cliente()` es un singleton con una sola conexión DuckDB, y DuckDB
+    no admite dos llamadas simultáneas sobre la misma conexión («connection
+    is busy»). `ejecutar` tiene que serializar; el temporizador de timeout,
+    además, interrumpiría la consulta del otro hilo si no.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        os.environ["SIF_CHILE_BASE"] = str(DOCS)
+
+    @classmethod
+    def tearDownClass(cls):
+        agente.cerrar()
+        os.environ.pop("SIF_CHILE_BASE", None)
+
+    def test_ejecutar_serializa_sobre_la_conexion_compartida(self):
+        sif = agente.cliente()
+        original = sif.sql
+        estado = {"actuales": 0, "maxima": 0}
+        candado = threading.Lock()
+        barrera = threading.Barrier(8)
+
+        def sql_lenta(consulta, limite=None):
+            with candado:
+                estado["actuales"] += 1
+                estado["maxima"] = max(estado["maxima"], estado["actuales"])
+            try:
+                # Si no hay serialización, los 8 entran a la vez y la
+                # barrera los suelta juntos; si la hay, el primero espera
+                # el timeout y la barrera se rompe para el resto.
+                with contextlib.suppress(threading.BrokenBarrierError):
+                    barrera.wait(timeout=0.5)
+                time.sleep(0.05)
+                return original(consulta, limite=limite)
+            finally:
+                with candado:
+                    estado["actuales"] -= 1
+
+        resultados: list[dict] = []
+        errores: list[Exception] = []
+
+        def correr() -> None:
+            try:
+                resultados.append(json.loads(agente.ejecutar(
+                    "SELECT count(*) AS n FROM seguros_lista_entidades")))
+            except Exception as exc:
+                errores.append(exc)
+
+        sif.sql = sql_lenta  # type: ignore[method-assign]
+        try:
+            hilos = [threading.Thread(target=correr) for _ in range(8)]
+            for hilo in hilos:
+                hilo.start()
+            for hilo in hilos:
+                hilo.join(timeout=30)
+        finally:
+            del sif.sql  # type: ignore[attr-defined]
+
+        self.assertFalse(errores, errores)
+        self.assertEqual(len(resultados), 8)
+        for resultado in resultados:
+            self.assertNotIn("error", resultado, resultado)
+        self.assertEqual(estado["maxima"], 1)
 
 
 if __name__ == "__main__":

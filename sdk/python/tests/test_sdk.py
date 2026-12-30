@@ -242,6 +242,32 @@ class Guardia(unittest.TestCase):
         ok, _ = guardia.validar("-- SELECT 1\nDROP VIEW x")
         self.assertFalse(ok)
 
+    def test_bloquea_funciones_de_tabla_y_archivos(self):
+        # El esqueleto borra los literales y no veía read_text('···'); el AST sí.
+        for sql in (
+            "SELECT * FROM read_text('/etc/passwd')",
+            "SELECT read_text('/etc/passwd')",
+            "SELECT * FROM '/etc/passwd'",
+            "SELECT * FROM glob('/etc/*')",
+            "SELECT * FROM read_parquet('datos.parquet')",
+            "SELECT * FROM datos.parquet",
+            "SELECT/**/ * FROM read_text('/etc/passwd')",
+            "SELECT current_setting('threads')",
+            "EXPLAIN ANALYZE SELECT * FROM t",
+        ):
+            ok, motivo = guardia.validar(sql)
+            self.assertFalse(ok, f"debió bloquear: {sql!r}")
+            self.assertTrue(motivo, f"sin motivo: {sql!r}")
+
+    def test_permite_cte_y_vistas_nombradas(self):
+        for sql in (
+            "WITH x AS (SELECT 1 AS a) SELECT * FROM x",
+            "SELECT * FROM bancos_balance",
+            "SELECT count(*) FROM bancos_balance",
+        ):
+            ok, motivo = guardia.validar(sql)
+            self.assertTrue(ok, f"{sql!r}: {motivo}")
+
     def test_sql_lanza_valueerror(self):
         sif = sif_chile.connect(base=str(DOCS))
         try:
