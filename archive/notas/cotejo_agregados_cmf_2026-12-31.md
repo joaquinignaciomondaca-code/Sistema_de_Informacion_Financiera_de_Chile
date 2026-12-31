@@ -40,6 +40,36 @@ Composición que calza con nivel que no calza apunta a una diferencia **uniforme
 - **Universo de la fuente.** Que el total publicado incluya fondos que no envían la cartera mensual que consumimos. La composición por AGF que coincide lo hace menos probable, pero no lo descarta: un universo puede coincidir en número y en proporciones y diferir en valorización.
 - **Atribución por AGF.** La fila «Security» de la tabla 3 vale $3.355 y nuestra AGF Security suma $56: la marca Security está repartida en nuestro registro (los fondos de marca Security los administra Bice). Se conserva como ancla `no_comparable`, como detector de atribución, no como prueba de datos. Es la razón por la que el registro distingue `directa`, `aproximada` y `no_comparable` en vez de tener una sola tolerancia para todo.
 
+## Plan para ubicar la diferencia
+
+Ordenado por poder de discriminación y por costo. El primero es el más corto y el que
+más decide.
+
+1. **Comparar fondo por fondo, no el total.** La CMF publica patrimonio, partícipes y
+   valor cuota por serie en el *Boletín de Patrimonio y Rentabilidad* (`cmf_fondos_mutuos_bpr`
+   en el servidor MCP de la CMF; también en la sección de estadísticas del sitio). Nuestro
+   `ffmm_balance` trae el activo neto por fondo, que es comparable. Son dos resultados
+   posibles y ambos son información: si el patrimonio **calza fondo por fondo**, el total
+   publicado no es la suma de los patrimonios y hay que buscar qué agrega el informe; si
+   **no calza en algunos fondos**, el problema está en nuestra extracción y queda un caso
+   concreto que perseguir. La métrica `ffmm_patrimonio_neto` ya está en el motor para esta
+   comparación (hoy el ESF solo trae diciembre, así que el ancla sería de diciembre).
+2. **Serie de 12 meses, no un punto.** Con BEST+ (clave gratuita; series mensuales de FFMM
+   desde 1998) se mira la forma de la diferencia: **constante en porcentaje** apunta a
+   valorización o a una unidad monetaria distinta; **salto en una fecha** apunta a un
+   cambio de perímetro o a un empalme de metodología de la fuente.
+3. **Desagregar por tipo de fondo.** La tabla 3 del informe trae las ocho categorías por
+   AGF. Si la diferencia se concentra en deuda de corto plazo o en capitalización, se
+   localiza el instrumento; si se reparte parejo, es del agregado.
+4. **Buscar el total que reproduce.** Antes de dar la diferencia por explicada, encontrar
+   la combinación de nuestras columnas que da el número publicado (¿cartera + efectivo +
+   cuentas por cobrar? ¿valor nominal en vez de valor razonable?). Un total que se
+   reproduce con una definición explícita convierte una anomalía en una decisión editorial:
+   o se documenta el perímetro de la fuente, o se corrige la extracción.
+
+Mientras eso no esté hecho, el ancla sigue diciendo `difiere`. Cambiar la tolerancia para
+que calce sería borrar la pregunta, no responderla.
+
 ## Lo que este cotejo no dice
 
 - No dice que los datos estén malos: con las comprobaciones de arriba, la evidencia favorece una diferencia de perímetro o de valorización antes que filas perdidas. Pero mientras la causa no esté identificada, el informe se publica como **difiere**, no como «explicado».

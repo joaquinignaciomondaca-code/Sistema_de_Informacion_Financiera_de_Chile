@@ -99,6 +99,7 @@ COMPARABILIDADES = ("directa", "aproximada", "no_comparable")
 CARTERA_NACIONAL = "ffmm/cartera_nacional/*.parquet"
 CARTERA_EXTRANJERA = "ffmm/cartera_extranjera/*.parquet"
 REGISTRO_FONDOS = "ffmm/ffmm_registro_fondos.parquet"
+BALANCE_FONDOS = "ffmm/ffmm_balance/*.parquet"
 
 
 @dataclass(frozen=True)
@@ -114,6 +115,7 @@ class Metrica:
     sql: str
     objetos: tuple[str, ...]
     parametro: bool = False
+    periodos: int = 2
 
 
 # La cartera de cada fondo se publica en dos tablas (emisores nacionales y
@@ -177,6 +179,16 @@ from valores join agf using (run_fondo)
 where lower(agf.razon_social_agf) like '%' || lower(?) || '%'
 """
 
+# El patrimonio neto sale del estado de situación financiera (ESF) de cada fondo,
+# no de la cartera: es el «activo neto atribuible a los partícipes». Sirve para las
+# anclas de patrimonio —CMF y AFM lo publican—, que son otro camino hacia el mismo
+# perímetro que el total de inversiones.
+_SQL_PATRIMONIO = f"""
+select coalesce(sum(valor_miles_mf), 0) / 1e6
+from read_parquet('{SALIDAS / BALANCE_FONDOS}')
+where periodo = ? and codigo_cuenta = 'ActivoNetoAtribuibleALosParticipes'
+"""
+
 METRICAS: dict[str, Metrica] = {
     "ffmm_inversiones_total": Metrica(
         clave="ffmm_inversiones_total",
@@ -195,6 +207,13 @@ METRICAS: dict[str, Metrica] = {
         descripcion="Administradoras distintas con al menos un fondo con cartera en el período.",
         sql=_SQL_AGF,
         objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos"),
+    ),
+    "ffmm_patrimonio_neto": Metrica(
+        clave="ffmm_patrimonio_neto",
+        descripcion="Activo neto atribuible a los partícipes de todos los fondos del período, según el ESF.",
+        sql=_SQL_PATRIMONIO,
+        objetos=("ffmm_balance",),
+        periodos=1,
     ),
     "ffmm_inversiones_agf": Metrica(
         clave="ffmm_inversiones_agf",
@@ -358,7 +377,7 @@ def conectar():
 
 def calcular(con, ancla: Ancla) -> Resultado:
     """Evalúa la métrica del ancla contra los Parquet publicados."""
-    parametros: list[str] = [ancla.periodo, ancla.periodo]
+    parametros: list[str] = [ancla.periodo] * ancla.metrica.periodos
     if ancla.metrica.parametro:
         parametros.append(ancla.parametro)
     try:

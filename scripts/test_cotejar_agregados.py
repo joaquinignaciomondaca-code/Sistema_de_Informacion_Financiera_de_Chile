@@ -129,6 +129,13 @@ class RegistroTest(unittest.TestCase):
         for a in c.leer_registro():
             self.assertIn(a.metrica.clave, c.METRICAS)
 
+    def test_placeholders_del_sql_calzan_con_periodos_y_parametro(self):
+        # Si una métrica declara mal cuántas veces enlaza el período, DuckDB falla en
+        # tiempo de ejecución y el ancla queda «no calculable» sin decir por qué.
+        for metrica in c.METRICAS.values():
+            esperados = metrica.periodos + (1 if metrica.parametro else 0)
+            self.assertEqual(metrica.sql.count("?"), esperados, metrica.clave)
+
     def test_cada_metrica_declara_objetos_del_contrato(self):
         for metrica in c.METRICAS.values():
             self.assertTrue(metrica.objetos, metrica.clave)
