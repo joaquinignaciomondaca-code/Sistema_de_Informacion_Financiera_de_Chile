@@ -1,0 +1,44 @@
+name: Schema Drift Detection
+
+on:
+  schedule:
+    # Runs daily at 02:00 UTC (before data quality check)
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # manual trigger
+
+permissions:
+  contents: read
+  issues: write  # needed to create issues
+
+jobs:
+  schema-drift:
+    name: Schema Drift Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --break-system-packages requests
+
+      - name: Run schema drift detection
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/detect_schema_drift.py --create-issues
+
+      - name: Upload drift report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schema-drift-report
+          path: |
+            drift_report.json
+          retention-days: 30

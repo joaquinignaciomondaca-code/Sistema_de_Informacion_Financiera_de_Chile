@@ -354,8 +354,8 @@
                   <a class="info-hero-btn info-hero-btn-primary" href="#catalogo-principal">Explorar por sector <span aria-hidden="true">↘</span></a>
                   <button type="button" class="info-hero-btn info-hero-btn-secondary" data-portada="descargas">Ver descargas <span aria-hidden="true">→</span></button>
                 </div>
-                <p class="info-hero-paths"><span class="info-hero-paths-label">Para analizar</span>
-                  <a href="guias/consulta-cartera-seguros-python/">Tutorial Python de carteras de seguros <span aria-hidden="true">↗</span></a><i aria-hidden="true"></i>
+                <p class="info-hero-paths"><p class="info-hero-paths"><span class="info-hero-paths-label">Para analizar</span>
+                  <a href="guias/guia.html">Guía completa de uso <span aria-hidden="true">↗</span></a><i aria-hidden="true"></i>
                   <button type="button" class="info-hero-link" data-portada="mapa">Entender relaciones entre tablas</button>
                 </p>
               </div>
@@ -373,7 +373,29 @@
                 </div>
                 <p class="info-hero-aside-foot">Proyecto independiente. Sin respaldo de la CMF, del Banco Central ni de la Superintendencia de Pensiones. <a href="privacidad.html">Privacidad y límites</a></p>
               </aside>
+            
+            <!-- Guía única -->
+            <section class="info-block info-guida-unica" aria-labelledby="guida-unica-title">
+              <div class="info-block-heading">
+                <div>
+                  <h2 id="guida-unica-title">Guía de uso</h2>
+                  <p class="info-block-subtitle">Todo lo que necesitas para empezar: indicadores, bancos, AFP, seguros, SQL, descargas y API.</p>
+                </div>
+              </div>
+              <div class="guides-cards" style="display: grid; grid-template-columns: 1fr; max-width: 480px; margin-top: 16px;">
+                <a href="guias/guia.html" class="guide-card" style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-decoration: none; color: var(--fg); display: block; transition: transform 0.2s, box-shadow 0.2s;">
+                  <div style="font-size: 2.5rem; margin-bottom: 12px;">📖</div>
+                  <strong style="font-size: 1.25rem; color: var(--fg);">Guía completa de uso</strong>
+                  <p style="color: var(--fg-muted); margin: 8px 0 0; line-height: 1.6;">UF, TPM, solvencia bancaria, rentabilidad AFP, carteras de seguros, editor SQL, descargas Parquet, API JSON.</p>
+                  <span style="display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600;">Leer guía →</span>
+                </a>
+              </div>
+              <style>
+                @media (prefers-color-scheme: dark) { .guide-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3); } }
+                .guide-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--accent); }
+              </style>
             </section>
+</section>
 
             <section class="info-block analisis-destacado" aria-labelledby="analisis-destacado-titulo" data-analisis-destacado
               data-result-url="api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"
@@ -652,7 +674,16 @@
               misma cifra, identificada por el mismo <code>data_release</code>.</p>
             </section>
 
-          <section class="info-block info-uso" id="guia-como-usar">
+          
+            <!-- Enlaces a guías por audiencia -->
+                        <!-- Enlace a guía única -->
+            <div class="guia-audience-links" style="margin: 24px 0; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; text-align: center;">
+              <h3 style="margin: 0 0 12px; color: var(--fg);">📖 Guía completa de uso</h3>
+              <p style="color: var(--fg-muted); margin-bottom: 16px;">Indicadores, bancos, AFP, seguros, SQL, descargas, API — todo en una página.</p>
+              <a href="guias/guia.html" style="display: inline-block; padding: 12px 24px; background: var(--accent); color: white; border-radius: 8px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Leer guía →</a>
+            </div>            </div>
+
+<section class="info-block info-uso" id="guia-como-usar">
             <div class="info-section-kicker">CÓMO USAR</div>
             <h2>Elige el punto de partida</h2>
             <p class="info-uso-lead">Cada fila resuelve una necesidad concreta. Los procedimientos completos están

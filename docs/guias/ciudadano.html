@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía para Ciudadanos y Usuarios Generales · SIF Chile</title>
+  <link rel="canonical" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/guias/ciudadano.html">
+  <meta name="description" content="Guía para Ciudadanos y Usuarios Generales - Guía para usar datos financieros oficiales de Chile">
+  <meta property="og:title" content="Guía para Ciudadanos y Usuarios Generales · SIF Chile">
+  <meta property="og:description" content="Guía para usar datos financieros oficiales de Chile">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+  <style>
+    :root {
+      --fg: #1a1a2e;
+      --fg-muted: #4a4a6a;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #e0e0e0;
+      --accent: #00a6a6;
+      --accent-hover: #008a8a;
+      --code-bg: #f0f0f0;
+      --table-header: #f5f5f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e8e8f0;
+        --fg-muted: #a0a0b0;
+        --bg: #12121a;
+        --card: #1a1a24;
+        --border: #2a2a3a;
+        --accent: #00d4d4;
+        --accent-hover: #00e8e8;
+        --code-bg: #2a2a3a;
+        --table-header: #1e1e28;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { 
+      font-family: 'Schibsted Grotesk', system-ui, sans-serif; 
+      background: var(--bg); 
+      color: var(--fg); 
+      line-height: 1.7; 
+      margin: 0; 
+      padding: 0;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .guides-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 24px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .guides-nav-link {
+      color: var(--fg-muted);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .guides-nav-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+    .guides-nav-link.guides-nav-active {
+      color: white;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .guides-nav-home {
+      margin-left: auto;
+      font-size: 13px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--fg); }
+    h2 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--fg); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.2rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--fg); }
+    p { margin-bottom: 1rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { 
+      font-family: 'JetBrains Mono', monospace; 
+      background: var(--code-bg); 
+      padding: 0.15em 0.4em; 
+      border-radius: 4px; 
+      font-size: 0.9em; 
+    }
+    pre { 
+      background: var(--code-bg); 
+      padding: 16px; 
+      border-radius: 8px; 
+      overflow-x: auto; 
+      margin: 16px 0;
+      border: 1px solid var(--border);
+    }
+    pre code { 
+      background: none; 
+      padding: 0; 
+      font-size: 0.85rem; 
+      line-height: 1.6;
+    }
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 16px 0; 
+      font-size: 0.9rem;
+    }
+    th, td { 
+      padding: 10px 12px; 
+      border: 1px solid var(--border); 
+      text-align: left; 
+    }
+    th { 
+      background: var(--table-header); 
+      font-weight: 600; 
+    }
+    tr:nth-child(even) td { 
+      background: var(--card); 
+    }
+    blockquote { 
+      border-left: 4px solid var(--accent); 
+      padding-left: 16px; 
+      margin: 16px 0; 
+      color: var(--fg-muted); 
+      font-style: italic;
+    }
+    hr { 
+      border: none; 
+      border-top: 1px solid var(--border); 
+      margin: 32px 0; 
+    }
+    strong { color: var(--fg); }
+    em { color: var(--fg-muted); }
+    ul, ol { padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .page-footer a { color: var(--fg-muted); }
+    .page-footer a:hover { color: var(--accent); }
+    @media (max-width: 640px) {
+      body { padding: 0 12px; }
+      .guides-nav { gap: 8px; }
+      .guides-nav-link { padding: 6px 12px; font-size: 13px; }
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="guides-nav" aria-label="Navegación de guías">
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/analista.html" class="guides-nav-link">📊 Analista</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/periodista.html" class="guides-nav-link">📰 Periodista</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/ciudadano.html" class="guides-nav-link guides-nav-active">🏠 Ciudadano</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/" class="guides-nav-link guides-nav-home">← Inicio SIF</a>
+</nav>
+  <main>
+    <h1>Guía para Ciudadanos y Usuarios Generales</h1>
+
+<blockquote><strong>Objetivo</strong>: Entender y usar datos financieros oficiales para decisiones personales (ahorro, crédito, pensiones) sin conocimientos técnicos.</blockquote>
+
+<hr>
+
+<h2>🎯 ¿Para Qué Sirve Esto?</h2>
+
+<table><thead><tr><th>Tu duda</th><th>Dónde buscar</th></tr></thead><tbody><td>"¿Cuánto vale la UF hoy?"</td><td><strong>Indicadores → UF</strong></td><td>"¿Cuánto me cobrarán de interés?"</td><td><strong>Indicadores → TPM / Tasas</strong></td><td>"¿En qué fondo AFP debo estar?"</td><td><strong>Pensiones → Rentabilidad fondos</strong></td><td>"¿Mi banco es sólido?"</td><td><strong>Bancos → Solvencia</strong></td><td>"¿Dónde invierten mi seguro?"</td><td><strong>Seguros → Inversiones</strong></td></tbody></table>
+<hr>
+
+<h2>🏠 Decisiones de Vida Cotidiana</h2>
+
+<h3>1. Comprar Vivienda (Crédito Hipotecario)</h3>
+<table><thead><tr><th>Paso</th><th>Qué ver</th><th>Dónde</th></tr></thead><tbody><td><strong>Valor UF actual</strong></td><td>Precio en UF × UF del día</td><td><code>/indicadores/uf</code></td><td><strong>Tasa referencial</strong></td><td>TPM + spread bancario</td><td><code>/indicadores/tpm</code></td><td><strong>Comparar bancos</strong></td><td>Tasa anual equivalente (CAE)</td><td>Cada banco publica en su web</td><td><strong>Simular cuota</strong></td><td>Usa simulador BCCh</td><td><a href="https://www.bcentral.cl/web/banco-central/areas/estadisticas/series-estadisticas">BCCh Simulador</a></td></tbody></table>
+<blockquote><strong>Tip</strong>: La UF se actualiza <strong>diariamente</strong>. Usa el valor del día de la firma.</blockquote>
+
+<h3>2. Elegir Fondo AFP (Multifondo)</h3>
+<table><thead><tr><th>Tu edad</th><th>Fondo sugerido</th><th>Por qué</th></tr></thead><tbody><td><strong>< 35 años</strong></td><td><strong>A o B</strong></td><td>Más tiempo para recuperar caídas</td><td><strong>35-50 años</strong></td><td><strong>B o C</strong></td><td>Balance riesgo/retorno</td><td><strong>50-60 años</strong></td><td><strong>C o D</strong></td><td>Proteger lo acumulado</td><td><strong>> 60 años</strong></td><td><strong>D o E</strong></td><td>Preservar capital</td></tbody></table>
+<strong>Ver rentabilidad histórica</strong>: <code>/pensiones/rentabilidad</code> → Gráficos por fondo y horizonte (1, 3, 5, 10 años).
+
+<h3>3. Cambiar de AFP</h3>
+<p>1. Revisa <strong>comisión</strong> (todos cobran ~1.44% sobre sueldo imponible)<br>2. Compara <strong>rentabilidad neta</strong> (descontada comisión) a 5 y 10 años<br>3. Trámite: 100% online en <a href="https://www.spensiones.cl">SPensiones</a>
+<h3>4. Ahorro en Cuenta 2 / APV</h3>
+<p>- <strong>Cuenta 2</strong>: Ahorro voluntario en tu AFP (mismo fondo)<br>- <strong>APV</strong>: Ahorro Previsional Voluntario (beneficio tributario)<br>- <strong>Diferencia</strong>: APV tiene tope anual y beneficio tributario; Cuenta 2 no</p>
+<hr>
+
+<h2>🏦 Tu Banco: ¿Es Seguro?</h2>
+
+<h3>Señales de Solidez (Busca en <code>/bancos/solvencia</code>)</h3>
+<table><thead><tr><th>Indicador</th><th>Bueno</th><th>Preocupante</th></tr></thead><tbody><td><strong>Solvencia (Patrimonio/Activos)</strong></td><td>> 8%</td><td>< 6%</td><td><strong>ROE (Rentabilidad patrimonio)</strong></td><td>15-25%</td><td>< 10% o > 30%</td><td><strong>Mora (créditos vencidos)</strong></td><td>< 2%</td><td>> 3%</td><td><strong>Cobertura provisiones</strong></td><td>> 150%</td><td>< 100%</td></tbody></table>
+<h3>Bancos Sistémicos (Too Big to Fail)</h3>
+<table><thead><tr><th>Banco</th><th>Activos aprox.</th><th>Categoría</th></tr></thead><tbody><td><strong>BancoEstado</strong></td><td>$50B+ USD</td><td>Estatal, sistémico</td><td><strong>Banco de Chile</strong></td><td>$45B+ USD</td><td>Sistémico</td><td><strong>Santander</strong></td><td>$40B+ USD</td><td>Sistémico</td><td><strong>BCI</strong></td><td>$35B+ USD</td><td>Sistémico</td><td><strong>Itaú</strong></td><td>$25B+ USD</td><td>Sistémico</td><td><strong>Scotiabank</strong></td><td>$20B+ USD</td><td>Sistémico</td></tbody></table>
+<blockquote><strong>Todos los bancos en Chile están supervisados por la CMF</strong> y tienen seguro de depósitos hasta <strong>UF 108</strong> (~$4.2M CLP) por persona por banco.</blockquote>
+
+<hr>
+
+<h2>🏥 Tu Seguro: ¿En Qué Invierten?</h2>
+
+<h3>Seguros de Vida / Ahorro</h3>
+<p>- Parte de tu prima va a <strong>fondo de inversión</strong> (ver rentabilidad en <code>/seguros/inversiones</code>)<br>- Pregunta a tu corredor: <strong>¿En qué fondo estoy? ¿Cuál es la rentabilidad neta?</strong>
+<h3>Seguros Generales (Auto, Hogar, Salud)</h3>
+<p>- Las reservas técnicas (dinero para pagar siniestros) se invierten conservadoramente<br>- Mayoría en <strong>renta fija</strong> (bonos BCCh, depósitos a plazo)</p>
+<hr>
+
+<h2>📊 Indicadores que Afectan Tu Bolsillo</h2>
+
+<table><thead><tr><th>Indicador</th><th>Qué significa para ti</th><th>Dónde ver</th></tr></thead><tbody><td><strong>UF</strong></td><td>Arriendos, dividendos, planes de salud</td><td><code>/indicadores/uf</code></td><td><strong>TPM</strong></td><td>Base para tasas de crédito/consumo</td><td><code>/indicadores/tpm</code></td><td><strong>IPC</strong></td><td>Inflación = pierde poder adquisitivo</td><td><code>/indicadores/ipc</code></td><td><strong>Dólar</strong></td><td>Importados, viajes, tecnología</td><td><code>/indicadores/dolar</code></td><td><strong>IMACEC</strong></td><td>Actividad económica = empleo/ingresos</td><td><code>/indicadores/imacec</code></td><td><strong>Tasa desempleo</strong></td><td>Mercado laboral</td><td><code>/indicadores/desempleo</code></td></tbody></table>
+<hr>
+
+<h2>🛠️ Herramientas Gratuitas para Ti</h2>
+
+<table><thead><tr><th>Herramienta</th><th>Para qué sirve</th><th>Link</th></tr></thead><tbody><td><strong>Simulador Dividendo BCCh</strong></td><td>Cuánto pagas mensual por crédito hipotecario</td><td><a href="https://www.bcentral.cl">BCCh</a></td><td><strong>Calculadora APV</strong></td><td>Cuánto ahorras en impuestos</td><td><a href="https://www.spensiones.cl">SPensiones</a></td><td><strong>Comparador CAE</strong></td><td>Tasa real de créditos consumo/auto</td><td><a href="https://www.sernac.cl">SERNAC</a></td><td><strong>Reclamos Financieros</strong></td><td>Problemas con banco/seguro/AFP</td><td><a href="https://www.cmfchile.cl">CMF</a> / <a href="https://www.sernac.cl">SERNAC</a></td></tbody></table>
+<hr>
+
+<h2>❓ Preguntas Frecuentes</h2>
+
+<h3>"¿Puedo confiar en estos datos?"</h3>
+<strong>Sí</strong>. Son datos <strong>oficiales</strong> de:
+<p>- <strong>CMF</strong> (bancos, seguros, valores, cooperativas)<br>- <strong>Banco Central</strong> (macro, tasas, UF, dólar)<br>- <strong>SPensiones</strong> (AFP, multifondos, valor cuota)<br>- Se actualizan <strong>automáticamente</strong> desde las fuentes.</p>
+<h3>"¿Los montos son reales?"</h3>
+<strong>Sí</strong>. Están en <strong>pesos chilenos (CLP) de la fecha</strong>, sin ajustar por inflación.
+<p>- Para comparar años distintos: usa <strong>UF</strong> o <strong>IPC</strong> para ajustar.</p>
+<h3>"¿Puedo descargar los datos?"</h3>
+<strong>Sí</strong>. Cada tabla tiene botón <strong>Descargar CSV/Parquet</strong>.
+<p>- Para Excel: abre el CSV → "Datos" → "Desde texto/CSV"</p>
+<h3>"¿Qué pasa si encuentro un error?"</h3>
+<p>Reporta en <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">GitHub Issues</a> o email al mantenedor.</p>
+<hr>
+
+<h2>📱 Accesos Rápidos (Guarda en Favoritos)</h2>
+
+<table><thead><tr><th>Qué necesitas</th><th>Link directo</th></tr></thead><tbody><td><strong>UF Hoy</strong></td><td><code>/indicadores/uf</code></td><td><strong>TPM Hoy</strong></td><td><code>/indicadores/tpm</code></td><td><strong>Mi Fondo AFP</strong></td><td><code>/pensiones/rentabilidad</code></td><td><strong>Mi Banco - Solvencia</strong></td><td><code>/bancos/solvencia</code></td><td><strong>Simulador Crédito</strong></td><td><a href="https://www.bcentral.cl/web/banco-central/areas/estadisticas/series-estadisticas">BCCh Simulador</a></td><td><strong>Reclamo Banco/Seguro</strong></td><td><a href="https://www.cmfchile.cl/portal/consultas/666/w3-propertyvalue-51595.html">CMF Reclamos</a></td></tbody></table>
+<hr>
+
+<h2>📞 ¿Necesitas Ayuda?</h2>
+
+<table><thead><tr><th>Tema</th><th>Dónde ir</th></tr></thead><tbody><td><strong>Problema con banco</strong></td><td>CMF: 600 390 9000 / <a href="https://www.cmfchile.cl">Web</a></td><td><strong>Problema con AFP</strong></td><td>SPensiones: 600 836 8000 / <a href="https://www.spensiones.cl">Web</a></td><td><strong>Problema con seguro</strong></td><td>CMF / SERNAC: 800 700 100</td><td><strong>Duda sobre UF/TPM</strong></td><td>Banco Central: <a href="https://si3.bcentral.cl/Siete/">Estadísticas</a></td></tbody></table>
+<hr>
+
+<blockquote><strong>Recuerda</strong>: Esta información es <strong>educativa</strong>, no asesoría financiera. Para decisiones importantes, consulta a un asesor certificado.</blockquote>
+  </main>
+  <footer class="page-footer">
+    Datos: CMF · Banco Central · SPensiones | Código: MIT | 
+    <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">Reportar error</a> | 
+    <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/">SIF Chile</a>
+  </footer>
+</body>
+</html>

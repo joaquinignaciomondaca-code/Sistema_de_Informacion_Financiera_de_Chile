@@ -1,0 +1,82 @@
+name: Data Quality Checks
+
+on:
+  schedule:
+    # Runs every Monday at 03:00 UTC
+    - cron: '0 3 * * 1'
+  workflow_dispatch:  # manual trigger
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/data_quality.py'
+      - '.github/workflows/data_quality.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  data-quality:
+    name: Data Quality Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --break-system-packages duckdb pyarrow
+
+      - name: Run data quality checks
+        run: |
+          python3 scripts/data_quality.py --check
+
+      - name: Upload results as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-quality-report
+          path: |
+            data_quality_report.json
+          retention-days: 30
+
+      - name: Create issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: ['data-quality', 'automated'],
+              state: 'open'
+            });
+
+            const existing = issues.find(i => i.title.includes('Data Quality') && i.title.includes(new Date().toISOString().split('T')[0]));
+
+            if (!existing) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: `🚨 Data Quality Failure - ${new Date().toISOString().split('T')[0]}`,
+                body: `Automated data quality checks failed on workflow run: ${context.runId}\n\n` +
+                      `**Repository**: ${context.repo.owner}/${context.repo.repo}\n` +
+                      `**Workflow**: ${context.workflow}\n` +
+                      `**Run**: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\n` +
+                      `Please review the workflow logs for details. Common issues:\n` +
+                      `- Row count mismatches (empty tables, unexpected drops)\n` +
+                      `- Primary key duplicates\n` +
+                      `- Null values in required columns\n` +
+                      `- Date ranges out of bounds\n` +
+                      `- Numeric range violations\n` +
+                      `- Freshness exceeded (data too old)\n` +
+                      `- Foreign key orphans\n`,
+                labels: ['data-quality', 'automated', 'bug']
+              });
+            }
