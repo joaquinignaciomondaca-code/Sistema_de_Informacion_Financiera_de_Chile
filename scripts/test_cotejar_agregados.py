@@ -150,6 +150,19 @@ class RegistroTest(unittest.TestCase):
             self.assertIn(c.DOLAR_OBSERVADO.split("/")[-1], sql, clave)
             self.assertIn("moneda", sql.lower(), clave)
 
+    def test_las_metricas_de_estados_financieros_no_mezclan_contextos(self):
+        # `fi_balance` trae en el mismo período el saldo actual y el comparativo al cierre anterior:
+        # sumar los dos contextos infla el activo de la industria 77 %. La métrica tiene que filtrarlo.
+        for clave in ("fi_inversiones_total", "fi_fondos_con_eeff", "fi_agf_con_eeff"):
+            self.assertIn("PeriodoActual", c.METRICAS[clave].sql, clave)
+        # En fondos mutuos el comparativo viene en otra columna (`valor_anterior_miles_mf`), no en
+        # filas duplicadas: por eso su cuenta se lee sin filtro de contexto.
+        self.assertNotIn("valor_anterior", c.METRICAS["ffmm_patrimonio_neto"].sql)
+
+    def test_las_metricas_de_fondos_de_inversion_agrupan_por_rut(self):
+        # Con razón social salen 71 nombres para 47 administradoras.
+        self.assertIn("rut_agf", c.METRICAS["fi_agf_con_eeff"].sql)
+
     def test_cada_metrica_declara_objetos_del_contrato(self):
         for metrica in c.METRICAS.values():
             self.assertTrue(metrica.objetos, metrica.clave)

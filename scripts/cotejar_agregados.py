@@ -100,6 +100,8 @@ CARTERA_NACIONAL = "ffmm/cartera_nacional/*.parquet"
 CARTERA_EXTRANJERA = "ffmm/cartera_extranjera/*.parquet"
 REGISTRO_FONDOS = "ffmm/ffmm_registro_fondos.parquet"
 BALANCE_FONDOS = "ffmm/ffmm_balance/*.parquet"
+FI_BALANCE = "fi/fi_balance/*.parquet"
+SEGUROS_INVERSIONES = "seguros/control_inversiones/*.parquet"
 DOLAR_OBSERVADO = "macro/macro_dolar_observado.parquet"
 EURO_OBSERVADO = "macro/macro_euro_observado.parquet"
 
@@ -251,6 +253,59 @@ select coalesce(sum({SQL_A_PESOS.format(moneda="filas.moneda", valor="filas.valo
 from filas cross join cambio
 """
 
+# Fondos de inversión. Dos cuidados que no son obvios y que costaron una tarde:
+#   * `fi_balance` trae, en el mismo período, el saldo actual (`contexto = PeriodoActual`) y el
+#     comparativo al cierre del año anterior (`PeriodoAnualAnterior`). Sumar sin filtrar cuenta
+#     dos veces: el activo de la industria se ve 77 % más grande.
+#   * los montos vienen en miles de la moneda de la fila (`moneda`: CLP, USD, EUR), igual que en
+#     los fondos mutuos, y hay que convertir antes de sumar.
+# La cuenta de inversiones es la de los activos financieros a valor razonable y a costo amortizado
+# más las inversiones valorizadas por el método de la participación.
+_SQL_FI_INVERSIONES = f"""
+with filas as (
+    select upper(coalesce(moneda, 'CLP')) as moneda, valor_miles_mf as valor
+    from read_parquet('{SALIDAS / FI_BALANCE}')
+    where periodo = ? and contexto = 'PeriodoActual'
+      and (codigo_cuenta like 'ActivosFinancieros%' or codigo_cuenta like 'InversionesValorizadas%')
+),
+{_SQL_TASAS.strip()}
+select coalesce(sum({SQL_A_PESOS.format(moneda="filas.moneda", valor="filas.valor")}), 0) / 1e6
+from filas cross join cambio
+"""
+
+_SQL_FI_FONDOS = f"""
+select count(distinct run_fondo)
+from read_parquet('{SALIDAS / FI_BALANCE}')
+where periodo = ? and contexto = 'PeriodoActual' and codigo_cuenta = 'TotalActivo'
+"""
+
+# Por RUT y no por razón social: en `fi_balance` la misma administradora aparece con 71 nombres
+# distintos de 47 RUT (mayúsculas, puntos, abreviaturas). Contar nombres infla el conteo 51 %.
+_SQL_FI_AGF = f"""
+select count(distinct rut_agf)
+from read_parquet('{SALIDAS / FI_BALANCE}')
+where periodo = ? and contexto = 'PeriodoActual' and codigo_cuenta = 'TotalActivo'
+"""
+
+# Seguros: el control de inversiones trae, por compañía y mes, el valor final de las inversiones
+# en miles de pesos (`_m_clp` acá es «miles», no «millones»: se comprueba contra el informe, que
+# publica 81,7 mil millones de dólares y nuestra suma da 78.706 miles de millones de pesos).
+# El informe publica en dólares, así que la métrica devuelve dólares con el tipo de cambio del
+# cierre: es la misma regla del resto del registro, aplicada al revés.
+_SQL_SEGUROS_INVERSIONES_USD = f"""
+select coalesce(sum(valor_final_m_clp), 0) / 1e6
+       / nullif((select dolar_observado_clp_por_usd from read_parquet('{SALIDAS / DOLAR_OBSERVADO}')
+                 where periodo = ? order by fecha desc limit 1), 0)
+from read_parquet('{SALIDAS / SEGUROS_INVERSIONES}')
+where periodo = ?
+"""
+
+_SQL_SEGUROS_COMPANIAS = f"""
+select count(distinct rut_aseguradora)
+from read_parquet('{SALIDAS / SEGUROS_INVERSIONES}')
+where periodo = ?
+"""
+
 METRICAS: dict[str, Metrica] = {
     "ffmm_inversiones_total": Metrica(
         clave="ffmm_inversiones_total",
@@ -331,6 +386,48 @@ METRICAS: dict[str, Metrica] = {
         parametro=True,
         periodos=4,
         convierte_moneda=True,
+    ),
+    "fi_inversiones_total": Metrica(
+        clave="fi_inversiones_total",
+        descripcion=(
+            "Inversiones de todos los fondos de inversión del período según el ESF (contexto actual), "
+            "convertidas a pesos."
+        ),
+        sql=_SQL_FI_INVERSIONES,
+        objetos=("fi_balance", "macro_dolar_observado", "macro_euro_observado"),
+        periodos=3,
+        convierte_moneda=True,
+    ),
+    "fi_fondos_con_eeff": Metrica(
+        clave="fi_fondos_con_eeff",
+        descripcion="Fondos de inversión distintos con estado de situación financiera en el período (contexto actual).",
+        sql=_SQL_FI_FONDOS,
+        objetos=("fi_balance",),
+        periodos=1,
+    ),
+    "seguros_inversiones_usd": Metrica(
+        clave="seguros_inversiones_usd",
+        descripcion="Inversiones de las compañías de seguros del período, en millones de dólares al tipo de cambio del cierre.",
+        sql=_SQL_SEGUROS_INVERSIONES_USD,
+        objetos=("seguros_control_inversiones", "macro_dolar_observado"),
+        periodos=2,
+        convierte_moneda=True,
+    ),
+    "seguros_companias": Metrica(
+        clave="seguros_companias",
+        descripcion="Compañías de seguros distintas —por RUT— con control de inversiones en el período.",
+        sql=_SQL_SEGUROS_COMPANIAS,
+        objetos=("seguros_control_inversiones",),
+        periodos=1,
+    ),
+    "fi_agf_con_eeff": Metrica(
+        clave="fi_agf_con_eeff",
+        descripcion=(
+            "Administradoras distintas —por RUT— con al menos un fondo con estado de situación financiera en el período."
+        ),
+        sql=_SQL_FI_AGF,
+        objetos=("fi_balance",),
+        periodos=1,
     ),
 }
 

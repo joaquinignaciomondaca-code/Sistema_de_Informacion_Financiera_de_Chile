@@ -58,6 +58,33 @@ Quedaba una fila que no calzaba de ninguna manera: «Security» vale $3.355 en l
 
 Buscando el texto en el nombre del fondo además de en la razón social, la fila se reproduce: **$3.326 contra $3.355, −0,88 %** (marca Security bajo Bice, $3.231, más los $94 de la AGF Security que sigue con cartera). El ancla queda como `aproximada`, con la heurística declarada: si la marca cambia de dueño, deja de calzar y conviene volver a mirarla. De paso, la fila «Bice» del informe también sube con la conversión ($5.553 nuestros contra $5.500 suyos, +1,0 %), lo que confirma que no nos faltaban fondos de Bice: los teníamos, con otro nombre.
 
+## Las otras dos industrias
+
+Con la regla de conversión escrita, el cotejo se extendió a las industrias que faltaban. Las dos
+aparecieron en la serie de Estadísticas Comentadas de la CMF, ambas con datos a marzo de 2026:
+
+**Fondos de inversión** (informe de octubre de 2026). Publica 47 administradoras con fondos
+vigentes, 902 fondos reportados y, en el texto, **inversiones por $40.639 miles de millones**.
+Nuestro cálculo, con la moneda convertida, da **39.814 (−2,0 %)**, 896 fondos (−0,7 %) y 47
+administradoras exactas. Costó dos hallazgos antes de cuadrar:
+
+- **`contexto`.** `fi_balance` trae en el mismo período el saldo actual y el comparativo al cierre
+  del año anterior. Sumando todo, el activo de la industria se ve 77 % más grande; filtrando
+  `contexto = 'PeriodoActual'`, el activo convertido queda en 41.667 contra los ~41.800 del gráfico
+  que publica la CMF. Es la misma familia de error que la moneda: nada falla, y el número es
+  creíble.
+- **La administradora es el RUT.** Las 47 AGF aparecen escritas de 71 maneras distintas. Contando
+  nombres, el ancla daba +51 %; contando RUT, calza exacta.
+
+**Seguros** (mismo mes). El informe dice que la industria «supera los 81,7 mil millones de dólares
+en inversiones», con 32 compañías generales y 32 de vida. Nuestra suma del control de inversiones
+son $78.706 miles de millones, que al dólar del cierre son **84,49 mil millones de dólares
+(+3,4 %)**, y 63 compañías (−1,6 %, la que no reportó ese cierre). Acá la conversión va al revés:
+la fuente publica en dólares y nosotros tenemos pesos.
+
+El registro quedó con **16 anclas de tres industrias y dos publicadores** (CMF y AFM), todas
+calzando.
+
 ## La causa se repite en otra fuente y en otra fecha
 
 Una explicación que solo sirve para el número que la motivó no es una explicación. Se buscaron las
@@ -107,7 +134,7 @@ fuente publica un positivo como consulta rota, no como diferencia de −100 %.
 ## Lo que queda abierto
 
 - **Doce meses en vez de un punto.** Con una serie (BEST+, clave gratuita) se puede ver si el 0,06 % residual es estable o si se mueve con el tipo de cambio, y si conviene convertir con la tasa de cierre o con el promedio del período.
-- **Las otras industrias.** Seguros y fondos de inversión también reportan en moneda funcional (`fi_lista_entidades.moneda_funcional` existe), así que el mismo cuidado aplica antes de comparar sus totales con lo publicado. El motor ya acepta métricas nuevas escritas en SQL.
+- **Bancos.** Es la única industria grande que queda sin ancla: `bancos_cmf_lineas` está publicado desde 2022-01 y la CMF entrega el total de activos y colocaciones por su cuenta, así que la comparación es del mismo tipo. Ahí los montos están en pesos (`importe_clp`), de modo que la dificultad será otra: el perímetro de los códigos de línea, no la moneda.
 - **La tabla 3 completa como ancla.** Hoy la desagregación por AGF y tipo de fondo es evidencia transcrita a mano (`agregados_cmf_ffmm_tabla3_2025-06.csv`); convertirla en métrica por tipo haría que el informe muestre, celda por celda, dónde se abre una diferencia nueva.
 
 ## Lo que este cotejo no dice

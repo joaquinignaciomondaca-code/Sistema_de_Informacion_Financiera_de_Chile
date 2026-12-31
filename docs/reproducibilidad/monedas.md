@@ -60,6 +60,20 @@ cambia ninguna conclusión, pero queda declarada.
 4. ¿Qué tasa y de qué fecha? La del cierre del período, tomada de las series de arriba.
 5. ¿El resultado cambia si conviertes? Si sí, la diferencia es tu hallazgo, no un detalle: repórtala.
 
+## Dos trampas que aparecen junto con la moneda
+
+Cotejar fondos de inversión y seguros dejó dos formas de sumar de más que no son de moneda pero se
+comportan igual —dan un número creíble y equivocado—:
+
+1. **`contexto` en los estados financieros.** `fi_balance` y `fi_resultados` traen, dentro del mismo
+   período, el saldo actual (`PeriodoActual`) y el comparativo al cierre del año anterior
+   (`PeriodoAnualAnterior`). Sumar sin filtrar el contexto da el activo de la industria 77 % más
+   grande. En fondos mutuos el comparativo viene en otra columna (`valor_anterior_miles_mf`), así
+   que la trampa es de las tablas de fondos de inversión.
+2. **La entidad por RUT, no por nombre.** En `fi_balance` las 47 administradoras aparecen escritas
+   de 71 maneras (mayúsculas, puntos, abreviaturas). Agrupar o contar por razón social infla el
+   conteo 51 %. La columna `rut_agf` es la que sirve.
+
 ## Dónde se aplica hoy
 
 - `scripts/cotejar_agregados.py`: toda métrica de montos convierte a pesos (`SQL_A_PESOS`, con
