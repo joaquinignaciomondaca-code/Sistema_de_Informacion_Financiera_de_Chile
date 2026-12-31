@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de uso · SIF Chile</title>
+  <link rel="canonical" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/guias/guia.html">
+  <meta name="description" content="Guía completa para usar datos financieros oficiales de Chile: UF, bancos, AFP, seguros, SQL, descargas, API.">
+  <meta property="og:title" content="Guía de uso · SIF Chile">
+  <meta property="og:description" content="Datos oficiales de CMF, Banco Central y SPensiones listos para explorar, consultar y descargar.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+  <style>
+    :root {
+      --fg: #1a1a2e; --fg-muted: #4a4a6a; --bg: #fafafa; --card: #ffffff;
+      --border: #e0e0e0; --accent: #00a6a6; --accent-hover: #008a8a;
+      --code-bg: #f0f0f0; --table-header: #f5f5f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #e8e8f0; --fg-muted: #a0a0b0; --bg: #12121a; --card: #1a1a24;
+              --border: #2a2a3a; --accent: #00d4d4; --accent-hover: #00e8e8;
+              --code-bg: #2a2a3a; --table-header: #1e1e28; }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Schibsted Grotesk', system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; margin: 0; padding: 0; max-width: 900px; margin: 0 auto; }
+    header { padding: 24px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    header a { color: var(--fg-muted); text-decoration: none; padding: 8px 16px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    header a:hover { color: var(--accent); border-color: var(--accent); }
+    header a.home { margin-left: auto; font-size: 13px; }
+    main { padding: 0 16px 48px; }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.2rem; margin-top: 2rem; margin-bottom: 0.75rem; }
+    p { margin-bottom: 1rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: 'JetBrains Mono', monospace; background: var(--code-bg); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; }
+    pre { background: var(--code-bg); padding: 16px; border-radius: 8px; overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); }
+    pre code { background: none; padding: 0; font-size: 0.85rem; line-height: 1.6; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+    th { background: var(--table-header); font-weight: 600; }
+    tr:nth-child(even) td { background: var(--card); }
+    blockquote { border-left: 4px solid var(--accent); padding-left: 16px; margin: 16px 0; color: var(--fg-muted); font-style: italic; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    strong { color: var(--fg); } em { color: var(--fg-muted); }
+    ul, ol { padding-left: 24px; } li { margin-bottom: 6px; }
+    .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+    .quick-link { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-decoration: none; color: var(--fg); transition: transform 0.2s, box-shadow 0.2s; }
+    .quick-link:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--accent); text-decoration: none; }
+    .quick-link strong { display: block; color: var(--accent); margin-bottom: 8px; font-size: 1.1rem; }
+    .quick-link span { color: var(--fg-muted); font-size: 0.9rem; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--fg-muted); font-size: 0.9rem; text-align: center; }
+    footer a { color: var(--fg-muted); } footer a:hover { color: var(--accent); }
+    @media (max-width: 640px) { main { padding: 0 12px 32px; } h1 { font-size: 1.8rem; } h2 { font-size: 1.3rem; } header { gap: 8px; } header a { padding: 6px 12px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#indicadores-macro">📈 UF, TPM, Dólar, IPC</a>
+    <a href="#bancos">🏦 Bancos: Solvencia</a>
+    <a href="#seguros">🏥 Seguros: Inversiones</a>
+    <a href="#pensiones">💰 AFP: Rentabilidad</a>
+    <a href="#descargas">📥 Descargar datos</a>
+    <a href="#editor-sql">💻 Editor SQL</a>
+    <a href="#api-resultados">🔗 API Resultados</a>
+    <a href="/" class="home">← Inicio SIF</a>
+  </header>
+  <main>
+    <h1>Guía para usar los datos financieros de Chile</h1>
+
+<blockquote><strong>Datos oficiales de CMF, Banco Central y SPensiones</strong>, listos para explorar, consultar en SQL y descargar. Sin registro, sin API keys, gratis.</blockquote>
+
+<hr>
+
+<h2>🎯 ¿Qué buscas hoy?</h2>
+
+<table><thead><tr><th>Si necesitas...</th><th>Ve directo a...</th></tr></thead><tbody><td><strong>Saber cuánto vale la UF hoy</strong></td><td><a href="#indicadores-macro">Indicadores → UF</a></td><td><strong>Ver la TPM (tasa de interés del BCCh)</strong></td><td><a href="#indicadores-macro">Indicadores → TPM</a></td><td><strong>Elegir mi fondo AFP / ver rentabilidad</strong></td><td><a href="#pensiones">Pensiones → Rentabilidad fondos</a></td><td><strong>Saber si mi banco es sólido</strong></td><td><a href="#bancos">Bancos → Solvencia</a></td><td><strong>Ver en qué invierten los seguros</strong></td><td><a href="#seguros">Seguros → Inversiones</a></td><td><strong>Descargar datos completos (Parquet/CSV)</strong></td><td><a href="#descargas">Descargas</a></td><td><strong>Hacer mi propia consulta SQL</strong></td><td><a href="#editor-sql">Editor SQL</a></td><td><strong>Obtener una cifra por URL (para Excel/R/Python)</strong></td><td><a href="#api-resultados">API resultados</a></td></tbody></table>
+<hr>
+
+<h2>📊 Indicadores Macro (UF, TPM, Dólar, IPC, IMACEC)</h2>
+
+<strong>Datos diarios/mensuales del Banco Central de Chile.</strong>
+
+<table><thead><tr><th>Indicador</th><th>Qué mide</th><th>Frecuencia</th><th>Enlace directo</th></tr></thead><tbody><td><strong>UF</strong></td><td>Unidad de Fomento (inflación)</td><td>Diaria</td><td><code>/datos/macro/uf</code></td><td><strong>TPM</strong></td><td>Tasa de Política Monetaria</td><td>Diaria</td><td><code>/datos/macro/tpm</code></td><td><strong>Dólar Observado</strong></td><td>Tipo de cambio oficial</td><td>Diaria</td><td><code>/datos/macro/dolar_observado</code></td><td><strong>IPC</strong></td><td>Inflación mensual</td><td>Mensual</td><td><code>/datos/macro/ipc</code></td><td><strong>IMACEC</strong></td><td>Actividad económica (PIB mensual)</td><td>Mensual</td><td><code>/datos/macro/imacec</code></td><td><strong>Tasa Desempleo</strong></td><td>Mercado laboral</td><td>Trimestral</td><td><code>/datos/macro/tasa_desempleo</code></td></tbody></table>
+<strong>Cómo usarlos:</strong>
+<p>- Cada tabla tiene botón <strong>"Ver gráfico"</strong> (línea temporal)<br>- <strong>Descargar CSV</strong> para llevar a Excel<br>- <strong>Copiar enlace JSON</strong> para scripts: <code>api/v2/resultados/uf-ultimos-12-meses-xxx.json</code>
+<strong>Ejemplo rápido (UF último año):</strong>
+<pre><code class="language-sql">SELECT fecha, valor FROM macro_uf
+<p>WHERE fecha >= (SELECT MAX(fecha) FROM macro_uf) - INTERVAL '12 months'<br>ORDER BY fecha;</code></pre>
+<hr>
+
+<h2>🏦 Bancos: Solvencia, Utilidades y Carteras</h2>
+
+<strong>Fuente: CMF — Balances B1/B2 (trimestral) y Resultados R1 (trimestral).</strong>
+
+<h3>Qué buscar y dónde</h3>
+
+<table><thead><tr><th>Concepto</th><th>Tabla</th><th>Código CMF</th><th>Qué significa</th></tr></thead><tbody><td><strong>Utilidad neta</strong></td><td><code>bancos_resultados</code></td><td><code>1.1.1.1.1.1</code></td><td>Ganancia final del trimestre</td><td><strong>Patrimonio</strong></td><td><code>bancos_balance</code></td><td><code>1.1.1.1.1.1</code></td><td>Capital + reservas + resultados</td><td><strong>Activos totales</strong></td><td><code>bancos_balance</code></td><td><code>1.1.%</code></td><td>Tamaño del banco</td><td><strong>Préstamos totales</strong></td><td><code>bancos_balance</code></td><td><code>1.1.1.1.1.x</code></td><td>Carteras de crédito</td><td><strong>Depósitos (pasivos)</strong></td><td><code>bancos_balance</code></td><td><code>2.1.1.x.x</code></td><td>Ahorro del público</td><td><strong>Mora / Provisión</strong></td><td><code>bancos_resultados</code></td><td><code>1.2.x.x.x</code></td><td>Créditos de riesgo</td></tbody></table>
+<h3>Indicadores clave (calculados)</h3>
+
+<table><thead><tr><th>Indicador</th><th>Fórmula</th><th>Bueno</th><th>Preocupante</th></tr></thead><tbody><td><strong>Solvencia</strong></td><td>Patrimonio / Activos × 100</td><td>> 8%</td><td>< 6%</td><td><strong>ROE</strong></td><td>Utilidad / Patrimonio × 100</td><td>15–25%</td><td>< 10% o > 30%</td><td><strong>Mora</strong></td><td>Créditos vencidos / Total préstamos</td><td>< 2%</td><td>> 3%</td><td><strong>Cobertura prov.</strong></td><td>Provisiones / Créditos vencidos × 100</td><td>> 150%</td><td>< 100%</td></tbody></table>
+<h3>Bancos sistémicos (referencia rápida)</h3>
+
+<table><thead><tr><th>Banco (nombre corto)</th><th>RUT</th><th>Categoría</th></tr></thead><tbody><td><strong>BancoEstado</strong></td><td>97004000-5</td><td>Estatal, sistémico</td><td><strong>Banco de Chile</strong></td><td>97023000-9</td><td>Sistémico</td><td><strong>Santander</strong></td><td>97053000-2</td><td>Sistémico</td><td><strong>BCI</strong></td><td>97036000-8</td><td>Sistémico</td><td><strong>Itaú</strong></td><td>76265736-8</td><td>Sistémico</td><td><strong>Scotiabank</strong></td><td>97080000-K</td><td>Sistémico</td></tbody></table>
+<blockquote><strong>Todos los bancos en Chile están supervisados por la CMF</strong> y tienen <strong>seguro de depósitos hasta UF 108</strong> (~$4.2M CLP) por persona por banco.</blockquote>
+
+<h3>Consultas útiles (copiar al Editor SQL)</h3>
+
+<strong>Solvencia por banco (último trimestre):</strong>
+<pre><code class="language-sql">WITH latest AS (SELECT MAX(periodo) AS p FROM bancos_balance)
+<p>SELECT b.periodo, b.rut_entidad, m.nombre_corto,<br>ROUND(100.0 * SUM(CASE WHEN b.codigo_linea = '1.1.1.1.1.1' THEN b.importe ELSE 0 END) /<br>NULLIF(SUM(CASE WHEN b.codigo_linea LIKE '1.1.%' THEN b.importe ELSE 0 END), 0), 2) AS solvencia_pct<br>FROM bancos_balance b<br>JOIN bancos_maestro m ON b.rut_entidad = m.rut_entidad<br>JOIN latest l ON b.periodo = l.p<br>WHERE m.vigente = true<br>GROUP BY b.periodo, b.rut_entidad, m.nombre_corto<br>ORDER BY solvencia_pct DESC;</code></pre>
+<strong>ROE trimestral (últimos 12 trimestres):</strong>
+<pre><code class="language-sql">WITH pat AS (
+<p>SELECT periodo, rut_entidad, SUM(CASE WHEN codigo_linea = '1.1.1.1.1.1' THEN importe ELSE 0 END) AS patrimonio<br>FROM bancos_balance WHERE codigo_linea LIKE '1.1.1.1.1.%' GROUP BY periodo, rut_entidad<br>), uti AS (<br>SELECT periodo, rut_entidad, SUM(CASE WHEN codigo_linea = '1.1.1.1.1.1' THEN importe ELSE 0 END) AS utilidad<br>FROM bancos_resultados WHERE codigo_linea LIKE '1.1.1.1.1.%' GROUP BY periodo, rut_entidad<br>)<br>SELECT p.periodo, p.rut_entidad, m.nombre_corto,<br>ROUND(100.0 * u.utilidad / NULLIF(p.patrimonio, 0), 2) AS roe_pct<br>FROM pat p JOIN uti u ON p.periodo=u.periodo AND p.rut_entidad=u.rut_entidad<br>JOIN bancos_maestro m ON p.rut_entidad=m.rut_entidad<br>WHERE p.patrimonio > 0 ORDER BY p.periodo DESC, roe_pct DESC;</code></pre>
+<hr>
+
+<h2>🏥 Seguros: En qué invierten las aseguradoras</h2>
+
+<strong>Fuente: CMF — Circular 1835 (trimestral). Tabla principal: <code>seguros_control_inversiones</code>.</strong>
+
+<h3>Tipos de inversión que reportan</h3>
+
+<table><thead><tr><th>Tipo</th><th>Qué incluye</th></tr></thead><tbody><td><strong>Renta Fija Nacional</strong></td><td>Bonos BCCh, bonos Banco Central, depósitos a plazo</td><td><strong>Renta Fija Extranjera</strong></td><td>Bonos soberanos, corporativos en USD/EUR</td><td><strong>Renta Variable Nacional</strong></td><td>Acciones IPSA, fondos mutuos locales</td><td><strong>Renta Variable Extranjera</strong></td><td>ETFs, acciones globales</td><td><strong>Bienes Raíces</strong></td><td>Inmuebles en renta, terrenos</td><td><strong>Préstamos</strong></td><td>Hipotecarios, prendarios</td><td><strong>Derivados</strong></td><td>Coberturas, forwards, swaps</td></tbody></table>
+<h3>Consulta: Composición de cartera (último trimestre)</h3>
+<pre><code class="language-sql">WITH latest AS (SELECT MAX(periodo) AS p FROM seguros_control_inversiones)
+<p>SELECT i.rut_aseguradora, a.nombre_corto, i.tipo_instrumento,<br>SUM(i.valor_razonable_m_clp) AS valor_razonable_m_clp<br>FROM seguros_control_inversiones i<br>JOIN seguros_maestro a ON i.rut_aseguradora = a.rut_aseguradora<br>JOIN latest l ON i.periodo = l.p<br>WHERE a.vigente = true<br>GROUP BY i.rut_aseguradora, a.nombre_corto, i.tipo_instrumento<br>ORDER BY i.rut_aseguradora, valor_razonable_m_clp DESC;</code></pre>
+<strong>Gráfico listo:</strong> Ve a <code>/datos/seguros/inversiones</code> → "Ver gráfico" → <em>Stacked area chart</em> por tipo de instrumento.
+
+<hr>
+
+<h2>💰 Pensiones / AFP: Rentabilidad de fondos</h2>
+
+<strong>Fuente: SPensiones — Valor cuota diario (días 10, 20, 28 de cada mes).</strong>
+
+<h3>Fondos por perfil de riesgo</h3>
+
+<table><thead><tr><th>Fondo</th><th>Perfil</th><th>Para quién</th></tr></thead><tbody><td><strong>A</strong></td><td>Muy riesgo</td><td>< 35 años, horizonte largo</td><td><strong>B</strong></td><td>Riesgo</td><td>35–50 años</td><td><strong>C</strong></td><td>Moderado</td><td>50–60 años, balance riesgo/retorno</td><td><strong>D</strong></td><td>Conservador</td><td>> 60 años, preservar capital</td><td><strong>E</strong></td><td>Muy conservador</td><td>Jubilados, capital protegido</td></tbody></table>
+<h3>Multifondos (asignación por edad automática)</h3>
+<p>- Tablas: <code>afp_valor_cuota_multifondo_*</code><br>- Se actualizan 3× mes (días 10, 20, 28)</p>
+<h3>Rentabilidad anualizada (cálculo simple)</h3>
+<pre><code class="language-">Rentabilidad % = (Valor_cuota_hoy / Valor_cuota_hace_1_año - 1) * 100</code></pre>
+
+<h3>Consulta: Valor cuota fondo C (último año)</h3>
+<pre><code class="language-sql">SELECT fecha, valor_cuota
+<p>FROM afp_valor_cuota_fondo_c<br>WHERE fecha >= (SELECT MAX(fecha) FROM afp_valor_cuota_fondo_c) - INTERVAL '12 months'<br>ORDER BY fecha;</code></pre>
+<strong>Cambiar de AFP:</strong> 100% online en <a href="https://www.spensiones.cl">SPensiones</a>. Compara <strong>rentabilidad neta</strong> (descontada comisión ~1.44%) a 5 y 10 años.
+
+<hr>
+
+<h2>📥 Descargas: Datos completos (Parquet, CSV, Excel)</h2>
+
+<h3>Desde el navegador</h3>
+<p>1. Pestaña <strong>Descargas</strong> → elige sector/tabla<br>2. Ver <strong>filas, período, peso</strong> antes de bajar<br>3. Formatos:<br>- <strong>Parquet</strong> (original, particionado por período) — para análisis en Python/R/DuckDB<br>- <strong>CSV completo</strong> (ya generado, si existe) — para Excel/Power BI<br>- <strong>JSON completo</strong> (ya generado, si existe) — para conectores JSON<br>- <strong>Excel/CSV generado en navegador</strong> — para tablas sin pre-generado</p>
+<h3>Desde terminal (wget/curl)</h3>
+<pre><code class="language-bash"><h1>Catálogo completo (qué tablas existen)</h1>
+<p>curl -s https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/catalog.json</p>
+<h1>Manifest de una tabla (lista archivos Parquet + SHA256)</h1>
+<p>curl -s https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/partitions/bancos_balance.json</p>
+<h1>Descargar un Parquet específico</h1>
+<p>wget https://raw.githubusercontent.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/main/docs/outputs/bancos/balance_b1_b2/2024.parquet</code></pre>
+<blockquote><strong>Los Parquet admiten <code>Range</code> requests</strong>: puedes leer una muestra sin bajar el archivo completo.</blockquote>
+
+<hr>
+
+<h2>💻 Editor SQL: Consultas en tu navegador (DuckDB-Wasm)</h2>
+
+<strong>Pestaña "Consultas SQL"</strong> — el motor corre <strong>local en tu navegador</strong> sobre los Parquet publicados. No hay servidor de datos.
+
+<h3>Atajos</h3>
+<table><thead><tr><th>Tecla</th><th>Acción</th></tr></thead><tbody><td><code>Enter</code></td><td>Ejecutar</td><td><code>Tab</code></td><td>Autocompletar tabla/columna</td><td><code>↑</code> <code>↓</code></td><td>Historial</td><td><code>Alt</code> + <code>1</code>…<code>7</code></td><td>Cambiar pestaña</td><td><code>/</code></td><td>Enfocar búsqueda del explorador</td></tbody></table>
+<h3>Chips de consultas rápidas (click para cargar)</h3>
+<p>- Acciones y cuotas de fondos en seguros<br>- Fondos mutuos: posiciones por tipo<br>- Renta fija de seguros (último período)<br>- Derivados de seguros por tipo<br>- Cartera extranjera FFMM por país<br>- Fondos de inversión: cartera por tipo y moneda<br>- Aseguradoras que reportan</p>
+<h3>Compartir una consulta</h3>
+<p>1. Escribe/ejecuta tu query<br>2. Botón <strong>"Compartir enlace"</strong> → copia URL con <code>#sql=...</code><br>3. Quien la abra verá la query y podrá ejecutarla</p>
+<hr>
+
+<h2>🔗 API: Una cifra por URL (para scripts, Excel, R)</h2>
+
+<strong>159 consultas precalculadas</strong> con resultado JSON listo.
+
+<pre><code class="language-bash"><h1>Índice de todas las consultas</h1>
+<p>curl -s "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/resultados/index.json"</p>
+<h1>Un resultado concreto (ej: top acciones en seguros)</h1>
+<p>curl -s "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/resultados/acciones-y-cuotas-de-fondos-en-seguros-4057a4.json"</p>
+<h1>Sello de la edición (data_release) para citar</h1>
+<p>curl -s "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2/catalog.json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["data_release"])'</code></pre>
+<h3>Python (SDK)</h3>
+<pre><code class="language-bash">pip install "sif-chile @ git+https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile@main#subdirectory=sdk/python"</code></pre>
+<pre><code class="language-python">import sif_chile
+<p>sif = sif_chile.connect()           # catálogo + views.sql publicados<br>sif.sql("SELECT * FROM macro_uf ORDER BY fecha DESC LIMIT 10").fetchall()</code></pre>
+<h3>R (sin SDK)</h3>
+<pre><code class="language-r">library(DBI); library(duckdb)
+<p>con <- dbConnect(duckdb::duckdb())<br>dbExecute(con, "INSTALL httpfs; LOAD httpfs;")<br>dbExecute(con, "SET enable_httpfs = true;")</p>
+<h1>views.sql crea 105 vistas: ver examples/r/01_basico.R</h1></code></pre>
+
+<hr>
+
+<h2>⚠️ Antes de comparar o sumar: 4 reglas de oro</h2>
+
+<p>1. <strong>Período y frecuencia</strong> — Cada tabla declara su corte; una entidad en un directorio no necesariamente reportó en todos los períodos.<br>2. <strong>Unidades</strong> — Montos en <strong>CLP originales</strong> (sin convertir). Ver <code>formato_monto_fuente</code> en cada fila.<br>3. <strong>Consolidación bancaria</strong> — <strong>B1 = consolidado global</strong>, <strong>B2 = individual</strong>. <strong>R1 = consolidado global</strong>.<br>4. <strong>Claves duplicadas</strong> — 22 de 90 tablas tienen filas repetidas (1.1% del total). <strong>Siempre agrupa por clave primaria antes de sumar</strong>. Ver <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/blob/main/archive/notas/claves_duplicados_2026-10-23.md">nota técnica</a>.</p>
+<hr>
+
+<h2>✅ Checklist para citar datos</h2>
+
+<p>- [ ] <strong>Fuente</strong>: "Fuente: CMF / Banco Central / SPensiones, procesado por SIF Chile"<br>- [ ] <strong>Fecha de corte</strong>: Ver "Última actualización" en cada tabla<br>- [ ] <strong>Unidades</strong>: CLP salvo indicado (miles, UF, %)<br>- [ ] <strong>Enlace a datos</strong>: Incluye link a la tabla/gráfico/consulta en SIF Chile<br>- [ ] <strong>data_release</strong>: Incluye el sello de la edición (ej: <code>2026-12-30.ae7e71f48448</code>)</p>
+<hr>
+
+<h2>🛠️ Herramientas gratuitas recomendadas</h2>
+
+<table><thead><tr><th>Herramienta</th><th>Para qué</th><th>Link</th></tr></thead><tbody><td><strong>Simulador Dividendo BCCh</strong></td><td>Cuota mensual crédito hipotecario</td><td><a href="https://www.bcentral.cl">BCCh</a></td><td><strong>Calculadora APV</strong></td><td>Ahorro tributario</td><td><a href="https://www.spensiones.cl">SPensiones</a></td><td><strong>Comparador CAE</strong></td><td>Tasa real créditos consumo/auto</td><td><a href="https://www.sernac.cl">SERNAC</a></td><td><strong>Reclamos Financieros</strong></td><td>Problemas banco/seguro/AFP</td><td><a href="https://www.cmfchile.cl">CMF</a> / <a href="https://www.sernac.cl">SERNAC</a></td></tbody></table>
+<hr>
+
+<h2>📞 ¿Problemas o dudas?</h2>
+
+<table><thead><tr><th>Tema</th><th>Contacto</th></tr></thead><tbody><td><strong>Problema con banco</strong></td><td>CMF: 600 390 9000 / <a href="https://www.cmfchile.cl">Web</a></td><td><strong>Problema con AFP</strong></td><td>SPensiones: 600 836 8000 / <a href="https://www.spensiones.cl">Web</a></td><td><strong>Problema con seguro</strong></td><td>CMF / SERNAC: 800 700 100</td><td><strong>Duda sobre UF/TPM</strong></td><td>Banco Central: <a href="https://si3.bcentral.cl/Siete/">Estadísticas</a></td><td><strong>Error en los datos / Sugerencia</strong></td><td><a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">GitHub Issues</a></td></tbody></table>
+<hr>
+
+<h2>🔖 Accesos rápidos (guarda en favoritos)</h2>
+
+<table><thead><tr><th>Qué necesitas</th><th>Link</th></tr></thead><tbody><td><strong>UF Hoy</strong></td><td><code>/datos/macro/uf</code></td><td><strong>TPM Hoy</strong></td><td><code>/datos/macro/tpm</code></td><td><strong>Rentabilidad AFP</strong></td><td><code>/datos/pensiones/afp_valor_cuota_fondo_c</code></td><td><strong>Solvencia Bancos</strong></td><td><code>/consultas</code> → query solvencia (ver arriba)</td><td><strong>Inversiones Seguros</strong></td><td><code>/datos/seguros/inversiones</code></td><td><strong>Descargas Parquet</strong></td><td><code>/descargas</code></td><td><strong>Editor SQL</strong></td><td><code>/consultas</code></td><td><strong>Catálogo API</strong></td><td><code>/api/v2/catalog.json</code></td></tbody></table>
+<hr>
+
+<blockquote><strong>Nota</strong>: Esta información es <strong>educativa</strong>, no asesoría financiera. Para decisiones importantes, consulta a un asesor certificado.  </blockquote>
+<blockquote><strong>Datos</strong>: CMF · Banco Central · SPensiones | <strong>Código</strong>: MIT | <strong>Privacidad</strong>: <a href="privacidad.html">aviso</a>  </blockquote>
+<blockquote><strong>Proyecto independiente</strong> — Sin respaldo de la CMF, Banco Central ni SPensiones.</blockquote>
+
+  </main>
+  <footer>
+    Datos: CMF · Banco Central · SPensiones | Código: MIT |
+    <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">Reportar error</a> |
+    <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/">SIF Chile</a>
+  </footer>
+</body>
+</html>
