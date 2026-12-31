@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía para Periodistas y Comunicadores · SIF Chile</title>
+  <link rel="canonical" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/guias/periodista.html">
+  <meta name="description" content="Guía para Periodistas y Comunicadores - Guía para usar datos financieros oficiales de Chile">
+  <meta property="og:title" content="Guía para Periodistas y Comunicadores · SIF Chile">
+  <meta property="og:description" content="Guía para usar datos financieros oficiales de Chile">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+  <style>
+    :root {
+      --fg: #1a1a2e;
+      --fg-muted: #4a4a6a;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #e0e0e0;
+      --accent: #00a6a6;
+      --accent-hover: #008a8a;
+      --code-bg: #f0f0f0;
+      --table-header: #f5f5f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e8e8f0;
+        --fg-muted: #a0a0b0;
+        --bg: #12121a;
+        --card: #1a1a24;
+        --border: #2a2a3a;
+        --accent: #00d4d4;
+        --accent-hover: #00e8e8;
+        --code-bg: #2a2a3a;
+        --table-header: #1e1e28;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { 
+      font-family: 'Schibsted Grotesk', system-ui, sans-serif; 
+      background: var(--bg); 
+      color: var(--fg); 
+      line-height: 1.7; 
+      margin: 0; 
+      padding: 0;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .guides-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 24px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .guides-nav-link {
+      color: var(--fg-muted);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .guides-nav-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+    .guides-nav-link.guides-nav-active {
+      color: white;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .guides-nav-home {
+      margin-left: auto;
+      font-size: 13px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--fg); }
+    h2 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--fg); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.2rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--fg); }
+    p { margin-bottom: 1rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { 
+      font-family: 'JetBrains Mono', monospace; 
+      background: var(--code-bg); 
+      padding: 0.15em 0.4em; 
+      border-radius: 4px; 
+      font-size: 0.9em; 
+    }
+    pre { 
+      background: var(--code-bg); 
+      padding: 16px; 
+      border-radius: 8px; 
+      overflow-x: auto; 
+      margin: 16px 0;
+      border: 1px solid var(--border);
+    }
+    pre code { 
+      background: none; 
+      padding: 0; 
+      font-size: 0.85rem; 
+      line-height: 1.6;
+    }
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 16px 0; 
+      font-size: 0.9rem;
+    }
+    th, td { 
+      padding: 10px 12px; 
+      border: 1px solid var(--border); 
+      text-align: left; 
+    }
+    th { 
+      background: var(--table-header); 
+      font-weight: 600; 
+    }
+    tr:nth-child(even) td { 
+      background: var(--card); 
+    }
+    blockquote { 
+      border-left: 4px solid var(--accent); 
+      padding-left: 16px; 
+      margin: 16px 0; 
+      color: var(--fg-muted); 
+      font-style: italic;
+    }
+    hr { 
+      border: none; 
+      border-top: 1px solid var(--border); 
+      margin: 32px 0; 
+    }
+    strong { color: var(--fg); }
+    em { color: var(--fg-muted); }
+    ul, ol { padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .page-footer a { color: var(--fg-muted); }
+    .page-footer a:hover { color: var(--accent); }
+    @media (max-width: 640px) {
+      body { padding: 0 12px; }
+      .guides-nav { gap: 8px; }
+      .guides-nav-link { padding: 6px 12px; font-size: 13px; }
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="guides-nav" aria-label="Navegación de guías">
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/analista.html" class="guides-nav-link">📊 Analista</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/periodista.html" class="guides-nav-link guides-nav-active">📰 Periodista</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/ciudadano.html" class="guides-nav-link">🏠 Ciudadano</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/" class="guides-nav-link guides-nav-home">← Inicio SIF</a>
+</nav>
+  <main>
+    <h1>Guía para Periodistas y Comunicadores</h1>
+
+<blockquote><strong>Objetivo</strong>: Encontrar datos financieros oficiales para notas, gráficos y fact-checking sin ser experto en bases de datos.</blockquote>
+
+<hr>
+
+<h2>🎯 Lo que Puedes Hacer en 5 Minutos</h2>
+
+<table><thead><tr><th>Pregunta típica</th><th>Solución</th></tr></thead><tbody><td>"¿Cuánto ganó el Banco X el último trimestre?"</td><td>Buscar en <strong>Resultados Bancarios</strong></td><td>"¿Subió o bajó la UF este mes?"</td><td>Ver <strong>Serie UF</strong> (gráfico automático)</td><td>"¿En qué invierten las AFP?"</td><td><strong>Carteras AFP</strong> por fondo/multifondo</td><td>"¿Qué aseguradora tiene más inmuebles?"</td><td><strong>Inversiones Seguros</strong> → Bienes raíces</td><td>"¿Cuántos bancos hay en Chile?"</td><td><strong>Catálogo Bancos</strong> (7 grandes + nicho)</td></tbody></table>
+<hr>
+
+<h2>📈 Datos Listos para Gráficos (Sin SQL)</h2>
+
+<h3>1. UF Histórica (Gráfico de línea)</h3>
+<p>- <strong>URL</strong>: <code>/datos/macro/uf</code> → Click <strong>"Ver gráfico"</strong><br>- <strong>Frecuencia</strong>: Diaria desde 1977<br>- <strong>Descarga</strong>: CSV / PNG / SVG</p>
+<h3>2. TPM (Tasa Política Monetaria)</h3>
+<p>- <strong>URL</strong>: <code>/datos/macro/tpm</code><br>- <strong>Contexto</strong>: Decisiones de política monetaria del BCCh</p>
+<h3>3. Dólar Observado</h3>
+<p>- <strong>URL</strong>: <code>/datos/macro/dolar_observado</code><br>- <strong>Serie oficial</strong> del Banco Central</p>
+<h3>4. IPC e IMACEC</h3>
+<p>- <strong>URL</strong>: <code>/datos/macro/ipc</code> y <code>/datos/macro/imacec</code><br>- <strong>Actividad económica</strong> e <strong>inflación</strong> oficial</p>
+<hr>
+
+<h2>🏦 Bancos: Datos Clave para Cobertura</h2>
+
+<h3>Qué buscar en <strong>Bancos → Resultados (R1)</strong></h3>
+
+<table><thead><tr><th>Concepto</th><th>Código CMF</th><th>Qué significa</th></tr></thead><tbody><td><strong>Utilidad Neta</strong></td><td><code>1.1.1.1.1.1</code></td><td>Ganancia final del trimestre</td><td><strong>Ingresos Operacionales</strong></td><td><code>1.1.1.1.x</code></td><td>Ingresos por préstamos, comisiones</td><td><strong>Gastos de Provisión</strong></td><td><code>1.2.x.x.x</code></td><td>Provisiones por créditos de riesgo</td><td><strong>ROE Implícito</strong></td><td>Calculado</td><td>Utilidad / Patrimonio</td></tbody></table>
+<h3>Qué buscar en <strong>Bancos → Balance (B1/B2)</strong></h3>
+
+<table><thead><tr><th>Concepto</th><th>Código CMF</th><th>Qué significa</th></tr></thead><tbody><td><strong>Préstamos Totales</strong></td><td><code>1.1.1.1.1.x</code></td><td>Carteras de crédito</td><td><strong>Depósitos</strong></td><td><code>2.1.1.x.x</code></td><td>Pasivos (ahorro del público)</td><td><strong>Patrimonio</strong></td><td><code>1.1.1.1.1.1</code></td><td>Capital + reservas + resultados</td><td><strong>Activos Totales</strong></td><td><code>1.1.%</code></td><td>Tamaño del banco</td></tbody></table>
+<h3>Nombres de Bancos para Citar</h3>
+<table><thead><tr><th>RUT</th><th>Nombre Corto (para citar)</th><th>Nombre Legal</th></tr></thead><tbody><td>97004000-5</td><td><strong>Banco de Chile</strong></td><td>Banco de Chile</td><td>97023000-9</td><td><strong>Banco Itaú</strong></td><td>Itaú Corpbanca</td><td>97053000-2</td><td><strong>Banco Santander</strong></td><td>Santander Chile</td><td>97036000-8</td><td><strong>BCI</strong></td><td>Banco de Crédito e Inversiones</td><td>97080000-K</td><td><strong>BancoEstado</strong></td><td>Banco del Estado de Chile</td><td>76265736-8</td><td><strong>Scotiabank</strong></td><td>Scotiabank Chile</td><td>97004000-5</td><td><strong>Banco BICE</strong></td><td>BICE</td></tbody></table>
+<blockquote><strong>Tip</strong>: Usa siempre el <strong>nombre corto</strong> en gráficos y el <strong>nombre legal</strong> en texto.</blockquote>
+
+<hr>
+
+<h2>🏠 AFP: Pensiones y Rentabilidad</h2>
+
+<h3>Qué consultar</h3>
+<table><thead><tr><th>Fondo</th><th>Perfil</th><th>Dónde ver</th></tr></thead><tbody><td><strong>A</strong></td><td>Muy riesgo</td><td><code>/datos/pensiones/afp_valor_cuota_fondo_a</code></td><td><strong>B</strong></td><td>Riesgo</td><td><code>/datos/pensiones/afp_valor_cuota_fondo_b</code></td><td><strong>C</strong></td><td>Moderado</td><td><code>/datos/pensiones/afp_valor_cuota_fondo_c</code></td><td><strong>D</strong></td><td>Conservador</td><td><code>/datos/pensiones/afp_valor_cuota_fondo_d</code></td><td><strong>E</strong></td><td>Muy conservador</td><td><code>/datos/pensiones/afp_valor_cuota_fondo_e</code></td></tbody></table>
+<h3>Multifondos (por edad)</h3>
+<p>- <strong>URL</strong>: <code>/datos/pensiones/afp_valor_cuota_multifondo_*</code><br>- <strong>Actualización</strong>: Días 10, 20, 28 de cada mes (SPensiones)</p>
+<h3>Rentabilidad Anualizada (Cálculo simple)</h3>
+<pre><code class="language-">Rentabilidad % = (Valor_cuota_hoy / Valor_cuota_hace_1_año - 1) * 100</code></pre>
+
+<hr>
+
+<h2>🏥 Seguros: Inversiones y Solvencia</h2>
+
+<h3>Datos para "¿En qué invierten las aseguradoras?"</h3>
+<strong>Tabla</strong>: <code>seguros_control_inversiones</code>
+
+<table><thead><tr><th>Tipo de instrumento</th><th>Qué incluye</th></tr></thead><tbody><td><strong>Renta Fija Nacional</strong></td><td>Bonos BCCh, bonos Banco Central, depósitos</td><td><strong>Renta Fija Extranjera</strong></td><td>Bonos soberanos, corporativos en USD/EUR</td><td><strong>Renta Variable Nacional</strong></td><td>Acciones IPSA, fondos mutuos locales</td><td><strong>Renta Variable Extranjera</strong></td><td>ETFs, acciones globales</td><td><strong>Bienes Raíces</strong></td><td>Inmuebles en renta, terrenos</td><td><strong>Préstamos</strong></td><td>Préstamos hipotecarios, prendarios</td><td><strong>Derivados</strong></td><td>Coberturas, forwards, swaps</td></tbody></table>
+<h3>Gráfico listo: Composición de cartera</h3>
+<p>1. Ir a <code>/datos/seguros/inversiones</code><br>2. Click <strong>"Ver gráfico"</strong> → <strong>Stacked area chart</strong><br>3. Filtra por aseguradora o ve <strong>mercado total</strong>
+<hr>
+
+<h2>📊 Macro: Indicadores para Contexto Económico</h2>
+
+<table><thead><tr><th>Indicador</th><th>Qué mide</th><th>Frecuencia</th><th>Dónde</th></tr></thead><tbody><td><strong>UF</strong></td><td>Unidad de Fomento (inflación)</td><td>Diaria</td><td><code>/datos/macro/uf</code></td><td><strong>TPM</strong></td><td>Tasa de política monetaria</td><td>Diaria</td><td><code>/datos/macro/tpm</code></td><td><strong>Dólar Observado</strong></td><td>Tipo de cambio oficial</td><td>Diaria</td><td><code>/datos/macro/dolar_observado</code></td><td><strong>IPC</strong></td><td>Inflación mensual</td><td>Mensual</td><td><code>/datos/macro/ipc</code></td><td><strong>IMACEC</strong></td><td>Actividad económica (PIB mensual)</td><td>Mensual</td><td><code>/datos/macro/imacec</code></td><td><strong>Tasa Desempleo</strong></td><td>Mercado laboral</td><td>Trimestral</td><td><code>/datos/macro/tasa_desempleo</code></td><td><strong>PIB Trimestral</strong></td><td>Crecimiento económico</td><td>Trimestral</td><td><code>/datos/macro/pib_trimestral</code></td></tbody></table>
+<hr>
+
+<h2>✅ Checklist para Tu Nota</h2>
+
+<p>- [ ] <strong>Cita la fuente</strong>: "Fuente: CMF / Banco Central / SPensiones, procesado por SIF Chile"<br>- [ ] <strong>Fecha de corte</strong>: Ver "Última actualización" en cada tabla<br>- [ ] <strong>Unidades</strong>: Montos en <strong>CLP</strong> (pesos chilenos) salvo indicado<br>- [ ] <strong>Consolidación</strong>: B1 = consolidado, B2 = individual (bancos)<br>- [ ] <strong>Enlace a datos</strong>: Incluye link a la tabla/gráfico en SIF Chile</p>
+<hr>
+
+<h2>🔗 Accesos Directos para Redacción</h2>
+
+<table><thead><tr><th>Necesitas</th><th>Link directo</th></tr></thead><tbody><td>Gráfico UF último año</td><td><code>/datos/macro/uf?chart=line&period=1y</code></td><td>Top 5 bancos por utilidad</td><td><code>/consultas?sql=...</code> (ver guía analista)</td><td>Carteras AFP hoy</td><td><code>/datos/pensiones/afp_valor_cuota_fondo_c</code></td><td>Inversiones seguros</td><td><code>/datos/seguros/inversiones</code></td><td>Catálogo bancos</td><td><code>/api/v2/schema/bancos_maestro</code></td></tbody></table>
+<hr>
+
+<h2>⚡ Fact-Checking Rápido</h2>
+
+<table><thead><tr><th>Afirmación</th><th>Cómo verificar</th></tr></thead><tbody><td>"El Banco X ganó $Y millones"</td><td><code>/consultas</code> → query utilidad neta R1</td><td>"La UF subió Z%"</td><td><code>/datos/macro/uf</code> → comparar fechas</td><td>"Las AFP perdieron plata"</td><td><code>/datos/pensiones/afp_valor_cuota_fondo_*</code> → comparar YoY</td><td>"Los seguros invierten en inmuebles"</td><td><code>/datos/seguros/inversiones</code> → filtrar "Bienes Raíces"</td></tbody></table>
+<hr>
+
+<h2>📞 Contacto y Créditos</h2>
+
+<p>- <strong>Datos</strong>: CMF, Banco Central, SPensiones (fuentes oficiales)<br>- <strong>Plataforma</strong>: <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/">SIF Chile</a><br>- <strong>Citar como</strong>: "Fuente: CMF/BCCh/SPensiones vía SIF Chile"<br>- <strong>Issues/Errores</strong>: <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">GitHub Issues</a>
+  </main>
+  <footer class="page-footer">
+    Datos: CMF · Banco Central · SPensiones | Código: MIT | 
+    <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">Reportar error</a> | 
+    <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/">SIF Chile</a>
+  </footer>
+</body>
+</html>

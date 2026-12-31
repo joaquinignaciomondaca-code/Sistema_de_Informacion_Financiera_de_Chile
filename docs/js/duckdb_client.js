@@ -403,19 +403,9 @@ class DuckDBClient {
       this.db = null;
       this.conn = null;
 
-      // Orden de intentos: copia local del repositorio y, si falla, CDNs públicos.
-      const localBase = this.absoluteUrl(DUCKDB_LOCAL_DIR);
-      const intentos = [{
-        id: "local",
-        label: "copia local del repositorio",
-        mjs: `${localBase}duckdb-browser.mjs`,
-        bundles: {
-          eh: {
-            mainModule: `${localBase}duckdb-eh.wasm`,
-            mainWorker: `${localBase}duckdb-browser-eh.worker.js`
-          }
-        }
-      }];
+      // Orden de intentos: CDNs públicos primero (bundles +esm/esm.sh resuelven dependencias),
+      // luego copia local del repositorio como respaldo.
+      const intentos = [];
       for (const cdn of DUCKDB_CDN_BASES) {
         const base = cdn.dist;
         intentos.push({
@@ -428,6 +418,19 @@ class DuckDBClient {
           }
         });
       }
+      // Copia local como último recurso (solo bundle eh; el .mjs tiene bare imports que requieren import map)
+      const localBase = this.absoluteUrl(DUCKDB_LOCAL_DIR);
+      intentos.push({
+        id: "local",
+        label: "copia local del repositorio",
+        mjs: `${localBase}duckdb-browser.mjs`,
+        bundles: {
+          eh: {
+            mainModule: `${localBase}duckdb-eh.wasm`,
+            mainWorker: `${localBase}duckdb-browser-eh.worker.js`
+          }
+        }
+      });
 
       for (const intento of intentos) {
         try {

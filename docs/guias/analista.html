@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía para Analistas Financieros · SIF Chile</title>
+  <link rel="canonical" href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/guias/analista.html">
+  <meta name="description" content="Guía para Analistas Financieros - Guía para usar datos financieros oficiales de Chile">
+  <meta property="og:title" content="Guía para Analistas Financieros · SIF Chile">
+  <meta property="og:description" content="Guía para usar datos financieros oficiales de Chile">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+  <style>
+    :root {
+      --fg: #1a1a2e;
+      --fg-muted: #4a4a6a;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --border: #e0e0e0;
+      --accent: #00a6a6;
+      --accent-hover: #008a8a;
+      --code-bg: #f0f0f0;
+      --table-header: #f5f5f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e8e8f0;
+        --fg-muted: #a0a0b0;
+        --bg: #12121a;
+        --card: #1a1a24;
+        --border: #2a2a3a;
+        --accent: #00d4d4;
+        --accent-hover: #00e8e8;
+        --code-bg: #2a2a3a;
+        --table-header: #1e1e28;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { 
+      font-family: 'Schibsted Grotesk', system-ui, sans-serif; 
+      background: var(--bg); 
+      color: var(--fg); 
+      line-height: 1.7; 
+      margin: 0; 
+      padding: 0;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .guides-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 24px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .guides-nav-link {
+      color: var(--fg-muted);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .guides-nav-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+    .guides-nav-link.guides-nav-active {
+      color: white;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .guides-nav-home {
+      margin-left: auto;
+      font-size: 13px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--fg); }
+    h2 { font-size: 1.5rem; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--fg); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.2rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--fg); }
+    p { margin-bottom: 1rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { 
+      font-family: 'JetBrains Mono', monospace; 
+      background: var(--code-bg); 
+      padding: 0.15em 0.4em; 
+      border-radius: 4px; 
+      font-size: 0.9em; 
+    }
+    pre { 
+      background: var(--code-bg); 
+      padding: 16px; 
+      border-radius: 8px; 
+      overflow-x: auto; 
+      margin: 16px 0;
+      border: 1px solid var(--border);
+    }
+    pre code { 
+      background: none; 
+      padding: 0; 
+      font-size: 0.85rem; 
+      line-height: 1.6;
+    }
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin: 16px 0; 
+      font-size: 0.9rem;
+    }
+    th, td { 
+      padding: 10px 12px; 
+      border: 1px solid var(--border); 
+      text-align: left; 
+    }
+    th { 
+      background: var(--table-header); 
+      font-weight: 600; 
+    }
+    tr:nth-child(even) td { 
+      background: var(--card); 
+    }
+    blockquote { 
+      border-left: 4px solid var(--accent); 
+      padding-left: 16px; 
+      margin: 16px 0; 
+      color: var(--fg-muted); 
+      font-style: italic;
+    }
+    hr { 
+      border: none; 
+      border-top: 1px solid var(--border); 
+      margin: 32px 0; 
+    }
+    strong { color: var(--fg); }
+    em { color: var(--fg-muted); }
+    ul, ol { padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .page-footer a { color: var(--fg-muted); }
+    .page-footer a:hover { color: var(--accent); }
+    @media (max-width: 640px) {
+      body { padding: 0 12px; }
+      .guides-nav { gap: 8px; }
+      .guides-nav-link { padding: 6px 12px; font-size: 13px; }
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="guides-nav" aria-label="Navegación de guías">
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/analista.html" class="guides-nav-link guides-nav-active">📊 Analista</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/periodista.html" class="guides-nav-link">📰 Periodista</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/guias/ciudadano.html" class="guides-nav-link">🏠 Ciudadano</a>
+  <a href="/Sistema_de_Informacion_Financiera_de_Chile/" class="guides-nav-link guides-nav-home">← Inicio SIF</a>
+</nav>
+  <main>
+    <h1>Guía para Analistas Financieros</h1>
+
+<blockquote><strong>Objetivo</strong>: Consultar, analizar y exportar datos financieros oficiales de Chile sin programar.</blockquote>
+
+<hr>
+
+<h2>🚀 Acceso Rápido</h2>
+
+<table><thead><tr><th>Qué necesitas</th><th>Dónde ir</th></tr></thead><tbody><td>Explorar tablas disponibles</td><td><a href="/api/v2/catalog">Catálogo</a></td><td>Ver estructura de una tabla</td><td><a href="/api/v2/schema/{tabla_id}">Esquema</a></td><td>Consultar en SQL</td><td><a href="/consultas">Editor SQL</a></td><td>Descargar Parquet completo</td><td><a href="/descargas">Descargas</a></td></tbody></table>
+<hr>
+
+<h2>📊 Tablas Clave para Análisis</h2>
+
+<h3>Bancos</h3>
+<table><thead><tr><th>Tabla</th><th>Qué contiene</th><th>Frecuencia</th><th>Clave primaria</th></tr></thead><tbody><td><code>bancos_balance</code></td><td>Balance B1/B2 (activo, pasivo, patrimonio)</td><td>Trimestral</td><td><code>periodo, rut_entidad, codigo_linea</code></td><td><code>bancos_resultados</code></td><td>Resultados R1 (ingresos, gastos, utilidad)</td><td>Trimestral</td><td><code>periodo, rut_entidad, codigo_linea</code></td><td><code>bancos_maestro</code></td><td>Catálogo de bancos (RUT, nombre, estado)</td><td>Mensual</td><td><code>rut_entidad</code></td></tbody></table>
+<h3>Seguros</h3>
+<table><thead><tr><th>Tabla</th><th>Qué contiene</th><th>Frecuencia</th></tr></thead><tbody><td><code>seguros_control_inversiones</code></td><td>Carteras por tipo instrumento (renta fija, variable, derivados)</td><td>Trimestral</td><td><code>seguros_maestro</code></td><td>Catálogo de aseguradoras</td><td>Trimestral</td></tbody></table>
+<h3>AFP / Pensiones</h3>
+<table><thead><tr><th>Tabla</th><th>Qué contiene</th><th>Frecuencia</th></tr></thead><tbody><td><code>afp_lista_entidades</code></td><td>7 AFPs con RUT y nombre</td><td>3×/mes</td><td><code>afp_valor_cuota_fondo_*</code></td><td>Valor cuota por fondo (A-E) y multifondo</td><td>Diario</td></tbody></table>
+<h3>Macro</h3>
+<table><thead><tr><th>Tabla</th><th>Qué contiene</th><th>Frecuencia</th></tr></thead><tbody><td><code>macro_uf</code></td><td>Valor UF diario</td><td>Diario</td><td><code>macro_tpm</code></td><td>Tasa de Política Monetaria</td><td>Diario</td><td><code>macro_dolar_observado</code></td><td>Dólar observado</td><td>Diario</td><td><code>macro_ipc</code></td><td>IPC mensual</td><td>Mensual</td><td><code>macro_imacec</code></td><td>IMACEC mensual</td><td>Mensual</td></tbody></table>
+<hr>
+
+<h2>💡 Consultas Útiles (Copiar-Pegar en Editor SQL)</h2>
+
+<h3>1. ROE Trimestral por Banco</h3>
+<pre><code class="language-sql">WITH patrimonio AS (
+<p>SELECT periodo, rut_entidad,<br>SUM(CASE WHEN codigo_linea = '1.1.1.1.1.1' THEN importe ELSE 0 END) AS patrimonio<br>FROM bancos_balance<br>WHERE codigo_linea LIKE '1.1.1.1.1.%'<br>GROUP BY periodo, rut_entidad<br>),<br>utilidad AS (<br>SELECT periodo, rut_entidad,<br>SUM(CASE WHEN codigo_linea = '1.1.1.1.1.1' THEN importe ELSE 0 END) AS utilidad<br>FROM bancos_resultados<br>WHERE codigo_linea LIKE '1.1.1.1.1.%'<br>GROUP BY periodo, rut_entidad<br>)<br>SELECT p.periodo, p.rut_entidad, b.nombre_corto,<br>ROUND(100.0 * u.utilidad / NULLIF(p.patrimonio, 0), 2) AS roe_pct<br>FROM patrimonio p<br>JOIN utilidad u ON p.periodo = u.periodo AND p.rut_entidad = u.rut_entidad<br>JOIN bancos_maestro b ON p.rut_entidad = b.rut_entidad<br>WHERE p.patrimonio > 0<br>ORDER BY p.periodo DESC, roe_pct DESC;</code></pre>
+<h3>2. Solvencia (Patrimonio / Activos) por Banco</h3>
+<pre><code class="language-sql">SELECT periodo, rut_entidad, b.nombre_corto,
+<p>ROUND(100.0 * SUM(CASE WHEN codigo_linea = '1.1.1.1.1.1' THEN importe ELSE 0 END) /<br>NULLIF(SUM(CASE WHEN codigo_linea LIKE '1.1.%' THEN importe ELSE 0 END), 0), 2) AS solvencia_pct<br>FROM bancos_balance b<br>JOIN bancos_maestro m ON b.rut_entidad = m.rut_entidad<br>WHERE m.vigente = true<br>GROUP BY periodo, rut_entidad, b.nombre_corto<br>ORDER BY periodo DESC, solvencia_pct DESC;</code></pre>
+<h3>3. Composición Carteras Seguros (Último Trimestre)</h3>
+<pre><code class="language-sql">WITH latest AS (SELECT MAX(periodo) AS max_p FROM seguros_control_inversiones)
+<p>SELECT i.rut_aseguradora, a.nombre_corto, i.tipo_instrumento,<br>SUM(i.valor_razonable_m_clp) AS valor_razonable_m_clp<br>FROM seguros_control_inversiones i<br>JOIN seguros_maestro a ON i.rut_aseguradora = a.rut_aseguradora<br>JOIN latest l ON i.periodo = l.max_p<br>WHERE a.vigente = true<br>GROUP BY i.rut_aseguradora, a.nombre_corto, i.tipo_instrumento<br>ORDER BY i.rut_aseguradora, valor_razonable_m_clp DESC;</code></pre>
+<h3>4. Evolución UF + TPM (Últimos 12 Meses)</h3>
+<pre><code class="language-sql">SELECT u.fecha, u.valor AS uf, t.valor AS tpm
+<p>FROM macro_uf u<br>JOIN macro_tpm t ON u.fecha = t.fecha<br>WHERE u.fecha >= (SELECT MAX(fecha) FROM macro_uf) - INTERVAL '12 months'<br>ORDER BY u.fecha;</code></pre>
+<hr>
+
+<h2>📥 Exportar Datos</h2>
+
+<h3>Opción A: Desde Editor SQL (hasta 1000 filas)</h3>
+<p>1. Ejecuta tu query en <code>/consultas</code><br>2. Click <strong>Descargar CSV</strong> o <strong>Descargar JSON</strong>
+<h3>Opción B: Parquet Completo (millones de filas)</h3>
+<pre><code class="language-bash"><h1>Ejemplo: Balance bancario completo</h1>
+<p>wget https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/outputs/bancos/balance_b1_b2/manifest.json</p>
+<h1>El manifest lista todos los archivos .parquet particionados por año</h1></code></pre>
+
+<h3>Opción C: API Directa (para scripts)</h3>
+<pre><code class="language-python">import requests
+<p>import pandas as pd</p>
+<p>BASE = "https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/api/v2"</p>
+<p>def query(sql, limit=1000):<br>r = requests.post(f"{BASE}/query", json={"sql": sql, "limite": limit})<br>r.raise_for_status()<br>data = r.json()<br>return pd.DataFrame(data["datos"], columns=data["columnas"])</p>
+<h1>ROE últimos 12 trimestres</h1>
+<p>df = query("""<br>SELECT ... tu query aquí ...<br>""", limit=5000)<br>df.to_csv("roe_bancos.csv", index=False)</code></pre>
+<hr>
+
+<h2>⚠️ Notas Importantes</h2>
+
+<table><thead><tr><th>Tema</th><th>Detalle</th></tr></thead><tbody><td><strong>Moneda</strong></td><td>Montos en CLP originales (sin conversión). Ver <code>formato_monto_fuente</code> en cada fila.</td><td><strong>Consolidación</strong></td><td>B1 = consolidado global, B2 = individual. R1 = consolidado global.</td><td><strong>Códigos de línea</strong></td><td>Usan plan de cuentas CMF 9 dígitos. Ver esquema para glosa completa.</td><td><strong>Frescura</strong></td><td>Bancos/AFP: 3×/mes. Seguros/Cooperativas: trimestral. Macro: diario.</td><td><strong>Límites API</strong></td><td>1000 filas/query, 20 req/min burst. Para análisis pesado, descarga Parquet.</td></tbody></table>
+<hr>
+
+<h2>🔗 Enlaces Directos</h2>
+
+<p>- <a href="/api/v2/catalog">Catálogo completo (JSON)</a><br>- <a href="/api/v2/schema/bancos_balance">Esquema bancos_balance</a><br>- <a href="/api/v2/schema/seguros_control_inversiones">Esquema seguros_control_inversiones</a><br>- <a href="/descargas">Descargas Parquet</a><br>- <a href="/consultas">Editor SQL interactivo</a>
+<hr>
+
+<h2>📞 Soporte</h2>
+
+<p>- <strong>Issues</strong>: <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">GitHub Issues</a><br>- <strong>Documentación técnica</strong>: <a href="../README.md">README principal</a><br>- <strong>Pipeline de datos</strong>: <a href="../INGESTION_PIPELINE.md">INGESTION_PIPELINE.md</a>
+  </main>
+  <footer class="page-footer">
+    Datos: CMF · Banco Central · SPensiones | Código: MIT | 
+    <a href="https://github.com/joaquinignaciomondaca-code/Sistema_de_Informacion_Financiera_de_Chile/issues">Reportar error</a> | 
+    <a href="https://joaquinignaciomondaca-code.github.io/Sistema_de_Informacion_Financiera_de_Chile/">SIF Chile</a>
+  </footer>
+</body>
+</html>

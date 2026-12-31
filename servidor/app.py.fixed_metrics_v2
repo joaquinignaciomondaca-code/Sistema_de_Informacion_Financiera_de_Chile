@@ -1,0 +1,122 @@
+        return JSONResponse(motor._lectura._json("api/v2/resultados/index.json"))
+
+    @app.get("/v2/resultado/{ident}", tags=["contrato"])
+    def resultado(ident: str) -> JSONResponse:
+        if not _ID_RESULTADO.match(ident):
+            return _error("input", "id de resultado inválido.", "Usa solo [a-z0-9-].", "no", 400)
+        try:
+            return JSONResponse(motor._lectura._json(f"api/v2/resultados/{ident}.json"))
+        except (KeyError, FileNotFoundError):
+            return _error("input", f"No hay resultado con id «{ident}».",
+                          "Lista los resultados en /v2/resultados.", "no", 404)
+
+    # ==================== METRICS ENDPOINTS (Convenience) ====================
+
+    @app.get("/v2/metrics/roe", tags=["métricas"])
+    def metrics_roe(
+        request: Request,
+        periodo_desde: str | None = Query(None, description="Formato YYYY-MM"),
+        periodo_hasta: str | None = Query(None, description="Formato YYYY-MM"),
+        limite: int | None = Query(100, ge=1, le=1000),
+    ) -> JSONResponse:
+        """ROE trimestral por banco: Utilidad Neta / Patrimonio * 100"""
+        sql = """
+        WITH patrimonio AS (
+            SELECT periodo, codigo_institucion,
+                   SUM(CASE WHEN codigo_cuenta = '1.1.1.1.1.1' THEN importe_clp ELSE 0 END) AS patrimonio
+            FROM bancos_balance
+            WHERE codigo_cuenta LIKE '1.1.1.1.1.%'
+            GROUP BY periodo, codigo_institucion
+        ),
+        utilidad AS (
+            SELECT periodo, codigo_institucion,
+                   SUM(CASE WHEN codigo_cuenta = '1.1.1.1.1.1' THEN importe_clp ELSE 0 END) AS utilidad
+            FROM bancos_resultados
+            WHERE codigo_cuenta LIKE '1.1.1.1.1.%'
+            GROUP BY periodo, codigo_institucion
+        )
+        SELECT p.periodo, p.codigo_institucion, b.nombre_fantasia,
+               p.patrimonio, u.utilidad,
+               ROUND(100.0 * u.utilidad / CASE WHEN p.patrimonio = 0 THEN NULL ELSE p.patrimonio END, 2) AS roe_pct
+        FROM patrimonio p
+        JOIN utilidad u ON p.periodo = u.periodo AND p.codigo_institucion = u.codigo_institucion
+        JOIN bancos_lista_entidades b ON p.codigo_institucion = b.codigo_institucion
+        WHERE p.patrimonio > 0
+        """
+        conditions = []
+        if periodo_desde:
+            conditions.append(f"p.periodo >= '{periodo_desde}'")
+        if periodo_hasta:
+            conditions.append(f"p.periodo <= '{periodo_hasta}'")
+        if conditions:
+            sql += " AND " + " AND ".join(conditions)
+        sql += " ORDER BY p.periodo DESC, roe_pct DESC"
+        return _ejecutar(sql, limite, request)
+
+    @app.get("/v2/metrics/solvencia", tags=["métricas"])
+    def metrics_solvencia(
+        request: Request,
+        periodo: str | None = Query(None, description="Formato YYYY-MM (default: último)"),
+        limite: int | None = Query(50, ge=1, le=1000),
+    ) -> JSONResponse:
+        """Solvencia: Patrimonio / Activos Totales * 100 por banco"""
+        sql = """
+        SELECT b.periodo, b.codigo_institucion, m.nombre_fantasia,
+               SUM(CASE WHEN b.codigo_cuenta = '1.1.1.1.1.1' THEN b.importe_clp ELSE 0 END) AS patrimonio,
+               SUM(CASE WHEN b.codigo_cuenta LIKE '1.1.%' THEN b.importe_clp ELSE 0 END) AS activos_totales,
+               ROUND(100.0 * SUM(CASE WHEN b.codigo_cuenta = '1.1.1.1.1.1' THEN b.importe_clp ELSE 0 END) /
+                     CASE WHEN SUM(CASE WHEN b.codigo_cuenta LIKE '1.1.%' THEN b.importe_clp ELSE 0 END) = 0 THEN NULL
+                          ELSE SUM(CASE WHEN b.codigo_cuenta LIKE '1.1.%' THEN b.importe_clp ELSE 0 END) END, 2) AS solvencia_pct
+        FROM bancos_balance b
+        JOIN bancos_lista_entidades m ON b.codigo_institucion = m.codigo_institucion
+        WHERE m.estado = 'Activo'
+        """
+        if periodo:
+            sql += f" AND b.periodo = '{periodo}'"
+        sql += " GROUP BY b.periodo, b.codigo_institucion, m.nombre_fantasia ORDER BY b.periodo DESC, solvencia_pct DESC"
+        return _ejecutar(sql, limite, request)
+
+    @app.get("/v2/metrics/carteras_seguros", tags=["métricas"])
+    def metrics_carteras_seguros(
+        request: Request,
+        periodo: str | None = Query(None, description="Formato YYYY-MM (default: último)"),
+        limite: int | None = Query(200, ge=1, le=1000),
+    ) -> JSONResponse:
+        """Composición de carteras de seguros por tipo de instrumento"""
+        sql = """
+        WITH latest AS (SELECT MAX(periodo) AS max_p FROM seguros_control_inversiones)
+        SELECT i.rut_aseguradora, a.nombre_aseguradora AS nombre_corto, i.tipo_de_inversion,
+               SUM(i.valor_final_m_clp) AS valor_final_m_clp,
+               SUM(i.total_costo_amortizado_m_clp) AS total_costo_amortizado_m_clp
+        FROM seguros_control_inversiones i
+        JOIN seguros_lista_entidades a ON i.rut_aseguradora = a.rut_aseguradora
+        """
+        if periodo:
+            sql += f" AND i.periodo = '{periodo}'"
+        else:
+            sql += " JOIN latest l ON i.periodo = l.max_p"
+        sql += " WHERE a.ultimo_periodo IS NOT NULL GROUP BY i.rut_aseguradora, a.nombre_aseguradora, i.tipo_de_inversion ORDER BY i.rut_aseguradora, valor_final_m_clp DESC"
+        return _ejecutar(sql, limite, request)
+
+    @app.get("/v2/metrics/uf_tpm", tags=["métricas"])
+    def metrics_uf_tpm(
+        request: Request,
+        fecha_desde: str | None = Query(None, description="Formato YYYY-MM-DD"),
+        fecha_hasta: str | None = Query(None, description="Formato YYYY-MM-DD"),
+        limite: int | None = Query(500, ge=1, le=2000),
+    ) -> JSONResponse:
+        """Serie conjunta UF + TPM diaria"""
+        sql = """
+        SELECT u.fecha, u.uf_valor_clp AS uf, t.tpm_pct AS tpm
+        FROM macro_uf u
+        JOIN macro_tasas_corto_plazo t ON u.fecha = t.fecha
+        """
+        conditions = []
+        if fecha_desde:
+            conditions.append(f"u.fecha >= '{fecha_desde}'")
+        if fecha_hasta:
+            conditions.append(f"u.fecha <= '{fecha_hasta}'")
+        if conditions:
+            sql += " WHERE " + " AND ".join(conditions)
+        sql += " ORDER BY u.fecha DESC"
+        return _ejecutar(sql, limite, request)
