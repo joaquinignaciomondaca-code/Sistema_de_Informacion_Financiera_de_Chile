@@ -1,0 +1,52 @@
+name: Ingestion Script Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bancos/scripts/**'
+      - 'ffmm/scripts/**'
+      - 'fi/scripts/**'
+      - 'macro/scripts/**'
+      - 'pipelines/**'
+      - 'scripts/test_ingestion.py'
+      - '.github/workflows/ingestion_tests.yml'
+  pull_request:
+    paths:
+      - 'bancos/scripts/**'
+      - 'ffmm/scripts/**'
+      - 'fi/scripts/**'
+      - 'macro/scripts/**'
+      - 'pipelines/**'
+      - 'scripts/test_ingestion.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingestion-tests:
+    name: Ingestion Logic Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --break-system-packages pytest pyarrow
+
+      - name: Run ingestion tests
+        run: |
+          python3 -m pytest scripts/test_ingestion.py -v
+
+      - name: Run schema drift detection (dry-run)
+        run: |
+          python3 scripts/detect_schema_drift.py --source bancos_cmf_b1 || true
+        # Note: CI won't create issues without GITHUB_TOKEN with issue write permission
