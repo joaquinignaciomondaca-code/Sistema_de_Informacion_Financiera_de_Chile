@@ -14,7 +14,7 @@ Nuestra suma de `ffmm_cartera_nacional` + `ffmm_cartera_extranjera` para 2025-06
 
 ## La causa: dos monedas sumadas como si fueran una
 
-`valorizacion_miles_mf` está, dice el diccionario publicado, «en miles de la moneda funcional del fondo». Y en el registro hay dos monedas: `$$` (pesos) y `PROM` (dólar, según la codificación SEIL). Los 84 fondos en dólares —money market en dólares, no montos menores— sumaban **10,5** en nuestras unidades; como pesos, eso es casi nada. En pesos de verdad son **10,5 × 935,74 ≈ 9.820**, que es exactamente la diferencia que faltaba.
+`valorizacion_miles_mf` está, dice el diccionario publicado, «en miles de la moneda funcional del fondo». Y en el registro hay dos monedas: `$$` (pesos) y `PROM` (dólar, según la codificación SEIL). Los 84 fondos en dólares —money market en dólares, no montos menores— suman **10,55** en las unidades del archivo. Contados como pesos aportan eso: diez mil millones y medio. Contados en pesos de verdad son **10,55 × 935,74 ≈ 9.870**, y la diferencia que faltaba era **9.809**. No es una coincidencia de orden de magnitud: es el mismo número. La conversión exacta suma 9.860 a nuestro total y lo deja en +0,06 % del publicado.
 
 El caso que lo dejó a la vista, y que se puede verificar a mano en la tabla 3 del informe:
 
