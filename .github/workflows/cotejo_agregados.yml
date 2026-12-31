@@ -27,6 +27,9 @@ on:
       - 'scripts/cotejar_agregados.py'
       - 'scripts/test_cotejar_agregados.py'
       - 'docs/reproducibilidad/agregados_cmf.csv'
+      - 'docs/reproducibilidad/monedas.md'
+      - 'scripts/auditar_monedas.py'
+      - 'scripts/test_auditar_monedas.py'
       - '.github/workflows/cotejo_agregados.yml'
 
 permissions:
@@ -52,6 +55,12 @@ jobs:
 
       - name: Pruebas del motor de cotejo
         run: python3 -m pytest scripts/test_cotejar_agregados.py -q
+
+      - name: Pruebas del inventario de monedas
+        run: python3 -m pytest scripts/test_auditar_monedas.py -q
+
+      - name: Verificar el inventario de monedas
+        run: python3 scripts/auditar_monedas.py
 
       - name: Validar el registro de anclas
         run: python3 scripts/cotejar_agregados.py --check

@@ -4,7 +4,7 @@ Generado por `scripts/cotejar_agregados.py` a partir de `docs/reproducibilidad/a
 
 Un **ancla** es un número que la fuente publica agregado —un total de industria, un conteo de entidades— y que aquí se recalcula sumando nuestras filas desagregadas. El cotejo no prueba que los datos sean correctos: prueba si dos caminos independientes hacia el mismo fenómeno llegan al mismo número, y cuando no llegan, deja la diferencia a la vista con su perímetro declarado.
 
-**7 anclas** · calzan 7 · difieren 0 · no comparables 0 · no calculables 0
+**11 anclas** · calzan 11 · difieren 0 · no comparables 0 · no calculables 0
 
 | Ancla | Período | Publicado | Nuestro | Diferencia | Tolerancia | Perímetro | Veredicto |
 |---|---|---:|---:|---:|---:|---|---|
@@ -15,6 +15,10 @@ Un **ancla** es un número que la fuente publica agregado —un total de industr
 | `cmf_ffmm_inversiones_agf_bancoestado_2025-06` | 2025-06 | 7 548,00 | 7 549,08 | +0,01 % | ±1,0 % | directa | **calza** |
 | `cmf_ffmm_inversiones_agf_bci_2025-06` | 2025-06 | 10 385,00 | 10 388,35 | +0,03 % | ±1,0 % | directa | **calza** |
 | `cmf_ffmm_inversiones_agf_security_2025-06` | 2025-06 | 3 355,00 | 3 325,60 | -0,88 % | ±5,0 % | aproximada | **calza** |
+| `cmf_ffmm_pct_deuda_2025-06` | 2025-06 | 64,90 | 64,91 | +0,01 % | ±1,0 % | directa | **calza** |
+| `cmf_ffmm_pct_libre_inversion_2025-06` | 2025-06 | 28,40 | 28,52 | +0,41 % | ±1,0 % | directa | **calza** |
+| `afm_ffmm_inversiones_2025-12` | 2025-12 | 89 515,50 | 89 200,17 | -0,35 % | ±1,0 % | directa | **calza** |
+| `afm_ffmm_patrimonio_2025-12` | 2025-12 | 90 392,54 | 89 076,57 | -1,46 % | ±3,0 % | aproximada | **calza** |
 
 ## Cómo agregar un ancla
 

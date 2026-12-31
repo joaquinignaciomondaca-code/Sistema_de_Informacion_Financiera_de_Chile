@@ -101,6 +101,7 @@ CARTERA_EXTRANJERA = "ffmm/cartera_extranjera/*.parquet"
 REGISTRO_FONDOS = "ffmm/ffmm_registro_fondos.parquet"
 BALANCE_FONDOS = "ffmm/ffmm_balance/*.parquet"
 DOLAR_OBSERVADO = "macro/macro_dolar_observado.parquet"
+EURO_OBSERVADO = "macro/macro_euro_observado.parquet"
 
 
 @dataclass(frozen=True)
@@ -119,6 +120,7 @@ class Metrica:
     parametro: bool = False
     parametros: int = 1
     periodos: int = 2
+    convierte_moneda: bool = False
 
 
 # La cartera de cada fondo no está en una sola unidad: viene en miles de la moneda
@@ -126,13 +128,34 @@ class Metrica:
 # el diccionario publicado). Sumar sin convertir mezcla unidades: los fondos en dólares
 # —los money market en dólares, que no son chicos— quedan subestimados por un factor
 # igual al tipo de cambio (≈936 en 2025), y el total de la industria aparece ~11 % bajo.
-# Se detectó cotejando contra la CMF; ver archive/notas/cotejo_agregados_cmf_2026-12-31.md.
+# Se detectó cotejando contra la CMF; ver archive/notas/cotejo_agregados_cmf_2026-12-31.md
+# y docs/reproducibilidad/monedas.md.
 #
-# Por eso los montos se convierten a pesos con el dólar observado del cierre del
-# período, que ya está publicado en el proyecto (macro_dolar_observado). Las monedas
-# que no son dólar se dejan tal cual: en los datos disponibles no hay más, y suponer
-# una conversión que no está en el archivo sería inventar.
+# La regla es una sola para todo el proyecto: pesos, dólares y euros se convierten con el
+# tipo de cambio observado del cierre del período, que ya está publicado en el proyecto
+# (macro/macro_dolar_observado y macro/macro_euro_observado, BCCh, desde 2014-01).
 MONEDAS_DOLAR = ("PROM", "US$", "USD")
+MONEDAS_EURO = ("EUR",)
+
+# Tipos de cambio del período: el último dato publicado de cada mes, en pesos por unidad.
+_SQL_TASAS = f"""
+cambio as (
+    select
+        (select dolar_observado_clp_por_usd from read_parquet('{SALIDAS / DOLAR_OBSERVADO}')
+         where periodo = ? order by fecha desc limit 1) as clp_por_usd,
+        (select euro_observado_clp_por_eur from read_parquet('{SALIDAS / EURO_OBSERVADO}')
+         where periodo = ? order by fecha desc limit 1) as clp_por_eur
+)
+"""
+
+# Expresión de conversión a pesos, para usar dentro de un SQL que tenga el CTE `cambio`.
+SQL_A_PESOS = """
+    case
+        when {moneda} in ('PROM', 'US$', 'USD') then {valor} * coalesce(cambio.clp_por_usd, 1)
+        when {moneda} in ('EUR') then {valor} * coalesce(cambio.clp_por_eur, 1)
+        else {valor}
+    end
+"""
 
 _SQL_CARTERA_EN_PESOS = f"""
 cartera as (
@@ -145,23 +168,15 @@ cartera as (
     where periodo = ?
 ),
 moneda as (
-    select run_fondo, any_value(upper(moneda)) as moneda
+    select run_fondo, any_value(upper(moneda)) as moneda, any_value(tipo_fondo) as tipo_fondo,
+           any_value(razon_social_agf) as razon_social_agf, any_value(nombre_fondo) as nombre_fondo
     from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
     group by 1
 ),
-cambio as (
-    select dolar_observado_clp_por_usd as clp_por_usd
-    from read_parquet('{SALIDAS / DOLAR_OBSERVADO}')
-    where periodo = ?
-    order by fecha desc
-    limit 1
-),
+{_SQL_TASAS.strip()},
 en_pesos as (
-    select case
-               when moneda.moneda in ('PROM', 'US$', 'USD') then cartera.valor * coalesce(cambio.clp_por_usd, 1)
-               else cartera.valor
-           end as valor,
-           cartera.run_fondo
+    select {SQL_A_PESOS.format(moneda="moneda.moneda", valor="cartera.valor")} as valor,
+           cartera.run_fondo, moneda.tipo_fondo, moneda.razon_social_agf, moneda.nombre_fondo
     from cartera
     left join moneda using (run_fondo)
     cross join cambio
@@ -200,50 +215,56 @@ from fondos join agf using (run_fondo)
 # comercial: los fondos de marca Security los administra Bice desde que la AGF Security
 # entró en liquidación. Para esas filas se busca el texto en el nombre del fondo además de
 # en la razón social; es una heurística declarada como tal, no una atribución legal.
-_SQL_INVERSIONES_MARCA = f"""
-with {_SQL_CARTERA_EN_PESOS},
-fondo as (
-    select run_fondo,
-           any_value(razon_social_agf) as razon_social_agf,
-           any_value(nombre_fondo) as nombre_fondo
-    from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
-    group by 1
-)
-select coalesce(sum(en_pesos.valor), 0) / 1e6
-from en_pesos join fondo using (run_fondo)
-where lower(fondo.nombre_fondo) like '%' || lower(?) || '%'
-   or lower(fondo.razon_social_agf) like '%' || lower(?) || '%'
-"""
-
 _SQL_INVERSIONES_AGF = f"""
-with {_SQL_CARTERA_EN_PESOS},
-agf as (
-    select run_fondo, any_value(razon_social_agf) as razon_social_agf
-    from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
-    group by 1
-)
-select coalesce(sum(en_pesos.valor), 0) / 1e6
-from en_pesos join agf using (run_fondo)
-where lower(agf.razon_social_agf) like '%' || lower(?) || '%'
+with {_SQL_CARTERA_EN_PESOS}
+select coalesce(sum(valor), 0) / 1e6
+from en_pesos
+where lower(razon_social_agf) like '%' || lower(?) || '%'
 """
 
-# El patrimonio neto sale del estado de situación financiera (ESF) de cada fondo,
-# no de la cartera: es el «activo neto atribuible a los partícipes». Sirve para las
-# anclas de patrimonio —CMF y AFM lo publican—, que son otro camino hacia el mismo
-# perímetro que el total de inversiones.
+_SQL_INVERSIONES_MARCA = f"""
+with {_SQL_CARTERA_EN_PESOS}
+select coalesce(sum(valor), 0) / 1e6
+from en_pesos
+where lower(nombre_fondo) like '%' || lower(?) || '%'
+   or lower(razon_social_agf) like '%' || lower(?) || '%'
+"""
+
+# Participación de un conjunto de tipos de la Circular 1578 en la cartera del período.
+# El parámetro es la lista de tipos separada por comas, p. ej. "1,2,3" (deuda).
+_SQL_PCT_TIPOS = f"""
+with {_SQL_CARTERA_EN_PESOS},
+total as (select sum(valor) as valor from en_pesos)
+select 100 * coalesce(sum(en_pesos.valor), 0) / nullif((select valor from total), 0)
+from en_pesos
+where list_contains(string_split(?, ','), en_pesos.tipo_fondo)
+"""
+
 _SQL_PATRIMONIO = f"""
-select coalesce(sum(valor_miles_mf), 0) / 1e6
-from read_parquet('{SALIDAS / BALANCE_FONDOS}')
-where periodo = ? and codigo_cuenta = 'ActivoNetoAtribuibleALosParticipes'
+with filas as (
+    select upper(coalesce(moneda, 'CLP')) as moneda, valor_miles_mf as valor
+    from read_parquet('{SALIDAS / BALANCE_FONDOS}')
+    where periodo = ? and codigo_cuenta = 'ActivoNetoAtribuibleALosParticipes'
+),
+{_SQL_TASAS.strip()}
+select coalesce(sum({SQL_A_PESOS.format(moneda="filas.moneda", valor="filas.valor")}), 0) / 1e6
+from filas cross join cambio
 """
 
 METRICAS: dict[str, Metrica] = {
     "ffmm_inversiones_total": Metrica(
         clave="ffmm_inversiones_total",
-        descripcion="Suma de la cartera nacional y extranjera de todos los fondos mutuos del período.",
+        descripcion="Suma de la cartera nacional y extranjera de todos los fondos mutuos, convertida a pesos.",
         sql=_SQL_INVERSIONES,
-        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos", "macro_dolar_observado"),
-        periodos=3,
+        objetos=(
+            "ffmm_cartera_nacional",
+            "ffmm_cartera_extranjera",
+            "ffmm_registro_fondos",
+            "macro_dolar_observado",
+            "macro_euro_observado",
+        ),
+        periodos=4,
+        convierte_moneda=True,
     ),
     "ffmm_fondos_con_cartera": Metrica(
         clave="ffmm_fondos_con_cartera",
@@ -259,27 +280,57 @@ METRICAS: dict[str, Metrica] = {
     ),
     "ffmm_patrimonio_neto": Metrica(
         clave="ffmm_patrimonio_neto",
-        descripcion="Activo neto atribuible a los partícipes de todos los fondos del período, según el ESF.",
+        descripcion="Activo neto atribuible a los partícipes de todos los fondos, según el ESF, convertido a pesos.",
         sql=_SQL_PATRIMONIO,
-        objetos=("ffmm_balance",),
-        periodos=1,
+        objetos=("ffmm_balance", "macro_dolar_observado", "macro_euro_observado"),
+        periodos=3,
+        convierte_moneda=True,
     ),
     "ffmm_inversiones_marca": Metrica(
         clave="ffmm_inversiones_marca",
         descripcion="Cartera de los fondos cuya marca —nombre del fondo o razón social de la AGF— contiene el texto.",
         sql=_SQL_INVERSIONES_MARCA,
-        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos", "macro_dolar_observado"),
+        objetos=(
+            "ffmm_cartera_nacional",
+            "ffmm_cartera_extranjera",
+            "ffmm_registro_fondos",
+            "macro_dolar_observado",
+            "macro_euro_observado",
+        ),
         parametro=True,
         parametros=2,
-        periodos=3,
+        periodos=4,
+        convierte_moneda=True,
     ),
     "ffmm_inversiones_agf": Metrica(
         clave="ffmm_inversiones_agf",
         descripcion="Cartera total de los fondos de una AGF, buscada por texto en la razón social.",
         sql=_SQL_INVERSIONES_AGF,
-        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos", "macro_dolar_observado"),
+        objetos=(
+            "ffmm_cartera_nacional",
+            "ffmm_cartera_extranjera",
+            "ffmm_registro_fondos",
+            "macro_dolar_observado",
+            "macro_euro_observado",
+        ),
         parametro=True,
-        periodos=3,
+        periodos=4,
+        convierte_moneda=True,
+    ),
+    "ffmm_pct_tipos": Metrica(
+        clave="ffmm_pct_tipos",
+        descripcion="Participación en la cartera del período de los tipos de fondo indicados (Circular 1578), en %.",
+        sql=_SQL_PCT_TIPOS,
+        objetos=(
+            "ffmm_cartera_nacional",
+            "ffmm_cartera_extranjera",
+            "ffmm_registro_fondos",
+            "macro_dolar_observado",
+            "macro_euro_observado",
+        ),
+        parametro=True,
+        periodos=4,
+        convierte_moneda=True,
     ),
 }
 
@@ -446,6 +497,15 @@ def calcular(con, ancla: Ancla) -> Resultado:
     valor = None if fila is None else fila[0]
     if valor is None:
         return Resultado(ancla=ancla, valor_local=None, error="la métrica no devolvió valor")
+    if float(valor) == 0 and ancla.valor_publicado > 0:
+        # Un cero donde la fuente publica un monto no es una diferencia de datos: es la
+        # consulta apuntando a una cuenta, columna o período que no existe. Se declara rota
+        # en vez de publicarla como una diferencia de -100 %.
+        return Resultado(
+            ancla=ancla,
+            valor_local=None,
+            error="la métrica devolvió 0 y la fuente publica un valor positivo: revisa la consulta",
+        )
     return Resultado(ancla=ancla, valor_local=float(valor))
 
 

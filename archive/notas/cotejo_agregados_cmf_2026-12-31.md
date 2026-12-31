@@ -2,7 +2,7 @@
 
 **Motivo:** tenemos filas desagregadas (instrumento por instrumento, cuenta por cuenta) y la CMF publica de vez en cuando el mismo fenómeno ya sumado. Ese total es un ancla externa gratis: sirve para saber si nuestra suma calza y, cuando no calza, para saber cuánto y dónde.
 
-**Qué se construyó:** un registro de anclas declaradas a mano (`docs/reproducibilidad/agregados_cmf.csv`), un motor que recalcula cada ancla sobre los Parquet publicados y la compara con su tolerancia (`scripts/cotejar_agregados.py`), y dos artefactos regenerables (`docs/reproducibilidad/cotejo_agregados.csv` y `.md`). Flujo mensual: `.github/workflows/cotejo_agregados.yml`.
+**Qué se construyó:** el documento `docs/reproducibilidad/monedas.md` —la unidad de cada monto, dónde está declarada su moneda y cómo se pasa a pesos—, su inventario verificado (`scripts/auditar_monedas.py`), un registro de anclas declaradas a mano (`docs/reproducibilidad/agregados_cmf.csv`), un motor que recalcula cada ancla sobre los Parquet publicados y la compara con su tolerancia (`scripts/cotejar_agregados.py`), y dos artefactos regenerables (`docs/reproducibilidad/cotejo_agregados.csv` y `.md`). Flujo mensual: `.github/workflows/cotejo_agregados.yml`.
 
 **Qué se encontró:** el total de la industria de fondos mutuos estaba **11,3 % abajo** de lo publicado, y la causa era una sola: los fondos en dólares. Sus montos vienen en miles de dólares —así lo declara el diccionario del proyecto— y al sumarlos junto con los fondos en pesos quedaban contados como si fueran pesos. Convertidos, el total calza a **0,06 %**.
 
@@ -57,6 +57,52 @@ Estas comprobaciones se hicieron y no explicaban la diferencia; quedan escritas 
 Quedaba una fila que no calzaba de ninguna manera: «Security» vale $3.355 en la tabla de la CMF y nuestra AGF Security suma $94. No era un faltante de datos sino un desacuerdo de perímetro, y el perímetro es la **marca comercial**, no la razón social: los fondos de marca Security los administra Bice desde que la AGF Security entró en liquidación. Nuestro registro los atribuye —correctamente— a Bice.
 
 Buscando el texto en el nombre del fondo además de en la razón social, la fila se reproduce: **$3.326 contra $3.355, −0,88 %** (marca Security bajo Bice, $3.231, más los $94 de la AGF Security que sigue con cartera). El ancla queda como `aproximada`, con la heurística declarada: si la marca cambia de dueño, deja de calzar y conviene volver a mirarla. De paso, la fila «Bice» del informe también sube con la conversión ($5.553 nuestros contra $5.500 suyos, +1,0 %), lo que confirma que no nos faltaban fondos de Bice: los teníamos, con otro nombre.
+
+## La causa se repite en otra fuente y en otra fecha
+
+Una explicación que solo sirve para el número que la motivó no es una explicación. Se buscaron las
+mismas cifras en otro lugar:
+
+- **Composición por tipo de fondo (jun-2025, CMF).** El informe dice que la deuda es el 64,9 % de
+  las inversiones y la libre inversión el 28,4 %. Nuestro cálculo convertido da **64,91 % y 28,52 %**.
+  Sin convertir habría dado 66,7 % y 26,3 %: el error de moneda no solo movía el total, también
+  movía la mezcla, porque los fondos en dólares son casi todos de libre inversión.
+- **Inversiones al cierre de diciembre de 2025 (AFM, otra fuente).** La AFM publica el patrimonio
+  efectivamente invertido en **89.515,5 miles de millones**; nuestra cartera convertida da
+  **89.200,2 (−0,35 %)**. Sin convertir quedaba en 79.713, la misma brecha de 11 % que en junio.
+- **Patrimonio al cierre de diciembre de 2025 (AFM y ESF).** El patrimonio efectivo promedio de la
+  AFM es **90.392,5** y nuestro activo neto atribuible a los partícipes, convertido, **89.076,6
+  (−1,46 %)**. Antes de convertir la diferencia era −12,1 %. Acá la tabla es otra —el estado de
+  situación financiera, no la cartera— y la moneda vuelve a estar en la columna `moneda` de cada
+  fila: la misma lección, en otro lugar del proyecto. Queda declarada como ancla `aproximada` porque
+  la AFM publica un promedio mensual y nuestro ESF es una foto al cierre.
+
+Son cuatro anclas nuevas (dos de composición, dos de la AFM) y las once del registro calzan.
+
+## El documento que faltaba: la moneda de los montos
+
+La lección no servía si quedaba en esta nota. Quedó en `docs/reproducibilidad/monedas.md`, con un
+inventario que se regenera y una guardia que falla. Lo que el inventario dejó a la vista:
+
+- **Dieciséis objetos con moneda variable y veintinueve con unidad fija.** Los casos con moneda
+  variable son los que importan: `ffmm_balance` y `ffmm_resultados` (columna `moneda` por fila),
+  `fi_balance` y `fi_resultados` (USD, CLP, EUR), las carteras de fondos mutuos y de fondos de
+  inversión (moneda funcional en el registro de cada industria) y las carteras de seguros.
+- **En seguros la trampa es la inversa.** `moneda` dice en qué moneda está emitido el instrumento y
+  el monto ya está en pesos: convertir `valor_razonable_m_clp` por `moneda` sería el error opuesto.
+  Solo las columnas sin sufijo (`monto`, `_monto`) van en la moneda de la fila. Aparecen divisas de
+  medio mundo (GBP, MXN, BRL, COP, PEN, CAD, KRW…) y también dos códigos que no son de nadie (`YY`,
+  `DA`), listados para que alguien los mire en el archivo original.
+- **Fondos de inversión tiene el mismo problema que los mutuos, en chico:** 2,6 en PROM que son
+  ~2.400 millones de pesos, y un fondo en pesos colombianos.
+- **Un hueco de publicación.** La moneda funcional del fondo mutuo no está publicada en
+  `ffmm_maestro`: la usamos desde el registro interno. Quien sume `ffmm_cartera_nacional` con el
+  catálogo publicado no puede saber cuál de los 94 fondos en dólares está sumando. Conviene
+  publicarla como columna del registro (o al menos documentarla en la ficha del objeto).
+
+La guardia también atrapó un error real mientras se escribía: la métrica de patrimonio apuntaba a
+una cuenta mal escrita (`...Participipes`) y devolvía **0**. El cotejo ahora trata un cero donde la
+fuente publica un positivo como consulta rota, no como diferencia de −100 %.
 
 ## Lo que queda abierto
 

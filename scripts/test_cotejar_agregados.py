@@ -52,7 +52,9 @@ class RegistroTest(unittest.TestCase):
     def test_registro_publicado_declara_fuente_y_periodo(self):
         for a in c.leer_registro():
             self.assertTrue(a.fuente, a.id)
-            self.assertTrue(a.url_publicacion.startswith("https://"), a.id)
+            # Algunas fuentes publican su informe solo por http (la AFM, por ejemplo): lo que se
+            # exige es una URL absoluta que se pueda volver a abrir, no el esquema.
+            self.assertTrue(a.url_publicacion.startswith(("https://", "http://")), a.id)
             self.assertTrue(c._periodo_valido(a.periodo), a.id)
             self.assertIn(a.comparabilidad, c.COMPARABILIDADES, a.id)
 

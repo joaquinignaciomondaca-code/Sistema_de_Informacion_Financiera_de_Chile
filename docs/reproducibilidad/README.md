@@ -37,6 +37,8 @@ un número externo:
 
 | Archivo | Qué trae y de dónde sale |
 |---|---|
+| `monedas.md` | El documento de la unidad de los montos: qué trae cada tabla, dónde está declarada su moneda y cómo se pasa a pesos. Se lee **antes** de sumar cualquier columna de plata. |
+| `monedas.csv` | El inventario que respalda ese documento: una fila por objeto con montos, su grupo de moneda y los códigos que aparecen de verdad en los datos. |
 | `agregados_cmf_ffmm_tabla3_2025-06.csv` | La tabla 3 del informe de la CMF transcrita a mano (AGF, patrón local, tipo de fondo, monto y partícipes), para desagregar la diferencia por categoría. |
 | `agregados_cmf.csv` | El **registro de anclas**: cada fila es un número que la fuente publica agregado (un total de industria, un conteo de entidades) con su período, unidad, fuente, URL, fecha y tolerancia. Se escribe a mano; una ancla no se inventa. |
 | `cotejo_agregados.csv` | Una fila por ancla: lo publicado, lo recalculado sobre los Parquet publicados, la diferencia absoluta y relativa, el veredicto (`calza`, `difiere`, `no_comparable`, `no_calculable`) y la métrica usada. |
@@ -73,6 +75,22 @@ declarada: con el promedio del mes el mismo total queda en −0,04 %.
 `agregados_cmf_ffmm_tabla3_2025-06.csv` conserva la transcripción de la tabla 3 del
 informe de la CMF (monto y partícipes por AGF y tipo de Circular 1578): fue lo que
 localizó la causa, porque los tipos sin tramo en dólares calzaban al decimal y los otros no.
+
+### La moneda también se verifica
+
+`scripts/auditar_monedas.py` mantiene el registro de grupos de moneda: cada objeto con montos se
+declara en `unidad_columna` (la fila trae su moneda), `unidad_registro` (el monto va en miles de la
+moneda funcional de la entidad), `instrumento` (la columna `moneda` describe el instrumento y el
+monto ya está en pesos), `fija_clp`/`fija_uf` (la unidad está en el nombre) o `no_monetaria`. El
+script lee los Parquet y **falla** si un objeto con montos no está declarado o si en una tabla donde
+la moneda es la unidad del monto aparece un código que la regla no conoce; avisa cuando una divisa
+no tiene serie de tipo de cambio en el proyecto (COP, BRL, GBP…) o cuando un objeto declarado no
+tiene Parquet publicado.
+
+```
+python3 scripts/auditar_monedas.py            # verifica; sale 1 si hay algo sin declarar
+python3 scripts/auditar_monedas.py --escribir  # regenera monedas.csv y la sección del .md
+```
 
 El cotejo no certifica calidad: un ancla que calza muestra que dos caminos independientes
 hacia el mismo fenómeno llegan al mismo número, y una que no calza deja la diferencia a la

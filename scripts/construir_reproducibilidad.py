@@ -42,6 +42,7 @@ Uso:
     python3 scripts/construir_reproducibilidad.py           # escribe los archivos
     python3 scripts/construir_reproducibilidad.py --check   # falla si están desactualizados
 """
+
 from __future__ import annotations
 
 import argparse
@@ -125,17 +126,19 @@ def diccionario_csv(tablas: list[dict]) -> str:
     filas = []
     for tabla in tablas:
         for col in tabla.get("columnas", []) or []:
-            filas.append([
-                tabla.get("name", ""),
-                tabla.get("viewName", ""),
-                tabla.get("sector", ""),
-                tabla.get("norma", ""),
-                col.get("name", ""),
-                col.get("type", ""),
-                col.get("role", ""),
-                (col.get("significado", "") or "").replace("\n", " ").strip(),
-                col.get("contable", ""),
-            ])
+            filas.append(
+                [
+                    tabla.get("name", ""),
+                    tabla.get("viewName", ""),
+                    tabla.get("sector", ""),
+                    tabla.get("norma", ""),
+                    col.get("name", ""),
+                    col.get("type", ""),
+                    col.get("role", ""),
+                    (col.get("significado", "") or "").replace("\n", " ").strip(),
+                    col.get("contable", ""),
+                ]
+            )
     return csv_texto(
         ["tabla", "vista", "sector", "norma", "columna", "tipo", "rol", "significado", "criterio_contable"],
         filas,
@@ -190,15 +193,17 @@ def inventario() -> str:
             sector = partes[0] if len(partes) > 1 else ""
             tabla = partes[1] if len(partes) > 2 else os.path.splitext(nombre)[0]
             periodo = os.path.splitext(nombre)[0] if len(partes) > 2 and nombre.endswith(".parquet") else ""
-            filas.append([
-                rel,
-                sector,
-                tabla,
-                periodo,
-                os.path.getsize(ruta),
-                sha256(ruta),
-                "" if filas_parquet(ruta) is None else filas_parquet(ruta),
-            ])
+            filas.append(
+                [
+                    rel,
+                    sector,
+                    tabla,
+                    periodo,
+                    os.path.getsize(ruta),
+                    sha256(ruta),
+                    "" if filas_parquet(ruta) is None else filas_parquet(ruta),
+                ]
+            )
     filas.sort()
     return csv_texto(["archivo", "sector", "tabla", "periodo", "bytes", "sha256", "filas"], filas)
 
@@ -248,7 +253,9 @@ def validacion(tablas_diccionario: list[dict]) -> str:
         try:
             datos = leer_json(os.path.join(actual, "manifest.json"))
         except Exception as exc:
-            print(f"aviso: manifiesto ilegible omitido ({os.path.join(actual, 'manifest.json')}): {type(exc).__name__}: {exc}")
+            print(
+                f"aviso: manifiesto ilegible omitido ({os.path.join(actual, 'manifest.json')}): {type(exc).__name__}: {exc}"
+            )
             continue
         periodos = datos.get("periodos") if isinstance(datos, dict) else None
         if not isinstance(periodos, dict):
@@ -286,9 +293,7 @@ def validacion(tablas_diccionario: list[dict]) -> str:
                     manifiesto_tabla = {}
         periodos_publicados = manifiesto_tabla.get("periodos")
         if isinstance(periodos_publicados, (list, dict)):
-            periodos_publicados = sorted(
-                str(p).strip() for p in periodos_publicados if str(p).strip()
-            )
+            periodos_publicados = sorted(str(p).strip() for p in periodos_publicados if str(p).strip())
         else:
             periodos_publicados = []
 
@@ -305,32 +310,51 @@ def validacion(tablas_diccionario: list[dict]) -> str:
             encontrados = re.findall(patron_periodo, corte)
             if encontrados:
                 extremos = [encontrados[0], encontrados[-1]]
-        primer_periodo = info["desde"] if info else (
-            periodos_publicados[0] if periodos_publicados else (extremos[0] if extremos else "")
+        primer_periodo = (
+            info["desde"]
+            if info
+            else (periodos_publicados[0] if periodos_publicados else (extremos[0] if extremos else ""))
         )
-        ultimo_periodo = info["hasta"] if info else (
-            periodos_publicados[-1] if periodos_publicados else (extremos[-1] if extremos else "")
+        ultimo_periodo = (
+            info["hasta"]
+            if info
+            else (periodos_publicados[-1] if periodos_publicados else (extremos[-1] if extremos else ""))
         )
         cantidad_periodos = info["periodos"] if info else (len(periodos_publicados) or "")
-        filas.append([
-            tabla.get("name", ""),
-            vista,
-            sector,
-            tabla.get("norma", ""),
-            tabla.get("modo", ""),
-            tabla.get("ultima_actualizacion", ""),
-            primer_periodo,
-            ultimo_periodo,
-            corte,
-            cantidad_periodos,
-            info["filas"] if info else tabla.get("registros_reales", ""),
-            tabla.get("file_parquet", ""),
-            (doc.get("origen") or tabla.get("origen", "")).replace("\n", " ").strip(),
-        ])
+        filas.append(
+            [
+                tabla.get("name", ""),
+                vista,
+                sector,
+                tabla.get("norma", ""),
+                tabla.get("modo", ""),
+                tabla.get("ultima_actualizacion", ""),
+                primer_periodo,
+                ultimo_periodo,
+                corte,
+                cantidad_periodos,
+                info["filas"] if info else tabla.get("registros_reales", ""),
+                tabla.get("file_parquet", ""),
+                (doc.get("origen") or tabla.get("origen", "")).replace("\n", " ").strip(),
+            ]
+        )
     filas.sort()
     return csv_texto(
-        ["tabla", "vista", "sector", "norma", "modo", "ultima_actualizacion",
-         "primer_periodo", "ultimo_periodo", "rango_periodo", "periodos", "registros", "archivo", "fuente"],
+        [
+            "tabla",
+            "vista",
+            "sector",
+            "norma",
+            "modo",
+            "ultima_actualizacion",
+            "primer_periodo",
+            "ultimo_periodo",
+            "rango_periodo",
+            "periodos",
+            "registros",
+            "archivo",
+            "fuente",
+        ],
         filas,
     )
 
@@ -370,6 +394,73 @@ complementarios para inspeccionar archivos y cobertura.
 La coincidencia indica que el archivo coincide con el artefacto descrito en este
 inventario. No demuestra que su contenido sea semánticamente correcto ni que una
 versión anterior siga disponible en el hosting.
+
+## Cotejo con lo que la fuente publica agregada
+
+Los tres archivos anteriores describen la publicación. Estos tres la contrastan con
+un número externo:
+
+| Archivo | Qué trae y de dónde sale |
+|---|---|
+| `monedas.md` | El documento de la unidad de los montos: qué trae cada tabla, dónde está declarada su moneda y cómo se pasa a pesos. Se lee **antes** de sumar cualquier columna de plata. |
+| `monedas.csv` | El inventario que respalda ese documento: una fila por objeto con montos, su grupo de moneda y los códigos que aparecen de verdad en los datos. |
+| `agregados_cmf_ffmm_tabla3_2025-06.csv` | La tabla 3 del informe de la CMF transcrita a mano (AGF, patrón local, tipo de fondo, monto y partícipes), para desagregar la diferencia por categoría. |
+| `agregados_cmf.csv` | El **registro de anclas**: cada fila es un número que la fuente publica agregado (un total de industria, un conteo de entidades) con su período, unidad, fuente, URL, fecha y tolerancia. Se escribe a mano; una ancla no se inventa. |
+| `cotejo_agregados.csv` | Una fila por ancla: lo publicado, lo recalculado sobre los Parquet publicados, la diferencia absoluta y relativa, el veredicto (`calza`, `difiere`, `no_comparable`, `no_calculable`) y la métrica usada. |
+| `cotejo_agregados.md` | El mismo cotejo en Markdown, con las diferencias abiertas explicadas una por una y el perímetro declarado de cada ancla. |
+
+Se generan con:
+
+```
+python3 scripts/cotejar_agregados.py             # escribe los dos artefactos
+python3 scripts/cotejar_agregados.py --check      # sólo valida el registro de anclas
+python3 scripts/cotejar_agregados.py --estricto   # sale 1 si un ancla queda fuera de tolerancia
+```
+
+`comparabilidad` distingue tres casos, y la distinción es el punto: `directa` (mismo
+concepto, misma unidad, mismo perímetro), `aproximada` (mismo concepto con un perímetro
+que no calza exacto, explicado en `nota`) y `no_comparable` (el desacuerdo de perímetro
+es conocido y el ancla se conserva como detector, no como prueba). Una diferencia en un
+ancla `directa` es una pregunta sobre los datos; en una `aproximada`, sobre el perímetro.
+Hoy las siete anclas de fondos mutuos calzan y ninguna queda en `no_comparable`: la de
+Security pasó a `aproximada` cuando la métrica por marca —que busca el texto en el nombre
+del fondo y no solo en la AGF— reprodujo la fila con 0,9 % de diferencia.
+
+### Sumar montos entre fondos exige convertir la moneda
+
+`valorizacion_miles_mf` viene en miles de la **moneda funcional del fondo**, y en el
+registro conviven dos: `$$` (pesos) y `PROM` (dólar, codificación SEIL). Sumar la columna
+entre fondos sin mirar la moneda mezcla unidades y deja el total de la industria mutua
+**11 % abajo**; es la primera diferencia que encontró este cotejo. Por eso las métricas de
+monto del motor convierten los fondos en dólares con el dólar observado del cierre del
+período (`macro/macro_dolar_observado.parquet`, ya publicado en el proyecto). Con eso el
+total de junio de 2025 queda en +0,06 % de lo que publica la CMF. La tasa es una decisión
+declarada: con el promedio del mes el mismo total queda en −0,04 %.
+
+`agregados_cmf_ffmm_tabla3_2025-06.csv` conserva la transcripción de la tabla 3 del
+informe de la CMF (monto y partícipes por AGF y tipo de Circular 1578): fue lo que
+localizó la causa, porque los tipos sin tramo en dólares calzaban al decimal y los otros no.
+
+### La moneda también se verifica
+
+`scripts/auditar_monedas.py` mantiene el registro de grupos de moneda: cada objeto con montos se
+declara en `unidad_columna` (la fila trae su moneda), `unidad_registro` (el monto va en miles de la
+moneda funcional de la entidad), `instrumento` (la columna `moneda` describe el instrumento y el
+monto ya está en pesos), `fija_clp`/`fija_uf` (la unidad está en el nombre) o `no_monetaria`. El
+script lee los Parquet y **falla** si un objeto con montos no está declarado o si en una tabla donde
+la moneda es la unidad del monto aparece un código que la regla no conoce; avisa cuando una divisa
+no tiene serie de tipo de cambio en el proyecto (COP, BRL, GBP…) o cuando un objeto declarado no
+tiene Parquet publicado.
+
+```
+python3 scripts/auditar_monedas.py            # verifica; sale 1 si hay algo sin declarar
+python3 scripts/auditar_monedas.py --escribir  # regenera monedas.csv y la sección del .md
+```
+
+El cotejo no certifica calidad: un ancla que calza muestra que dos caminos independientes
+hacia el mismo fenómeno llegan al mismo número, y una que no calza deja la diferencia a la
+vista con su magnitud. El detalle del primer ejercicio —qué se descartó y qué queda
+abierto— está en [`archive/notas/cotejo_agregados_cmf_2026-12-31.md`](../../archive/notas/cotejo_agregados_cmf_2026-12-31.md).
 
 ## Alcance y límites
 
