@@ -133,8 +133,20 @@ class RegistroTest(unittest.TestCase):
         # Si una métrica declara mal cuántas veces enlaza el período, DuckDB falla en
         # tiempo de ejecución y el ancla queda «no calculable» sin decir por qué.
         for metrica in c.METRICAS.values():
-            esperados = metrica.periodos + (1 if metrica.parametro else 0)
+            esperados = metrica.periodos + (metrica.parametros if metrica.parametro else 0)
             self.assertEqual(metrica.sql.count("?"), esperados, metrica.clave)
+
+    def test_el_codigo_de_dolar_del_registro_esta_contemplado(self):
+        # El registro marca los fondos en dólares con PROM (codificación SEIL). Si la lista
+        # de monedas a convertir no lo incluye, el total de la industria vuelve a quedar ~11 %
+        # abajo sin que ninguna prueba falle: la suma mezclaría monedas en silencio.
+        self.assertIn("PROM", c.MONEDAS_DOLAR)
+
+    def test_las_metricas_de_monto_convierten_la_moneda(self):
+        for clave in ("ffmm_inversiones_total", "ffmm_inversiones_agf"):
+            sql = c.METRICAS[clave].sql
+            self.assertIn(c.DOLAR_OBSERVADO.split("/")[-1], sql, clave)
+            self.assertIn("moneda", sql.lower(), clave)
 
     def test_cada_metrica_declara_objetos_del_contrato(self):
         for metrica in c.METRICAS.values():

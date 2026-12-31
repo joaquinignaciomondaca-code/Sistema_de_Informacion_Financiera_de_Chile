@@ -37,6 +37,7 @@ un número externo:
 
 | Archivo | Qué trae y de dónde sale |
 |---|---|
+| `agregados_cmf_ffmm_tabla3_2025-06.csv` | La tabla 3 del informe de la CMF transcrita a mano (AGF, patrón local, tipo de fondo, monto y partícipes), para desagregar la diferencia por categoría. |
 | `agregados_cmf.csv` | El **registro de anclas**: cada fila es un número que la fuente publica agregado (un total de industria, un conteo de entidades) con su período, unidad, fuente, URL, fecha y tolerancia. Se escribe a mano; una ancla no se inventa. |
 | `cotejo_agregados.csv` | Una fila por ancla: lo publicado, lo recalculado sobre los Parquet publicados, la diferencia absoluta y relativa, el veredicto (`calza`, `difiere`, `no_comparable`, `no_calculable`) y la métrica usada. |
 | `cotejo_agregados.md` | El mismo cotejo en Markdown, con las diferencias abiertas explicadas una por una y el perímetro declarado de cada ancla. |
@@ -54,6 +55,24 @@ concepto, misma unidad, mismo perímetro), `aproximada` (mismo concepto con un p
 que no calza exacto, explicado en `nota`) y `no_comparable` (el desacuerdo de perímetro
 es conocido y el ancla se conserva como detector, no como prueba). Una diferencia en un
 ancla `directa` es una pregunta sobre los datos; en una `aproximada`, sobre el perímetro.
+Hoy las siete anclas de fondos mutuos calzan y ninguna queda en `no_comparable`: la de
+Security pasó a `aproximada` cuando la métrica por marca —que busca el texto en el nombre
+del fondo y no solo en la AGF— reprodujo la fila con 0,9 % de diferencia.
+
+### Sumar montos entre fondos exige convertir la moneda
+
+`valorizacion_miles_mf` viene en miles de la **moneda funcional del fondo**, y en el
+registro conviven dos: `$$` (pesos) y `PROM` (dólar, codificación SEIL). Sumar la columna
+entre fondos sin mirar la moneda mezcla unidades y deja el total de la industria mutua
+**11 % abajo**; es la primera diferencia que encontró este cotejo. Por eso las métricas de
+monto del motor convierten los fondos en dólares con el dólar observado del cierre del
+período (`macro/macro_dolar_observado.parquet`, ya publicado en el proyecto). Con eso el
+total de junio de 2025 queda en +0,06 % de lo que publica la CMF. La tasa es una decisión
+declarada: con el promedio del mes el mismo total queda en −0,04 %.
+
+`agregados_cmf_ffmm_tabla3_2025-06.csv` conserva la transcripción de la tabla 3 del
+informe de la CMF (monto y partícipes por AGF y tipo de Circular 1578): fue lo que
+localizó la causa, porque los tipos sin tramo en dólares calzaban al decimal y los otros no.
 
 El cotejo no certifica calidad: un ancla que calza muestra que dos caminos independientes
 hacia el mismo fenómeno llegan al mismo número, y una que no calza deja la diferencia a la

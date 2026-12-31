@@ -100,14 +100,16 @@ CARTERA_NACIONAL = "ffmm/cartera_nacional/*.parquet"
 CARTERA_EXTRANJERA = "ffmm/cartera_extranjera/*.parquet"
 REGISTRO_FONDOS = "ffmm/ffmm_registro_fondos.parquet"
 BALANCE_FONDOS = "ffmm/ffmm_balance/*.parquet"
+DOLAR_OBSERVADO = "macro/macro_dolar_observado.parquet"
 
 
 @dataclass(frozen=True)
 class Metrica:
     """Una suma (o conteo) nuestro, declarada como SQL sobre los Parquet publicados.
 
-    El SQL recibe, en orden, el período (`?`) y —si `parametro` está en True— el
-    texto a buscar (`?`). Devuelve un único número en la unidad del registro.
+    El SQL recibe, en orden, el período (`?`, tantas veces como `periodos`) y —si
+    `parametro` está en True— el texto a buscar (`?`, tantas veces como `parametros`).
+    Devuelve un único número en la unidad del registro.
     """
 
     clave: str
@@ -115,23 +117,60 @@ class Metrica:
     sql: str
     objetos: tuple[str, ...]
     parametro: bool = False
+    parametros: int = 1
     periodos: int = 2
 
 
-# La cartera de cada fondo se publica en dos tablas (emisores nacionales y
-# extranjeros) con la misma unidad: miles de pesos. Se suman y se llevan a miles
-# de millones de pesos (1e6 miles de pesos = 1e9 pesos).
-_SQL_INVERSIONES = f"""
-with filas as (
-    select valorizacion_miles_mf as valor
+# La cartera de cada fondo no está en una sola unidad: viene en miles de la moneda
+# funcional del fondo, y en el registro hay dos monedas ($$ pesos y PROM dólar, según
+# el diccionario publicado). Sumar sin convertir mezcla unidades: los fondos en dólares
+# —los money market en dólares, que no son chicos— quedan subestimados por un factor
+# igual al tipo de cambio (≈936 en 2025), y el total de la industria aparece ~11 % bajo.
+# Se detectó cotejando contra la CMF; ver archive/notas/cotejo_agregados_cmf_2026-12-31.md.
+#
+# Por eso los montos se convierten a pesos con el dólar observado del cierre del
+# período, que ya está publicado en el proyecto (macro_dolar_observado). Las monedas
+# que no son dólar se dejan tal cual: en los datos disponibles no hay más, y suponer
+# una conversión que no está en el archivo sería inventar.
+MONEDAS_DOLAR = ("PROM", "US$", "USD")
+
+_SQL_CARTERA_EN_PESOS = f"""
+cartera as (
+    select run_fondo, valorizacion_miles_mf as valor
     from read_parquet('{SALIDAS / CARTERA_NACIONAL}')
     where periodo = ?
     union all
-    select valorizacion_miles_mf as valor
+    select run_fondo, valorizacion_miles_mf as valor
     from read_parquet('{SALIDAS / CARTERA_EXTRANJERA}')
     where periodo = ?
+),
+moneda as (
+    select run_fondo, any_value(upper(moneda)) as moneda
+    from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
+    group by 1
+),
+cambio as (
+    select dolar_observado_clp_por_usd as clp_por_usd
+    from read_parquet('{SALIDAS / DOLAR_OBSERVADO}')
+    where periodo = ?
+    order by fecha desc
+    limit 1
+),
+en_pesos as (
+    select case
+               when moneda.moneda in ('PROM', 'US$', 'USD') then cartera.valor * coalesce(cambio.clp_por_usd, 1)
+               else cartera.valor
+           end as valor,
+           cartera.run_fondo
+    from cartera
+    left join moneda using (run_fondo)
+    cross join cambio
 )
-select coalesce(sum(valor), 0) / 1e6 from filas
+"""
+
+_SQL_INVERSIONES = f"""
+with {_SQL_CARTERA_EN_PESOS}
+select coalesce(sum(valor), 0) / 1e6 from en_pesos
 """
 
 _SQL_FONDOS = f"""
@@ -157,25 +196,34 @@ select count(distinct agf.razon_social_agf)
 from fondos join agf using (run_fondo)
 """
 
+# La CMF agrupa por administradora, y una administradora puede no coincidir con la marca
+# comercial: los fondos de marca Security los administra Bice desde que la AGF Security
+# entró en liquidación. Para esas filas se busca el texto en el nombre del fondo además de
+# en la razón social; es una heurística declarada como tal, no una atribución legal.
+_SQL_INVERSIONES_MARCA = f"""
+with {_SQL_CARTERA_EN_PESOS},
+fondo as (
+    select run_fondo,
+           any_value(razon_social_agf) as razon_social_agf,
+           any_value(nombre_fondo) as nombre_fondo
+    from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
+    group by 1
+)
+select coalesce(sum(en_pesos.valor), 0) / 1e6
+from en_pesos join fondo using (run_fondo)
+where lower(fondo.nombre_fondo) like '%' || lower(?) || '%'
+   or lower(fondo.razon_social_agf) like '%' || lower(?) || '%'
+"""
+
 _SQL_INVERSIONES_AGF = f"""
-with valores as (
-    select run_fondo, sum(valor) as valor from (
-        select run_fondo, valorizacion_miles_mf as valor
-        from read_parquet('{SALIDAS / CARTERA_NACIONAL}')
-        where periodo = ?
-        union all
-        select run_fondo, valorizacion_miles_mf as valor
-        from read_parquet('{SALIDAS / CARTERA_EXTRANJERA}')
-        where periodo = ?
-    ) group by 1
-),
+with {_SQL_CARTERA_EN_PESOS},
 agf as (
     select run_fondo, any_value(razon_social_agf) as razon_social_agf
     from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
     group by 1
 )
-select coalesce(sum(valores.valor), 0) / 1e6
-from valores join agf using (run_fondo)
+select coalesce(sum(en_pesos.valor), 0) / 1e6
+from en_pesos join agf using (run_fondo)
 where lower(agf.razon_social_agf) like '%' || lower(?) || '%'
 """
 
@@ -194,7 +242,8 @@ METRICAS: dict[str, Metrica] = {
         clave="ffmm_inversiones_total",
         descripcion="Suma de la cartera nacional y extranjera de todos los fondos mutuos del período.",
         sql=_SQL_INVERSIONES,
-        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera"),
+        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos", "macro_dolar_observado"),
+        periodos=3,
     ),
     "ffmm_fondos_con_cartera": Metrica(
         clave="ffmm_fondos_con_cartera",
@@ -215,12 +264,22 @@ METRICAS: dict[str, Metrica] = {
         objetos=("ffmm_balance",),
         periodos=1,
     ),
+    "ffmm_inversiones_marca": Metrica(
+        clave="ffmm_inversiones_marca",
+        descripcion="Cartera de los fondos cuya marca —nombre del fondo o razón social de la AGF— contiene el texto.",
+        sql=_SQL_INVERSIONES_MARCA,
+        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos", "macro_dolar_observado"),
+        parametro=True,
+        parametros=2,
+        periodos=3,
+    ),
     "ffmm_inversiones_agf": Metrica(
         clave="ffmm_inversiones_agf",
         descripcion="Cartera total de los fondos de una AGF, buscada por texto en la razón social.",
         sql=_SQL_INVERSIONES_AGF,
-        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos"),
+        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos", "macro_dolar_observado"),
         parametro=True,
+        periodos=3,
     ),
 }
 
@@ -379,7 +438,7 @@ def calcular(con, ancla: Ancla) -> Resultado:
     """Evalúa la métrica del ancla contra los Parquet publicados."""
     parametros: list[str] = [ancla.periodo] * ancla.metrica.periodos
     if ancla.metrica.parametro:
-        parametros.append(ancla.parametro)
+        parametros.extend([ancla.parametro] * ancla.metrica.parametros)
     try:
         fila = con.execute(ancla.metrica.sql, parametros).fetchone()
     except Exception as exc:  # cualquier fallo de datos o de esquema deja el ancla sin calcular
