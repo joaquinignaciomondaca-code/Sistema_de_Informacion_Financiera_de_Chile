@@ -1,0 +1,590 @@
+#!/usr/bin/env python3
+"""Cotejo de lo que la fuente publica agregado contra lo que tenemos desagregado.
+
+Las tablas del proyecto salen de los archivos que cada entidad reporta a la CMF
+(fila por instrumento, fila por cuenta). La CMF, de vez en cuando, publica el
+mismo fenómeno ya sumado: un total de industria en un informe, una serie en BEST+.
+Ese total es un ancla externa gratis: si nuestra suma desagregada no se le acerca,
+o el perímetro no es el mismo o perdimos filas en la extracción.
+
+Este script no adivina: cruza un registro de anclas declaradas a mano
+(`docs/reproducibilidad/agregados_cmf.csv`, con fuente, URL, período y tolerancia)
+contra un cálculo explícito sobre los Parquet publicados, y deja el resultado en
+`docs/reproducibilidad/cotejo_agregados.csv` y `.md`.
+
+Tres decisiones que conviene leer antes de agregar un ancla:
+
+  * **Comparabilidad declarada.** Cada ancla dice si es `directa` (mismo concepto,
+    misma unidad, mismo perímetro) o `aproximada` (mismo concepto con un perímetro
+    que no calza exacto: por ejemplo «fondos inscritos» contra «fondos con cartera
+    reportada»). Una diferencia en un ancla `aproximada` no es un error de datos:
+    es una pregunta sobre el perímetro, y la columna `nota` del registro debe decir
+    cuál.
+  * **Tolerancia por ancla.** `tolerancia_rel` es relativa y explícita. Un total de
+    industria admite 1 %; un conteo de entidades, 5-10 %.
+  * **Unidades en el registro, no en el código.** El SQL de cada métrica devuelve el
+    valor en la unidad que declara el registro (`unidad`), para que la comparación
+    sea número contra número. Las valorizaciones de cartera vienen en miles de
+    pesos: dividir por 1e6 las deja en miles de millones de pesos.
+
+Veredictos: `calza` (dentro de tolerancia), `difiere` (fuera), `no_calculable`
+(la métrica no se pudo evaluar: falta el Parquet, el período o la columna).
+
+Uso:
+    python3 scripts/cotejar_agregados.py             # escribe CSV y MD, informa
+    python3 scripts/cotejar_agregados.py --check      # sólo valida el registro (CI)
+    python3 scripts/cotejar_agregados.py --estricto    # sale 1 si algo no calza
+
+`--check` comprueba la estructura del registro (IDs únicos, métricas conocidas,
+períodos y números legibles) y sale 0 aunque haya diferencias: publicar una
+diferencia es información, no una falla de CI. `--estricto` es para cuando ya se
+acordó que un ancla debe calzar y se quiere que el build falle si deja de hacerlo.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+DOCS = RAIZ / "docs"
+SALIDAS = DOCS / "outputs"
+REPRO = DOCS / "reproducibilidad"
+REGISTRO = REPRO / "agregados_cmf.csv"
+CSV_SALIDA = REPRO / "cotejo_agregados.csv"
+MD_SALIDA = REPRO / "cotejo_agregados.md"
+
+CAMPOS_REGISTRO = (
+    "id",
+    "sector",
+    "metrica",
+    "parametro",
+    "periodo",
+    "valor_publicado",
+    "unidad",
+    "comparabilidad",
+    "fuente",
+    "url_publicacion",
+    "fecha_publicacion",
+    "tolerancia_rel",
+    "nota",
+)
+
+CAMPOS_SALIDA = (
+    "id",
+    "sector",
+    "metrica",
+    "parametro",
+    "periodo",
+    "unidad",
+    "comparabilidad",
+    "valor_publicado",
+    "valor_local",
+    "diferencia",
+    "diferencia_rel",
+    "tolerancia_rel",
+    "veredicto",
+    "fuente",
+    "url_publicacion",
+)
+
+VEREDICTOS = ("calza", "difiere", "no_comparable", "no_calculable")
+COMPARABILIDADES = ("directa", "aproximada", "no_comparable")
+
+# Rutas relativas a docs/outputs/. Se declaran acá para que el SQL de cada métrica
+# se lea de un vistazo y para que un rename de carpeta rompa en un solo lugar.
+CARTERA_NACIONAL = "ffmm/cartera_nacional/*.parquet"
+CARTERA_EXTRANJERA = "ffmm/cartera_extranjera/*.parquet"
+REGISTRO_FONDOS = "ffmm/ffmm_registro_fondos.parquet"
+
+
+@dataclass(frozen=True)
+class Metrica:
+    """Una suma (o conteo) nuestro, declarada como SQL sobre los Parquet publicados.
+
+    El SQL recibe, en orden, el período (`?`) y —si `parametro` está en True— el
+    texto a buscar (`?`). Devuelve un único número en la unidad del registro.
+    """
+
+    clave: str
+    descripcion: str
+    sql: str
+    objetos: tuple[str, ...]
+    parametro: bool = False
+
+
+# La cartera de cada fondo se publica en dos tablas (emisores nacionales y
+# extranjeros) con la misma unidad: miles de pesos. Se suman y se llevan a miles
+# de millones de pesos (1e6 miles de pesos = 1e9 pesos).
+_SQL_INVERSIONES = f"""
+with filas as (
+    select valorizacion_miles_mf as valor
+    from read_parquet('{SALIDAS / CARTERA_NACIONAL}')
+    where periodo = ?
+    union all
+    select valorizacion_miles_mf as valor
+    from read_parquet('{SALIDAS / CARTERA_EXTRANJERA}')
+    where periodo = ?
+)
+select coalesce(sum(valor), 0) / 1e6 from filas
+"""
+
+_SQL_FONDOS = f"""
+select count(distinct run_fondo) from (
+    select run_fondo from read_parquet('{SALIDAS / CARTERA_NACIONAL}') where periodo = ?
+    union
+    select run_fondo from read_parquet('{SALIDAS / CARTERA_EXTRANJERA}') where periodo = ?
+)
+"""
+
+_SQL_AGF = f"""
+with fondos as (
+    select run_fondo from read_parquet('{SALIDAS / CARTERA_NACIONAL}') where periodo = ?
+    union
+    select run_fondo from read_parquet('{SALIDAS / CARTERA_EXTRANJERA}') where periodo = ?
+),
+agf as (
+    select run_fondo, any_value(razon_social_agf) as razon_social_agf
+    from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
+    group by 1
+)
+select count(distinct agf.razon_social_agf)
+from fondos join agf using (run_fondo)
+"""
+
+_SQL_INVERSIONES_AGF = f"""
+with valores as (
+    select run_fondo, sum(valor) as valor from (
+        select run_fondo, valorizacion_miles_mf as valor
+        from read_parquet('{SALIDAS / CARTERA_NACIONAL}')
+        where periodo = ?
+        union all
+        select run_fondo, valorizacion_miles_mf as valor
+        from read_parquet('{SALIDAS / CARTERA_EXTRANJERA}')
+        where periodo = ?
+    ) group by 1
+),
+agf as (
+    select run_fondo, any_value(razon_social_agf) as razon_social_agf
+    from read_parquet('{SALIDAS / REGISTRO_FONDOS}')
+    group by 1
+)
+select coalesce(sum(valores.valor), 0) / 1e6
+from valores join agf using (run_fondo)
+where lower(agf.razon_social_agf) like '%' || lower(?) || '%'
+"""
+
+METRICAS: dict[str, Metrica] = {
+    "ffmm_inversiones_total": Metrica(
+        clave="ffmm_inversiones_total",
+        descripcion="Suma de la cartera nacional y extranjera de todos los fondos mutuos del período.",
+        sql=_SQL_INVERSIONES,
+        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera"),
+    ),
+    "ffmm_fondos_con_cartera": Metrica(
+        clave="ffmm_fondos_con_cartera",
+        descripcion="Fondos mutuos distintos con al menos una fila de cartera en el período.",
+        sql=_SQL_FONDOS,
+        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera"),
+    ),
+    "ffmm_agf_con_cartera": Metrica(
+        clave="ffmm_agf_con_cartera",
+        descripcion="Administradoras distintas con al menos un fondo con cartera en el período.",
+        sql=_SQL_AGF,
+        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos"),
+    ),
+    "ffmm_inversiones_agf": Metrica(
+        clave="ffmm_inversiones_agf",
+        descripcion="Cartera total de los fondos de una AGF, buscada por texto en la razón social.",
+        sql=_SQL_INVERSIONES_AGF,
+        objetos=("ffmm_cartera_nacional", "ffmm_cartera_extranjera", "ffmm_registro_fondos"),
+        parametro=True,
+    ),
+}
+
+
+@dataclass
+class Ancla:
+    """Una fila del registro, ya validada."""
+
+    id: str
+    sector: str
+    metrica: Metrica
+    parametro: str
+    periodo: str
+    valor_publicado: float
+    unidad: str
+    comparabilidad: str
+    fuente: str
+    url_publicacion: str
+    fecha_publicacion: str
+    tolerancia_rel: float
+    nota: str
+
+
+@dataclass
+class Resultado:
+    """El cotejo de un ancla: lo publicado, lo nuestro y el veredicto."""
+
+    ancla: Ancla
+    valor_local: float | None
+    error: str = ""
+
+    @property
+    def diferencia(self) -> float | None:
+        if self.valor_local is None:
+            return None
+        return self.valor_local - self.ancla.valor_publicado
+
+    @property
+    def diferencia_rel(self) -> float | None:
+        if self.valor_local is None or not self.ancla.valor_publicado:
+            return None
+        return (self.valor_local - self.ancla.valor_publicado) / self.ancla.valor_publicado
+
+    @property
+    def veredicto(self) -> str:
+        if self.valor_local is None:
+            return "no_calculable"
+        rel = self.diferencia_rel
+        if rel is None:
+            return "no_calculable"
+        if self.ancla.comparabilidad == "no_comparable":
+            return "no_comparable"
+        return "calza" if abs(rel) <= self.ancla.tolerancia_rel else "difiere"
+
+
+def leer_registro(ruta: Path = REGISTRO) -> list[Ancla]:
+    """Lee y valida el registro de anclas. Lanza ValueError con el detalle del problema."""
+    if not ruta.exists():
+        raise ValueError(f"no existe el registro de anclas: {ruta}")
+    with ruta.open(encoding="utf-8", newline="") as f:
+        lector = csv.DictReader(f)
+        faltantes = [c for c in CAMPOS_REGISTRO if c not in (lector.fieldnames or [])]
+        if faltantes:
+            raise ValueError(f"al registro le faltan columnas: {', '.join(faltantes)}")
+        filas = list(lector)
+
+    anclas: list[Ancla] = []
+    vistos: set[str] = set()
+    problemas: list[str] = []
+    for numero, fila in enumerate(filas, start=2):
+        ident = (fila["id"] or "").strip()
+        if not ident:
+            problemas.append(f"línea {numero}: id vacío")
+            continue
+        if ident in vistos:
+            problemas.append(f"línea {numero}: id repetido '{ident}'")
+            continue
+        vistos.add(ident)
+
+        clave = (fila["metrica"] or "").strip()
+        metrica = METRICAS.get(clave)
+        if metrica is None:
+            problemas.append(f"línea {numero}: métrica desconocida '{clave}' (válidas: {', '.join(sorted(METRICAS))})")
+            continue
+
+        parametro = (fila["parametro"] or "").strip()
+        if metrica.parametro and not parametro:
+            problemas.append(f"línea {numero}: la métrica '{clave}' exige 'parametro'")
+
+        periodo = (fila["periodo"] or "").strip()
+        if not _periodo_valido(periodo):
+            problemas.append(f"línea {numero}: período '{periodo}' no tiene formato AAAA-MM")
+
+        try:
+            valor = float((fila["valor_publicado"] or "").replace(",", "."))
+        except ValueError:
+            problemas.append(f"línea {numero}: valor_publicado '{fila['valor_publicado']}' no es un número")
+            continue
+
+        try:
+            tolerancia = float((fila["tolerancia_rel"] or "").replace(",", "."))
+        except ValueError:
+            problemas.append(f"línea {numero}: tolerancia_rel '{fila['tolerancia_rel']}' no es un número")
+            continue
+        if tolerancia < 0:
+            problemas.append(f"línea {numero}: tolerancia_rel negativa")
+
+        comparabilidad = (fila["comparabilidad"] or "").strip()
+        if comparabilidad not in COMPARABILIDADES:
+            problemas.append(
+                f"línea {numero}: comparabilidad '{comparabilidad}' debe ser una de {', '.join(COMPARABILIDADES)}"
+            )
+
+        anclas.append(
+            Ancla(
+                id=ident,
+                sector=(fila["sector"] or "").strip(),
+                metrica=metrica,
+                parametro=parametro,
+                periodo=periodo,
+                valor_publicado=valor,
+                unidad=(fila["unidad"] or "").strip(),
+                comparabilidad=comparabilidad,
+                fuente=(fila["fuente"] or "").strip(),
+                url_publicacion=(fila["url_publicacion"] or "").strip(),
+                fecha_publicacion=(fila["fecha_publicacion"] or "").strip(),
+                tolerancia_rel=tolerancia,
+                nota=(fila["nota"] or "").strip(),
+            )
+        )
+
+    if problemas:
+        raise ValueError("registro de anclas inválido:\n  - " + "\n  - ".join(problemas))
+    if not anclas:
+        raise ValueError("el registro de anclas está vacío")
+    return anclas
+
+
+def _periodo_valido(periodo: str) -> bool:
+    """True si el período es AAAA-MM con mes entre 01 y 12."""
+    if len(periodo) != 7 or periodo[4] != "-":
+        return False
+    anio, mes = periodo[:4], periodo[5:]
+    return anio.isdigit() and mes.isdigit() and 1 <= int(mes) <= 12
+
+
+def conectar():
+    """Conexión DuckDB en memoria. Se importa acá para que el registro se pueda validar sin DuckDB."""
+    # Import local a propósito: validar el registro (--check) no debe exigir DuckDB.
+    import duckdb
+
+    return duckdb.connect()
+
+
+def calcular(con, ancla: Ancla) -> Resultado:
+    """Evalúa la métrica del ancla contra los Parquet publicados."""
+    parametros: list[str] = [ancla.periodo, ancla.periodo]
+    if ancla.metrica.parametro:
+        parametros.append(ancla.parametro)
+    try:
+        fila = con.execute(ancla.metrica.sql, parametros).fetchone()
+    except Exception as exc:  # cualquier fallo de datos o de esquema deja el ancla sin calcular
+        return Resultado(ancla=ancla, valor_local=None, error=f"{type(exc).__name__}: {exc}")
+    valor = None if fila is None else fila[0]
+    if valor is None:
+        return Resultado(ancla=ancla, valor_local=None, error="la métrica no devolvió valor")
+    return Resultado(ancla=ancla, valor_local=float(valor))
+
+
+def cotejar(anclas: list[Ancla], ruta_docs: Path = DOCS) -> list[Resultado]:
+    """Coteja todas las anclas. Si falta un Parquet, cada ancla queda `no_calculable`."""
+    if not (ruta_docs / "outputs").exists():
+        return [Resultado(ancla=a, valor_local=None, error="no existe docs/outputs") for a in anclas]
+    con = conectar()
+    try:
+        return [calcular(con, ancla) for ancla in anclas]
+    finally:
+        con.close()
+
+
+def _numero(valor: float | None, decimales: int = 0) -> str:
+    """Formatea un número sin separadores ni locale: lo que va al CSV se puede volver a leer."""
+    if valor is None:
+        return ""
+    return f"{valor:.{decimales}f}"
+
+
+def _miles(valor: float | None, decimales: int = 0) -> str:
+    """Formatea un número con separador de miles para las tablas del informe."""
+    if valor is None:
+        return "—"
+    entero, _, resto = f"{valor:,.{decimales}f}".partition(".")
+    entero = entero.replace(",", "\u00a0")
+    return f"{entero},{resto}" if resto else entero
+
+
+def _pct(valor: float | None) -> str:
+    """Porcentaje con signo, un decimal y coma decimal (estilo del sitio)."""
+    if valor is None:
+        return ""
+    return f"{valor * 100:+.2f} %".replace(".", ",")
+
+
+def filas_csv(resultados: list[Resultado]) -> list[dict[str, str]]:
+    """Proyecta los resultados a las columnas del CSV de salida."""
+    filas = []
+    for r in resultados:
+        a = r.ancla
+        filas.append(
+            {
+                "id": a.id,
+                "sector": a.sector,
+                "metrica": a.metrica.clave,
+                "parametro": a.parametro,
+                "periodo": a.periodo,
+                "unidad": a.unidad,
+                "comparabilidad": a.comparabilidad,
+                "valor_publicado": _numero(a.valor_publicado, 2),
+                "valor_local": _numero(r.valor_local, 2),
+                "diferencia": _numero(r.diferencia, 2),
+                "diferencia_rel": "" if r.diferencia_rel is None else f"{r.diferencia_rel:.6f}",
+                "tolerancia_rel": f"{a.tolerancia_rel:.4f}",
+                "veredicto": r.veredicto,
+                "fuente": a.fuente,
+                "url_publicacion": a.url_publicacion,
+            }
+        )
+    return filas
+
+
+def escribir_csv(resultados: list[Resultado], ruta: Path = CSV_SALIDA) -> None:
+    """Escribe el CSV de resultados."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with ruta.open("w", encoding="utf-8", newline="") as f:
+        escritor = csv.DictWriter(f, fieldnames=CAMPOS_SALIDA)
+        escritor.writeheader()
+        escritor.writerows(filas_csv(resultados))
+
+
+def render_markdown(resultados: list[Resultado]) -> str:
+    """Arma el informe en Markdown: resumen, tabla de cotejo y notas del registro."""
+    calzan = [r for r in resultados if r.veredicto == "calza"]
+    difieren = [r for r in resultados if r.veredicto == "difiere"]
+    no_comparables = [r for r in resultados if r.veredicto == "no_comparable"]
+    sin_calcular = [r for r in resultados if r.veredicto == "no_calculable"]
+
+    lineas = [
+        "# Cotejo de agregados publicados por la fuente",
+        "",
+        "Generado por `scripts/cotejar_agregados.py` a partir de "
+        "`docs/reproducibilidad/agregados_cmf.csv` (anclas declaradas a mano, con fuente y fecha) "
+        "y de los Parquet publicados en `docs/outputs/`.",
+        "",
+        "Un **ancla** es un número que la fuente publica agregado —un total de industria, un conteo "
+        "de entidades— y que aquí se recalcula sumando nuestras filas desagregadas. El cotejo no "
+        "prueba que los datos sean correctos: prueba si dos caminos independientes hacia el mismo "
+        "fenómeno llegan al mismo número, y cuando no llegan, deja la diferencia a la vista con su "
+        "perímetro declarado.",
+        "",
+        f"**{len(resultados)} anclas** · calzan {len(calzan)} · difieren {len(difieren)} · "
+        f"no comparables {len(no_comparables)} · no calculables {len(sin_calcular)}",
+        "",
+        "| Ancla | Período | Publicado | Nuestro | Diferencia | Tolerancia | Perímetro | Veredicto |",
+        "|---|---|---:|---:|---:|---:|---|---|",
+    ]
+    for r in resultados:
+        a = r.ancla
+        lineas.append(
+            f"| `{a.id}` | {a.periodo} | {_miles(a.valor_publicado, 2)} | {_miles(r.valor_local, 2)} | "
+            f"{_pct(r.diferencia_rel)} | ±{_numero(a.tolerancia_rel * 100, 1).replace('.', ',')} % | "
+            f"{a.comparabilidad} | "
+            f"**{r.veredicto}** |"
+        )
+
+    if difieren:
+        lineas += [
+            "",
+            "## Diferencias abiertas",
+            "",
+            "Cada diferencia es una pregunta, no una conclusión: puede ser perímetro de la fuente, "
+            "unidad, o filas perdidas en la extracción. La columna «qué mirar» recuerda el perímetro "
+            "declarado de cada ancla.",
+            "",
+        ]
+        for r in difieren:
+            a = r.ancla
+            lineas += [
+                f"### `{a.id}` — {_pct(r.diferencia_rel)}",
+                "",
+                f"- Publicado: **{_miles(a.valor_publicado, 2)}** {a.unidad} · nuestro: "
+                f"**{_miles(r.valor_local, 2)}**.",
+                f"- Métrica local: `{a.metrica.clave}`"
+                + (f" (parámetro «{a.parametro}»)" if a.parametro else "")
+                + f" — {a.metrica.descripcion}",
+                f"- Comparabilidad declarada: **{a.comparabilidad}**.",
+                f"- Fuente: {a.fuente}" + (f" — {a.url_publicacion}" if a.url_publicacion else ""),
+            ]
+            if a.nota:
+                lineas.append(f"- Qué mirar: {a.nota}")
+            lineas.append("")
+
+    if no_comparables:
+        lineas += [
+            "",
+            "## Anclas no comparables",
+            "",
+            "Se conservan en el registro porque documentan un desacuerdo de perímetro conocido. El número se "
+            "calcula y se muestra; no entra en el conteo de calces ni hace fallar `--estricto`.",
+            "",
+        ]
+        for r in no_comparables:
+            a = r.ancla
+            lineas += [
+                f"- `{a.id}` — publicado {_miles(a.valor_publicado, 2)}, nuestro {_miles(r.valor_local, 2)} "
+                f"({_pct(r.diferencia_rel)}). {a.nota}",
+            ]
+        lineas.append("")
+
+    if sin_calcular:
+        lineas += ["", "## Anclas no calculables", ""]
+        for r in sin_calcular:
+            lineas.append(f"- `{r.ancla.id}`: {r.error or 'sin detalle'}")
+        lineas.append("")
+
+    lineas += [
+        "",
+        "## Cómo agregar un ancla",
+        "",
+        "1. Copia el número tal como lo publica la fuente, con su período, su unidad y su URL.",
+        "2. Elige una métrica de `METRICAS` en `scripts/cotejar_agregados.py`; si no existe, escríbela en SQL "
+        "sobre los Parquet de `docs/outputs/` y devuélvela en la unidad del registro.",
+        "3. Declara `comparabilidad` (`directa` o `aproximada`) y, si es aproximada, di en `nota` cuál es la "
+        "diferencia de perímetro: es la parte que evita leer una diferencia de perímetro como un bug de datos.",
+        "4. Fija `tolerancia_rel` según el tipo de número: 1 % para un total de industria, 5-10 % para conteos.",
+        "5. Corre `python3 scripts/cotejar_agregados.py` y revisa el veredicto.",
+        "",
+    ]
+    return "\n".join(lineas)
+
+
+def escribir_markdown(resultados: list[Resultado], ruta: Path = MD_SALIDA) -> None:
+    """Escribe el informe Markdown."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(render_markdown(resultados), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Punto de entrada: valida el registro, coteja, escribe salidas e informa por stdout."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
+    parser.add_argument("--check", action="store_true", help="sólo valida el registro de anclas (no escribe)")
+    parser.add_argument("--estricto", action="store_true", help="sale con 1 si alguna ancla no calza")
+    parser.add_argument("--registro", type=Path, default=REGISTRO, help="registro de anclas a usar")
+    args = parser.parse_args(argv)
+
+    try:
+        anclas = leer_registro(args.registro)
+    except ValueError as exc:
+        print(f"FALLA {exc}", file=sys.stderr)
+        return 1
+
+    print(f"Registro válido: {len(anclas)} anclas · {len({a.metrica.clave for a in anclas})} métricas distintas")
+    if args.check:
+        return 0
+
+    resultados = cotejar(anclas)
+    escribir_csv(resultados)
+    escribir_markdown(resultados)
+
+    for r in resultados:
+        print(
+            f"  {r.veredicto:13s} {r.ancla.id:46s} publicado {_numero(r.ancla.valor_publicado, 2):>12s} · "
+            f"nuestro {_numero(r.valor_local, 2):>12s} · {_pct(r.diferencia_rel):>9s}"
+        )
+    print(f"\nEscrito: {CSV_SALIDA.relative_to(RAIZ)} y {MD_SALIDA.relative_to(RAIZ)}")
+
+    if any(r.veredicto == "no_calculable" for r in resultados):
+        print("FALLA hay anclas no calculables: revisa el error de cada una en el informe", file=sys.stderr)
+        return 1
+    if args.estricto and any(r.veredicto == "difiere" for r in resultados):
+        print("FALLA hay anclas fuera de tolerancia (modo --estricto)", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

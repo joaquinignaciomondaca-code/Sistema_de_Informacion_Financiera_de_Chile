@@ -30,6 +30,36 @@ La coincidencia indica que el archivo coincide con el artefacto descrito en este
 inventario. No demuestra que su contenido sea semánticamente correcto ni que una
 versión anterior siga disponible en el hosting.
 
+## Cotejo con lo que la fuente publica agregada
+
+Los tres archivos anteriores describen la publicación. Estos tres la contrastan con
+un número externo:
+
+| Archivo | Qué trae y de dónde sale |
+|---|---|
+| `agregados_cmf.csv` | El **registro de anclas**: cada fila es un número que la fuente publica agregado (un total de industria, un conteo de entidades) con su período, unidad, fuente, URL, fecha y tolerancia. Se escribe a mano; una ancla no se inventa. |
+| `cotejo_agregados.csv` | Una fila por ancla: lo publicado, lo recalculado sobre los Parquet publicados, la diferencia absoluta y relativa, el veredicto (`calza`, `difiere`, `no_comparable`, `no_calculable`) y la métrica usada. |
+| `cotejo_agregados.md` | El mismo cotejo en Markdown, con las diferencias abiertas explicadas una por una y el perímetro declarado de cada ancla. |
+
+Se generan con:
+
+```
+python3 scripts/cotejar_agregados.py             # escribe los dos artefactos
+python3 scripts/cotejar_agregados.py --check      # sólo valida el registro de anclas
+python3 scripts/cotejar_agregados.py --estricto   # sale 1 si un ancla queda fuera de tolerancia
+```
+
+`comparabilidad` distingue tres casos, y la distinción es el punto: `directa` (mismo
+concepto, misma unidad, mismo perímetro), `aproximada` (mismo concepto con un perímetro
+que no calza exacto, explicado en `nota`) y `no_comparable` (el desacuerdo de perímetro
+es conocido y el ancla se conserva como detector, no como prueba). Una diferencia en un
+ancla `directa` es una pregunta sobre los datos; en una `aproximada`, sobre el perímetro.
+
+El cotejo no certifica calidad: un ancla que calza muestra que dos caminos independientes
+hacia el mismo fenómeno llegan al mismo número, y una que no calza deja la diferencia a la
+vista con su magnitud. El detalle del primer ejercicio —qué se descartó y qué queda
+abierto— está en [`archive/notas/cotejo_agregados_cmf_2026-12-31.md`](../../archive/notas/cotejo_agregados_cmf_2026-12-31.md).
+
 ## Alcance y límites
 
 Estos archivos documentan aspectos de la base publicada; no son una capa

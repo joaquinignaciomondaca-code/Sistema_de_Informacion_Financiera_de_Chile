@@ -1,0 +1,70 @@
+name: Cotejo de agregados publicados (CMF) contra nuestras tablas
+
+# Las tablas del proyecto son el mismo fenómeno que la CMF publica agregado en sus
+# informes: un total de industria, un conteo de entidades. Compararlos es un control
+# externo gratis —no depende de nuestras reglas— y es la única forma de detectar
+# diferencias de perímetro o de valorización que un control interno no ve, porque el
+# control interno compara nuestras tablas entre sí.
+#
+# Este flujo ejecuta las pruebas del motor, valida el registro de anclas y corre el
+# cotejo completo contra los Parquet publicados. Publica el informe como artefacto.
+# NO falla porque un ancla difiera: una diferencia publicada es información, y el
+# veredicto queda a la vista en docs/reproducibilidad/cotejo_agregados.md. Falla si
+# una ancla queda «no calculable» (falta un Parquet, cambió una columna, se rompió
+# el SQL) o si el registro deja de ser válido.
+#
+# Para comparar un período nuevo: agrega la fila al registro con el número, la
+# fuente y la tolerancia, y corre el script en local. El ancla no se inventa.
+
+on:
+  schedule:
+    # Día 1 de cada mes, después de que los publicadores dejan el mes anterior publicado.
+    - cron: '0 13 1 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/cotejar_agregados.py'
+      - 'scripts/test_cotejar_agregados.py'
+      - 'docs/reproducibilidad/agregados_cmf.csv'
+      - '.github/workflows/cotejo_agregados.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cotejo:
+    name: Cotejo de agregados
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --break-system-packages duckdb pyarrow pytest
+
+      - name: Pruebas del motor de cotejo
+        run: python3 -m pytest scripts/test_cotejar_agregados.py -q
+
+      - name: Validar el registro de anclas
+        run: python3 scripts/cotejar_agregados.py --check
+
+      - name: Cotejar las anclas contra los Parquet publicados
+        run: python3 scripts/cotejar_agregados.py
+
+      - name: Publicar el informe como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cotejo-agregados
+          path: |
+            docs/reproducibilidad/cotejo_agregados.csv
+            docs/reproducibilidad/cotejo_agregados.md
+          retention-days: 90

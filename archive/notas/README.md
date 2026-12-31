@@ -3,7 +3,7 @@
 <!-- Generado por scripts/build_indice_notas.py. No editar a mano:
      --check falla si no coincide con las notas de la carpeta. -->
 
-Las 79 notas de esta carpeta. Cada una registra una decisión, una
+Las 80 notas de esta carpeta. Cada una registra una decisión, una
 medición o una corrección, con la fecha en que se hizo y el motivo. Se citan
 desde el código, la web y las respuestas a las revisiones externas, así que
 están escritas para poder verificarse: qué se afirmó, contra qué se contrastó
@@ -21,6 +21,7 @@ completa en CONTRIBUTING.md («Documentación»).
 
 ## diciembre de 2026
 
+- [Cotejo de agregados: cuando la CMF publica el total que nosotros sumamos](cotejo_agregados_cmf_2026-12-31.md) — tenemos filas desagregadas (instrumento por instrumento, cuenta por cuenta) y la CMF publica de vez en cuando el mismo fenómeno ya sumado.
 - [Calidad aplicada: compuertas, línea base y primeras correcciones — 2026-12-30](mejora_calidad_aplicada_2026-12-30.md) — aplicar al proyecto lo investigado en
 - [Peso documental: cuánto, dónde y por qué (2026-12-30)](investigacion_peso_documental_2026-12-30.md) — la documentación creció por acumulación (77 notas, índices y
 - [Investigación: herramientas y conocimientos para código limpio, optimización de funciones, documentación y rendimiento web](investigacion_herramientas_calidad_rendimiento_2026-12-30.md) — antes de iniciar trabajos sobre el repositorio, investigar herramientas y conocimientos para optimizar código y funciones, escribir código limpio, documentar…
