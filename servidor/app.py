@@ -348,7 +348,10 @@ def crear_app(base: str | None = None, *, token: str | None = None,
     token = token if token is not None else os.environ.get("SIF_API_TOKEN") or None
     if log_sql is None:
         log_sql = os.environ.get("SIF_LOG_SQL", "").lower() in {"1", "true", "yes"}
-    origenes = cors_origins if cors_origins is not None else os.environ.get("SIF_CORS_ORIGINS", "*")
+    origenes = cors_origins if cors_origins is not None else os.environ.get(
+        "SIF_CORS_ORIGINS",
+        "https://joaquinignaciomondaca-code.github.io"
+    )
     trust_proxy = os.environ.get("SIF_API_TRUST_PROXY", "").lower() in {"1", "true", "yes"}
 
     @asynccontextmanager
@@ -373,8 +376,24 @@ def crear_app(base: str | None = None, *, token: str | None = None,
         allow_origins=["*"] if origenes == "*" else [o.strip() for o in origenes.split(",") if o.strip()],
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type"],
+        allow_credentials=False,  # No cookies/auth credentials cross-origin
         expose_headers=["Retry-After"],
+        max_age=600,
     )
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+        response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
+        return response
+
     app.state.motor = motor
     app.state.limites = limites
 

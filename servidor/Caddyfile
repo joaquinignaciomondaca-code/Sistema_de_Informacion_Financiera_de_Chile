@@ -5,6 +5,25 @@
 sif.example.com {
 	encode zstd gzip
 
+	# Security headers
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Resource-Policy same-origin
+		Cross-Origin-Embedder-Policy require-corp
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+	}
+
+	# Rate limiting (10 requests/second per IP with burst of 20)
+	rate_limit {
+		zone api 10r/s burst=20
+		key {remote_host}
+	}
+
 	# La consulta más lenta permitida por la API es SIF_API_TIMEOUT_S (10 s por
 	# defecto); el proxy deja margen para la cola del pool.
 	reverse_proxy api:8000 {

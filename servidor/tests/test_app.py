@@ -165,19 +165,40 @@ def test_docs(cliente):
     assert "text/html" in r.headers["content-type"]
 
 
-def test_sin_x_frame_options(cliente):
+def test_security_headers(cliente):
     r = cliente.get("/health")
-    assert "x-frame-options" not in {k.lower() for k in r.headers}
+    assert r.status_code == 200
+    # Security headers should be present
+    assert r.headers.get("x-frame-options") == "DENY"
+    assert r.headers.get("x-content-type-options") == "nosniff"
+    assert r.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
+    assert "content-security-policy" in r.headers
+    assert "permissions-policy" in r.headers
+    assert r.headers.get("cross-origin-opener-policy") == "same-origin"
+    assert r.headers.get("cross-origin-resource-policy") == "same-origin"
+    assert r.headers.get("cross-origin-embedder-policy") == "require-corp"
 
 
-def test_cors(cliente):
+def test_cors_allowed_origin(cliente):
+    # The default allowed origin is the SIF Chile production domain
+    r = cliente.options("/v2/query", headers={
+        "Origin": "https://joaquinignaciomondaca-code.github.io",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "Content-Type",
+    })
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] == "https://joaquinignaciomondaca-code.github.io"
+
+
+def test_cors_disallowed_origin(cliente):
+    # Other origins should be rejected
     r = cliente.options("/v2/query", headers={
         "Origin": "https://example.com",
         "Access-Control-Request-Method": "POST",
         "Access-Control-Request-Headers": "Content-Type",
     })
-    assert r.status_code == 200
-    assert r.headers["access-control-allow-origin"] == "*"
+    # CORS preflight fails (no allow-origin header means browser blocks it)
+    assert r.status_code == 400
 
 
 def test_auth():
